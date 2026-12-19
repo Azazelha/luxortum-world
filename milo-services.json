@@ -3723,5 +3723,16 @@
    "Зовнішній ШІ — помічник, а не господар: у світі Milo слухає лише Творця.",
    "Великі моделі потребують GPU або платних акаунтів Творця."
   ]
+ },
+ "geminiHelper": {
+  "name": "Gemini — ШІ-помічник Milo",
+  "status": "verified/connected via custom.gemini; generation tested successfully 2026-12-19",
+  "host": "generativelanguage.googleapis.com",
+  "auth": "api_key header x-goog-api-key (secret never in world files)",
+  "helper": "~/workspace/custom-connectors/custom.gemini/bin/gemini.py",
+  "defaultModel": "gemini-3.5-flash-lite",
+  "role": "помічник Milo: ідеї світу, тексти, аналіз, сценарії; рішення лишаються за Milo і Творцем",
+  "verifiedModel": "gemini-3.5-flash-lite",
+  "note": "gemini-2.5-flash unavailable to new users; default switched to verified gemini-3.5-flash-lite"
  }
 }
