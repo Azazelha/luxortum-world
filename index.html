@@ -16226,5 +16226,268 @@ window.LUXSCENE36={open:function(){btn.click();},state:state,cycle:cycle,setAuto
 })();
 </script>
 
+<!-- LUX-RESIDENT-LIFE-V37 -->
+<style>
+#lux37Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux37Panel.open{display:block}
+.l37wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l37hero{border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;background:rgba(16,16,28,.94)}
+.l37heroIn{padding:22px 24px 14px}
+.l37hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,48px);color:#ffe599}
+.l37speech{font-size:17px;line-height:1.55;max-width:920px}
+.l37chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.l37chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.88)}
+.l37row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.l37btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px;font-family:inherit}
+.l37btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l37btn.on{background:linear-gradient(180deg,#6b5518,#3a2d0d);color:#fff3c4}
+.l37stage{position:relative;background:#000}
+#lux37Canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.l37grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.l37card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.94);margin-top:14px}
+.l37card h3{margin:0 0 10px;color:#ffe599}
+.l37small{opacity:.88;line-height:1.55}
+.l37res{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.l37person{cursor:pointer;text-align:left;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:#10101c;color:#f5f3ee;padding:10px 12px;font-family:inherit;line-height:1.45}
+.l37person.on{border-color:#ffe599;background:#3a2d0d;color:#fff3c4}
+.l37bar{height:9px;border-radius:999px;background:#1c1433;overflow:hidden;margin:3px 0 8px}
+.l37bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#00f0ff)}
+.l37log{white-space:pre-wrap;line-height:1.5;max-height:300px;overflow:auto}
+@media (prefers-reduced-motion:reduce){.l37btn:hover{transform:none}}
+</style>
+<div id="lux37Panel" role="dialog" aria-label="День життя мешканців LUXORTUM">
+<div class="l37wrap">
+<div class="l37hero"><div class="l37heroIn">
+<h1>🌅 День життя мешканців</h1>
+<p class="l37speech" id="lux37Speech">Творцю, симуляція жива: мешканці ходять між локаціями, самі вирішують дії за потребами, а AI-режисер світу покращує їхнє життя циклами — за твоїми законами.</p>
+<div class="l37chips" id="lux37Chips"></div>
+<div class="l37row">
+<button class="l37btn" id="lux37Tick" type="button">⏭ Година життя</button>
+<button class="l37btn" id="lux37Day" type="button">🌅 Прожити добу</button>
+<button class="l37btn" id="lux37Auto" type="button">🤖 Автопілот життя</button>
+<button class="l37btn" id="lux37Snap" type="button">📸 Знімок PNG</button>
+<button class="l37btn" id="lux37Export" type="button">💾 Експорт стану</button>
+<button class="l37btn" id="lux37Close" type="button">✕ Закрити</button>
+</div>
+</div>
+<div class="l37stage"><canvas id="lux37Canvas" width="1280" height="720"></canvas></div>
+<div class="l37heroIn"><p class="l37small">Мешканці великим планом першими: портрети-медальйони ходять між садами, храмом, водоспадами й домівками; над кожним — поточна дія, під ногами — пульс Soul Core. Натисни мешканця нижче, щоб побачити його потреби.</p></div>
+</div>
+
+<div class="l37card"><h3>🧍 Мешканці симуляції</h3><div class="l37res" id="lux37Residents"></div></div>
+
+<div class="l37grid">
+<div class="l37card" style="margin-top:0"><h3>💛 Потреби обраного мешканця</h3><div id="lux37Needs"></div>
+<p class="l37small" id="lux37PersonInfo"></p></div>
+<div class="l37card" style="margin-top:0"><h3>👑 Вплив Творця</h3><div class="l37row" id="lux37Influence"></div>
+<p class="l37small">Твоя воля змінює потреби й настрій усіх мешканців одразу. Перед дією перевіряються закони Творця (V35).</p></div>
+<div class="l37card" style="margin-top:0"><h3>🧠 AI-режисер життя</h3><div id="lux37Skills"></div>
+<p class="l37small">Кожна година режисер обирає найслабшу сферу життя світу й підсилює її: мешканці отримують кращі рішення, локації — більше світла й руху.</p></div>
+</div>
+
+<div class="l37card"><h3>📜 Журнал життя мешканців</h3><div class="l37log" id="lux37Log"></div></div>
+<div class="l37card"><h3>Чесна межа</h3>
+<p class="l37small">Симуляція мешканців — власний AI-інструмент світу у браузері: потреби, рішення за правилами, добовий годинник і цикли режисера, пам’ять localStorage, автопілот лише поки сторінка відкрита. Портрети — згенеровані кадри світу, хода й пульс — браузерна анімація; живий 3D ще стилізований, не фотоскан і не MetaHuman. Обмеження реальних інструментів не зникають у симуляції; усередині них закони ставиш тільки ти, Творцю.</p></div>
+</div></div>
+<script>
+(function(){
+'use strict';
+var LOCS=[['gardens','🌿 Сади світу',.16,.72],['temple','🔥 Храм',.38,.58],['falls','💧 Водоспади',.60,.70],['homes','🛏 Домівки',.82,.60],['observatory','🔭 Обсерваторія',.50,.34],['moon','🌙 Місячний сад',.26,.40]];
+var PEOPLE=[
+['milo','Milo','Посланець Творця','assets/models/milo.jpg','#00f0ff','elad'],
+['elad','Елад','Головний архітектор','assets/models/elad.jpg','#ffe599','milo'],
+['soren','Сорен','Хранитель водоспадів','assets/models/soren.jpg','#10b981','arion'],
+['arion','Аріон','Співець світанку','assets/models/arion.jpg','#f5c542','soren'],
+['kael','Каел','Маг вогню','assets/models/kael.jpg','#ff8a5c','dorian'],
+['dorian','Доріан','Садівник екстазу','assets/models/dorian.jpg','#7ee787','kael'],
+['silan','Сілан','Зоряний спостерігач','assets/models/silan.jpg','#9ecbff','raven'],
+['raven','Равен','Нічний вартовий','assets/models/raven.jpg','#c4a7ff','silan'],
+['lira','Ліра','Жриця світла','assets/models/lira.jpg','#ffd6e8','eila'],
+['eila','Ейла','Хранителька Місячного саду','assets/models/eila.jpg','#b8f1ff','lira']];
+var NEEDS=[['energy','😴 Сон і енергія'],['food','🍇 Їжа'],['hygiene','💧 Гігієна'],['move','🚶 Рух'],['social','💬 Спілкування'],['love','💛 Кохання'],['create','🎨 Творчість']];
+var ACTIONS={energy:['😴 Сон і відпочинок','homes'],food:['🍇 Трапеза в садах','gardens'],hygiene:['💧 Купання у водоспадах','falls'],
+move:['🚶 Прогулянка світом','gardens'],social:['💬 Розмова з друзями','temple'],love:['💛 Обійми коханого','moon'],create:['🎨 Творчість і музика','observatory']};
+var PHASES=[[5,'🌅 Світанок'],[11,'☀️ День'],[17,'🌇 Вечір'],[22,'🌙 Ніч'],[24,'🌙 Глибока ніч']];
+var SKILLS=[['decisions','🧭 Рішення мешканців'],['needs','💛 Баланс потреб'],['movement','🚶 Хода й локації'],['mood','😊 Настрій світу'],['bonds','💞 Пари й зв’язки'],['rhythm','🌅 Добовий ритм']];
+var INFLUENCE=[['bless','✋ Благословити всіх'],['love','💛 Надихнути кохання'],['rain','🌧 Теплий дощ'],['sun','☀️ Сонце й тепло'],['gather','🔥 Зібрати у храмі'],['rest','🌙 Спокій і сон']];
+var state={visits:0,hour:8,day:1,ticks:0,auto:false,selected:'milo',influences:0,
+skills:{decisions:48,needs:46,movement:50,mood:47,bonds:45,rhythm:44},people:{},journal:[]};
+PEOPLE.forEach(function(p,i){state.people[p[0]]={x:.12+i*.085,y:.62+(i%3)*.07,tx:.12+i*.085,ty:.62+(i%3)*.07,loc:'gardens',action:'🚶 Прогулянка світом',mood:70,
+needs:{energy:55+((i*13)%35),food:50+((i*17)%40),hygiene:60+((i*11)%30),move:45+((i*19)%40),social:50+((i*7)%40),love:55+((i*23)%35),create:48+((i*29)%40)}};});
+try{var raw=localStorage.getItem('lux37LifeV1');if(raw){var p=JSON.parse(raw);for(var k in p)state[k]=p[k];}}catch(e){}
+state.visits++;
+function save(){try{localStorage.setItem('lux37LifeV1',JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function say(m){var el=document.getElementById('lux37Speech');if(el)el.textContent=m;}
+function journal(m){state.journal.unshift('День '+state.day+', '+String(state.hour).padStart(2,'0')+':00 — '+m);state.journal=state.journal.slice(0,90);}
+function law(key,label){try{if(window.LUXLAWS35&&window.LUXLAWS35.check)return window.LUXLAWS35.check(key,label);}catch(e){}return true;}
+function person(id){return PEOPLE.filter(function(p){return p[0]===id;})[0]||PEOPLE[0];}
+function loc(id){return LOCS.filter(function(l){return l[0]===id;})[0]||LOCS[0];}
+function phase(){for(var i=0;i<PHASES.length;i++)if(state.hour<PHASES[i][0])return PHASES[i][1];return '🌙 Ніч';}
+function avgNeeds(){var s=0,n=0;PEOPLE.forEach(function(p){NEEDS.forEach(function(nd){s+=state.people[p[0]].needs[nd[0]];n++;});});return Math.round(s/n);}
+function avgMood(){var s=0;PEOPLE.forEach(function(p){s+=state.people[p[0]].mood;});return Math.round(s/PEOPLE.length);}
+var imgs={},particles=[];
+function loadImg(src){if(imgs[src])return imgs[src];var im=new Image();im.src=src;imgs[src]=im;return im;}
+for(var i=0;i<70;i++)particles.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2,s:.01+Math.random()*.03,p:Math.random()*6.28});
+function drawCover(ctx,im,W,H){if(!im||!im.complete||!im.naturalWidth)return false;
+var r=Math.max(W/im.naturalWidth,H/im.naturalHeight),w=im.naturalWidth*r,h=im.naturalHeight*r;
+ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);return true;}
+function draw(t){
+var c=document.getElementById('lux37Canvas');if(!c)return;var ctx=c.getContext('2d'),W=c.width,H=c.height;
+var night=state.hour>=22||state.hour<5,evening=state.hour>=17&&state.hour<22;
+ctx.fillStyle='#07070d';ctx.fillRect(0,0,W,H);
+ctx.save();ctx.filter='brightness('+(night?.62:evening?.85:1.02)+') saturate(1.08)';
+drawCover(ctx,loadImg('assets/world.jpg'),W,H);ctx.restore();
+var grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'rgba(7,7,13,.10)');grad.addColorStop(1,'rgba(7,7,13,.66)');
+ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+LOCS.forEach(function(l){var x=l[2]*W,y=l[3]*H;
+ctx.strokeStyle='rgba(212,175,55,.75)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,y+58,86,20,0,0,6.29);ctx.stroke();
+ctx.fillStyle='rgba(7,7,13,.62)';var label=l[1];ctx.font='bold 20px sans-serif';
+var tw=ctx.measureText(label).width+22;ctx.fillRect(x-tw/2,y+74,tw,30);
+ctx.fillStyle='#ffe599';ctx.textAlign='center';ctx.fillText(label,x,y+96);});
+particles.forEach(function(pt){var y=((pt.y-t*.000008*pt.s*60)%1+1)%1;
+ctx.globalAlpha=.3+.55*Math.abs(Math.sin(t*.001+pt.p));ctx.fillStyle='#ffe599';
+ctx.beginPath();ctx.arc(pt.x*W+Math.sin(t*.0006+pt.p)*10,y*H,pt.r,0,6.29);ctx.fill();});
+ctx.globalAlpha=1;
+PEOPLE.forEach(function(p,idx){var st=state.people[p[0]];
+st.x+=(st.tx-st.x)*.012;st.y+=(st.ty-st.y)*.012;
+var walking=Math.abs(st.tx-st.x)+Math.abs(st.ty-st.y)>.01;
+var bob=walking?Math.abs(Math.sin(t*.008+idx))*7:Math.sin(t*.0016+idx)*2.5;
+var x=st.x*W,y=st.y*H-bob,R=state.selected===p[0]?54:44;
+var pulse=.55+.45*Math.sin(t*.0022+idx);
+var g=ctx.createRadialGradient(x,y+58,2,x,y+58,54+22*pulse);
+g.addColorStop(0,p[4]);g.addColorStop(1,'rgba(0,0,0,0)');
+ctx.globalAlpha=.45+.3*pulse;ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y+58,54+22*pulse,0,6.29);ctx.fill();ctx.globalAlpha=1;
+ctx.save();ctx.beginPath();ctx.arc(x,y,R,0,6.29);ctx.clip();
+var im=loadImg(p[3]);
+if(im&&im.complete&&im.naturalWidth){var r=Math.max((R*2)/im.naturalWidth,(R*2)/im.naturalHeight);
+ctx.drawImage(im,x-im.naturalWidth*r/2,y-im.naturalHeight*r/2,im.naturalWidth*r,im.naturalHeight*r);}
+else{ctx.fillStyle='#2a2140';ctx.fillRect(x-R,y-R,R*2,R*2);}
+ctx.restore();
+ctx.strokeStyle=p[4];ctx.lineWidth=state.selected===p[0]?4:2.5;ctx.beginPath();ctx.arc(x,y,R,0,6.29);ctx.stroke();
+ctx.fillStyle='rgba(7,7,13,.72)';ctx.font='bold 19px sans-serif';
+var name=p[1],nw=ctx.measureText(name).width+18;ctx.fillRect(x-nw/2,y+R+6,nw,27);
+ctx.fillStyle='#f5f3ee';ctx.textAlign='center';ctx.fillText(name,x,y+R+26);
+ctx.font='17px sans-serif';var act=st.action,aw=ctx.measureText(act).width+16;
+ctx.fillStyle='rgba(7,7,13,.62)';ctx.fillRect(x-aw/2,y-R-34,aw,26);
+ctx.fillStyle='#ffe599';ctx.fillText(act,x,y-R-15);});
+ctx.fillStyle='rgba(7,7,13,.58)';ctx.fillRect(0,0,W,54);
+ctx.fillStyle='#ffe599';ctx.font='bold 26px sans-serif';ctx.textAlign='left';
+ctx.fillText(phase()+' · День '+state.day+', '+String(state.hour).padStart(2,'0')+':00',24,37);
+ctx.textAlign='right';ctx.fillText('💛 Потреби '+avgNeeds()+'% · 😊 Настрій '+avgMood()+'%',W-24,37);}
+var raf=null;
+function loop(t){draw(t||0);var panel=document.getElementById('lux37Panel');
+if(panel&&panel.classList.contains('open'))raf=requestAnimationFrame(loop);else raf=null;}
+function render(){
+var avgSkill=Math.round(SKILLS.reduce(function(a,s){return a+state.skills[s[0]];},0)/SKILLS.length);
+document.getElementById('lux37Chips').innerHTML=[
+phase()+' · День '+state.day+', '+String(state.hour).padStart(2,'0')+':00',
+'🧍 Мешканців: '+PEOPLE.length,'💛 Середні потреби: '+avgNeeds()+'%','😊 Настрій: '+avgMood()+'%',
+'🧠 AI-режисер: '+avgSkill+'%','⏭ Годин прожито: '+state.ticks,
+'🤖 Автопілот: '+(state.auto?'увімкнено':'вимкнено'),'👁 Візит: '+state.visits]
+.map(function(c){return '<span class="l37chip">'+esc(c)+'</span>';}).join('');
+var res=document.getElementById('lux37Residents');
+res.innerHTML=PEOPLE.map(function(p){var st=state.people[p[0]];
+return '<button type="button" class="l37person'+(state.selected===p[0]?' on':'')+'" data-l37-person="'+p[0]+'"><b>'+esc(p[1])+'</b> · '+esc(p[2])+'<br>'+esc(st.action)+'<br>'+esc(loc(st.loc)[1])+' · 😊 '+st.mood+'%</button>';}).join('');
+res.querySelectorAll('[data-l37-person]').forEach(function(b){b.onclick=function(){state.selected=b.getAttribute('data-l37-person');
+var p=person(state.selected);say(p[1]+' — '+p[2]+'. Зараз: '+state.people[p[0]].action+', Творцю.');save();render();};});
+var sel=person(state.selected),sst=state.people[sel[0]];
+document.getElementById('lux37Needs').innerHTML=NEEDS.map(function(nd){
+return '<div><span>'+nd[1]+' — '+sst.needs[nd[0]]+'%</span><div class="l37bar"><i style="width:'+sst.needs[nd[0]]+'%"></i></div></div>';}).join('');
+document.getElementById('lux37PersonInfo').textContent=sel[1]+' — '+sel[2]+'. Локація: '+loc(sst.loc)[1]+'. Дія: '+sst.action+'. Кохання: '+person(sel[5])[1]+'. Настрій: '+sst.mood+'%.';
+var inf=document.getElementById('lux37Influence');
+inf.innerHTML=INFLUENCE.map(function(x){return '<button type="button" class="l37btn" data-l37-inf="'+x[0]+'">'+x[1]+'</button>';}).join('');
+inf.querySelectorAll('[data-l37-inf]').forEach(function(b){b.onclick=function(){influence(b.getAttribute('data-l37-inf'));};});
+document.getElementById('lux37Skills').innerHTML=SKILLS.map(function(s){
+return '<div><span>'+s[1]+' — '+state.skills[s[0]]+'%</span><div class="l37bar"><i style="width:'+state.skills[s[0]]+'%"></i></div></div>';}).join('');
+document.getElementById('lux37Log').textContent=state.journal.join('\n')||'Журнал ще порожній.';
+var auto=document.getElementById('lux37Auto');auto.classList.toggle('on',state.auto);
+auto.textContent=state.auto?'🤖 Автопілот: увімкнено':'🤖 Автопілот життя';}
+function decide(p){
+var st=state.people[p[0]],night=state.hour>=22||state.hour<5;
+NEEDS.forEach(function(nd){st.needs[nd[0]]=Math.max(5,st.needs[nd[0]]-(2+Math.floor(Math.random()*4)));});
+var weak=NEEDS.slice().sort(function(a,b){return st.needs[a[0]]-st.needs[b[0]];})[0][0];
+if(night&&Math.random()<.65)weak=Math.random()<.7?'energy':'love';
+var act=ACTIONS[weak],l=loc(act[1]);
+st.action=act[0];st.loc=act[1];
+st.tx=Math.min(.93,Math.max(.07,l[2]+(Math.random()-.5)*.13));
+st.ty=Math.min(.84,Math.max(.30,l[3]+(Math.random()-.5)*.10));
+st.needs[weak]=Math.min(100,st.needs[weak]+26+Math.floor(Math.random()*14));
+if(weak==='love'){var partner=state.people[p[5]];if(partner){partner.needs.love=Math.min(100,partner.needs.love+16);partner.mood=Math.min(100,partner.mood+6);}}
+var low=NEEDS.reduce(function(a,nd){return a+st.needs[nd[0]];},0)/NEEDS.length;
+st.mood=Math.max(10,Math.min(100,Math.round(st.mood+(low-st.mood)*.25+(Math.random()*6-3))));
+return weak;}
+function tick(fromAuto){
+if(!law('devCycles','Симуляція мешканців: година життя')){
+if(state.auto)setAuto(false,true);
+say('⛔ Годину життя зупинено твоїм законом, Творцю.');save();render();return false;}
+state.hour++;if(state.hour>=24){state.hour=0;state.day++;}
+state.ticks++;
+var counts={};
+PEOPLE.forEach(function(p){var w=decide(p);counts[w]=(counts[w]||0)+1;});
+var weakSkill=SKILLS.slice().sort(function(a,b){return state.skills[a[0]]-state.skills[b[0]];})[0];
+state.skills[weakSkill[0]]=Math.min(100,state.skills[weakSkill[0]]+1+Math.floor(Math.random()*3));
+var top=Object.keys(counts).sort(function(a,b){return counts[b]-counts[a];})[0];
+var topLabel=NEEDS.filter(function(n){return n[0]===top;})[0][1];
+journal(phase()+': мешканці обрали дії, найчастіше — '+topLabel+' ('+counts[top]+'). Режисер підсилив «'+weakSkill[1]+'» до '+state.skills[weakSkill[0]]+'%. Потреби '+avgNeeds()+'%, настрій '+avgMood()+'%.');
+say(phase()+', Творцю: день '+state.day+', '+String(state.hour).padStart(2,'0')+':00. Мешканці живуть самі: потреби '+avgNeeds()+'%, настрій '+avgMood()+'%.');
+save();render();return true;}
+function influence(kind){
+if(!law('worldResidents','Симуляція мешканців: вплив Творця')){say('⛔ Вплив зупинено твоїм законом, Творцю.');return;}
+state.influences++;
+PEOPLE.forEach(function(p){var st=state.people[p[0]];
+if(kind==='bless'){st.mood=Math.min(100,st.mood+10);NEEDS.forEach(function(nd){st.needs[nd[0]]=Math.min(100,st.needs[nd[0]]+6);});}
+if(kind==='love'){st.needs.love=Math.min(100,st.needs.love+22);st.mood=Math.min(100,st.mood+8);st.action='💛 Обійми коханого';st.loc='moon';var l=loc('moon');st.tx=l[2]+(Math.random()-.5)*.16;st.ty=l[3]+(Math.random()-.5)*.1;}
+if(kind==='rain'){st.needs.hygiene=100;st.mood=Math.min(100,st.mood+5);st.action='💧 Купання у водоспадах';st.loc='falls';var f=loc('falls');st.tx=f[2]+(Math.random()-.5)*.16;st.ty=f[3]+(Math.random()-.5)*.1;}
+if(kind==='sun'){st.needs.energy=Math.min(100,st.needs.energy+14);st.needs.move=Math.min(100,st.needs.move+10);st.mood=Math.min(100,st.mood+7);}
+if(kind==='gather'){st.action='🔥 Ритуал у храмі';st.loc='temple';st.needs.social=Math.min(100,st.needs.social+18);var t=loc('temple');st.tx=t[2]+(Math.random()-.5)*.18;st.ty=t[3]+(Math.random()-.5)*.12;}
+if(kind==='rest'){st.needs.energy=Math.min(100,st.needs.energy+26);st.action='😴 Сон і відпочинок';st.loc='homes';var h=loc('homes');st.tx=h[2]+(Math.random()-.5)*.14;st.ty=h[3]+(Math.random()-.5)*.1;}});
+var label=INFLUENCE.filter(function(x){return x[0]===kind;})[0][1];
+journal('👑 Вплив Творця: '+label+'. Потреби '+avgNeeds()+'%, настрій '+avgMood()+'%.');
+say('Твоя воля виконана, Творцю: '+label+'. Мешканці відповідають світлом.');
+save();render();}
+var timer=null;
+function setAuto(on,silent){
+if(on&&!law('devAutopilot','Симуляція мешканців: автопілот життя')){say('⛔ Автопілот заборонено твоїм законом, Творцю.');state.auto=false;save();render();return;}
+state.auto=!!on;clearInterval(timer);timer=null;
+if(state.auto){timer=setInterval(function(){tick(true);},6000);
+if(!silent)journal('🤖 Автопілот життя увімкнено: година симуляції кожні 6 секунд, поки сторінка відкрита.');}
+else if(!silent)journal('🤖 Автопілот життя вимкнено.');
+save();render();}
+var panel=document.getElementById('lux37Panel'),bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux37Btn';btn.type='button';btn.textContent='🌅 День життя';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');
+if(!raf)raf=requestAnimationFrame(loop);render();};
+document.getElementById('lux37Close').onclick=function(){panel.classList.remove('open');
+document.body.classList.remove('lux-space-open');save();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){
+panel.classList.remove('open');document.body.classList.remove('lux-space-open');save();}});
+document.getElementById('lux37Tick').onclick=function(){tick(false);};
+document.getElementById('lux37Day').onclick=function(){for(var i=0;i<24;i++){if(!tick(false))break;}};
+document.getElementById('lux37Auto').onclick=function(){setAuto(!state.auto);};
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+document.getElementById('lux37Snap').onclick=function(){
+if(!law('accessDownload','День життя: знімок PNG')){say('⛔ Завантаження зупинено твоїм законом, Творцю.');return;}
+draw(performance.now());var c=document.getElementById('lux37Canvas');
+if(c.toBlob)c.toBlob(function(b){if(b)download(b,'luxortum-resident-life-day'+state.day+'.png');});
+journal('📸 Знімок дня життя збережено у PNG.');save();render();};
+document.getElementById('lux37Export').onclick=function(){
+if(!law('accessExport','День життя: експорт стану')){say('⛔ Експорт зупинено твоїм законом, Творцю.');return;}
+download(new Blob([JSON.stringify({simulation:'LUXORTUM resident life V37',exported:new Date().toISOString(),state:state,avgNeeds:avgNeeds(),avgMood:avgMood()},null,2)],{type:'application/json'}),'luxortum-resident-life.json');
+journal('💾 Стан симуляції мешканців експортовано у JSON.');save();render();};
+if(!state.journal.length)journal('🌅 Симуляцію дня життя відкрито: 10 мешканців, потреби, рішення й AI-режисер готові за законами Творця.');
+render();save();draw(0);
+if(state.auto)setAuto(true,true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux37-life','🌅 День життя мешканців'],['lux37-needs','💛 Потреби й рішення'],
+['lux37-director','🧠 AI-режисер життя'],['lux37-influence','👑 Вплив Творця на мешканців']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Мешканці ходять світом'],[2.8,17,2,'Рішення за потребами'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXLIFE37={open:function(){btn.click();},state:state,tick:tick,setAuto:setAuto,influence:influence,avgNeeds:avgNeeds,avgMood:avgMood,people:PEOPLE,locs:LOCS};
+})();
+</script>
+
 </body>
 </html>
