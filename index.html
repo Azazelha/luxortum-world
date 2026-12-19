@@ -516,6 +516,20 @@ body.lux-space-open #flyBtns,body.lux-space-open #crosshair{opacity:0!important;
  padding:3px 9px;border:1px solid rgba(0,240,255,.45);color:#c9fbff;background:rgba(0,240,255,.09)}
 @media(max-width:760px){.creatorGrid,.proposalGrid{grid-template-columns:1fr}.creatorCard{padding:14px}}
 
+
+/* LUX-ALL10-V1 */
+#luxAllBtn{background:linear-gradient(160deg,rgba(212,175,55,.9),rgba(16,185,129,.75));color:#101736;font-weight:700}
+#luxAllPanel{position:fixed;inset:0;width:100vw;height:100dvh;z-index:44;display:none;overflow:auto;padding:calc(env(safe-area-inset-top,0px)+18px) 18px 40px;background:radial-gradient(1000px 600px at 50% -10%,rgba(212,175,55,.28),transparent),linear-gradient(160deg,rgba(12,9,32,.97),rgba(7,7,18,.98));color:var(--marble)}
+#luxAllPanel.open{display:block;animation:luxSpaceIn .74s cubic-bezier(.16,.8,.24,1) both}
+#luxAllPanel .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;max-width:1240px;margin:16px auto}
+#luxAllPanel .card{border:1px solid rgba(212,175,55,.45);border-radius:18px;padding:16px;background:rgba(255,255,255,.055);backdrop-filter:blur(8px)}
+#luxAllPanel button,#luxAllPanel input,#luxAllPanel select{font:inherit;border-radius:999px;padding:9px 14px;margin:4px 4px 4px 0}
+#luxAllPanel button{cursor:pointer;border:1px solid rgba(255,229,153,.7);background:rgba(212,175,55,.18);color:#ffe599}
+#luxAllPanel input{border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);color:#fff;width:min(100%,420px)}
+#luxAllPanel .note{opacity:.88;line-height:1.45}#luxAllStatus{max-width:1240px;margin:0 auto;color:#c9fbff}
+body.lux-all-open #modeBar,body.lux-all-open #actionBar,body.lux-all-open #status,body.lux-all-open #hint{opacity:0;visibility:hidden;pointer-events:none}
+#luxStereo{position:fixed;inset:0;z-index:43;display:none;pointer-events:none;background:linear-gradient(90deg,transparent 49.7%,rgba(0,0,0,.85) 50%,transparent 50.3%)}
+#luxStereo.on{display:block}
 </style>
 </head>
 <body>
@@ -5805,6 +5819,179 @@ loadModel(MODELS[0]);
   }
   window.LuxTransitions={closeSpace:closeSpace,showVeil:showVeil,sync:sync};
   setInterval(sync,700);sync();
+})();
+</script>
+
+<section id="luxAllPanel" aria-label="Всі можливості LUXORTUM">
+ <button class="luxBack" id="luxAllClose" type="button">← У світ</button>
+ <h1 style="text-align:center">✨ Всі можливості LUXORTUM</h1>
+ <p id="luxAllStatus">Десять пропозицій Milo реалізовані у браузері та CC0-межах; Godot і Unreal чесно позначені як підготовка експорту, а не готові збірки.</p>
+ <div class="grid">
+  <article class="card"><h2>1 🎬 Анімації персонажів</h2><p class="note">Процедурний риг жестів поверх ходьби: обійми, привітання, танець і уклін. BVH-арсенал Milo готується до ретаргетингу; у браузері зараз працюють процедурні кліпи.</p><button data-lux-gesture="hug">🫂 Обійми</button><button data-lux-gesture="wave">👋 Привітання</button><button data-lux-gesture="dance">💃 Танець</button><button data-lux-gesture="bow">🙇 Уклін</button></article>
+  <article class="card"><h2>2 ✨ Шкіра й обличчя</h2><p class="note">Підсилення bump-рельєфу, блиску вологи, райдужок/вій і деталей матеріалів у сцені. Фотоскан-текстури лишаються наступним етапом CC0-плану.</p><button id="luxSkinBtn">Увімкнути деталі шкіри</button></article>
+  <article class="card"><h2>3 🌦 Погода</h2><p class="note">Дощ світла, гроза з блискавкою та веселки біля водоспадів поверх фізики сонця й вітру.</p><button data-lux-weather="light">✨ Дощ світла</button><button data-lux-weather="storm">⛈ Гроза</button><button data-lux-weather="rainbow">🌈 Веселки</button><button data-lux-weather="clear">☀️ Ясно</button></article>
+  <article class="card"><h2>4 🕰 День персонажів</h2><div id="luxSchedule" class="note"></div><button id="luxScheduleBtn">Оновити розклад</button></article>
+  <article class="card"><h2>5 🏛 Міста, ринки, ремесла</h2><p class="note">Новий ремісничий квартал біля площі: майстерні, прилавки, арки, ліхтарі й вивіски ремесел.</p><button id="luxMarketBtn">Показати квартал</button></article>
+  <article class="card"><h2>6 🔊 Просторовий звук</h2><p class="note">Водоспад, птахи й ринкові дзвони через WebAudio PannerNode; слухач слідує за камерою.</p><button id="luxSpatialBtn">Увімкнути просторовий звук</button></article>
+  <article class="card"><h2>7 🥽 VR / AR</h2><p class="note" id="luxVrNote">Перевіряю WebXR…</p><button id="luxVrBtn">Запустити VR/AR</button><button id="luxStereoBtn">Стерео/гіроскоп режим</button></article>
+  <article class="card"><h2>8 🎮 Godot-версія</h2><p class="note">Підготовка експорту: маніфест сцен, персонажів, GLB, законів і налаштувань для Godot. Готової автономної збірки ще немає.</p><button data-lux-export="godot">Завантажити Godot-маніфест</button></article>
+  <article class="card"><h2>9 🎥 Unreal + MetaHuman</h2><p class="note">Підготовка переносу пропорцій, персонажів, матеріалів і сцен. MetaHuman/Unreal потребують окремого рушія й умов ліцензії; готової збірки ще немає.</p><button data-lux-export="unreal">Завантажити Unreal-маніфест</button></article>
+  <article class="card"><h2>10 👑 Події й закони Творця</h2><p class="note">Проголоси подію або закон: вони збережуться на пристрої, потраплять у журнал і вплинуть на настрій світу.</p><input id="luxCreatorText" placeholder="Наприклад: Свято світла / Закон гостинності"><br><button id="luxEventBtn">🎉 Подія</button><button id="luxLawBtn">📜 Закон</button><div id="luxCreatorList" class="note"></div></article>
+ </div>
+</section><div id="luxStereo" aria-hidden="true"></div>
+
+<script>
+/* LUX-ALL10-V1: усі 10 пропозицій Milo */
+(function(){
+"use strict";
+var panel=document.getElementById('luxAllPanel'),statusEl=document.getElementById('luxAllStatus');
+var bar=document.getElementById('modeBar');
+if(bar&&!document.getElementById('luxAllBtn')){
+ var b=document.createElement('button');b.className='modeBtn';b.id='luxAllBtn';b.textContent='✨ Всі можливості';
+ b.title='Анімації, погода, розклад, ринки, звук, VR, експорт і закони Творця';bar.appendChild(b);
+ b.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-all-open');renderSchedule();renderCreator();};
+}
+document.getElementById('luxAllClose').onclick=function(){panel.classList.remove('open');document.body.classList.remove('lux-all-open');};
+function say(t){if(statusEl)statusEl.textContent=t;var st=document.getElementById('status');if(st)st.textContent=t;}
+function bodies(){var out=[];try{walkers.forEach(function(w){if(w.obj&&w.obj.userData&&w.obj.userData.character)out.push(w.obj);});}catch(e){}return out;}
+/* 1 gestures */
+var gesture=null,gestureUntil=0;
+document.querySelectorAll('[data-lux-gesture]').forEach(function(btn){btn.onclick=function(){
+ gesture=btn.getAttribute('data-lux-gesture');gestureUntil=performance.now()+4200;
+ say('🎬 Персонажі виконують жест: '+btn.textContent.trim());try{logEvent('Персонажі LUXORTUM: '+btn.textContent.trim()+'.');}catch(e){}
+ panel.classList.remove('open');document.body.classList.remove('lux-all-open');};});
+setInterval(function(){
+ if(!gesture||performance.now()>gestureUntil)return;
+ var t=performance.now()/1000;
+ bodies().forEach(function(body,i){var u=body.userData;if(!u.armL)return;
+  if(gesture==='hug'){u.armL.joint.rotation.set(-1.15,0,.75);u.armR.joint.rotation.set(-1.15,0,-.75);u.armL.mid.rotation.x=-.55;u.armR.mid.rotation.x=-.55;}
+  else if(gesture==='wave'){u.armR.joint.rotation.set(-2.65,0,-.25+Math.sin(t*7+i)*.35);u.armR.mid.rotation.x=-.25;}
+  else if(gesture==='dance'){body.rotation.y+=.035;u.armL.joint.rotation.set(-2.2+Math.sin(t*5+i)*.45,0,.8);u.armR.joint.rotation.set(-2.2+Math.cos(t*5+i)*.45,0,-.8);body.position.y+=Math.sin(t*8+i)*.004;}
+  else if(gesture==='bow'){body.rotation.x=.42+Math.sin(t*2+i)*.05;u.armL.joint.rotation.x=.25;u.armR.joint.rotation.x=.25;}
+ });},33);
+/* 2 skin detail */
+var skinOn=false;
+document.getElementById('luxSkinBtn').onclick=function(){
+ skinOn=!skinOn;this.textContent=skinOn?'Вимкнути деталі шкіри':'Увімкнути деталі шкіри';
+ try{scene.traverse(function(o){if(o.isMesh&&o.material){var ms=Array.isArray(o.material)?o.material:[o.material];
+  ms.forEach(function(m){if('bumpScale' in m)m.bumpScale=skinOn?.075:.025;if('roughness' in m&&m.color)m.roughness=skinOn?Math.max(.18,m.roughness*.72):Math.min(.95,m.roughness*1.25);if('envMapIntensity' in m)m.envMapIntensity=skinOn?1.25:.8;m.needsUpdate=true;});}});}catch(e){}
+ say(skinOn?'✨ Деталі шкіри й облич підсилено: рельєф, волога, відбиття.':'Деталі шкіри повернуто до звичайних.');};
+/* 3 weather */
+var rain=null,rainbowGroup=null,stormTimer=null;
+function makeRain(color,n,size){clearRain();var pos=new Float32Array(n*3);
+ for(var i=0;i<n;i++){pos[i*3]=(Math.random()-.5)*70;pos[i*3+1]=Math.random()*34;pos[i*3+2]=(Math.random()-.5)*60;}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ rain=new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size,transparent:true,opacity:.85,depthWrite:false}));
+ scene.add(rain);}
+function clearRain(){if(rain){scene.remove(rain);rain.geometry.dispose();rain.material.dispose();rain=null;}
+ if(stormTimer){clearInterval(stormTimer);stormTimer=null;}}
+function makeRainbows(){if(rainbowGroup){rainbowGroup.visible=true;return;}
+ rainbowGroup=new THREE.Group();scene.add(rainbowGroup);
+ var cols=[0xff5a5a,0xffa63c,0xffe599,0x10b981,0x00c2ff,0x8b7cf6];
+ [[0,2,-14,13],[15,5,-8,9],[-16,4,-7,10]].forEach(function(a){
+  cols.forEach(function(c,i){var arc=new THREE.Mesh(new THREE.TorusGeometry(a[3]-i*.28,.11,8,64,Math.PI),
+   new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.48,depthWrite:false}));
+   arc.position.set(a[0],a[1],a[2]);rainbowGroup.add(arc);});});}
+document.querySelectorAll('[data-lux-weather]').forEach(function(btn){btn.onclick=function(){
+ var w=btn.getAttribute('data-lux-weather');
+ if(w==='light'){makeRain(0xffe599,1400,.14);say('✨ Дощ світла падає над LUXORTUM.');}
+ else if(w==='storm'){makeRain(0x9fd8ff,2200,.11);say('⛈ Гроза над островами: блискавки й дощ.');
+  stormTimer=setInterval(function(){try{renderer.domElement.style.filter='brightness(1.9)';setTimeout(function(){renderer.domElement.style.filter='';},90);}catch(e){}},2600);}
+ else if(w==='rainbow'){clearRain();makeRainbows();say('🌈 Веселки зійшли біля водоспадів.');}
+ else{clearRain();if(rainbowGroup)rainbowGroup.visible=false;say('☀️ Ясно: погода повернулася до сонця й вітру.');}
+ try{logEvent('Погода LUXORTUM: '+btn.textContent.trim()+'.');}catch(e){}};});
+setInterval(function(){if(!rain)return;var p=rain.geometry.attributes.position;
+ for(var i=0;i<p.count;i++){var y=p.getY(i)-.28;if(y<0)y=34;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(i)*.012);}p.needsUpdate=true;},33);
+/* 4 schedule */
+var acts=['прокидається й вітає сонце','працює за своїм ремеслом','гуляє й розмовляє з мешканцями','кохає й відпочиває біля води','творить музику/мистецтво','спостерігає зорі й готується до сну'];
+function renderSchedule(){var box=document.getElementById('luxSchedule');if(!box)return;
+ var h=new Date().getHours(),idx=Math.floor(h/4)%acts.length;
+ box.innerHTML=CHARACTERS.map(function(ch,i){return '<p><b>'+ch.name+'</b> · '+ch.role+' — зараз '+acts[(idx+i)%acts.length]+'.</p>';}).join('')+
+ '<p>Розклад доби: світанок, праця, зустрічі, любов/відпочинок, творчість, зорі й сон.</p>';}
+document.getElementById('luxScheduleBtn').onclick=renderSchedule;renderSchedule();
+/* 5 market/crafts district */
+var marketBuilt=false;
+document.getElementById('luxMarketBtn').onclick=function(){
+ if(!marketBuilt){marketBuilt=true;var g=new THREE.Group();g.position.set(0,.72,13.5);scene.add(g);
+  var cols=[0xf3e5c3,0x9fd8c9,0xd9c2e8,0xfde68a,0xfbcfe8,0xbfdbfe];
+  var crafts=['Скульптура','Тканина','Музика','Золото','Сади','Дрони'];
+  for(var i=0;i<6;i++){var x=-7.5+i*3,z=(i%2?1.6:-1.2);
+   var stall=new THREE.Group();stall.position.set(x,0,z);stall.rotation.y=(i%2?Math.PI:0);g.add(stall);
+   var base=new THREE.Mesh(new THREE.BoxGeometry(2.2,.9,1.2),new THREE.MeshStandardMaterial({color:0xf5f3ee,roughness:.55}));base.position.y=.45;stall.add(base);
+   var roof=new THREE.Mesh(new THREE.ConeGeometry(1.75,1,4),new THREE.MeshStandardMaterial({color:cols[i],roughness:.65}));roof.position.y=1.85;roof.rotation.y=Math.PI/4;stall.add(roof);
+   [-1,1].forEach(function(side){var post=new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1.7,8),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.7,roughness:.3}));post.position.set(side*1,.95,.45);stall.add(post);});
+   var sign=document.createElement('canvas');sign.width=256;sign.height=64;var sx=sign.getContext('2d');
+   sx.fillStyle='rgba(16,12,36,.88)';sx.fillRect(0,0,256,64);sx.fillStyle='#ffe599';sx.font='bold 30px Georgia';sx.textAlign='center';sx.fillText(crafts[i],128,42);
+   var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sign),transparent:true,depthWrite:false}));
+   sp.scale.set(2,.5,1);sp.position.set(0,2.65,0);stall.add(sp);}
+  var arch=new THREE.Mesh(new THREE.TorusGeometry(4.6,.22,10,48,Math.PI),new THREE.MeshStandardMaterial({color:0xd4af37,metalness:.75,roughness:.28}));
+  arch.position.set(0,.2,0);g.add(arch);}
+ say('🏛 Ремісничий квартал відкрито біля площі: скульптура, тканина, музика, золото, сади й дрони.');
+ panel.classList.remove('open');document.body.classList.remove('lux-all-open');};
+/* 6 spatial audio */
+var spatial=null;
+document.getElementById('luxSpatialBtn').onclick=function(){
+ if(spatial){spatial.ctx.close();spatial=null;this.textContent='Увімкнути просторовий звук';say('Просторовий звук вимкнено.');return;}
+ var AC=window.AudioContext||window.webkitAudioContext;if(!AC){say('WebAudio недоступний у цьому браузері.');return;}
+ var ctx=new AC(),master=ctx.createGain();master.gain.value=.12;master.connect(ctx.destination);
+ function source(freq,type,pos,gain){var o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createPanner();
+  o.type=type;o.frequency.value=freq;g.gain.value=gain;p.panningModel='HRTF';p.distanceModel='inverse';
+  if(p.positionX){p.positionX.value=pos[0];p.positionY.value=pos[1];p.positionZ.value=pos[2];}else p.setPosition(pos[0],pos[1],pos[2]);
+  o.connect(g);g.connect(p);p.connect(master);o.start();return o;}
+ source(92,'sine',[0,2,-14],.035);source(1740,'sine',[-15,6,-7],.012);source(880,'triangle',[0,3,13],.018);source(523,'sine',[12,5,-8],.014);
+ spatial={ctx:ctx};this.textContent='Вимкнути просторовий звук';say('🔊 Просторовий звук: водоспад, птахи, ринок і храм навколо камери.');};
+setInterval(function(){if(!spatial||!spatial.ctx.listener)return;var l=spatial.ctx.listener,c=camera.position;
+ var f=new THREE.Vector3();camera.getWorldDirection(f);
+ if(l.positionX){l.positionX.value=c.x;l.positionY.value=c.y;l.positionZ.value=c.z;l.forwardX.value=f.x;l.forwardY.value=f.y;l.forwardZ.value=f.z;}
+ else if(l.setPosition){l.setPosition(c.x,c.y,c.z);l.setOrientation(f.x,f.y,f.z,0,1,0);}},120);
+/* 7 VR/AR */
+var vrNote=document.getElementById('luxVrNote');
+if(navigator.xr&&navigator.xr.isSessionSupported){navigator.xr.isSessionSupported('immersive-vr').then(function(ok){
+ vrNote.textContent=ok?'WebXR immersive-vr доступний на цьому пристрої.':'WebXR є, але immersive-vr не підтримується; доступний стерео/гіроскоп режим.';}).catch(function(){vrNote.textContent='WebXR перевірка недоступна; доступний стерео/гіроскоп режим.';});}
+else vrNote.textContent='WebXR недоступний у цьому браузері; чесний запасний варіант — стерео/гіроскоп режим.';
+document.getElementById('luxVrBtn').onclick=function(){
+ if(!(navigator.xr&&navigator.xr.requestSession)){say('🥽 WebXR недоступний тут — увімкни стерео/гіроскоп режим.');return;}
+ try{renderer.xr.enabled=true;}catch(e){}
+ navigator.xr.requestSession('immersive-vr',{optionalFeatures:['local-floor','bounded-floor']}).then(function(session){
+  return renderer.xr.setSession(session);}).then(function(){say('🥽 VR-сесію LUXORTUM запущено.');})
+ .catch(function(){say('🥽 VR не запустився на цьому пристрої — доступний стерео/гіроскоп режим.');});};
+document.getElementById('luxStereoBtn').onclick=function(){
+ var el=document.getElementById('luxStereo'),on=el.classList.toggle('on');
+ if(on&&window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')
+  DeviceOrientationEvent.requestPermission().catch(function(){});
+ say(on?'🥽 Стерео/гіроскоп режим: тримай телефон у VR-окулярах або обертай його для огляду.':'Стерео режим вимкнено.');
+ panel.classList.remove('open');document.body.classList.remove('lux-all-open');};
+addEventListener('deviceorientation',function(e){if(!document.getElementById('luxStereo').classList.contains('on'))return;
+ try{if(typeof camAngle!=='undefined'&&e.alpha!=null)camAngle=e.alpha*Math.PI/180;}catch(err){}});
+/* 8/9 export manifests */
+function download(name,obj){var blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);}
+document.querySelectorAll('[data-lux-export]').forEach(function(btn){btn.onclick=function(){
+ var kind=btn.getAttribute('data-lux-export');
+ var manifest={project:'LUXORTUM',target:kind,status:'підготовка експорту, готової збірки ще немає',
+  characters:CHARACTERS.map(function(c){return{name:c.name,role:c.role,home:c.home,core:c.coreUk,img:c.img};}),
+  assets:['assets/characters/*.jpg','assets/models/*.glb','assets/world.jpg','assets/milo.jpg'],
+  systems:['острови/мости/водоспади','фізика сонця й вітру','персонажі й розклад','ринки й ремесла','погода','просторовий звук'],
+  nextSteps:kind==='godot'?['Створити Godot-проєкт','Імпортувати GLB персонажів','Перенести сцени островів і режими руху','Зібрати веб/PC/мобільну версію']:
+   ['Створити Unreal-проєкт','Перенести пропорції у MetaHuman','Імпортувати матеріали/сцени','Перевірити ліцензії перед релізом']};
+ download('luxortum-'+kind+'-manifest.json',manifest);
+ say(kind==='godot'?'🎮 Godot-маніфест завантажено; автономна збірка — наступний етап.':'🎥 Unreal/MetaHuman-маніфест завантажено; готова збірка потребує окремого рушія.');};});
+/* 10 creator events/laws */
+function creatorItems(){try{return JSON.parse(localStorage.getItem('luxortum-creator-all10')||'[]');}catch(e){return[];}}
+function renderCreator(){var box=document.getElementById('luxCreatorList');if(!box)return;
+ var items=creatorItems();box.innerHTML=items.length?items.map(function(x){return '<p>'+x.icon+' <b>'+x.text.replace(/</g,'&lt;')+'</b> · '+x.date+'</p>';}).join(''):'<p>Ще немає проголошених подій/законів у цьому розділі.</p>';}
+function addCreator(kind){var input=document.getElementById('luxCreatorText'),text=input.value.trim();
+ if(!text){say('Напиши назву події або закону, Творцю.');return;}
+ var items=creatorItems();items.unshift({kind:kind,icon:kind==='law'?'📜':'🎉',text:text,date:new Date().toLocaleDateString('uk-UA')});
+ localStorage.setItem('luxortum-creator-all10',JSON.stringify(items.slice(0,30)));input.value='';renderCreator();
+ try{logEvent((kind==='law'?'Творець проголосив закон: ':'Творець проголосив подію: ')+text);}catch(e){}
+ try{state.mood=kind==='law'?'peaceful':'joyful';save();applyMood();}catch(e){}
+ say(kind==='law'?'📜 Закон Творця записано у світ.':'🎉 Подію Творця проголошено у світі.');}
+document.getElementById('luxEventBtn').onclick=function(){addCreator('event');};
+document.getElementById('luxLawBtn').onclick=function(){addCreator('law');};
+renderCreator();
+window.LUX_ALL10={gesture:function(g){gesture=g;gestureUntil=performance.now()+4200;},weather:function(w){
+ var btn=document.querySelector('[data-lux-weather="'+w+'"]');if(btn)btn.click();},renderSchedule:renderSchedule};
 })();
 </script>
 </body>
