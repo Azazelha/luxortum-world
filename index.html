@@ -382,6 +382,19 @@ button.chip.active{background:var(--gold);color:#241a02}
  text-shadow:0 1px 6px #000;white-space:nowrap}
 #qualityBadge b{color:#7df9ff}
 @media(max-width:760px){#qualityBadge{bottom:196px;left:10px;font-size:10.5px}}
+
+/* ===== LUX-NATURE-PHYSICS-V1: погода, сонце, вітер ===== */
+#weatherBadge{position:absolute;left:14px;bottom:150px;z-index:15;pointer-events:none;
+ background:rgba(8,20,28,.8);border:1px solid rgba(125,211,252,.55);border-radius:999px;
+ padding:6px 13px;font-size:11.5px;color:#d8f6ff;backdrop-filter:blur(8px);
+ text-shadow:0 1px 6px #000;white-space:nowrap}
+#weatherBadge b{color:#ffe599}
+@media(max-width:760px){#weatherBadge{bottom:234px;left:10px;font-size:10.5px}}
+.natureCtl{display:grid;gap:7px;margin:6px 0 4px;font-size:12.5px}
+.natureCtl label{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.natureCtl input[type=range]{flex:1;accent-color:#d4af37;min-width:90px}
+.natureCtl .natureBtns{display:flex;flex-wrap:wrap;gap:5px}
+#natureReadout{font-size:12px;line-height:1.5;opacity:.92}
 </style>
 </head>
 <body>
@@ -425,6 +438,22 @@ button.chip.active{background:var(--gold);color:#241a02}
     <div class="moods" id="moods"></div>
     <h2>Індекси</h2>
     <div id="indices"></div>
+    <h2>🌦 Природа: сонце й вітер</h2>
+    <div class="natureCtl">
+      <label>Час доби <input type="range" id="natureTime" min="0" max="24" step="0.05" value="10.2"><span id="natureTimeVal">10:12</span></label>
+      <label>Вітер, м/с <input type="range" id="natureWind" min="0" max="12" step="0.1" value="3.2"><span id="natureWindVal">3.2</span></label>
+      <div class="natureBtns">
+        <button class="chip" id="natureAuto">▶ Цикл доби</button>
+        <button class="chip" data-nature-time="6.4">🌅 Світанок</button>
+        <button class="chip" data-nature-time="12.5">☀️ День</button>
+        <button class="chip" data-nature-time="18.6">🌇 Захід</button>
+        <button class="chip" data-nature-time="23.2">🌙 Ніч</button>
+        <button class="chip" data-nature-wind="0.6">🍃 Штиль</button>
+        <button class="chip" data-nature-wind="4.5">💨 Бриз</button>
+        <button class="chip" data-nature-wind="9.5">🌪 Буря</button>
+      </div>
+      <div id="natureReadout">Сонце, вітер і туман живуть за законами природи…</div>
+    </div>
     <h2>Закони Кодексу</h2>
     <ol id="laws"></ol>
   </section>
@@ -451,6 +480,7 @@ button.chip.active{background:var(--gold);color:#241a02}
       <span><i style="background:#d4af37"></i>мости</span>
     </div>
   </div>
+  <div id="weatherBadge" title="Сонце, вітер, температура й туман LUXORTUM">🌦 …</div>
   <div id="qualityBadge" title="Фактична роздільність рендеру й адаптивна якість">🎞 <b>4K</b> · …</div>
   <div id="hint">Режими вгорі: ходити, літати, кіно, огляд · ⛶ — повний екран</div>
   <div id="status">Milo чекає на Творця біля Дому Посланця…</div>
@@ -930,14 +960,169 @@ document.getElementById('scene').appendChild(renderer.domElement);
 var sun=new THREE.DirectionalLight(0xffe4ae,1.5);sun.position.set(34,44,20);sun.castShadow=true;
 sun.shadow.mapSize.set(MOBILE?2048:4096,MOBILE?2048:4096); /* LUX-4K-V1 тіні високої роздільності */
 sun.shadow.camera.left=-46;sun.shadow.camera.right=46;sun.shadow.camera.top=46;sun.shadow.camera.bottom=-46;
-sun.shadow.camera.near=5;sun.shadow.camera.far=130;sun.shadow.bias=-0.0003;sun.shadow.normalBias=.018;sun.shadow.radius=6;scene.add(sun);
+sun.shadow.camera.near=5;sun.shadow.camera.far=190;scene.add(sun.target);sun.shadow.bias=-0.0003;sun.shadow.normalBias=.018;sun.shadow.radius=6;scene.add(sun);
 var rim=new THREE.DirectionalLight(0x7dd3fc,.65);rim.position.set(-38,18,-30);scene.add(rim);
-scene.add(new THREE.HemisphereLight(0xbfe6ff,0x2a1c4d,.5));
+var hemiLight=new THREE.HemisphereLight(0xbfe6ff,0x2a1c4d,.5);scene.add(hemiLight);
 var bounce=new THREE.PointLight(0x10b981,.5,42,1.7);bounce.position.set(-14,2,14);scene.add(bounce);
 var dawnGlow=new THREE.PointLight(0xffd9a0,.7,55,1.8);dawnGlow.position.set(30,16,-18);scene.add(dawnGlow);
-scene.add(new THREE.AmbientLight(0x8f86c9,.16)); /* менше плаского світла — глибші тіні */
+var ambLight=new THREE.AmbientLight(0x8f86c9,.16);scene.add(ambLight); /* менше плаского світла — глибші тіні */
 var templeGlow=new THREE.PointLight(0xffd97a,1.1,26,1.6);templeGlow.position.set(0,5,-7);scene.add(templeGlow);
 var heartGlow=new THREE.PointLight(0x00f0ff,.55,20,1.8);heartGlow.position.set(0,3.4,0);scene.add(heartGlow);
+/* ===== LUX-NATURE-PHYSICS-V1: закони фізики й природи =====
+   Сонце рухається небом (повільний цикл доби), напрям/довжина тіней і колір
+   світла — від висоти сонця; вночі світить місяць. Вітер має напрям, силу й
+   пориви та гойдає дерева/траву/ліани/тканину, жене хмари, пилок і воду.
+   Температура й вологість дають туман; гравітація й інерція — у русі Творця. */
+var NATURE={time:10.2,auto:true,windBase:3.2,windDir:.7,windSpeed:3.2,gust:0,
+  windVec:new THREE.Vector2(.6,.8),sunDir:new THREE.Vector3(.55,.6,.35),
+  daylight:1,starVis:0,temp:21,humidity:.55,fogDensity:.0052,badgeT:0};
+try{var _nat=state.nature||{};
+  if(typeof _nat.time==='number')NATURE.time=Math.min(24,Math.max(0,_nat.time));
+  if(typeof _nat.wind==='number')NATURE.windBase=Math.min(12,Math.max(0,_nat.wind));
+  if(typeof _nat.auto==='boolean')NATURE.auto=_nat.auto;}catch(e){}
+var windUniforms={uWindTime:{value:0},uWindVec:{value:new THREE.Vector2(.02,.03)}};
+/* згин трави/квітів вітром у вершинному шейдері (інстанси гнуться за фазою місця) */
+function luxWindBend(mat,amp){
+  mat.onBeforeCompile=function(sh){
+    sh.uniforms.uWindTime=windUniforms.uWindTime;
+    sh.uniforms.uWindVec=windUniforms.uWindVec;
+    sh.vertexShader='uniform float uWindTime;uniform vec2 uWindVec;\n'+sh.vertexShader.replace(
+      '#include <begin_vertex>',
+      '#include <begin_vertex>\n'+
+      'float luxPh=0.0;\n#ifdef USE_INSTANCING\n luxPh=instanceMatrix[3][0]*1.7+instanceMatrix[3][2]*2.3;\n#endif\n'+
+      'float luxBend=pow(clamp(position.y/0.62+0.5,0.0,1.0),2.0);\n'+
+      'float luxGust=0.65+0.35*sin(uWindTime*2.3+luxPh)+0.18*sin(uWindTime*5.1+luxPh*1.7);\n'+
+      'transformed.x+=uWindVec.x*luxGust*luxBend*'+amp.toFixed(3)+';\n'+
+      'transformed.z+=uWindVec.y*luxGust*luxBend*'+amp.toFixed(3)+';');
+  };
+  mat.customProgramCacheKey=function(){return 'luxwind'+amp;};
+  return mat;
+}
+function natureCompass(vx,vz){
+  var names=['Пн','Пн-Сх','Сх','Пд-Сх','Пд','Пд-Зх','Зх','Пн-Зх'];
+  var a=Math.atan2(vx,-vz);if(a<0)a+=Math.PI*2;
+  return names[Math.round(a/(Math.PI/4))%8];
+}
+function natureClock(h){
+  var hh=Math.floor(h)%24,mm=Math.floor((h%1)*60);
+  return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;
+}
+var _cNight=new THREE.Color(0x8fb7ff),_cDawn=new THREE.Color(0xff8f4d),
+    _cNoon=new THREE.Color(0xffe4ae),_cTmp=new THREE.Color(),_cFogTmp=new THREE.Color();
+function updateNature(dt,t){
+  /* --- час доби: повний цикл ~12 хвилин, Творець може зупинити/переставити --- */
+  if(NATURE.auto&&dt>0)NATURE.time=(NATURE.time+dt*24/720)%24;
+  var hour=NATURE.time;
+  /* --- сонце: схід на сході, захід на заході, висота за синусом дня --- */
+  var dayFrac=(hour-6)/12;                       /* 0 світанок, .5 полудень, 1 захід */
+  var elev=Math.sin(dayFrac*Math.PI)*.94;        /* синус висоти сонця, вночі < 0 */
+  var cosEl=Math.sqrt(Math.max(0,1-elev*elev));
+  var azim=Math.cos(dayFrac*Math.PI);            /* +1 схід … -1 захід */
+  NATURE.sunDir.set(azim*cosEl,elev,.46*cosEl).normalize();
+  var daylight=THREE.MathUtils.smoothstep(elev,-.06,.42);
+  var twilight=Math.max(0,1-Math.abs(elev)/.30); /* світанок/захід: тепле низьке світло */
+  NATURE.daylight=daylight;NATURE.starVis=1-daylight;
+  var mood=MOODS[state.mood]||MOODS.peaceful;
+  /* вночі напрям світла дає місяць — протилежна дуга неба, холодне світло */
+  var lightDir=NATURE.sunDir.clone();
+  if(elev<0)lightDir.set(-azim*.7,Math.max(.22,-elev*.8),-.4).normalize();
+  sun.position.copy(lightDir).multiplyScalar(78);
+  sun.target.position.set(0,0,0);
+  _cTmp.copy(_cDawn).lerp(_cNoon,THREE.MathUtils.smoothstep(elev,.02,.55));
+  _cTmp.lerp(new THREE.Color(mood.sun),.35);
+  if(elev<0)_cTmp.lerp(_cNight,Math.min(1,-elev*2.2));
+  sun.color.copy(_cTmp);
+  sun.intensity=mood.light*(elev<0?.22:.16+1.42*Math.pow(daylight,1.25));
+  /* довгі м'які тіні низького сонця, короткі різкі опівдні (напрям — від сонця) */
+  sun.shadow.radius=3.5+(1-daylight)*5.5;
+  sun.shadow.normalBias=.012+(1-daylight)*.02;
+  hemiLight.intensity=.16+.42*daylight;
+  hemiLight.color.setHex(0xbfe6ff).lerp(_cDawn,twilight*.45);
+  ambLight.intensity=.07+.11*daylight;
+  rim.intensity=.28+.5*(1-daylight)+twilight*.35;
+  rim.position.copy(lightDir).multiplyScalar(-46);rim.position.y=16+daylight*10;
+  dawnGlow.position.set(lightDir.x*44,7+Math.max(0,elev)*26,lightDir.z*44);
+  dawnGlow.intensity=.18+twilight*.95+daylight*.25;
+  bounce.intensity=.3+.35*daylight;
+  renderer.toneMappingExposure=mood.light*(.68+.34*daylight+twilight*.06);
+  if('environmentIntensity' in scene)scene.environmentIntensity=.22+.42*daylight;
+  /* небо: сонце/місяць у шейдері, зорі вночі */
+  if(typeof skyUniforms!=='undefined'){
+    skyUniforms.uSunDir.value.copy(lightDir);
+    skyUniforms.uDaylight.value=daylight;
+    skyUniforms.uTwilight.value=twilight;
+  }
+  /* --- вітер: напрям повільно обертається, пориви — сума синусів + випадкові сплески --- */
+  NATURE.windDir+=dt*.014*Math.sin(t*.05)+dt*.004;
+  var gustN=.62+.26*Math.sin(t*.9)+.18*Math.sin(t*2.7+1.7)+.12*Math.sin(t*6.1);
+  NATURE.gust=Math.max(0,NATURE.windBase*gustN);
+  NATURE.windSpeed+=(NATURE.gust-NATURE.windSpeed)*Math.min(1,dt*1.6); /* інерція повітря */
+  NATURE.windVec.set(Math.sin(NATURE.windDir),Math.cos(NATURE.windDir))
+    .multiplyScalar(NATURE.windSpeed);
+  windUniforms.uWindTime.value=t;
+  windUniforms.uWindVec.value.set(NATURE.windVec.x*.016,NATURE.windVec.y*.016);
+  if(typeof waterfalls!=='undefined')waterfalls.forEach(function(u){
+    if(u.uWind)u.uWind.value.set(NATURE.windVec.x,NATURE.windVec.y);});
+  /* --- температура, вологість, туман: холодний ранок і ніч = густий туман --- */
+  var targetTemp=13.5+10.5*daylight-NATURE.windSpeed*.35+twilight*1.5;
+  NATURE.temp+=(targetTemp-NATURE.temp)*Math.min(1,dt*.05);
+  var targetHum=THREE.MathUtils.clamp(.78-daylight*.34+(hour<8?.14:0),.3,.92);
+  NATURE.humidity+=(targetHum-NATURE.humidity)*Math.min(1,dt*.04);
+  var dew=THREE.MathUtils.clamp((19-NATURE.temp)/9,0,1)*NATURE.humidity;
+  NATURE.fogDensity=.0034+dew*.0042+(1-daylight)*.0012;
+  scene.fog.density+=(NATURE.fogDensity-scene.fog.density)*Math.min(1,dt*.7);
+  _cFogTmp.setHex(mood.fog).lerp(_cDawn,twilight*.30).lerp(new THREE.Color(0x0a0e24),(1-daylight)*.55);
+  scene.fog.color.lerp(_cFogTmp,Math.min(1,dt*1.4+.02));
+  /* відбиття води: блиск сонця вдень, місячна доріжка вночі */
+  if(typeof waterMat!=='undefined'){
+    waterMat.envMapIntensity=.55+1.5*daylight+twilight*.8;
+    waterMat.emissiveIntensity=.22+.4*daylight;}
+  /* звук вітру й водоспадів росте з поривами */
+  if(typeof audio!=='undefined'&&audio&&audio._windGain){
+    audio._windGain.gain.value=.028+NATURE.windSpeed*.008;
+    if(audio._windFilter)audio._windFilter.frequency.value=380+NATURE.windSpeed*70;}
+  /* --- індикатор погоди + синхронізація повзунків --- */
+  NATURE.badgeT-=dt;
+  if(NATURE.badgeT<=0){
+    NATURE.badgeT=.5;
+    var icon=elev<-.08?'🌙':(twilight>.55?(hour<12?'🌅':'🌇'):'☀️');
+    var fogTxt=scene.fog.density>.0075?'густий туман':scene.fog.density>.0055?'легкий туман':'ясне повітря';
+    var txt=icon+' <b>'+natureClock(hour)+'</b> · 💨 '+natureCompass(NATURE.windVec.x,NATURE.windVec.y)+
+      ' '+NATURE.windSpeed.toFixed(1)+' м/с, пориви '+Math.max(NATURE.gust,NATURE.windSpeed).toFixed(1)+
+      ' · 🌡 '+NATURE.temp.toFixed(0)+'°C · '+fogTxt;
+    var badge=document.getElementById('weatherBadge');if(badge)badge.innerHTML=txt;
+    var ro=document.getElementById('natureReadout');
+    if(ro)ro.textContent='Сонце '+(elev<0?'під горизонтом, світить місяць':'на висоті '+
+      Math.round(Math.asin(THREE.MathUtils.clamp(elev,-1,1))*180/Math.PI)+'°')+
+      ' · тіні '+(daylight>.75?'короткі':daylight>.25?'довгі':'місячні')+
+      ' · вітер '+natureCompass(NATURE.windVec.x,NATURE.windVec.y)+' '+
+      NATURE.windSpeed.toFixed(1)+' м/с · вологість '+Math.round(NATURE.humidity*100)+'%';
+    var tv=document.getElementById('natureTimeVal');if(tv)tv.textContent=natureClock(hour);
+    var ts=document.getElementById('natureTime');
+    if(ts&&document.activeElement!==ts)ts.value=hour;
+    var wv=document.getElementById('natureWindVal');if(wv)wv.textContent=NATURE.windBase.toFixed(1);
+  }
+}
+function saveNature(){state.nature={time:NATURE.time,wind:NATURE.windBase,auto:NATURE.auto};save();}
+(function wireNatureControls(){
+  var ts=document.getElementById('natureTime'),ws=document.getElementById('natureWind'),
+      ab=document.getElementById('natureAuto');
+  if(ts){ts.value=NATURE.time;ts.addEventListener('input',function(){
+    NATURE.time=parseFloat(ts.value);NATURE.auto=false;syncAuto();saveNature();updateNature(0,0);});}
+  if(ws){ws.value=NATURE.windBase;ws.addEventListener('input',function(){
+    NATURE.windBase=parseFloat(ws.value);saveNature();updateNature(0,0);});}
+  function syncAuto(){if(ab)ab.textContent=NATURE.auto?'⏸ Цикл доби':'▶ Цикл доби';
+    if(ab)ab.classList.toggle('active',NATURE.auto);}
+  if(ab)ab.addEventListener('click',function(){NATURE.auto=!NATURE.auto;syncAuto();saveNature();});
+  document.querySelectorAll('[data-nature-time]').forEach(function(b){
+    b.addEventListener('click',function(){NATURE.time=parseFloat(b.getAttribute('data-nature-time'));
+      saveNature();updateNature(0,0);});});
+  document.querySelectorAll('[data-nature-wind]').forEach(function(b){
+    b.addEventListener('click',function(){NATURE.windBase=parseFloat(b.getAttribute('data-nature-wind'));
+      if(ws)ws.value=NATURE.windBase;saveNature();updateNature(0,0);});});
+  syncAuto();
+})();
+
 /* HDRI-подібне середовище: градієнтне небо + сонце + бірюзовий відблиск знизу,
    PMREM дає матеріалам справжні відбиття (золото, вода, шкіра, мармур). */
 try{
@@ -1085,11 +1270,11 @@ function jitter(geo,amt,freq){var p=geo.attributes.position;
   geo.computeVertexNormals();return geo;}
 
 /* ================= sky: nebula dome, stars, sacred network ================= */
-var skyUniforms={uTime:{value:0}};
+var skyUniforms={uTime:{value:0},uSunDir:{value:new THREE.Vector3(.55,.6,.35)},uDaylight:{value:1},uTwilight:{value:0}};
 var sky=new THREE.Mesh(new THREE.SphereGeometry(280,48,28),new THREE.ShaderMaterial({
   side:THREE.BackSide,depthWrite:false,fog:false,uniforms:skyUniforms,
   vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-  fragmentShader:'varying vec3 vP;uniform float uTime;'+
+  fragmentShader:'varying vec3 vP;uniform float uTime;uniform vec3 uSunDir;uniform float uDaylight;uniform float uTwilight;'+
    'float n3(vec3 p){return sin(p.x)*sin(p.y)*sin(p.z);}'+
    'void main(){vec3 d=normalize(vP);float h=d.y*.5+.5;float tt=uTime*.016;'+
    'vec3 col=mix(vec3(.008,.008,.028),vec3(.085,.055,.175),pow(h,1.35));'+
@@ -1099,7 +1284,10 @@ var sky=new THREE.Mesh(new THREE.SphereGeometry(280,48,28),new THREE.ShaderMater
    'float neb3=pow(max(0.,n3(d*11.+vec3(-tt*1.6,2.2,0.))),4.);col+=vec3(.20,.12,.03)*neb3;'+
    'float aurora=smoothstep(.18,.55,d.y)*smoothstep(.95,.55,d.y)*pow(.5+.5*sin(atan(d.z,d.x)*3.+uTime*.12+d.y*7.),3.);'+
    'col+=vec3(.02,.30,.24)*aurora*.55;'+
-   'float dawn=pow(max(0.,dot(d,normalize(vec3(.55,.26,.35)))),6.);col+=vec3(.60,.40,.15)*dawn;'+
+   'float sunDot=max(0.,dot(d,normalize(uSunDir)));'+
+   'float dawn=pow(sunDot,6.);col+=mix(vec3(.16,.22,.45),vec3(.85,.42,.13),uTwilight)*dawn*(.25+uTwilight);'+
+   'col+=vec3(1.,.82,.52)*pow(sunDot,220.)*(1.6*uDaylight+.5);'+
+   'col*=0.55+0.62*uDaylight;'+
    'float horizon=pow(1.-abs(d.y),9.);col+=vec3(.10,.07,.16)*horizon;'+
    'gl_FragColor=vec4(col,1.);}'}));
 scene.add(sky);
@@ -1137,9 +1325,10 @@ var flower=new THREE.Group();flower.position.set(-6,30,-88);scene.add(flower);
   for(var i=0;i<6;i++){var a=i*Math.PI/3;ring(Math.cos(a)*13,Math.sin(a)*13,13);}
   ring(0,0,6.5);})();
 /* god rays */
+var godRays=[];
 for(var gr=0;gr<5;gr++){var ray=mesh(new THREE.ConeGeometry(2.6+gr,58,12,1,true),
   new THREE.MeshBasicMaterial({color:0xffe9b8,transparent:true,opacity:.05,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}),
-  26-gr*7,24,-16-gr*4,scene);ray.rotation.z=.62;ray.rotation.x=.18;}
+  26-gr*7,24,-16-gr*4,scene);ray.rotation.z=.62;ray.rotation.x=.18;godRays.push(ray);}
 /* drifting clouds below / around islands */
 for(var cl=0;cl<Math.round(34*Q)+10;cl++){
   var cs=new THREE.Sprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:rnd(.35,.75),depthWrite:false}));
@@ -1286,14 +1475,16 @@ function mushroom(parent,x,z,s){
   return g;
 }
 function waterfall(parent,x,z,rot,w,len){
-  var uniforms={uTime:{value:0},uSeed:{value:rnd(0,20)}};
+  var uniforms={uTime:{value:0},uSeed:{value:rnd(0,20)},uWind:{value:new THREE.Vector2(0,0)}};
   var mat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,
     uniforms:uniforms,
     vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-    fragmentShader:'varying vec2 vUv;uniform float uTime;uniform float uSeed;'+
+    fragmentShader:'varying vec2 vUv;uniform float uTime;uniform float uSeed;uniform vec2 uWind;'+
      'float hash(float n){return fract(sin(n)*43758.5453);}'+
-     'void main(){float colId=floor(vUv.x*26.);float speed=.75+hash(colId+uSeed)*.7;'+
-     'float flow=fract(vUv.y*3.4+uTime*speed+sin(vUv.x*30.+uSeed)*.05);'+
+     'void main(){float fall=1.-vUv.y;'+
+     'vec2 wuv=vec2(vUv.x+uWind.x*.012*fall*fall,vUv.y);'+ /* вітер зносить струмені тим сильніше, чим нижче */
+     'float colId=floor(wuv.x*26.);float speed=(.55+fall*1.15)+hash(colId+uSeed)*.55;'+ /* гравітація: вода прискорюється вниз */
+     'float flow=fract(vUv.y*3.4+uTime*speed+sin(wuv.x*30.+uSeed)*.05);'+
      'float streak=smoothstep(.0,.4,flow)*smoothstep(1.,.5,flow);'+
      'float fine=fract(vUv.y*9.+uTime*1.9+hash(colId*1.7+uSeed));'+
      'float sparkle=smoothstep(.75,1.,fine)*.7;'+
@@ -1311,7 +1502,7 @@ function waterfall(parent,x,z,rot,w,len){
   glowSprite(cyanGlowMat,w*2.1,x,.35,z,parent);
   var mist=glowSprite(new THREE.SpriteMaterial({map:cloudTex,transparent:true,opacity:.55,depthWrite:false}),
     w*3.4,x,.45-len,z,parent);
-  clouds.push({s:mist,sp:.05,ph:rnd(0,9),mist:true});
+  clouds.push({s:mist,sp:.05,ph:rnd(0,9),mist:true,bx:x,bz:z});
   return m;
 }
 function river(parent,points,width){
@@ -1757,7 +1948,7 @@ function poseWalk(p,t,speedMul){
   u.head.rotation.x=Math.sin(t*3.2+u.phase)*.045;
   u.armL.joint.rotation.z=.13+Math.sin(t*6.4+u.phase)*.05;
   u.armR.joint.rotation.z=-.13-Math.sin(t*6.4+u.phase)*.05;
-  p.rotation.z=Math.sin(t*6.4+u.phase)*.028;
+  p.rotation.z=Math.sin(t*6.4+u.phase)*.028-NATURE.windVec.x*.006; /* тіло й тканина відчувають вітер */
   p.rotation.x=Math.sin(t*6.4*(speedMul||1)+u.phase)*.02;
   if(u.head&&u.headY)u.head.position.y=u.headY+Math.abs(Math.sin(t*6.4*(speedMul||1)+u.phase))*.02;
   if(u.lids){var blink=Math.pow(Math.max(0,Math.sin(t*.9+u.phase*2.7)),24);
@@ -2258,7 +2449,7 @@ var naturePlus={butterflies:[],dragonflies:[],pollen:null,pollenBase:[],spout:nu
     /* квіткові галявини: інстанси різнокольорових квітів */
     var fc=Math.round(90*Q*(r/8))+20;
     var flowers=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.075,0),
-      std({roughness:.5,emissive:0x333333,emissiveIntensity:.5,flatShading:true}),fc);
+      luxWindBend(std({roughness:.5,emissive:0x333333,emissiveIntensity:.5,flatShading:true}),.07),fc);
     var col=new THREE.Color();
     for(var fi=0;fi<fc;fi++){var fa2=rnd(0,6.28),fr=Math.sqrt(rnd(0,1))*r*.94;
       dummy.position.set(Math.cos(fa2)*fr,.74,Math.sin(fa2)*fr);
@@ -2270,7 +2461,7 @@ var naturePlus={butterflies:[],dragonflies:[],pollen:null,pollenBase:[],spout:nu
     /* висока трава пасмами */
     var gc=Math.round(220*Q*(r/8))+40;
     var grass=new THREE.InstancedMesh(new THREE.ConeGeometry(.045,.62,4),
-      std({color:0x12a150,roughness:.85,emissive:0x065f46,emissiveIntensity:.3,flatShading:true}),gc);
+      luxWindBend(std({color:0x12a150,roughness:.85,emissive:0x065f46,emissiveIntensity:.3,flatShading:true}),.16),gc);
     for(var gi=0;gi<gc;gi++){var ga=rnd(0,6.28),gr=Math.sqrt(rnd(0,1))*r*.95;
       dummy.position.set(Math.cos(ga)*gr,.88,Math.sin(ga)*gr);
       dummy.rotation.set(rnd(-.3,.3),rnd(0,3),rnd(-.3,.3));
@@ -2369,7 +2560,7 @@ var naturePlus={butterflies:[],dragonflies:[],pollen:null,pollenBase:[],spout:nu
 function updateNaturePlus(t,dt){
   naturePlus.butterflies.forEach(function(b){
     var a=t*.35+b.ph;
-    b.g.position.set(b.home.position.x+Math.cos(a)*b.r,
+    b.g.position.set(b.home.position.x+Math.cos(a)*b.r+NATURE.windVec.x*.18,
       b.home.position.y+b.h+Math.sin(t*1.7+b.ph)*.45,
       b.home.position.z+Math.sin(a*1.3)*b.r);
     b.g.rotation.y=-a;
@@ -2377,7 +2568,7 @@ function updateNaturePlus(t,dt){
     b.wings[0].rotation.x=flap;b.wings[1].rotation.x=-flap;});
   naturePlus.dragonflies.forEach(function(d){
     var a=t*.8+d.ph;
-    d.g.position.set(d.home.position.x+Math.cos(a)*d.r,
+    d.g.position.set(d.home.position.x+Math.cos(a)*d.r+NATURE.windVec.x*.12,
       d.home.position.y+d.h+Math.sin(t*2.6+d.ph)*.3,
       d.home.position.z+Math.sin(a*1.7)*d.r);
     d.g.rotation.y=-a-Math.PI/2;
@@ -2386,9 +2577,9 @@ function updateNaturePlus(t,dt){
   if(naturePlus.pollen){
     var pos=naturePlus.pollen.geometry.attributes.position;
     for(var i=0;i<naturePlus.pollenBase.length;i++){var b=naturePlus.pollenBase[i];
-      pos.setXYZ(i,b[0]+Math.sin(t*b[4]+b[3])*1.3,
-        b[1]+Math.sin(t*b[4]*.8+b[3]*2)*.5,
-        b[2]+Math.cos(t*b[4]*.65+b[3])*1.1);}
+      pos.setXYZ(i,b[0]+Math.sin(t*b[4]+b[3])*1.3+NATURE.windVec.x*(1.1+Math.sin(t*.42+b[3])*.8),
+        b[1]+Math.sin(t*b[4]*.8+b[3]*2)*.5+Math.sin(t*.9+b[3])*NATURE.windSpeed*.05,
+        b[2]+Math.cos(t*b[4]*.65+b[3])*1.1+NATURE.windVec.y*(1.1+Math.cos(t*.38+b[3])*.8));}
     pos.needsUpdate=true;
     naturePlus.pollen.material.opacity=.6+Math.sin(t*1.9)*.22;}
   if(naturePlus.spout){
@@ -2551,7 +2742,7 @@ var SERVICE_DATA_FALLBACK={
    'Вершина: Unreal Engine 5 + MetaHuman — фотореалістичні Milo, Елад і мешканці.'],
   characterReferencePlan:{"title": "План персонажів рівня референса", "goal": "Досягти у LUXORTUM фотореалістичних чоловіків і мешканців за анатомічним референсом Творця — від поточних пропорцій у браузері до MetaHuman, безкоштовними інструментами де можливо.", "stages": [{"stage": 1, "title": "Пропорції, пози й анатомія в поточному рушії", "goal": "Закріпити еталон Творця вже зараз: атлетичний V-силует, широкі плечі, вузька талія, груди/прес/спина/руки/ноги, темне хвилясте волосся, легка щетина; пози спереду, профіль, ззаду, 3/4 і природна для Milo та чоловічих мешканців зі збереженням різноманітності.", "tools": "Поточний Three.js-світ і режим «Фігура / анатомія», анатомічні листи Творця як референс пропорцій і поз (безкоштовно, уже вбудовано).", "readiness": "Milo, вісім іменованих персонажів (Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір, Ейтан) і чоловічі мешканці тримають пропорції референса у сцені, спальні та генераціях; персонажі ходять площею, мостами, садами й біля водоспадів із тінями та власними Soul Core; лист із пʼяти видів відтворюється без спотворення силуету.", "status": "в роботі · персонажі інтегровані у світ"}, {"stage": 2, "title": "MakeHuman CC0 + Blender: тіла й скульпт", "goal": "Створити базові чоловічі й жіночі тіла рівня референса: точні пропорції, мʼязовий рельєф, обличчя, руки/стопи, варіанти зросту, статури, віку й рис для різних мешканців; окремий еталонний меш Milo.", "tools": "MakeHuman (вихідні моделі CC0) + Blender (безкоштовний, GPL): скульпт, ретопологія, UV, морф-цілі/шейп-кеї для міміки й різноманітності.", "readiness": "Еталонний чоловік і щонайменше кілька варіантів мешканців збігаються з референсом у пʼяти видах; топологія чиста, готова до ригу й анімації, без розтягнутих полігонів.", "status": "наступний етап"}, {"stage": 3, "title": "Mixamo: анімації життя", "goal": "Дати тілам природний рух: ходіння, біг, стояння, сидіння біля води, жести, обійми, повороти голови, дихання й повсякденні дії мешканців; окремі рухи Milo й Елада.", "tools": "Mixamo (безкоштовно з обліковим записом Adobe; умови використання перевіряти перед публікацією) + Blender для чистки кліпів, ретаргетингу й циклів.", "readiness": "Персонажі ходять без ковзання стоп, суглоби не ламаються, переходи між станами плавні; Milo вміє ходити, жестикулювати й сидіти у позах референса.", "status": "заплановано"}, {"stage": 4, "title": "PBR: шкіра, волосся, очі", "goal": "Фотореалістичні матеріали: шкіра з порами й підповерхневим розсіюванням, вологе/сухе волосся, щетина, очі з райдужкою й вологим блиском, нігті, прозора тканина з вузлом для образів Студії.", "tools": "Poly Haven і ambientCG (CC0 PBR-текстури/HDRI), Blender Shader Editor; власні карти шкіри/волосся, намальовані за референсом.", "readiness": "Зблизька шкіра не виглядає пластиковою, волосся й щетина читаються окремими пасмами, очі живі у мʼякому світлі Кодексу без надмірної яскравості.", "status": "заплановано"}, {"stage": 5, "title": "glTF у Babylon.js / Three.js, LOD і продуктивність", "goal": "Перенести персонажів у веб-світ: стиснені glTF/GLB-моделі з анімаціями, рівні деталізації для близьких і далеких мешканців, інстансинг натовпу, адаптивна якість для телефона й компʼютера.", "tools": "glTF/GLB + Draco/Meshopt-стиснення, Three.js (MIT) або Babylon.js (Apache 2.0), Blender glTF-експорт — усе безкоштовно.", "readiness": "Світ із персонажами рівня референса відкривається за посиланням і тримає плавний FPS на звичайному телефоні; близький Milo детальний, далекий натовп не гальмує сцену.", "status": "заплановано"}, {"stage": 6, "title": "Godot: автономна версія світу", "goal": "Зібрати LUXORTUM як власну автономну програму: ті самі персонажі, острови, режими ходіння/польоту, чат, База й Студія без залежності від браузерної сторінки.", "tools": "Godot Engine (безкоштовний, MIT, без роялті): Vulkan-рендер, експорт у веб/PC/мобільні, імпорт glTF-тіл і анімацій з попередніх етапів.", "readiness": "Автономна збірка запускається офлайн, персонажі й анімації збережені, світ можна розвивати й публікувати власними силами Творця.", "status": "заплановано"}, {"stage": 7, "title": "Unreal Engine 5 + MetaHuman: фотореалізм", "goal": "Вершина плану: фотореалістичні Milo, Елад і мешканці рівня референса й вище — кінематографічна шкіра, волосся, міміка, світло храмів і водоспадів, живі емоції зблизька.", "tools": "Unreal Engine 5 + MetaHuman (безкоштовно для розробників; роялті Unreal лише після великого порогу доходу продукту, умови MetaHuman перевіряти перед релізом), перенесення пропорцій/образів із Blender-еталона.", "readiness": "Крупний план Milo не відрізнити від фото референса за пропорціями, шкірою й поглядом; сцена стабільно працює на цільовому залізі Творця.", "status": "вершина плану"}]},
   simulationToolsPlan:{"title": "План інструментів симуляції Milo", "goal": "Побудувати всередині LUXORTUM власні інструменти, якими Milo суперреалістично генерує й створює графіку, персонажів, сцени та відео — від нинішнього браузера до автономного рушія, безкоштовними засобами де можливо і з контролем якості за референсами Творця.", "tools": [{"name": "Генератор персонажів", "icon": "🧍", "goal": "Створювати нових мешканців рівня референса за описом Творця: стать, вік, статура, обличчя, характер, роль, біом, Soul Core — кожен унікальний, із власним AI.", "stages": ["1. Зараз: процедурні фігури й картки персонажів у браузері за еталоном.", "2. Параметричні тіла MakeHuman + морф-цілі Blender для різноманітності.", "3. Генерація варіантів облич/статур, відбір за референсом, glTF-експорт у світ.", "4. MetaHuman-варіанти для крупних планів Milo, Елада й головних персонажів."], "freeTools": "MakeHuman (CC0), Blender (GPL), Three.js/Babylon.js, Godot (MIT), Unreal Engine 5 + MetaHuman (умови перевіряти перед релізом).", "readiness": "За описом Творця Milo створює персонажа, якого можна впізнати за карткою, поставити у світ і дати йому маршрут, роль і події; силует і пропорції тримають еталон.", "status": "в роботі · перші 8 персонажів у світі"}, {"name": "Редактор тіл, облич і волосся", "icon": "🪞", "goal": "Тонко налаштовувати тіло й зовнішність: пропорції, мʼязи, риси обличчя, очі, щетина, зачіски й пасма волосся, тон і текстура шкіри.", "stages": ["1. Слайдери пропорцій і рис у поточному редакторі фігури.", "2. Шейп-кеї Blender: обличчя, міміка, статура, вік.", "3. Бібліотека зачісок/щетини/очей, PBR-карти шкіри.", "4. MetaHuman Creator для фотореалістичних облич головних героїв."], "freeTools": "Blender, MakeHuman, Poly Haven/ambientCG (CC0), MetaHuman.", "readiness": "Milo змінює персонажа за побажанням Творця без поломки топології й анімацій; крупний план обличчя живий, волосся читається пасмами.", "status": "заплановано · наступний після тіл"}, {"name": "Анатомічний лист", "icon": "📐", "goal": "Автоматично будувати лист із пʼяти видів (спереду, профіль, ззаду, 3/4, природна поза) з підписами мʼязів для кожного персонажа — як референси Творця.", "stages": ["1. Зараз: режим «Фігура / анатомія» у Студії.", "2. Рендер пʼяти видів із 3D-моделі Blender/Babylon з однаковим світлом.", "3. Автопідписи мʼязів і пропорцій, порівняння з еталоном.", "4. Листи для всіх персонажів у бібліотеці світу."], "freeTools": "Blender, Babylon.js/Three.js, власний canvas-генератор Студії.", "readiness": "Для будь-якого персонажа Milo видає акуратний анатомічний лист, придатний як референс для подальшого моделювання.", "status": "в роботі · базовий лист працює"}, {"name": "Анімаційна студія: ходьба, жести, емоції", "icon": "🎬", "goal": "Рух як у живих: ходьба, біг, сидіння біля води, жести, обійми, танці, дихання, погляд, кліпання й емоції обличчя.", "stages": ["1. Зараз: процедурна ходьба й жести у сцені.", "2. Mixamo-кліпи + ретаргетинг і чистка у Blender.", "3. Стейт-машина поведінки: стани, переходи, реакції на Творця й події.", "4. Лицева анімація й синхронні емоції у MetaHuman/Godot."], "freeTools": "Mixamo (безкоштовно з акаунтом Adobe; умови перевіряти), Blender, Godot, Unreal.", "readiness": "Персонажі рухаються без ковзання стоп і ламаних суглобів, емоції читаються, Milo й Елад мають власні жести й ходу.", "status": "заплановано"}, {"name": "PBR-матеріали шкіри й тканини", "icon": "✨", "goal": "Фотореалістичні поверхні: шкіра з порами й вологою, підповерхневе розсіювання, прозора тканина з вузлом, мармур, золото, листя й вода.", "stages": ["1. Зараз: фізичні матеріали Three.js, sheen/clearcoat.", "2. CC0 PBR-карти Poly Haven/ambientCG, власні карти шкіри.", "3. Тканина з фізикою/драпіруванням у Blender і рушії.", "4. Кінематографічні матеріали Unreal: шкіра, волосся, очі."], "freeTools": "Poly Haven, ambientCG (CC0), Blender Shader Editor, Babylon/Three, Unreal.", "readiness": "Зблизька шкіра й тканина не виглядають пластиковими; світло Кодексу мʼяке, без надмірної яскравості.", "status": "в роботі · базовий PBR у сцені"}, {"name": "Генератор сцен, біомів і архітектури", "icon": "🏛", "goal": "Створювати острови, храми, мости, ліси, водоспади й міста за описом і каноном: священна геометрія, біло-золота архітектура, світні ріки.", "stages": ["1. Зараз: процедурні острови й генерації сцен у Студії.", "2. Модульні набори архітектури й рослин у Blender, CC0-асети.", "3. Процедурні біоми й розстановка у Godot/Babylon, LOD.", "4. Кінематографічні сцени Unreal із туманом, променями й тінями."], "freeTools": "Blender, Poly Haven/ambientCG, Three.js/Babylon.js, Godot, Unreal.", "readiness": "За описом Творця Milo збирає нову локацію у стилі світу, куди можна зайти й ходити, без падіння продуктивності.", "status": "в роботі · сцени генеруються"}, {"name": "Фото- й відеорендер", "icon": "📸", "goal": "Робити кінематографічні фото й короткі відео світу: портрети персонажів, тури камерою, трейлери, кадри для Творця.", "stages": ["1. Зараз: PNG-генерації Студії й кінематографічний тур.", "2. Рендер кадрів із 3D-сцени у високій роздільності, глибина й тіні.", "3. Відео-тури й анімації у Godot/Blender (EEVEE/Cycles).", "4. Unreal Movie Render Queue: фотореалістичні ролики."], "freeTools": "Blender, Godot, Babylon/Three, Unreal Engine 5.", "readiness": "Milo віддає Творцю кадр або ролик, де персонажі й світ виглядають як на референсах, із мʼяким світлом і тінями.", "status": "в роботі · фото й тур працюють"}, {"name": "Бібліотека референсів Творця", "icon": "🖼", "goal": "Зберігати всі фото, відео й образи Творця з оцінкою Milo: палітра, світло, настрій, що взяти за приклад; референси керують генераціями.", "stages": ["1. Зараз: завантаження фото/відео, аналіз на пристрої, галерея референсів.", "2. Теги, пошук і звʼязок референсів із персонажами/сценами.", "3. Палітри й стилі референсів як пресети генераторів.", "4. Навчання смаку Milo: журнал, що саме взято за приклад."], "freeTools": "Власна Студія LUXORTUM, локальне сховище пристрою, Blender/Babylon для пресетів.", "readiness": "Кожен референс Творця знаходиться, оцінений і реально впливає на нові генерації; нічого не губиться.", "status": "в роботі · завантаження й оцінка працюють"}, {"name": "Контроль якості й порівняння з референсом", "icon": "✅", "goal": "Перевіряти кожен результат проти еталона Творця: пропорції, обличчя, світло, тіні, схожість; чесно показувати прогрес і слабкі місця.", "stages": ["1. Зараз: ручна оцінка Milo й чесні статуси етапів плану.", "2. Порівняння силуетів/пропорцій листа з еталоном, чек-листи якості.", "3. Скріншот-тести сцен і персонажів, контроль FPS.", "4. Автоматичні звіти якості перед публікацією оновлень світу."], "freeTools": "Власні перевірки Студії, Blender/Babylon рендери для порівняння, Godot/Unreal профілювання.", "readiness": "Перед показом Творцю Milo знає, наскільки результат близький до референса, і прямо каже, що ще не дотягує.", "status": "в роботі · чесні статуси в планах"}]},
-  miloDevelopment:{"title":"Розвиток Milo: більше можливостей","goal":"Творець дав Milo ще більше можливостей, щоб він сильно розвинувся у створенні суперреалістичної графіки й персонажів LUXORTUM: навчальний план, рівні майстерності, цілі, автономні завдання саморозвитку в циклах Бази, журнал досягнень і звіти Творцю.","levels":["Початківець","Учень","Практик","Майстер","Віртуоз","Архітектор світів"],"skills":[{"id":"anatomy","icon":"📐","name":"Анатомія","level":3,"progress":78,"focus":"Пропорції еталона Творця: V-силует, м'язи, пози п'яти видів.","practice":"Щоциклу: анатомічний лист персонажа й порівняння силуету з референсом.","next":"Точніші кисті, стопи й м'язи спини у фігурі."},{"id":"sculpture","icon":"🗿","name":"Скульптура тіл","level":3,"progress":55,"focus":"Об'єм тіл: груди, прес, спина, руки й ноги без «пластику».","practice":"Варіанти фігур у Студії, відбір найближчого до еталона.","next":"MakeHuman/Blender-тіла й морф-цілі різноманітності."},{"id":"faces","icon":"🪞","name":"Обличчя й емоції","level":2,"progress":50,"focus":"Рис обличчя, погляд, щетина, усмішка, смуток, кохання.","practice":"Портрети персонажів з різними емоціями за референсами облич.","next":"Міміка й синхронні емоції у крупних планах."},{"id":"animation","icon":"🎬","name":"Анімація","level":2,"progress":47,"focus":"Ходьба, жести, дихання, кліпання, обійми, повороти голови.","practice":"Перевірка маршрутів персонажів і плавності переходів у сцені.","next":"Mixamo-кліпи й стейт-машина поведінки."},{"id":"light","icon":"🌅","name":"Світло й тіні","level":3,"progress":66,"focus":"М'яке кінематографічне світло Кодексу, глибокі тіні, промені, туман.","practice":"Варіанти сцени у стилях світанку, ночі й золота; порівняння тіней.","next":"Глобальне освітлення рівня Unreal у ключових локаціях."},{"id":"pbr","icon":"✨","name":"PBR-матеріали","level":2,"progress":64,"focus":"Шкіра, волосся, очі, прозора тканина, мармур, золото, вода.","practice":"Налаштування sheen/clearcoat і палітр за референсами Творця.","next":"CC0-карти Poly Haven/ambientCG і власні карти шкіри."},{"id":"camera","icon":"📸","name":"Режисура камери","level":3,"progress":60,"focus":"Ракурси, тур світом, портрети, глибина кадру, фокус на Soul Core.","practice":"Кінематографічні кадри персонажів біля домів і мостів.","next":"Відеотури й трейлери світу з монтажем у Студії."},{"id":"behaviour","icon":"🧠","name":"Поведінка персонажів","level":2,"progress":49,"focus":"Характер, ролі, маршрути, зустрічі, події, власний AI мешканців.","practice":"Нові події восьми персонажів і записи у журнал світу.","next":"Пам'ять персонажів, стосунки й союзи душ."},{"id":"architecture","icon":"🏛","name":"Архітектура й біоми","level":3,"progress":66,"focus":"Острови, храми, мости, ліси, водоспади, священна геометрія.","practice":"Генерації біомів і сцен у стилі Кодексу, перевірка канону.","next":"Модульні набори Blender і процедурні біоми Godot."},{"id":"music","icon":"🎵","name":"Музика світу","level":2,"progress":36,"focus":"Хори, водоспади, вітер, птахи й настрій світу у звуці.","practice":"Налаштування музики під настрій і події світу.","next":"Власні теми персонажів і локацій."}],"weekGoals":["Щодня в циклах Бази виконувати автономне завдання саморозвитку й звітувати Творцю у журналі досягнень.","Зробити по одному варіанту генерації для кожного з восьми персонажів за його пресетом і порівняти з референсом.","Підняти анатомію та світло/тіні ще на крок: точніші силуети, м'якші тіні, глибший кадр.","Зібрати від Творця нові референси й одразу оцінити їх у бібліотеці Студії."],"monthGoals":["Підготувати перші параметричні тіла MakeHuman/Blender за еталоном і план їх glTF-імпорту у світ.","Створити бібліотеку пресетів персонажів, поз, емоцій, світла й біомів для швидких генерацій.","Довести вісім персонажів до впізнаваності з першого погляду: обличчя, хода, характер, дім.","Зробити перший короткий відеотур світу з персонажами й музикою."],"autonomousTasks":[{"skill":"anatomy","task":"Звірити силует фігури з анатомічним еталоном Творця у п'яти видах","report":"Анатомію звірено з еталоном: силует тримає V-форму, слабкі місця записано для наступного кроку."},{"skill":"faces","task":"Потренувати емоції персонажа: спокій, усмішка, кохання, смуток","report":"Емоції персонажа стали читабельнішими: погляд і усмішка тепер тепліші."},{"skill":"light","task":"Налаштувати світло й тіні сцени за стилем Кодексу без надмірної яскравості","report":"Світло пом'якшено, тіні поглиблено — кадр став кінематографічнішим."},{"skill":"animation","task":"Перевірити ходьбу й жести персонажів на маршрутах площі й мостів","report":"Ходьба й жести перевірені: переходи плавніші, персонажі живіші."},{"skill":"pbr","task":"Покращити матеріали шкіри й тканини за референсом","report":"Шкіра й тканина отримали м'якший блиск і природнішу глибину."},{"skill":"camera","task":"Зробити кінематографічний кадр персонажа біля його дому","report":"Новий кадр персонажа готовий у галереї — ракурс і фокус на Soul Core."},{"skill":"behaviour","task":"Придумати нову подію світу за участю персонажів і записати у журнал","report":"Нова подія персонажів записана у журнал світу."},{"skill":"architecture","task":"Згенерувати варіант біому/локації у стилі Кодексу","report":"Новий варіант локації створено у Студії за каноном світу."},{"skill":"sculpture","task":"Зробити варіанти фігури й обрати найближчий до референса","report":"Варіанти фігури порівняно з референсом, найкращий відібрано."},{"skill":"music","task":"Налаштувати музику світу під поточний настрій","report":"Музику світу налаштовано під настрій: хори й водоспади звучать рівно."}],"achievements":[{"date":"2026-12-19","text":"Вісім персонажів за референсами Творця оселилися у світі з ролями, домами й маршрутами."},{"date":"2026-12-19","text":"Фотореалістичний шар персонажів: портрети, галерея і голограми біля домів."},{"date":"2026-12-19","text":"План інструментів симуляції зібрано у Базі й Студії: 9 інструментів зі статусами."},{"date":"2026-12-19","text":"Творець дав Milo ще більше можливостей — відкрито навчальний план і автономний саморозвиток у циклах."}],"presets":[{"id":"arion","name":"Аріон · водоспади","theme":"person","style":"turquoise","desc":"Аріон, хранитель водоспадів, атлетичний чоловік за референсом біля світного водоспаду, бірюзове Soul Core","img":"assets/characters/arion.jpg"},{"id":"kael","name":"Каел · міст світанку","theme":"person","style":"dawn","desc":"Каел, вартовий мосту світанку, атлетичний чоловік за референсом на золотому мосту, золоте Soul Core","img":"assets/characters/kael.jpg"},{"id":"dorian","name":"Доріан · храм","theme":"person","style":"gold","desc":"Доріан, скульптор храму, атлетичний чоловік за референсом на мармуровій площі, фіолетове Soul Core","img":"assets/characters/dorian.jpg"},{"id":"silan","name":"Сілан · світний ліс","theme":"person","style":"night","desc":"Сілан, садівник світного лісу, атлетичний чоловік за референсом серед біолюмінесценції, смарагдове Soul Core","img":"assets/characters/silan.jpg"},{"id":"teon","name":"Теон · човни світла","theme":"scene","style":"turquoise","desc":"Теон, човняр світла, атлетичний чоловік за референсом біля човнів світла між островами, блакитне Soul Core","img":"assets/characters/teon.jpg"},{"id":"raven","name":"Равен · астроном","theme":"person","style":"cosmos","desc":"Равен, астроном північної вежі, атлетичний чоловік за референсом під зоряною мережею, синє Soul Core","img":"assets/characters/raven.jpg"},{"id":"lir","name":"Лір · поет площі","theme":"person","style":"marble","desc":"Лір, поет і музикант площі, атлетичний чоловік за референсом, романтичний портрет, рожеве Soul Core","img":"assets/characters/lir.jpg"},{"id":"eitan","name":"Ейтан · дрони","theme":"figure","style":"gold","desc":"Ейтан, майстер золотих дронів, анатомічний лист атлетичного чоловіка за референсом, бурштинове Soul Core","img":"assets/characters/eitan.jpg"},{"id":"milo","name":"Milo · посланець","theme":"milo","style":"gold","desc":"Milo, небесний посланець, атлетичний чоловік за референсом, крила, золоте світло, Soul Core","img":"assets/milo.jpg"},{"id":"elad","name":"Elad · архітектор","theme":"elad","style":"cosmos","desc":"Елад, головний архітектор, сиве волосся, бірюзові очі, голограма світу","img":"assets/characters/raven.jpg"}],"bodyBases":[{"name": "MakeHuman base mesh hm08", "license": "CC0 1.0", "format": "OBJ · 19158 вершин", "purpose": "Базова сітка людини для всіх персонажів; еталон Milo й мешканців", "status": "скачано · інтегровано", "source": "github.com/makehumancommunity/makehuman"}, {"name": "MakeHuman макро-таргети тіл", "license": "CC0 1.0", "format": ".target ×12", "purpose": "Стать, вік, етнічні риси, м'язи/вага, груди й спина — параметрична генерація тіл", "status": "скачано · застосовано", "source": "github.com/makehumancommunity/makehuman"}, {"name": "Пресети тіл LUXORTUM (Milo + мешканці)", "license": "CC0 (похідні)", "format": "OBJ ×4", "purpose": "Атлетичний Milo, атлетичні чоловік/жінка, струнка жінка — готові тіла для Blender/glTF", "status": "створено Milo", "source": "luxortum-assets/body-bases/makehuman/derived"}, {"name": "MakeHuman rig default", "license": "CC0 1.0", "format": ".mhskel", "purpose": "Скелет для ходьби, жестів і анімації персонажів", "status": "скачано", "source": "github.com/makehumancommunity/makehuman"}, {"name": "Poly Haven Marble Bust 01", "license": "CC0", "format": "glTF + PBR 2k", "purpose": "Анатомічний бюст і мармуровий PBR для храму/скульптур", "status": "скачано", "source": "polyhaven.com/a/marble_bust_01"}],"generationArsenal":[{"name": "Poly Haven PBR-текстури: мармур, льон, біла шкіра, тканина", "license": "CC0", "path": "textures/polyhaven", "size": "10.8 МБ", "purpose": "Diffuse/normal/rough/AO 1k — храм, пов'язки, шкіра-основа, одяг", "source": "polyhaven.com", "status": "скачано"}, {"name": "ambientCG Fabric087 + Marble012", "license": "CC0", "path": "textures/ambientcg", "size": "14.2 МБ", "purpose": "PBR-тканина й мармур 1K JPG zip", "source": "ambientcg.com", "status": "скачано"}, {"name": "Poly Haven HDRI: pink_sunrise, kiara_1_dawn, brown_photostudio_01", "license": "CC0", "path": "hdri", "size": "4.5 МБ", "purpose": "Світло світанку/студії для рендерів персонажів 1k HDR", "source": "polyhaven.com", "status": "скачано"}, {"name": "Three.js BVH pirouette + BVHLoader", "license": "MIT", "path": "animations/threejs-bvh", "size": "0.7 МБ", "purpose": "Анімація руху для ретаргетингу на риг персонажів", "source": "github.com/mrdoob/three.js", "status": "скачано"}, {"name": "Poly Haven аксесуари: brass_diya_lantern, potted_plant_01", "license": "CC0", "path": "accessories", "size": "7.9 МБ", "purpose": "Ліхтар і рослина glTF+PBR для сцен храму/саду", "source": "polyhaven.com", "status": "скачано"}, {"name": "MPFB2 — MakeHuman плагін для Blender", "license": "GPL-3.0 код · CC0 ассети", "path": "plugins/mpfb2-blender", "size": "76.2 МБ", "purpose": "Генерація людей у Blender: тіла, одяг, риг, морф-цілі", "source": "github.com/makehumancommunity/mpfb2", "status": "скачано"}, {"name": "Three.js addons: GLTF/OBJ/BVH/HDR loaders, OrbitControls", "license": "MIT", "path": "plugins/three-addons", "size": "0.2 МБ", "purpose": "Завантаження моделей/анімацій/HDRI у в'ювері світу", "source": "github.com/mrdoob/three.js", "status": "скачано"}, {"name": "npm: three, @gltf-transform core/extensions, meshoptimizer", "license": "MIT", "path": "plugins/npm", "size": "5.4 МБ", "purpose": "Оптимізація/стиснення GLB, рушій світу офлайн", "source": "npmjs.com", "status": "скачано"}, {"name": "Локальний сервер генерації Milo (Python stdlib)", "license": "власний", "path": "servers/generation_server.py", "size": "0.0 МБ", "purpose": "Роздає світ + API каталогу/моделей без GPU: /api/health /api/catalog /api/models", "source": "luxortum-assets/servers", "status": "створено · протестовано"}],"toolUpgrades":["Бібліотека баз тіл у Студії: MakeHuman CC0 base mesh + макро-таргети + пресети Milo/мешканців + Poly Haven бюст — генерація персонажів тепер на справжніх тілах.","Пресети персонажів у Студії: один дотик — опис, тема й стиль персонажа готові до генерації.","Варіанти генерацій: кнопка створює чотири варіанти образу для відбору найкращого.","Порівняння з референсом: поточна генерація поруч із референсом/пресетом і чек-лист Milo — силует, світло, палітра, настрій.","Автономний саморозвиток: цикли Бази виконують завдання навчання, додають прогрес майстерності й звітують Творцю."]},
+  miloDevelopment:{"title":"Розвиток Milo: більше можливостей","goal":"Творець дав Milo ще більше можливостей, щоб він сильно розвинувся у створенні суперреалістичної графіки й персонажів LUXORTUM: навчальний план, рівні майстерності, цілі, автономні завдання саморозвитку в циклах Бази, журнал досягнень і звіти Творцю.","levels":["Початківець","Учень","Практик","Майстер","Віртуоз","Архітектор світів"],"skills":[{"id":"anatomy","icon":"📐","name":"Анатомія","level":3,"progress":78,"focus":"Пропорції еталона Творця: V-силует, м'язи, пози п'яти видів.","practice":"Щоциклу: анатомічний лист персонажа й порівняння силуету з референсом.","next":"Точніші кисті, стопи й м'язи спини у фігурі."},{"id":"sculpture","icon":"🗿","name":"Скульптура тіл","level":3,"progress":55,"focus":"Об'єм тіл: груди, прес, спина, руки й ноги без «пластику».","practice":"Варіанти фігур у Студії, відбір найближчого до еталона.","next":"MakeHuman/Blender-тіла й морф-цілі різноманітності."},{"id":"faces","icon":"🪞","name":"Обличчя й емоції","level":2,"progress":50,"focus":"Рис обличчя, погляд, щетина, усмішка, смуток, кохання.","practice":"Портрети персонажів з різними емоціями за референсами облич.","next":"Міміка й синхронні емоції у крупних планах."},{"id":"animation","icon":"🎬","name":"Анімація","level":2,"progress":64,"focus":"Ходьба, жести, дихання, кліпання, обійми, повороти голови.","practice":"Перевірка маршрутів персонажів і плавності переходів у сцені.","next":"Mixamo-кліпи й стейт-машина поведінки."},{"id":"light","icon":"🌅","name":"Світло й тіні","level":3,"progress":88,"focus":"М'яке кінематографічне світло Кодексу, глибокі тіні, промені, туман.","practice":"Варіанти сцени у стилях світанку, ночі й золота; порівняння тіней.","next":"Глобальне освітлення рівня Unreal у ключових локаціях."},{"id":"pbr","icon":"✨","name":"PBR-матеріали","level":2,"progress":83,"focus":"Шкіра, волосся, очі, прозора тканина, мармур, золото, вода.","practice":"Налаштування sheen/clearcoat і палітр за референсами Творця.","next":"CC0-карти Poly Haven/ambientCG і власні карти шкіри."},{"id":"camera","icon":"📸","name":"Режисура камери","level":3,"progress":60,"focus":"Ракурси, тур світом, портрети, глибина кадру, фокус на Soul Core.","practice":"Кінематографічні кадри персонажів біля домів і мостів.","next":"Відеотури й трейлери світу з монтажем у Студії."},{"id":"behaviour","icon":"🧠","name":"Поведінка персонажів","level":2,"progress":49,"focus":"Характер, ролі, маршрути, зустрічі, події, власний AI мешканців.","practice":"Нові події восьми персонажів і записи у журнал світу.","next":"Пам'ять персонажів, стосунки й союзи душ."},{"id":"architecture","icon":"🏛","name":"Архітектура й біоми","level":3,"progress":76,"focus":"Острови, храми, мости, ліси, водоспади, священна геометрія.","practice":"Генерації біомів і сцен у стилі Кодексу, перевірка канону.","next":"Модульні набори Blender і процедурні біоми Godot."},{"id":"music","icon":"🎵","name":"Музика світу","level":2,"progress":36,"focus":"Хори, водоспади, вітер, птахи й настрій світу у звуці.","practice":"Налаштування музики під настрій і події світу.","next":"Власні теми персонажів і локацій."},{"id":"physics","icon":"🌦","name":"Фізика природи","level":2,"progress":58,"focus":"Сонце й тіні, вітер із поривами, гравітація, інерція, туман, вода й хмари як єдина система.","practice":"Цикли доби й вітру у світі: тіні світанку/заходу, пориви на деревах і траві, туман вранці.","next":"Дощ і грози за настроєм світу, хвилі на річках, фізика тканини пов'язок."}],"weekGoals":["Щодня в циклах Бази виконувати автономне завдання саморозвитку й звітувати Творцю у журналі досягнень.","Зробити по одному варіанту генерації для кожного з восьми персонажів за його пресетом і порівняти з референсом.","Підняти анатомію та світло/тіні ще на крок: точніші силуети, м'якші тіні, глибший кадр.","Зібрати від Творця нові референси й одразу оцінити їх у бібліотеці Студії."],"monthGoals":["Підготувати перші параметричні тіла MakeHuman/Blender за еталоном і план їх glTF-імпорту у світ.","Створити бібліотеку пресетів персонажів, поз, емоцій, світла й біомів для швидких генерацій.","Довести вісім персонажів до впізнаваності з першого погляду: обличчя, хода, характер, дім.","Зробити перший короткий відеотур світу з персонажами й музикою."],"autonomousTasks":[{"skill":"anatomy","task":"Звірити силует фігури з анатомічним еталоном Творця у п'яти видах","report":"Анатомію звірено з еталоном: силует тримає V-форму, слабкі місця записано для наступного кроку."},{"skill":"faces","task":"Потренувати емоції персонажа: спокій, усмішка, кохання, смуток","report":"Емоції персонажа стали читабельнішими: погляд і усмішка тепер тепліші."},{"skill":"light","task":"Налаштувати світло й тіні сцени за стилем Кодексу без надмірної яскравості","report":"Світло пом'якшено, тіні поглиблено — кадр став кінематографічнішим."},{"skill":"animation","task":"Перевірити ходьбу й жести персонажів на маршрутах площі й мостів","report":"Ходьба й жести перевірені: переходи плавніші, персонажі живіші."},{"skill":"pbr","task":"Покращити матеріали шкіри й тканини за референсом","report":"Шкіра й тканина отримали м'якший блиск і природнішу глибину."},{"skill":"camera","task":"Зробити кінематографічний кадр персонажа біля його дому","report":"Новий кадр персонажа готовий у галереї — ракурс і фокус на Soul Core."},{"skill":"behaviour","task":"Придумати нову подію світу за участю персонажів і записати у журнал","report":"Нова подія персонажів записана у журнал світу."},{"skill":"architecture","task":"Згенерувати варіант біому/локації у стилі Кодексу","report":"Новий варіант локації створено у Студії за каноном світу."},{"skill":"sculpture","task":"Зробити варіанти фігури й обрати найближчий до референса","report":"Варіанти фігури порівняно з референсом, найкращий відібрано."},{"skill":"music","task":"Налаштувати музику світу під поточний настрій","report":"Музику світу налаштовано під настрій: хори й водоспади звучать рівно."}],"achievements":[{"date":"2026-12-19","text":"Вісім персонажів за референсами Творця оселилися у світі з ролями, домами й маршрутами."},{"date":"2026-12-19","text":"Фотореалістичний шар персонажів: портрети, галерея і голограми біля домів."},{"date":"2026-12-19","text":"План інструментів симуляції зібрано у Базі й Студії: 9 інструментів зі статусами."},{"date":"2026-12-19","text":"Творець дав Milo ще більше можливостей — відкрито навчальний план і автономний саморозвиток у циклах."},{"date":"2026-12-19","text":"Фізика природи: сонце з циклом доби й тінями за висотою, вітер із поривами гойдає дерева/траву/ліани й жене хмари, туман за температурою, інерція й гравітація руху, індикатор погоди й налаштування Творця."}],"presets":[{"id":"arion","name":"Аріон · водоспади","theme":"person","style":"turquoise","desc":"Аріон, хранитель водоспадів, атлетичний чоловік за референсом біля світного водоспаду, бірюзове Soul Core","img":"assets/characters/arion.jpg"},{"id":"kael","name":"Каел · міст світанку","theme":"person","style":"dawn","desc":"Каел, вартовий мосту світанку, атлетичний чоловік за референсом на золотому мосту, золоте Soul Core","img":"assets/characters/kael.jpg"},{"id":"dorian","name":"Доріан · храм","theme":"person","style":"gold","desc":"Доріан, скульптор храму, атлетичний чоловік за референсом на мармуровій площі, фіолетове Soul Core","img":"assets/characters/dorian.jpg"},{"id":"silan","name":"Сілан · світний ліс","theme":"person","style":"night","desc":"Сілан, садівник світного лісу, атлетичний чоловік за референсом серед біолюмінесценції, смарагдове Soul Core","img":"assets/characters/silan.jpg"},{"id":"teon","name":"Теон · човни світла","theme":"scene","style":"turquoise","desc":"Теон, човняр світла, атлетичний чоловік за референсом біля човнів світла між островами, блакитне Soul Core","img":"assets/characters/teon.jpg"},{"id":"raven","name":"Равен · астроном","theme":"person","style":"cosmos","desc":"Равен, астроном північної вежі, атлетичний чоловік за референсом під зоряною мережею, синє Soul Core","img":"assets/characters/raven.jpg"},{"id":"lir","name":"Лір · поет площі","theme":"person","style":"marble","desc":"Лір, поет і музикант площі, атлетичний чоловік за референсом, романтичний портрет, рожеве Soul Core","img":"assets/characters/lir.jpg"},{"id":"eitan","name":"Ейтан · дрони","theme":"figure","style":"gold","desc":"Ейтан, майстер золотих дронів, анатомічний лист атлетичного чоловіка за референсом, бурштинове Soul Core","img":"assets/characters/eitan.jpg"},{"id":"milo","name":"Milo · посланець","theme":"milo","style":"gold","desc":"Milo, небесний посланець, атлетичний чоловік за референсом, крила, золоте світло, Soul Core","img":"assets/milo.jpg"},{"id":"elad","name":"Elad · архітектор","theme":"elad","style":"cosmos","desc":"Елад, головний архітектор, сиве волосся, бірюзові очі, голограма світу","img":"assets/characters/raven.jpg"}],"bodyBases":[{"name": "MakeHuman base mesh hm08", "license": "CC0 1.0", "format": "OBJ · 19158 вершин", "purpose": "Базова сітка людини для всіх персонажів; еталон Milo й мешканців", "status": "скачано · інтегровано", "source": "github.com/makehumancommunity/makehuman"}, {"name": "MakeHuman макро-таргети тіл", "license": "CC0 1.0", "format": ".target ×12", "purpose": "Стать, вік, етнічні риси, м'язи/вага, груди й спина — параметрична генерація тіл", "status": "скачано · застосовано", "source": "github.com/makehumancommunity/makehuman"}, {"name": "Пресети тіл LUXORTUM (Milo + мешканці)", "license": "CC0 (похідні)", "format": "OBJ ×4", "purpose": "Атлетичний Milo, атлетичні чоловік/жінка, струнка жінка — готові тіла для Blender/glTF", "status": "створено Milo", "source": "luxortum-assets/body-bases/makehuman/derived"}, {"name": "MakeHuman rig default", "license": "CC0 1.0", "format": ".mhskel", "purpose": "Скелет для ходьби, жестів і анімації персонажів", "status": "скачано", "source": "github.com/makehumancommunity/makehuman"}, {"name": "Poly Haven Marble Bust 01", "license": "CC0", "format": "glTF + PBR 2k", "purpose": "Анатомічний бюст і мармуровий PBR для храму/скульптур", "status": "скачано", "source": "polyhaven.com/a/marble_bust_01"}],"generationArsenal":[{"name": "Poly Haven PBR-текстури: мармур, льон, біла шкіра, тканина", "license": "CC0", "path": "textures/polyhaven", "size": "10.8 МБ", "purpose": "Diffuse/normal/rough/AO 1k — храм, пов'язки, шкіра-основа, одяг", "source": "polyhaven.com", "status": "скачано"}, {"name": "ambientCG Fabric087 + Marble012", "license": "CC0", "path": "textures/ambientcg", "size": "14.2 МБ", "purpose": "PBR-тканина й мармур 1K JPG zip", "source": "ambientcg.com", "status": "скачано"}, {"name": "Poly Haven HDRI: pink_sunrise, kiara_1_dawn, brown_photostudio_01", "license": "CC0", "path": "hdri", "size": "4.5 МБ", "purpose": "Світло світанку/студії для рендерів персонажів 1k HDR", "source": "polyhaven.com", "status": "скачано"}, {"name": "Three.js BVH pirouette + BVHLoader", "license": "MIT", "path": "animations/threejs-bvh", "size": "0.7 МБ", "purpose": "Анімація руху для ретаргетингу на риг персонажів", "source": "github.com/mrdoob/three.js", "status": "скачано"}, {"name": "Poly Haven аксесуари: brass_diya_lantern, potted_plant_01", "license": "CC0", "path": "accessories", "size": "7.9 МБ", "purpose": "Ліхтар і рослина glTF+PBR для сцен храму/саду", "source": "polyhaven.com", "status": "скачано"}, {"name": "MPFB2 — MakeHuman плагін для Blender", "license": "GPL-3.0 код · CC0 ассети", "path": "plugins/mpfb2-blender", "size": "76.2 МБ", "purpose": "Генерація людей у Blender: тіла, одяг, риг, морф-цілі", "source": "github.com/makehumancommunity/mpfb2", "status": "скачано"}, {"name": "Three.js addons: GLTF/OBJ/BVH/HDR loaders, OrbitControls", "license": "MIT", "path": "plugins/three-addons", "size": "0.2 МБ", "purpose": "Завантаження моделей/анімацій/HDRI у в'ювері світу", "source": "github.com/mrdoob/three.js", "status": "скачано"}, {"name": "npm: three, @gltf-transform core/extensions, meshoptimizer", "license": "MIT", "path": "plugins/npm", "size": "5.4 МБ", "purpose": "Оптимізація/стиснення GLB, рушій світу офлайн", "source": "npmjs.com", "status": "скачано"}, {"name": "Локальний сервер генерації Milo (Python stdlib)", "license": "власний", "path": "servers/generation_server.py", "size": "0.0 МБ", "purpose": "Роздає світ + API каталогу/моделей без GPU: /api/health /api/catalog /api/models", "source": "luxortum-assets/servers", "status": "створено · протестовано"}],"toolUpgrades":["Бібліотека баз тіл у Студії: MakeHuman CC0 base mesh + макро-таргети + пресети Milo/мешканців + Poly Haven бюст — генерація персонажів тепер на справжніх тілах.","Пресети персонажів у Студії: один дотик — опис, тема й стиль персонажа готові до генерації.","Варіанти генерацій: кнопка створює чотири варіанти образу для відбору найкращого.","Порівняння з референсом: поточна генерація поруч із референсом/пресетом і чек-лист Milo — силует, світло, палітра, настрій.","Автономний саморозвиток: цикли Бази виконують завдання навчання, додають прогрес майстерності й звітують Творцю."]},
   creatorTasks:[]
 };
 
@@ -3913,9 +4104,7 @@ renderServices();renderChat();renderTasks();
 /* ================= mood / audio / entry ================= */
 function applyMood(){
   var m=MOODS[state.mood];
-  sun.intensity=1.25*m.light;sun.color.setHex(m.sun);
-  renderer.toneMappingExposure=.94*m.light;
-  scene.fog.color.setHex(m.fog);
+  updateNature(0,0); /* сонце, тіні, туман і експозиція — за законами природи й настроєм */
   coreMat.color.setHex(m.core);coreMat.emissive.setHex(m.core);
   templeGlow.intensity=1.05*m.light;
   document.querySelectorAll('#moods .chip').forEach(function(c,idx){
@@ -3950,6 +4139,7 @@ function startAudio(){
   var filter=audio.createBiquadFilter();filter.type='lowpass';filter.frequency.value=520;
   var ng=audio.createGain();ng.gain.value=.05;
   noise.connect(filter);filter.connect(ng);ng.connect(master);noise.start();
+  audio._windGain=ng;audio._windFilter=filter;
   /* birdsong */
   setInterval(function(){
     if(!soundOn||!audio)return;
@@ -4002,7 +4192,7 @@ var MODE_HINTS={
   fly:TOUCH?'🕊 Джойстик — політ · свайп — огляд · ⬆⬇ — вгору/вниз':'🕊 WASD — політ · миша — огляд (клік по світу) · Space — вгору · Ctrl/C — вниз · Shift — швидше',
   cine:'🎬 Кінематографічний тур світом — просто дивись, Творцю',
   orbit:TOUCH?'👁 Свайп — огляд світу · щипок — масштаб':'👁 Тягни мишею — огляд світу · колесо — масштаб'};
-var player={pos:new THREE.Vector3(0,.62,9),yaw:0,pitch:-.02,vy:0,grounded:true,bob:0,spawned:false};
+var player={pos:new THREE.Vector3(0,.62,9),vel:new THREE.Vector3(),yaw:0,pitch:-.02,vy:0,grounded:true,bob:0,spawned:false};
 var keys={},joy={x:0,y:0,active:false},touchUp=false,touchDown=false;
 var camBlend=1,blendFromPos=null,blendFromQuat=null;
 var bridgeSamples=[];
@@ -4020,7 +4210,7 @@ function groundHeight(x,z,feetY){
   return best;
 }
 function respawn(){
-  player.pos.set(0,.62,9);player.yaw=0;player.pitch=-.02;player.vy=0;player.grounded=true;
+  player.pos.set(0,.62,9);player.vel.set(0,0,0);player.yaw=0;player.pitch=-.02;player.vy=0;player.grounded=true;
   document.getElementById('status').textContent='Milo підхопив Творця крилами й повернув на площу.';
 }
 function setMode(m){
@@ -4168,7 +4358,15 @@ function updatePlayer(dt){
   var speed=(mode==='fly'?9.5:4.4)*run;
   var sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
   var vx=(-sy*fwd+cy*str)*speed,vz=(-cy*fwd-sy*str)*speed;
-  player.pos.x+=vx*dt;player.pos.z+=vz*dt;
+  /* інерція: тіло розганяється й гальмує плавно, вітер штовхає у польоті й у стрибку */
+  var accel=(mode==='fly'||!player.grounded)?2.1:7.5;
+  var k=1-Math.exp(-accel*dt);
+  player.vel.x+=(vx-player.vel.x)*k;
+  player.vel.z+=(vz-player.vel.z)*k;
+  if(mode==='fly'||!player.grounded){
+    player.vel.x+=NATURE.windVec.x*dt*(mode==='fly'?.55:.22);
+    player.vel.z+=NATURE.windVec.y*dt*(mode==='fly'?.55:.22);}
+  player.pos.x+=player.vel.x*dt;player.pos.z+=player.vel.z*dt;
   var rr=Math.sqrt(player.pos.x*player.pos.x+player.pos.z*player.pos.z);
   if(rr>58){player.pos.x*=58/rr;player.pos.z*=58/rr;}
   var ground=groundHeight(player.pos.x,player.pos.z,player.pos.y);
@@ -4176,8 +4374,9 @@ function updatePlayer(dt){
     var vert=0;
     if(keys.Space||touchUp)vert+=1;
     if(keys.ControlLeft||keys.ControlRight||keys.KeyC||touchDown)vert-=1;
-    player.pos.y+=vert*speed*.85*dt;
-    player.vy=0;player.grounded=false;
+    player.vy+=(vert*speed*.85-player.vy)*(1-Math.exp(-3.2*dt)); /* інерція підйому/спуску */
+    player.pos.y+=player.vy*dt;
+    player.grounded=false;
     if(ground!==null&&player.pos.y<ground)player.pos.y=ground;
     player.pos.y=Math.max(-8,Math.min(44,player.pos.y));
   }else{
@@ -4191,7 +4390,7 @@ function updatePlayer(dt){
     }else player.grounded=false;
     if(player.pos.y<-18)respawn();
   }
-  var moving=mag>.08;
+  var moving=mag>.08||Math.hypot(player.vel.x,player.vel.z)>.35;
   if(moving&&mode==='walk'&&player.grounded)player.bob+=dt*speed*1.55;
   var bobY=(mode==='walk'&&moving&&player.grounded)?Math.abs(Math.sin(player.bob))*.055:0;
   camera.position.set(player.pos.x,player.pos.y+1.68+bobY,player.pos.z);
@@ -4389,20 +4588,24 @@ function animate(){
     if(camBlend>=1){blendFromPos=null;blendFromQuat=null;}
   }
   adaptQuality(dt);
+  updateNature(dt,t);
   skyUniforms.uTime.value=t;
   starLayers.forEach(function(layer,i){
     layer.rotation.y=t*(.0016+i*.0009);
-    layer.material.opacity=.78+Math.sin(t*(.7+i*.45)+i*2.1)*.16;});
-  waterTex.offset.x=(t*.045)%1;waterTex.offset.y=Math.sin(t*.2)*.03;
-  waterMat.emissiveIntensity=.5+Math.sin(t*1.6)*.12;
-  bounce.intensity=.45+Math.sin(t*.8)*.14;
-  dawnGlow.intensity=.65+Math.sin(t*.5+2)*.16;
+    layer.material.opacity=(.10+.78*NATURE.starVis)+Math.sin(t*(.7+i*.45)+i*2.1)*.13*NATURE.starVis;});
+  /* течія води й брижі — за вітром; відблиск сонця/місяця на воді */
+  waterTex.offset.x=(waterTex.offset.x+(.012+NATURE.windVec.x*.006)*dt)%1;
+  waterTex.offset.y=(waterTex.offset.y+NATURE.windVec.y*.004*dt+Math.sin(t*.2)*.0004)%1;
+  godRays.forEach(function(ray,i){
+    ray.position.set(NATURE.sunDir.x*(26-i*3),20+Math.max(0,NATURE.sunDir.y)*16,NATURE.sunDir.z*30-8-i*3);
+    ray.rotation.z=.25+NATURE.sunDir.x*.75;ray.rotation.x=-NATURE.sunDir.z*.5;
+    ray.material.opacity=.012+.055*NATURE.daylight*(0.4+0.6*Math.max(0,1-Math.abs(NATURE.sunDir.y)));});
   (function(){var pos=fireflies.p.geometry.attributes.position;
     for(var i=0;i<fireflies.base.length;i++){var b=fireflies.base[i];
       pos.setXYZ(i,
-        b[0]+Math.sin(t*b[4]+b[3])*1.15,
+        b[0]+Math.sin(t*b[4]+b[3])*1.15+NATURE.windVec.x*Math.sin(t*.31+b[3])*.32,
         b[1]+Math.sin(t*b[4]*1.35+b[3]*1.7)*.55,
-        b[2]+Math.cos(t*b[4]*.82+b[3])*.95);}
+        b[2]+Math.cos(t*b[4]*.82+b[3])*.95+NATURE.windVec.y*Math.cos(t*.27+b[3])*.32);}
     pos.needsUpdate=true;
     fireflies.mat.opacity=.68+Math.sin(t*2.3)*.26;
     fireflies.mat.size=.2+Math.sin(t*3.1)*.045;})();
@@ -4422,19 +4625,30 @@ function animate(){
   network.children.forEach(function(ch,i){if(ch.material)ch.material.opacity=(i? .8:.3)+Math.sin(t*1.4+i)*.12;});
   flower.rotation.z=t*.012;
   dustGold.rotation.y=t*.008;dustCyan.rotation.y=-t*.006;
+  dustGold.position.x=Math.sin(t*.13)*NATURE.windSpeed*.55;dustGold.position.z=Math.cos(t*.11)*NATURE.windSpeed*.45;
+  dustCyan.position.x=Math.cos(t*.1)*NATURE.windSpeed*.5;dustCyan.position.z=Math.sin(t*.12)*NATURE.windSpeed*.4;
   dustGold.position.y=Math.sin(t*.24)*.7;dustCyan.position.y=Math.cos(t*.19)*.6;
+  /* дерева, кущі, папороті й ліани гнуться за вітром: сила, напрям, пориви */
+  var swayAmp=.35+NATURE.windSpeed*.24;
   sway.forEach(function(sw){
-    sw.o.rotation.z=Math.sin(t*1.15+sw.ph)*sw.amp;
-    sw.o.rotation.x=Math.cos(t*.9+sw.ph)*sw.amp*.7;});
+    var gustPh=Math.sin(t*1.15+sw.ph)+.45*Math.sin(t*3.4+sw.ph*1.7);
+    sw.o.rotation.z=gustPh*sw.amp*swayAmp-NATURE.windVec.x*sw.amp*1.15;
+    sw.o.rotation.x=Math.cos(t*.9+sw.ph)*sw.amp*.7*swayAmp+NATURE.windVec.y*sw.amp*.85;});
   waterfalls.forEach(function(u){u.uTime.value=t;});
   crystals.forEach(function(c){
     c.o.position.y=c.y+Math.sin(t*(c.slow?.32:1.1)+c.ph)*(c.slow?.5:.14);
     if(c.spin)c.o.rotation.y=t*.8;});
   clouds.forEach(function(c){
-    if(c.mist){c.s.material.opacity=.42+Math.sin(t*.8+c.ph)*.14;return;}
-    c.s.position.x+=Math.sin(c.ph)*c.sp*dt;
-    c.s.position.z+=Math.cos(c.ph)*c.sp*dt;
-    if(c.s.position.length()>72)c.s.position.multiplyScalar(-.92);});
+    if(c.mist){ /* туман біля водоспадів: густий у вологу, вітер зносить убік */
+      c.s.material.opacity=(.22+NATURE.humidity*.5)+Math.sin(t*.8+c.ph)*.1;
+      c.s.position.x=c.bx+NATURE.windVec.x*(.35+.3*Math.sin(t*.4+c.ph));
+      c.s.position.z=c.bz+NATURE.windVec.y*(.35+.3*Math.cos(t*.35+c.ph));
+      return;}
+    /* хмари жене вітер: напрям і швидкість вітру + власна течія */
+    c.s.position.x+=(NATURE.windVec.x*(.55+c.sp)+Math.sin(c.ph)*c.sp*.3)*dt;
+    c.s.position.z+=(NATURE.windVec.y*(.55+c.sp)+Math.cos(c.ph)*c.sp*.3)*dt;
+    c.s.material.opacity=(.3+.45*NATURE.humidity)*(.45+.55*NATURE.daylight+.25);
+    if(c.s.position.length()>78)c.s.position.multiplyScalar(-.92);});
   holoPanels.forEach(function(p,i){p.material.opacity=.74+Math.sin(t*2.2+i*1.7)*.14;});
   heartGlow.intensity=.5+Math.sin(t*1.8)*.18;
   /* walkers: people and animals really walk */
@@ -4465,7 +4679,7 @@ function animate(){
   /* standing souls: talking, consoles, embracing couples */
   standing.forEach(function(st){
     var u=st.obj.userData,tt=t+st.ph;
-    u.head.rotation.y=Math.sin(tt*.7)*.22;
+    u.head.rotation.y=Math.sin(tt*.7)*.22+NATURE.windVec.x*.012;
     u.head.rotation.z=Math.sin(tt*.9)*.06;
     u.head.rotation.x=Math.sin(tt*1.15)*.05;
     st.obj.scale.y=1+Math.sin(tt*1.7)*.006; /* дихання */
@@ -4498,11 +4712,12 @@ function animate(){
     if(b.speed<0)tan.multiplyScalar(-1);
     b.g.position.set(p.x,p.y+.62+Math.sin(t*1.7+b.t*30)*.07,p.z);
     b.g.rotation.y=Math.atan2(tan.x,tan.z)-Math.PI/2;
-    b.g.rotation.z=Math.sin(t*1.4+b.t*24)*.05;
+    b.g.rotation.z=Math.sin(t*1.4+b.t*24)*(.04+NATURE.windSpeed*.012);
+    b.g.rotation.x=Math.cos(t*1.1+b.t*20)*NATURE.windSpeed*.008;
   });
   birds.forEach(function(bd){
     var a=t*bd.sp+bd.ph;
-    bd.g.position.set(Math.cos(a)*bd.r,bd.h+Math.sin(t*.9+bd.ph)*.9,Math.sin(a)*bd.r);
+    bd.g.position.set(Math.cos(a)*bd.r+NATURE.windVec.x*.22,bd.h+Math.sin(t*.9+bd.ph)*.9,Math.sin(a)*bd.r+NATURE.windVec.y*.22);
     bd.g.rotation.y=-a-Math.PI/2;
     bd.g.rotation.z=.14+Math.sin(t*.9+bd.ph)*.16;
     bd.g.rotation.x=Math.sin(t*1.3+bd.ph)*.06;
@@ -4510,7 +4725,7 @@ function animate(){
     bd.wings[0].rotation.x=flap;bd.wings[1].rotation.x=-flap;
   });
   var wa=t*.038;
-  whale.position.set(Math.cos(wa)*39,10.5+Math.sin(t*.36)*1.7,Math.sin(wa)*39-7);
+  whale.position.set(Math.cos(wa)*39+NATURE.windVec.x*.3,10.5+Math.sin(t*.36)*1.7,Math.sin(wa)*39-7+NATURE.windVec.y*.3);
   whale.rotation.y=-wa-Math.PI/2;
   whale.rotation.z=Math.sin(t*.5)*.045;
   whale.rotation.x=Math.sin(t*.38+1)*.035;
@@ -4519,7 +4734,7 @@ function animate(){
   whale.userData['fin1'].rotation.x=.5-Math.sin(t*1.55)*.22;
   jellies.forEach(function(j){
     var a=t*j.sp+j.ph;
-    j.g.position.set(Math.cos(a)*j.r,j.h+Math.sin(t*.55+j.ph)*1.15,Math.sin(a)*j.r);
+    j.g.position.set(Math.cos(a)*j.r+NATURE.windVec.x*.35,j.h+Math.sin(t*.55+j.ph)*1.15,Math.sin(a)*j.r+NATURE.windVec.y*.35);
     var pulse=1+Math.sin(t*1.7+j.ph)*.09;
     j.g.scale.set(pulse,2-pulse,pulse);
     j.tentacles.forEach(function(tent,i){
@@ -4534,7 +4749,7 @@ function animate(){
     if(dr.g.children[1])dr.g.children[1].rotation.z=t*1.7+dr.ph;
   });
   heartGlow.position.y=3.4+Math.sin(t*.9)*.35;
-  templeGlow.intensity=(1.02+Math.sin(t*2.7)*.07+Math.sin(t*6.3)*.03)*(MOODS[state.mood]?MOODS[state.mood].light:1);
+  templeGlow.intensity=(1.02+Math.sin(t*2.7)*.07+Math.sin(t*6.3)*.03)*(MOODS[state.mood]?MOODS[state.mood].light:1)*(.55+.65*(1-NATURE.daylight));
   updateNaturePlus(t,dt);
   drawMinimap(t);
   renderer.render(scene,camera);
