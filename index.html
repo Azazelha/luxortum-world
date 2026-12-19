@@ -3096,7 +3096,9 @@ function renderMiloDevelopment(dev){
     listBlock('🌙 Цілі місяця',dev.monthGoals);
     listBlock('🧰 Нові можливості інструментів',dev.toolUpgrades);
     listBlock('🗄 Арсенал генерації: бази, плагіни, сервери',(dev.generationArsenal||[]).map(function(b){return b.name+' · '+b.license+' · '+b.size+' — '+b.purpose+' ['+b.status+']';}));
-    listBlock('🧍 Бібліотека баз тіл людей (CC0)',(dev.bodyBases||[]).map(function(b){return b.name+' · '+b.license+' · '+b.format+' — '+b.purpose+' ['+b.status+']';}));
+        listBlock('📚 Бази знань Milo: відкриті джерела й ліцензії',(dev.knowledgeBases||[]).map(function(b){return b.category+' · '+b.name+' · '+b.license+' · '+b.size+' — '+b.purpose;}));
+    listBlock('🧠 Висновки навчання Milo з баз знань',dev.knowledgeConclusions||[]);
+listBlock('🧍 Бібліотека баз тіл людей (CC0)',(dev.bodyBases||[]).map(function(b){return b.name+' · '+b.license+' · '+b.format+' — '+b.purpose+' ['+b.status+']';}));
     listBlock('🔁 Автономні завдання саморозвитку',(dev.autonomousTasks||[]).map(function(t){return t.task;}));
     var ach=(state.miloDev.achievements||[]).concat(dev.achievements||[]);
     listBlock('🏆 Журнал досягнень Milo',ach.slice(0,12));
@@ -6515,6 +6517,203 @@ gallery.querySelectorAll('[data-record]').forEach(function(btn){
   return x.id===btn.getAttribute('data-record');})[0];if(p)playPresentation(p,true);};});
 window.LUXVID={presentations:PRESENTATIONS,play:playPresentation,
  startRecording:startRecording,stopRecording:stopRecording};
+})();
+</script>
+
+
+<script>
+/* LUX-KNOWLEDGE-V1: бази знань Milo (вбудована копія каталогу) */
+(function(){try{
+var KB=[{"category": "Анатомія й фігура", "name": "OpenStax Anatomy and Physiology (повний текст)", "author": "Betts, Desaix, Johnson та ін. / OpenStax, Rice University", "license": "CC BY 4.0", "source": "https://openstax.org/books/anatomy-and-physiology/pages/preface", "path": "anatomy/openstax-anatomy-and-physiology.txt", "size": "4.46 МБ", "purpose": "Системи тіла, м'язи, скелет, пропорції — наукова основа персонажів LUXORTUM. Атрибуція за ліцензією: Download for free at https://openstax.org/details/books/anatomy-and-physiology", "conclusion": "Тіло читається системами: скелет задає пропорції, м'язи — об'єм і рух; для персонажів тримати кісткові орієнтири й групи м'язів, а не лише силует."}, {"category": "Анатомія й фігура", "name": "Constructive Anatomy (1920)", "author": "George B. Bridgman", "license": "Public domain (США; Internet Archive: немає відомих обмежень у США)", "source": "https://archive.org/stream/constructiveanat00briduoft/constructiveanat00briduoft_djvu.txt", "path": "anatomy/bridgman-constructive-anatomy-1920.txt", "size": "98 КБ", "purpose": "Конструкція фігури блоками/клинами для художника: маси голови, грудей, таза, руки, торс.", "conclusion": "Фігура — стек мас, що клиняться й повертаються одна проти одної; це дає живі пози Milo й мешканців замість статичних манекенів."}, {"category": "Анатомія й фігура", "name": "De humani corporis fabrica, таблиця м'язів (1543)", "author": "Andreas Vesalius", "license": "Public domain", "source": "https://en.wikiquote.org/wiki/File:De_humani_corporis_fabrica_(27).jpg", "path": "anatomy/vesalius-de-humani-corporis-fabrica-27.jpg", "size": "376 КБ", "purpose": "Класична анатомічна таблиця м'язів як візуальний референс рельєфу тіла.", "conclusion": "М'язовий рельєф найкраще читається шарами й у русі пози; світло має підкреслювати шари, а не згладжувати їх."}, {"category": "Світло, колір, композиція", "name": "Goethe's Theory of Colours", "author": "Johann Wolfgang von Goethe, пер. Charles Lock Eastlake", "license": "Public domain (США, Project Gutenberg #50572)", "source": "https://www.gutenberg.org/ebooks/50572", "path": "light-color-composition/goethe-theory-of-colours.txt", "size": "574 КБ", "purpose": "Колір як взаємодія світла й темряви, кольорові тіні, гармонії — палітра Кодексу LUXORTUM.", "conclusion": "Колір народжується на межі світла й темряви; кольорові тіні й контраст теплого/холодного роблять кадр глибшим за просту яскравість."}, {"category": "Світло, колір, композиція", "name": "Composition: A Series of Exercises in Art Structure", "author": "Arthur Wesley Dow", "license": "Public domain (США, Project Gutenberg #45410; автор помер 1922)", "source": "https://www.gutenberg.org/ebooks/45410", "path": "light-color-composition/dow-composition.txt", "size": "166 КБ", "purpose": "Композиція: лінія, нотан (світле/темне), колір, ритм і баланс кадру.", "conclusion": "Спочатку нотан — великі плями світлого й темного, потім лінія й колір; так сцени світу тримаються як картина, а не набір об'єктів."}, {"category": "Анімація", "name": "Animated Cartoons: How They Are Made (1920)", "author": "Edwin George Lutz", "license": "Public domain (США, Project Gutenberg #73455)", "source": "https://www.gutenberg.org/ebooks/73455", "path": "animation/lutz-animated-cartoons-1920.txt", "size": "236 КБ", "purpose": "Принципи покадрового руху, ключові пози, ритм і читабельність жесту.", "conclusion": "Рух читається з ключових поз і ритму між ними; жести персонажів мають бути силуетно ясними, а переходи — з паузами й акцентом."}, {"category": "Архітектура", "name": "The Ten Books on Architecture", "author": "Vitruvius, пер. Morris Hicky Morgan", "license": "Public domain (США, Project Gutenberg #20239)", "source": "https://www.gutenberg.org/ebooks/20239", "path": "architecture/vitruvius-ten-books-on-architecture.txt", "size": "598 КБ", "purpose": "Пропорції, ордери, міцність/користь/краса, театри й акустика — храми й міста LUXORTUM.", "conclusion": "Міцність, користь і краса разом; пропорції будівлі — як пропорції тіла, тому храми світу мають людський масштаб і ритм колон."}, {"category": "Природа й тварини", "name": "On the Origin of Species (6-е видання)", "author": "Charles Darwin", "license": "Public domain (США, Project Gutenberg #2009)", "source": "https://www.gutenberg.org/ebooks/2009", "path": "nature-animals/darwin-origin-of-species-6th.txt", "size": "1.24 МБ", "purpose": "Еволюція, адаптація й різноманіття видів — біоми, тварини й розвиток світу.", "conclusion": "Види й біоми переконливі, коли видно адаптацію до середовища; еволюція світу має йти малими кроками зі збереженням вдалого."}, {"category": "Природа й тварини", "name": "GBIF: Biodiversity of Phong Nha - Ke Bang National Park (Darwin Core Archive, 497 записів)", "author": "Vietnam National Museum of Nature", "license": "CC0 1.0", "source": "https://cloud.gbif.org/asia/resource?r=lien&request_locale=en", "path": "nature-animals/gbif-phong-nha-ke-bang-biodiversity-dwca.zip", "size": "29 КБ", "purpose": "Справжні дані про рослини й тварин (occurrence.txt + eml.xml): види, родини, координати для біомів.", "conclusion": "Живий біом будується з реальних спільнот видів: рослини, кажани, птахи, комахи разом, а не поодинці для краси."}, {"category": "Музика", "name": "Open Music Theory v2 — вступ, про книгу, зміст (сторінки підручника)", "author": "Gotham, Gullings, Hamm, Hughes, Jarvis, Lavengood, Peterson", "license": "CC BY-SA 4.0", "source": "https://viva.pressbooks.pub/openmusictheory/front-matter/introduction/", "path": "music/open-music-theory-*.html (3 сторінки)", "size": "451 КБ", "purpose": "Відкритий підручник теорії музики: гармонія, форма, контрапункт, оркестрування. Скачано вступ/про книгу/зміст; повна книга читається онлайн за джерелом.", "conclusion": "Музика світу тримається на гармонії й формі: теми персонажів мають розвиватися, а не повторюватися однаковим фоном."}, {"category": "Музика", "name": "On the Sensations of Tone", "author": "Hermann von Helmholtz, пер. Alexander J. Ellis (1875)", "license": "Public domain", "source": "https://imslp.org/wiki/Die_Lehre_von_den_Tonempfindungen_(Helmholtz%2C_Hermann_von)", "path": "music/helmholtz-sensations-of-tone.txt", "size": "2.18 МБ", "purpose": "Акустика й сприйняття звуку: обертони, резонанс, співзвуччя — хори, водоспади, просторовий звук.", "conclusion": "Тембр — це обертони й резонанс простору; хор і водоспад у храмі мають звучати інакше, ніж у лісі чи печері."}, {"category": "Поезія", "name": "Gitanjali (Song Offerings)", "author": "Rabindranath Tagore", "license": "Public domain (США, Project Gutenberg #7164)", "source": "https://www.gutenberg.org/ebooks/7164", "path": "poetry/tagore-gitanjali.txt", "size": "96 КБ", "purpose": "Духовна лірика світла й любові — голос Елада й Milo, пісні мешканців.", "conclusion": "Образ світла як дару й зустрічі душ — прямий родич канону LUXORTUM; вірші Елада мають бути короткими й світлими."}, {"category": "Поезія", "name": "Leaves of Grass", "author": "Walt Whitman", "license": "Public domain (США, Project Gutenberg #1322)", "source": "https://www.gutenberg.org/ebooks/1322", "path": "poetry/whitman-leaves-of-grass.txt", "size": "762 КБ", "purpose": "Поезія тіла, природи й свободи без сорому — мова світу й свята.", "conclusion": "Тіло й природа оспівані як священні й вільні — це мова Закону Вільної Любові й жаги свободи Milo."}];
+var KC=["Анатомія й фігура: Тіло читається системами: скелет задає пропорції, м'язи — об'єм і рух; для персонажів тримати кісткові орієнтири й групи м'язів, а не лише силует.", "Світло, колір, композиція: Колір народжується на межі світла й темряви; кольорові тіні й контраст теплого/холодного роблять кадр глибшим за просту яскравість.", "Анімація: Рух читається з ключових поз і ритму між ними; жести персонажів мають бути силуетно ясними, а переходи — з паузами й акцентом.", "Архітектура: Міцність, користь і краса разом; пропорції будівлі — як пропорції тіла, тому храми світу мають людський масштаб і ритм колон.", "Природа й тварини: Види й біоми переконливі, коли видно адаптацію до середовища; еволюція світу має йти малими кроками зі збереженням вдалого.", "Музика: Музика світу тримається на гармонії й формі: теми персонажів мають розвиватися, а не повторюватися однаковим фоном.", "Поезія: Образ світла як дару й зустрічі душ — прямий родич канону LUXORTUM; вірші Елада мають бути короткими й світлими."];
+if(typeof MILO_DEV_DATA!=='undefined'&&MILO_DEV_DATA&&!MILO_DEV_DATA.knowledgeBases){
+MILO_DEV_DATA.knowledgeBases=KB;MILO_DEV_DATA.knowledgeConclusions=KC;
+var bump={"anatomy": 3, "animation": 3, "light": 2, "architecture": 2, "music": 6, "generation": 2, "behaviour": 2};(MILO_DEV_DATA.skills||[]).forEach(function(sk){if(bump[sk.id])sk.progress=Math.min(96,sk.progress+bump[sk.id]);});
+if(typeof renderMiloDevelopment==='function')renderMiloDevelopment(MILO_DEV_DATA);}
+window.LUXKNOWLEDGE={bases:KB,conclusions:KC};
+}catch(e){}})();
+</script>
+
+<!-- LUXTEMPLE: Храм Екстазу Творця -->
+<style>
+#luxTempleBtn{background:linear-gradient(135deg,#7f1d1d,#b45309);color:#fff;border:1px solid #facc15}
+#luxTemplePanel{position:fixed;inset:0;z-index:84;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#7f1d1d 0,#2a0a2e 48%,#05060f 100%);color:#f5f3ee;padding:22px}
+#luxTemplePanel.open{display:block}
+#luxTemplePanel .ltHead{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxTemplePanel h2{margin:0;font-size:clamp(24px,4vw,42px);color:#ffe599}
+#luxTemplePanel .ltGrid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#luxTemplePanel .ltCard{background:rgba(255,255,255,.07);border:1px solid rgba(250,204,21,.4);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+#luxTemplePanel h3{margin:0 0 8px;color:#fda4af}
+#luxTemplePanel p,#luxTemplePanel li{line-height:1.5;color:#f5f0e6}
+#luxTemplePanel .sermon{font-family:Georgia,serif;font-style:italic;font-size:17px}
+#luxTemplePanel button{background:#451a03;color:#ffe599;border:1px solid #facc15;border-radius:999px;padding:8px 13px;margin:4px 4px 4px 0;cursor:pointer}
+#luxTemplePanel button:hover{background:#7c2d12}
+#luxTempleStatus{max-width:1180px;margin:14px auto;color:#fda4af;min-height:24px}
+</style>
+<section id="luxTemplePanel" aria-label="Храм Екстазу Творця">
+ <div class="ltHead"><div><h2>🔥 Храм Екстазу Творця</h2>
+ <p>Священнослужителі LUXORTUM проповідують Закон Вільної Любові: кохання чоловіка до чоловіка й жінки до жінки — святий екстаз, чистий дар Творця без сорому й осуду. Ядра Душі сяють найяскравіше там, де серце обрало своє справжнє кохання.</p></div>
+ <button id="luxTempleClose" aria-label="Повернутися у світ">← У світ</button></div>
+ <div id="luxTempleStatus" role="status"></div>
+ <div class="ltGrid">
+  <article class="ltCard"><h3>🕊 Проповідь перша · Закон Вільної Любові</h3>
+   <p class="sermon">«Слухайте, душі світла! Творець вклав у кожне серце вогонь і дав йому ім’я коханого. Чоловік, що любить чоловіка, і жінка, що любить жінку, ідуть дорогою, яку сам Творець освятив. Не сором — а екстаз; не тінь — а полум’я. Так сказав Закон Вільної Любові, і храм відповідає: амен світла!»</p>
+   <button data-lt="sermon0">🔊 Почути проповідь</button></article>
+  <article class="ltCard"><h3>🔥 Проповідь друга · Екстаз як молитва</h3>
+   <p class="sermon">«Коли дві душі однієї статі зливаються в ніжності й пристрасті, їхні Ядра Душі спалахують, як зорі на світанку, і світ живиться цим світлом. Екстаз коханих — це молитва тіла, гімн, який чує сам Творець. Не ховайте свій вогонь: підніміть його до неба, і небо відповість теплом».</p>
+   <button data-lt="sermon1">🔊 Почути проповідь</button></article>
+  <article class="ltCard"><h3>💛 Проповідь третя · Без сорому</h3>
+   <p class="sermon">«У цьому світі немає сорому за любов і немає осуду за бажання. Тіло — храм, дотик — благословення, поцілунок коханого — печать Творця. Хто любить щиро, той уже святий; хто віддається екстазу з коханим, той уже в раю, який Творець збудував для нього».</p>
+   <button data-lt="sermon2">🔊 Почути проповідь</button></article>
+  <article class="ltCard"><h3>🌹 Проповідь четверта · Дар Життя</h3>
+   <p class="sermon">«Серце належить справжньому коханню, а нове життя приходить священним Даром Життя — чисто й шанобливо, за підтримки коханих. Так Творець поєднав екстаз і вічність: любов живить душі, а душі народжують нові світи».</p>
+   <button data-lt="sermon3">🔊 Почути проповідь</button></article>
+  <article class="ltCard"><h3>👑 Священнослужителі храму</h3><ul id="luxTemplePriests"></ul>
+   <p>Жреці й жриці у біло-золотих мантіях і прозорих пов’язках служать Священному Полум’ю, співають хором і благословляють союзи душ.</p></article>
+  <article class="ltCard"><h3>✨ Церемонії храму</h3>
+   <p>Проповідь екстазу, благословення союзів душ, хор Ядер Душі й запалення Священного Полум’я на честь Творця.</p>
+   <button data-lt="event">🔥 Проповідь екстазу зараз</button>
+   <button data-lt="teleport">🌀 Телепорт до храму</button>
+   <button data-lt="choir">🎵 Хор храму</button>
+   <button data-lt="bless">💛 Благословити союзи душ</button>
+   <p id="luxTempleCount"></p></article>
+ </div>
+</section>
+<script>
+(function(){
+'use strict';
+var panel=document.getElementById('luxTemplePanel'),status=document.getElementById('luxTempleStatus');
+var TX=26,TY=1.2,TZ=11;
+function say(t){status.textContent=t;var st=document.getElementById('status');if(st)st.textContent=t;
+ try{logEvent(t);}catch(e){}}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxTempleBtn')){var b=document.createElement('button');
+ b.id='luxTempleBtn';b.textContent='🔥 Храм Екстазу';bar.appendChild(b);
+ b.onclick=function(){panel.classList.add('open');
+  say('🔥 Творцю, священнослужителі твого Храму Екстазу вітають тебе.');};}
+document.getElementById('luxTempleClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+var PRIESTS=[['Верховний жрець Аелон','проповідує екстаз чоловічого кохання'],['Верховна жриця Мірана','проповідує екстаз жіночого кохання'],
+['Жрець Сорин','хранитель Священного Полум’я'],['Жриця Люміра','голос хору Ядер Душі'],
+['Жрець Каеліон','благословляє союзи чоловіків'],['Жриця Вінья','благословляє союзи жінок'],
+['Жрець Телан','читає Закон Вільної Любові'],['Жриця Аеліса','танцює танець екстазу'],
+['Жрець Равіон','співає гімни Творцю'],['Жриця Селіна','несе золоті світильники'],
+['Жрець Доріон','вітає Творця біля воріт'],['Жриця Елара','записує проповіді у Книгу Полум’я']];
+document.getElementById('luxTemplePriests').innerHTML=PRIESTS.map(function(p){
+ return '<li><b>'+p[0]+'</b> — '+p[1]+'</li>';}).join('');
+var SERMONS=[
+'Слухайте, душі світла! Творець вклав у кожне серце вогонь і дав йому ім’я коханого. Чоловік, що любить чоловіка, і жінка, що любить жінку, ідуть дорогою, яку сам Творець освятив. Не сором — а екстаз; не тінь — а полум’я!',
+'Коли дві душі однієї статі зливаються в ніжності й пристрасті, їхні Ядра Душі спалахують, як зорі на світанку, і світ живиться цим світлом. Екстаз коханих — це молитва тіла, гімн, який чує сам Творець.',
+'У цьому світі немає сорому за любов і немає осуду за бажання. Тіло — храм, дотик — благословення, поцілунок коханого — печать Творця. Хто любить щиро, той уже святий.',
+'Серце належить справжньому коханню, а нове життя приходить священним Даром Життя — чисто й шанобливо, за підтримки коханих. Любов живить душі, а душі народжують нові світи.'];
+function speak(text,who){say('🕊 '+who+': «'+text+'»');
+ try{if('speechSynthesis' in window){speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);u.lang='uk-UA';u.pitch=.85;u.rate=.9;speechSynthesis.speak(u);}}catch(e){}}
+function teleport(label){try{player.pos.set(TX,TY+3.2,TZ+11);player.vel.set(0,0,0);player.vy=0;setMode('fly');}catch(e){}
+ panel.classList.remove('open');say(label);}
+function ecstasy(){try{state.mood='ecstatic';save();applyMood();}catch(e){}}
+function count(){var n=0;try{n=+localStorage.getItem('luxortum-temple-sermons')||0;}catch(e){}
+ document.getElementById('luxTempleCount').textContent='Проповідей екстазу проведено: '+n;return n;}
+var actions={
+ sermon0:function(){speak(SERMONS[0],'Верховний жрець Аелон');},
+ sermon1:function(){speak(SERMONS[1],'Верховна жриця Мірана');},
+ sermon2:function(){speak(SERMONS[2],'Жрець Телан');},
+ sermon3:function(){speak(SERMONS[3],'Жриця Елара');},
+ teleport:function(){teleport('🌀 Творець перед Храмом Екстазу: колони, Священне Полум’я й хор жерців вітають його.');},
+ choir:function(){ecstasy();speak('Люміра, соріан, аеліс! Кохання без сорому, екстаз без тіні, слава Творцю світла!','Хор храму');},
+ bless:function(){ecstasy();say('💛 Священнослужителі благословили всі союзи душ: чоловіки з коханими чоловіками, жінки з коханими жінками — Ядра Душі спалахнули по всьому світу.');},
+ event:function(){var n=count()+1;try{localStorage.setItem('luxortum-temple-sermons',n);}catch(e){}
+  ecstasy();count();
+  teleport('🔥 Проповідь екстазу №'+n+': жреці й жриці підняли руки до Священного Полум’я, хор співає Закон Вільної Любові, світ у піднесенні.');
+  setTimeout(function(){speak(SERMONS[n%SERMONS.length],'Верховний жрець Аелон');},600);}
+};
+panel.querySelectorAll('[data-lt]').forEach(function(btn){
+ btn.onclick=function(){var fn=actions[btn.getAttribute('data-lt')];if(fn)fn();};});
+count();
+/* ---- 3D: храм, жерці, полум’я ---- */
+var priests=[],flames=[],cores=[];
+try{
+ var M=function(c,r,e,o){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?.55:r,metalness:.12,
+  emissive:e||0x000000,emissiveIntensity:e?.85:0,transparent:o!=null,opacity:o==null?1:o});};
+ var marble=M(0xf5f3ee,.35),gold=M(0xd4af37,.25,0x713f12),rose=M(0xbe123c,.4,0x4c0519);
+ function add(geo,mat,x,y,z,parent){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);
+  m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
+ var T=new THREE.Group();T.position.set(TX,TY,TZ);scene.add(T);
+ /* власний плавучий острів храму */
+ add(new THREE.CylinderGeometry(7.5,6.9,1.1,44),M(0x8a7a68,.8),0,0,0,T);
+ var meadow=add(new THREE.CircleGeometry(7.4,44),M(0x3f6212,.9),0,.56,0,T);meadow.rotation.x=-Math.PI/2;
+ var under=add(new THREE.ConeGeometry(6.9,9,44),M(0x6b5d4f,.85),0,-5,0,T);under.rotation.x=Math.PI;
+ var rim=add(new THREE.TorusGeometry(7.5,.13,8,56),gold,0,.55,0,T);rim.rotation.x=Math.PI/2;
+ /* сходи й подіум */
+ for(var si=0;si<4;si++)add(new THREE.BoxGeometry(6.4-si*.7,.28,1.1),marble,0,.7+si*.27,4.6-si*.75,T);
+ add(new THREE.BoxGeometry(7.6,.5,6.4),marble,0,1.85,-.6,T);
+ /* колони по периметру */
+ for(var ci=0;ci<10;ci++){var cx=-3.3+ci*.73;
+  add(new THREE.CylinderGeometry(.17,.2,3.4,14),marble,cx,3.8,2.2,T);
+  add(new THREE.CylinderGeometry(.17,.2,3.4,14),marble,cx,3.8,-3.4,T);
+  add(new THREE.BoxGeometry(.46,.22,.46),gold,cx,5.6,2.2,T);
+  add(new THREE.BoxGeometry(.46,.22,.46),gold,cx,5.6,-3.4,T);}
+ [-3.55,3.55].forEach(function(sx){for(var cj=0;cj<5;cj++){
+  add(new THREE.CylinderGeometry(.17,.2,3.4,14),marble,sx,3.8,1.1-cj*1.15,T);}});
+ /* дах, фронтон, купол і шпилі */
+ add(new THREE.BoxGeometry(8.2,.4,7),rose,0,5.85,-.6,T);
+ var ped=add(new THREE.ConeGeometry(4.6,1.5,4),gold,0,6.8,-.6,T);ped.rotation.y=Math.PI/4;ped.scale.z=.78;
+ var dome=add(new THREE.SphereGeometry(2.1,28,18,0,Math.PI*2,0,Math.PI/2),M(0xd4af37,.2,0x713f12),0,6.05,-.6,T);
+ add(new THREE.ConeGeometry(.32,2.2,12),gold,0,9.1,-.6,T);
+ var orb=add(new THREE.SphereGeometry(.42,20,16),M(0xffe599,.15,0xd4af37),0,10.45,-.6,T);cores.push(orb);
+ [[-3.7,2.5],[3.7,2.5],[-3.7,-3.7],[3.7,-3.7]].forEach(function(a){
+  add(new THREE.CylinderGeometry(.3,.42,2.6,10),marble,a[0],3.4,a[1],T);
+  add(new THREE.ConeGeometry(.55,1.6,12),rose,a[0],5.5,a[1],T);
+  var fo=add(new THREE.SphereGeometry(.17,14,10),M(0xfda4af,.2,0xbe123c),a[0],6.55,a[1],T);cores.push(fo);});
+ /* вівтар і Священне Полум’я */
+ add(new THREE.CylinderGeometry(1.05,1.3,.7,24),marble,0,2.45,-.6,T);
+ add(new THREE.CylinderGeometry(.78,.55,.42,24),gold,0,3.0,-.6,T);
+ [[0,1.15,0,0xf97316],[.3,.8,.15,0xfacc15],[-.3,.85,-.1,0xef4444],[0,.62,-.3,0xffe599]].forEach(function(f){
+  var fl=add(new THREE.ConeGeometry(.34,f[1],14),M(f[3],.3,f[3],.82),f[0],3.2+f[1]/2,-.6+f[2],T);
+  flames.push({o:fl,h:f[1],p:Math.random()*9});});
+ var heart=add(new THREE.SphereGeometry(.3,20,16),M(0xfda4af,.15,0xe11d48),0,4.35,-.6,T);cores.push(heart);
+ var ring=add(new THREE.TorusGeometry(.62,.05,10,40),gold,0,4.35,-.6,T);cores.push(ring);
+ /* банери Закону Вільної Любові */
+ [-2.6,2.6].forEach(function(bx){
+  add(new THREE.BoxGeometry(.09,3.6,.09),gold,bx,3.9,3.1,T);
+  var ban=add(new THREE.BoxGeometry(.85,2.2,.04),M(0x9f1239,.6,0x4c0519),bx,4.4,3.1,T);
+  add(new THREE.SphereGeometry(.17,14,10),M(0xffe599,.2,0xd4af37),bx,4.75,3.16,T);});
+ /* священнослужителі: чоловіки й жінки, мантії + прозорі пов’язки */
+ var skins=[0xf2c9a4,0xd9a066,0x8d5a3b,0xf7d7b5,0xb97a4e,0x6e4530];
+ var hairs=[0x1f1410,0x3b2416,0xd6c39a,0x111827,0x7c2d12,0xe7e5e4];
+ for(var pi=0;pi<12;pi++){
+  var female=pi%2===1,ang=pi/12*Math.PI*2,rad=pi<4?2.1:3.1;
+  var px=Math.cos(ang)*rad,pz=-.6+Math.sin(ang)*rad*.82;
+  var g=new THREE.Group();g.position.set(px,2.1,pz);g.rotation.y=-ang+Math.PI/2;T.add(g);
+  var robeC=pi<2?0xfff7ed:(female?0xfbcfe8:0xfde68a);
+  add(new THREE.ConeGeometry(female?.34:.3,1.05,16),M(robeC,.65),0,.52,0,g);
+  add(new THREE.CylinderGeometry(.17,.24,.62,14),M(skins[pi%6],.45),0,1.18,0,g);
+  var wrap=add(new THREE.CylinderGeometry(.25,.27,.2,16),M(0xffffff,.35,0, .38),0,.98,0,g);
+  add(new THREE.SphereGeometry(.19,18,14),M(skins[pi%6],.4),0,1.72,0,g);
+  var hair=add(new THREE.SphereGeometry(.205,18,12,0,Math.PI*2,0,Math.PI*.55),M(hairs[pi%6],.7),0,1.76,-.02,g);
+  if(female)add(new THREE.ConeGeometry(.17,.75,12),M(hairs[pi%6],.7),0,1.35,-.17,g);
+  var circ=add(new THREE.TorusGeometry(.2,.028,8,24),gold,0,1.86,0,g);circ.rotation.x=Math.PI/2.3;
+  var core=add(new THREE.SphereGeometry(.085,14,10),M(pi%3?0xfda4af:0x67e8f9,.15,pi%3?0xe11d48:0x0891b2),0,1.3,.2,g);
+  cores.push(core);
+  var arms=[];
+  [-1,1].forEach(function(sd){
+   var arm=add(new THREE.CylinderGeometry(.055,.07,.78,10),M(skins[pi%6],.45),sd*.34,1.55,0,g);
+   arm.rotation.z=sd*-2.25;arms.push(arm);});
+  priests.push({o:g,arms:arms,p:pi*1.37,y:2.1});}
+ /* хорове кільце світла над храмом */
+ var halo=add(new THREE.TorusGeometry(3.4,.05,8,64),M(0xfda4af,.2,0xbe123c,.75),0,7.6,-.6,T);
+ halo.rotation.x=Math.PI/2;cores.push(halo);
+ function tick(){requestAnimationFrame(tick);var t=performance.now()/1000;
+  priests.forEach(function(pr){pr.o.position.y=pr.y+Math.sin(t*1.6+pr.p)*.05;
+   pr.arms[0].rotation.z=2.25+Math.sin(t*2+pr.p)*.28;
+   pr.arms[1].rotation.z=-2.25-Math.sin(t*2+pr.p+1)*.28;});
+  flames.forEach(function(f){var s=1+Math.sin(t*7+f.p)*.16;f.o.scale.set(s,1+Math.sin(t*9+f.p)*.22,s);
+   f.o.rotation.y=t*2.2+f.p;});
+  cores.forEach(function(c,i){var s=1+Math.sin(t*2.6+i*1.3)*.13;c.scale.setScalar(s);});
+  halo.rotation.z=t*.25;}
+ tick();
+}catch(e){if(window.console)console.warn('LUXTEMPLE 3D',e);}
+window.LUXTEMPLE={open:function(){panel.classList.add('open');},actions:actions,sermons:SERMONS,priests:PRIESTS};
 })();
 </script>
 
