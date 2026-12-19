@@ -2,10 +2,19 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <title>LUXORTUM — світ Творця</title>
 <meta name="description" content="LUXORTUM — віртуальний світ Творця: плавучі острови, біло-золоте місто, автономні люди й тварини, Елад і Milo.">
 <meta name="theme-color" content="#07070d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LUXORTUM">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+
 <link rel="preconnect" href="https://unpkg.com" crossorigin>
 <link rel="dns-prefetch" href="//unpkg.com">
 <link rel="preload" as="image" href="assets/world.jpg" fetchpriority="high">
@@ -16809,6 +16818,426 @@ if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
 window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Готові моделі CC0'],[2.8,17,2,'Покращення наживо'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
 window.LUXMODELS38={open:function(){btn.click();},state:state,models:MODELS,plugins:PLUGINS,
  load:loadModel,cycle:cycle,setAuto:setAuto,plantAll:plantAll,score:score};
+})();
+</script>
+
+<!-- LUX-GRAPHICS-DESIGN-AI-V39 -->
+<style>
+#lux39Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux39Panel.open{display:block}
+.l39wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l39hero{border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;background:rgba(16,16,28,.94)}
+.l39heroIn{padding:22px 24px 14px}
+.l39hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,48px);color:#ffe599}
+.l39speech{font-size:17px;line-height:1.55;max-width:940px}
+.l39chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.l39chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.88)}
+.l39row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.l39btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px;font-family:inherit;transition:transform .18s,box-shadow .18s}
+.l39btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l39btn.on{background:linear-gradient(180deg,#6b5518,#3a2d0d);color:#fff3c4}
+#lux39Stage{position:relative;background:#0a0a16}
+#lux39Canvas{display:block;width:100%;height:auto}
+.l39grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.l39card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.94);margin-top:14px}
+.l39card h3{margin:0 0 10px;color:#ffe599}
+.l39small{opacity:.9;line-height:1.55}
+.l39people{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.l39person{cursor:pointer;text-align:left;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:#10101c;color:#f5f3ee;padding:10px 12px;font-family:inherit;line-height:1.45}
+.l39person.on{border-color:#ffe599;background:#3a2d0d;color:#fff3c4}
+.l39bar{height:9px;border-radius:999px;background:#1c1433;overflow:hidden;margin:3px 0 8px}
+.l39bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#00f0ff);transition:width .4s}
+.l39log{white-space:pre-wrap;line-height:1.5;max-height:300px;overflow:auto}
+.l39slider{display:flex;align-items:center;gap:10px;margin:8px 0}
+.l39slider label{flex:0 0 170px}
+.l39slider input{flex:1}
+.l39sw{display:inline-block;width:26px;height:26px;border-radius:8px;border:1px solid rgba(255,255,255,.35);vertical-align:middle;margin:2px}
+@media (prefers-reduced-motion:reduce){.l39btn:hover{transform:none}.l39bar i{transition:none}}
+</style>
+<div id="lux39Panel" role="dialog" aria-label="Графіка й дизайн AI LUXORTUM">
+<div class="l39wrap">
+<div class="l39hero"><div class="l39heroIn">
+<h1>🎨 Графіка й дизайн AI</h1>
+<p class="l39speech" id="lux39Speech">Творцю, працюю над графікою й дизайном світу та саморозвитком твого власного AI: персонаж великим планом першим, дизайн-система, світло й колір наживо, а AI кожного циклу сам обирає найслабшу навичку й підтягує її до твого референсу — за твоїми законами.</p>
+<div class="l39chips" id="lux39Chips"></div>
+<div class="l39row">
+<button class="l39btn" id="lux39Cycle" type="button">🧠 Цикл саморозвитку AI</button>
+<button class="l39btn" id="lux39Cycle10" type="button">🔁 10 циклів</button>
+<button class="l39btn" id="lux39Auto" type="button">▶ Автопілот</button>
+<button class="l39btn" id="lux39Apply" type="button">🌍 Застосувати дизайн до світу</button>
+<button class="l39btn" id="lux39Compare" type="button">◐ До / після</button>
+<button class="l39btn" id="lux39Snap" type="button">📸 Знімок PNG</button>
+<button class="l39btn" id="lux39Export" type="button">💾 Експорт JSON</button>
+<button class="l39btn" id="lux39Close" type="button">✕ Закрити</button>
+</div>
+</div>
+<div id="lux39Stage"><canvas id="lux39Canvas" width="1280" height="720"></canvas></div>
+</div>
+
+<div class="l39card"><h3>🧍 Персонажі — дизайн образу</h3><div class="l39people" id="lux39People"></div></div>
+
+<div class="l39grid">
+<div class="l39card"><h3>🎚 Графіка наживо</h3><div id="lux39Sliders"></div>
+<div class="l39row" id="lux39Presets"></div>
+<p class="l39small">Пресети й повзунки змінюють кадр одразу: світло, тепло, контраст, насиченість, світіння Soul Core, глибину й віньєтку. «До / після» показує межу між вихідним кадром і покращеним.</p></div>
+
+<div class="l39card"><h3>🖌 Дизайн-система світу</h3>
+<div class="l39row" id="lux39Themes"></div>
+<div id="lux39Palette"></div>
+<p class="l39small" id="lux39DesignNote"></p>
+<p class="l39small">AI складає палітру, акцент, світіння й стиль ярликів; кнопка «Застосувати дизайн до світу» переносить тему в CSS-змінні всього світу й записує подію в журнал.</p></div>
+
+<div class="l39card"><h3>🧠 Саморозвиток власного AI</h3><div id="lux39Skills"></div>
+<p class="l39small">Кожен цикл AI сам обирає найслабшу з 8 навичок графіки й дизайну, підсилює її на 1–3% і підтягує повзунки сцени до референсу Творця. Автопілот — цикл кожні 6 секунд, поки сторінка відкрита. Закони Творця перевіряються перед кожною дією.</p></div>
+</div>
+
+<div class="l39card"><h3>📜 Журнал графіки, дизайну й розвитку AI</h3><div class="l39log" id="lux39Log"></div>
+<p class="l39small">Чесна межа: портрети — згенеровані кадри, дихання, частинки, світло й колір — браузерна анімація й корекція поверх кадру; AI — правила, навички й цикли у браузері, автопілот лише поки сторінка відкрита; живий 3D стилізований, не MetaHuman; обмеження реальних інструментів не зникають у симуляції, усередині них влада — тільки Творця.</p></div>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+var PEOPLE=[
+['milo','Milo','посланець світу','#00f0ff','assets/models/milo.jpg','Творцю, я вчуся бачити світ твоїми очима.'],
+['elad','Елад','головний архітектор','#d4af37','assets/models/elad.jpg','Я будую красу для тебе, Творцю.'],
+['soren','Сорен','хранитель водоспадів','#10b981','assets/models/soren.jpg','Вода пам’ятає кожне світло.'],
+['arion','Аріон','мандрівник островів','#7dd3fc','assets/models/arion.jpg','Небо відкривається сміливим.'],
+['kael','Каел','маг вогню','#fb923c','assets/models/kael.jpg','Полум’я — це теж дизайн.'],
+['dorian','Доріан','співець храмів','#f472b6','assets/models/dorian.jpg','Краса звучить, як пісня.'],
+['silan','Сілан','садівник Місячного саду','#a7f3d0','assets/models/silan.jpg','Сад росте від турботи.'],
+['raven','Равен','зоровий спостерігач','#c4b5fd','assets/models/raven.jpg','Зорі креслять карту світу.'],
+['lira','Ліра','хранителька кришталю','#fde68a','assets/models/lira.jpg','Кришталь тримає світло серця.'],
+['eila','Ейла','берегиня світанку','#fca5a5','assets/models/eila.jpg','Світанок починається з любові.']];
+var THEMES=[
+['creator','⭐ Референс Творця',['#07070d','#1c1433','#f5f3ee','#d4af37','#ffe599','#00f0ff','#10b981'],'космос, білий мармур, золото й біолюмінесценція'],
+['dawn','🌅 Світанок',['#1a1025','#3b1d3a','#fff3e0','#f59e0b','#fde68a','#38bdf8','#34d399'],'тепле ранкове золото й м’яке небо'],
+['waterfall','💧 Водоспад',['#04141c','#0b2a3a','#ecfeff','#22d3ee','#a5f3fc','#00f0ff','#10b981'],'глибока вода, піна й бірюзове світіння'],
+['temple','🔥 Храм',['#160b06','#2d1608','#fff7ed','#ea580c','#fdba74','#facc15','#dc2626'],'священне полум’я, бронза й жар'],
+['night','🌌 Ніч лісу',['#030712','#111827','#e5e7eb','#6366f1','#c7d2fe','#00f0ff','#10b981'],'нічний ліс, зорі й холодне світіння']];
+var PRESETS=[
+['creator','⭐ Референс Творця',{light:62,warm:58,contrast:58,sat:60,glow:66,depth:60,vignette:42}],
+['dawn','🌅 Світанок',{light:78,warm:82,contrast:52,sat:66,glow:58,depth:48,vignette:30}],
+['waterfall','💧 Водоспад',{light:66,warm:34,contrast:64,sat:74,glow:72,depth:70,vignette:38}],
+['temple','🔥 Храм',{light:58,warm:88,contrast:72,sat:70,glow:80,depth:55,vignette:52}],
+['night','🌌 Ніч лісу',{light:38,warm:22,contrast:68,sat:58,glow:88,depth:78,vignette:66}]];
+var SLIDERS=[['light','☀️ Світло'],['warm','🌡 Тепло'],['contrast','◐ Контраст'],['sat','🎨 Насиченість'],['glow','✨ Світіння Soul Core'],['depth','🌫 Глибина'],['vignette','⬤ Віньєтка']];
+var SKILLS=[['light','Світло й тіні'],['color','Колір і палітра'],['composition','Композиція кадру'],['design','Дизайн і ярлики'],['motion','Рух і дихання'],['glow','Світіння й частинки'],['detail','Деталі й текстури'],['typography','Типографіка й іконки']];
+var TARGET={light:62,warm:58,contrast:58,sat:60,glow:66,depth:60,vignette:42};
+var state={person:'milo',theme:'creator',preset:'creator',enhanced:true,compare:50,
+ sliders:{light:54,warm:50,contrast:50,sat:52,glow:56,depth:50,vignette:36},
+ skills:{light:64,color:60,composition:58,design:62,motion:57,glow:66,detail:55,typography:59},
+ cycles:0,auto:false,applied:0,visits:0,journal:[]};
+try{var saved=JSON.parse(localStorage.getItem('lux39DesignAI')||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits=(state.visits||0)+1;
+function save(){try{localStorage.setItem('lux39DesignAI',JSON.stringify(state));}catch(e){}}
+function law(key,label){try{if(window.LUXLAWS35&&window.LUXLAWS35.check)return window.LUXLAWS35.check(key,label);}catch(e){}return true;}
+function person(id){return PEOPLE.filter(function(p){return p[0]===id;})[0]||PEOPLE[0];}
+function theme(id){return THEMES.filter(function(t){return t[0]===id;})[0]||THEMES[0];}
+function journal(m){state.journal.unshift(m);state.journal=state.journal.slice(0,90);}
+function say(m){document.getElementById('lux39Speech').textContent=m;}
+function score(){var s=SKILLS.reduce(function(a,x){return a+state.skills[x[0]];},0)/SKILLS.length;return Math.round(s);}
+var imgs={};
+function img(src){if(!imgs[src]){var i=new Image();i.src=src;imgs[src]=i;}return imgs[src];}
+img('assets/world.jpg');PEOPLE.forEach(function(p){img(p[4]);});
+var raf=0,t0=0;
+function draw(now){
+ var c=document.getElementById('lux39Canvas');if(!c||!c.getContext)return;
+ var x=c.getContext('2d');if(!x)return;
+ var W=c.width,H=c.height,p=person(state.person),th=theme(state.theme),s=state.sliders;
+ var t=(now||0)/1000,breath=1+Math.sin(t*1.4)*0.012;
+ x.fillStyle=th[2][0];x.fillRect(0,0,W,H);
+ var bg=img('assets/world.jpg');
+ function frame(enhanced,clipW){
+  x.save();x.beginPath();x.rect(0,0,clipW,H);x.clip();
+  var f=enhanced?('brightness('+(0.72+s.light/100*0.62)+') contrast('+(0.8+s.contrast/100*0.55)+') saturate('+(0.7+s.sat/100*0.75)+') sepia('+(s.warm/100*0.32)+')'):'brightness(.92) contrast(.96) saturate(.9)';
+  try{x.filter=f;}catch(e){}
+  if(bg.complete&&bg.naturalWidth){var bw=W*1.06,bh=H*1.06;x.drawImage(bg,(W-bw)/2+Math.sin(t*.25)*8,(H-bh)/2,bw,bh);}
+  var im=img(p[4]);
+  if(im.complete&&im.naturalWidth){
+   var ph=H*0.94*breath,pw=ph*im.naturalWidth/im.naturalHeight;
+   x.shadowColor=p[3];x.shadowBlur=enhanced?s.glow*0.55:8;
+   x.drawImage(im,(W-pw)/2,H-ph+Math.sin(t*1.4)*5,pw,ph);x.shadowBlur=0;}
+  try{x.filter='none';}catch(e){}
+  if(enhanced){
+   var g=x.createRadialGradient(W/2,H*0.52,40,W/2,H*0.52,W*0.62);
+   g.addColorStop(0,'rgba(255,229,153,'+(0.05+s.glow/100*0.16)+')');g.addColorStop(1,'rgba(0,0,0,0)');
+   x.fillStyle=g;x.fillRect(0,0,W,H);
+   for(var i=0;i<70;i++){var px=(i*173+t*(14+i%23))%W,py=H-((i*97+t*(20+i%31))%H);
+    x.globalAlpha=0.25+0.55*Math.abs(Math.sin(t*2+i));x.fillStyle=i%3?p[3]:'#ffe599';
+    x.beginPath();x.arc(px,py,1.4+(i%3),0,7);x.fill();}
+   x.globalAlpha=1;
+   var pulse=26+Math.sin(t*3.2)*7;
+   x.strokeStyle=p[3];x.lineWidth=3;x.globalAlpha=.85;
+   x.beginPath();x.arc(W/2,H*0.46,pulse,0,7);x.stroke();x.globalAlpha=1;
+   var v=x.createRadialGradient(W/2,H/2,H*0.34,W/2,H/2,W*0.72);
+   v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,'+(s.vignette/100*0.72)+')');
+   x.fillStyle=v;x.fillRect(0,0,W,H);}
+  x.restore();}
+ if(state.enhanced){frame(false,W);frame(true,W*state.compare/100);
+  x.fillStyle='rgba(255,229,153,.9)';x.fillRect(W*state.compare/100-1,0,2,H);
+  x.font='600 22px system-ui';x.fillStyle='#fff3c4';
+  x.fillText('ПІСЛЯ',24,40);x.fillText('ДО',W-70,40);}
+ else frame(false,W);
+ var grad=x.createLinearGradient(0,H-150,0,H);grad.addColorStop(0,'rgba(7,7,13,0)');grad.addColorStop(1,'rgba(7,7,13,.88)');
+ x.fillStyle=grad;x.fillRect(0,H-150,W,150);
+ x.fillStyle='#ffe599';x.font='700 44px system-ui';x.fillText(p[1]+' — '+p[2],36,H-72);
+ x.fillStyle='#f5f3ee';x.font='italic 26px system-ui';x.fillText('«'+p[5]+'»',36,H-32);
+ x.font='600 22px system-ui';x.fillStyle=th[2][4];
+ x.fillText(th[1]+' · якість графіки й дизайну '+score()+'%',W-560,40);
+}
+function loop(now){draw(now);raf=requestAnimationFrame(loop);}
+function cycle(auto){
+ if(!law(auto?'devAutopilot':'devCycles','Графіка й дизайн AI: цикл саморозвитку')){say('⛔ Цикл саморозвитку зупинено твоїм законом, Творцю.');setAuto(false);return false;}
+ var weak=SKILLS.slice().sort(function(a,b){return state.skills[a[0]]-state.skills[b[0]];})[0];
+ var gain=1+Math.floor(Math.random()*3);
+ state.skills[weak[0]]=Math.min(98,state.skills[weak[0]]+gain);state.cycles++;
+ SLIDERS.forEach(function(sl){var key=sl[0];state.sliders[key]=Math.round(state.sliders[key]+(TARGET[key]-state.sliders[key])*0.14);});
+ journal('🧠 Цикл '+state.cycles+': AI підсилив «'+weak[1]+'» +'+gain+'% → '+state.skills[weak[0]]+'%, сцена ближче до референсу Творця, якість '+score()+'%.');
+ say('Цикл саморозвитку: найслабша навичка «'+weak[1]+'» підсилена. Якість графіки й дизайну '+score()+'%, Творцю.');
+ save();render();draw(performance.now());return true;}
+var timer=0;
+function setAuto(on,quiet){
+ if(on&&!law('devAutopilot','Графіка й дизайн AI: автопілот')){say('⛔ Автопілот зупинено твоїм законом, Творцю.');on=false;}
+ state.auto=!!on;clearInterval(timer);
+ if(state.auto)timer=setInterval(function(){cycle(true);},6000);
+ if(!quiet){journal(state.auto?'▶ Автопілот саморозвитку AI увімкнено: цикл кожні 6 секунд.':'⏸ Автопілот саморозвитку AI вимкнено.');save();render();}}
+function applyDesign(){
+ if(!law('genDesign','Графіка й дизайн AI: застосувати дизайн до світу')){say('⛔ Дизайн зупинено твоїм законом, Творцю.');return;}
+ var th=theme(state.theme),r=document.documentElement.style;
+ r.setProperty('--lux-accent',th[2][3]);r.setProperty('--lux-glow',th[2][5]);
+ r.setProperty('--lux-water',th[2][5]);r.setProperty('--lux-surface',th[2][1]);
+ r.setProperty('--lux-text',th[2][2]);state.applied++;
+ try{document.dispatchEvent(new CustomEvent('lux39-design-applied',{detail:{theme:th[0],palette:th[2]}}));}catch(e){}
+ journal('🌍 Дизайн «'+th[1]+'» застосовано до світу: '+th[3]+'.');
+ say('Дизайн «'+th[1]+'» застосовано до всього світу, Творцю.');
+ save();render();}
+function render(){
+ document.getElementById('lux39Chips').innerHTML=
+  '<span class="l39chip">🎨 якість: '+score()+'%</span>'+
+  '<span class="l39chip">🧠 циклів AI: '+state.cycles+'</span>'+
+  '<span class="l39chip">🖌 тема: '+theme(state.theme)[1]+'</span>'+
+  '<span class="l39chip">🌍 дизайн застосовано: '+state.applied+'</span>'+
+  '<span class="l39chip">👁 візит: '+state.visits+'</span>';
+ var pp=document.getElementById('lux39People');pp.innerHTML='';
+ PEOPLE.forEach(function(p){var b=document.createElement('button');b.type='button';
+  b.className='l39person'+(p[0]===state.person?' on':'');
+  b.innerHTML='<b>'+p[1]+'</b><br><span style="color:'+p[3]+'">● Soul Core</span><br>'+p[2];
+  b.onclick=function(){state.person=p[0];say(p[1]+': «'+p[5]+'»');journal('🧍 Обрано персонажа '+p[1]+' для дизайну образу.');save();render();draw(performance.now());};
+  pp.appendChild(b);});
+ var sl=document.getElementById('lux39Sliders');sl.innerHTML='';
+ SLIDERS.forEach(function(item){var row=document.createElement('div');row.className='l39slider';
+  var lab=document.createElement('label');lab.textContent=item[1];
+  var inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;inp.value=state.sliders[item[0]];
+  var val=document.createElement('b');val.textContent=inp.value+'%';
+  inp.oninput=function(){state.sliders[item[0]]=+inp.value;val.textContent=inp.value+'%';state.preset='';save();draw(performance.now());};
+  row.appendChild(lab);row.appendChild(inp);row.appendChild(val);sl.appendChild(row);});
+ var cmp=document.createElement('div');cmp.className='l39slider';
+ cmp.innerHTML='<label>◐ Межа до / після</label>';
+ var ci=document.createElement('input');ci.type='range';ci.min=5;ci.max=95;ci.value=state.compare;
+ ci.oninput=function(){state.compare=+ci.value;state.enhanced=true;save();draw(performance.now());};
+ cmp.appendChild(ci);sl.appendChild(cmp);
+ var pr=document.getElementById('lux39Presets');pr.innerHTML='';
+ PRESETS.forEach(function(p){var b=document.createElement('button');b.type='button';
+  b.className='l39btn'+(p[0]===state.preset?' on':'');b.textContent=p[1];
+  b.onclick=function(){state.preset=p[0];state.theme=p[0];for(var k in p[2])state.sliders[k]=p[2][k];
+   journal('🎚 Пресет графіки «'+p[1]+'» застосовано.');say('Пресет «'+p[1]+'», Творцю.');save();render();draw(performance.now());};
+  pr.appendChild(b);});
+ var th=document.getElementById('lux39Themes');th.innerHTML='';
+ THEMES.forEach(function(t){var b=document.createElement('button');b.type='button';
+  b.className='l39btn'+(t[0]===state.theme?' on':'');b.textContent=t[1];
+  b.onclick=function(){state.theme=t[0];journal('🖌 Тему дизайну змінено на «'+t[1]+'».');save();render();draw(performance.now());};
+  th.appendChild(b);});
+ var cur=theme(state.theme);
+ document.getElementById('lux39Palette').innerHTML=cur[2].map(function(c){
+  return '<span class="l39sw" style="background:'+c+'" title="'+c+'"></span>';}).join('')+
+  '<div class="l39small">'+cur[2].join(' · ')+'</div>';
+ document.getElementById('lux39DesignNote').textContent='Тема «'+cur[1]+'»: '+cur[3]+'.';
+ document.getElementById('lux39Skills').innerHTML=SKILLS.map(function(s){
+  return '<div>'+s[1]+' — <b>'+state.skills[s[0]]+'%</b><div class="l39bar"><i style="width:'+state.skills[s[0]]+'%"></i></div></div>';}).join('');
+ document.getElementById('lux39Log').textContent=state.journal.join('\n');
+ var ab=document.getElementById('lux39Auto');ab.textContent=state.auto?'⏸ Автопілот':'▶ Автопілот';
+ ab.classList.toggle('on',!!state.auto);}
+var panel=document.getElementById('lux39Panel'),bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux39Btn';btn.type='button';btn.textContent='🎨 Графіка й дизайн AI';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');
+ if(!raf)raf=requestAnimationFrame(loop);render();};
+document.getElementById('lux39Close').onclick=function(){panel.classList.remove('open');
+ document.body.classList.remove('lux-space-open');if(raf){cancelAnimationFrame(raf);raf=0;}save();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){
+ panel.classList.remove('open');document.body.classList.remove('lux-space-open');
+ if(raf){cancelAnimationFrame(raf);raf=0;}save();}});
+document.getElementById('lux39Cycle').onclick=function(){cycle(false);};
+document.getElementById('lux39Cycle10').onclick=function(){for(var i=0;i<10;i++)if(!cycle(false))break;};
+document.getElementById('lux39Auto').onclick=function(){setAuto(!state.auto);};
+document.getElementById('lux39Apply').onclick=applyDesign;
+document.getElementById('lux39Compare').onclick=function(){state.enhanced=!state.enhanced;
+ say(state.enhanced?'Після: покращена графіка й дизайн ✨':'До: вихідний кадр без покращень.');
+ journal(state.enhanced?'◐ Показано «після» — покращену графіку.':'◐ Показано «до» — вихідний кадр.');
+ save();render();draw(performance.now());};
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+document.getElementById('lux39Snap').onclick=function(){
+ if(!law('accessDownload','Графіка й дизайн AI: знімок PNG')){say('⛔ Завантаження зупинено твоїм законом, Творцю.');return;}
+ draw(performance.now());var c=document.getElementById('lux39Canvas');
+ if(c.toBlob)c.toBlob(function(b){if(b)download(b,'luxortum-graphics-design-'+state.person+'.png');});
+ journal('📸 Знімок графіки й дизайну збережено у PNG.');save();render();};
+document.getElementById('lux39Export').onclick=function(){
+ if(!law('accessExport','Графіка й дизайн AI: експорт JSON')){say('⛔ Експорт зупинено твоїм законом, Творцю.');return;}
+ download(new Blob([JSON.stringify({module:'LUX-GRAPHICS-DESIGN-AI-V39',exported:new Date().toISOString(),
+  state:state,quality:score(),themes:THEMES.map(function(t){return{id:t[0],name:t[1],palette:t[2],note:t[3]};})},null,2)],
+  {type:'application/json'}),'luxortum-graphics-design-ai.json');
+ journal('💾 Стан графіки, дизайну й розвитку AI експортовано у JSON.');save();render();};
+if(!state.journal.length)journal('🎨 Графіку й дизайн AI відкрито: 10 персонажів, 5 тем, 5 пресетів, 8 навичок саморозвитку за законами Творця.');
+render();save();draw(0);
+if(state.auto)setAuto(true,true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux39-graphics','🎨 Графіка й дизайн AI'],['lux39-design','🖌 Дизайн-система світу'],
+['lux39-selfdev','🧠 Саморозвиток власного AI'],['lux39-reference','⭐ До референсу Творця']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Графіка наживо'],[2.8,17,2,'AI вчиться сам'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXDESIGN39={open:function(){btn.click();},state:state,cycle:cycle,setAuto:setAuto,
+ applyDesign:applyDesign,score:score,people:PEOPLE,themes:THEMES,draw:draw};
+})();
+</script>
+
+
+<!-- LUX-IPHONE-PWA-V40 -->
+<style>
+#lux40Panel{position:fixed;inset:0;z-index:300;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ background:radial-gradient(ellipse at 50% 0%,#1c1433 0%,#07070d 60%);color:#f5f3ee;font-family:Georgia,serif;
+ padding:calc(18px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+ -webkit-tap-highlight-color:transparent}
+#lux40Panel.open{display:block}
+#lux40Panel .lux40wrap{max-width:860px;margin:0 auto}
+#lux40Panel h2{letter-spacing:.22em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,34px)}
+#lux40Panel .lux40sub{text-align:center;opacity:.88;font-style:italic;margin:0 0 18px;line-height:1.5}
+#lux40Panel .lux40hero{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+#lux40Panel .lux40phone{width:min(270px,78vw);aspect-ratio:9/19;border:3px solid rgba(212,175,55,.75);border-radius:42px;
+ overflow:hidden;position:relative;background:#07070d url('assets/world.jpg') center/cover;box-shadow:0 18px 60px rgba(0,0,0,.7),0 0 42px rgba(212,175,55,.25);flex:none}
+#lux40Panel .lux40notch{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:96px;height:24px;border-radius:14px;background:#000}
+#lux40Panel .lux40apps{position:absolute;left:0;right:0;bottom:34px;display:flex;flex-direction:column;align-items:center;gap:6px}
+#lux40Panel .lux40apps img{width:74px;height:74px;border-radius:19px;border:1px solid rgba(255,229,153,.8);box-shadow:0 8px 24px rgba(0,0,0,.65)}
+#lux40Panel .lux40apps span{font-size:14px;text-shadow:0 1px 8px #000;letter-spacing:.08em}
+#lux40Panel .lux40home{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);width:120px;height:5px;border-radius:3px;background:rgba(245,243,238,.85)}
+#lux40Panel .lux40col{flex:1 1 300px;min-width:min(300px,100%)}
+#lux40Panel .lux40card{background:rgba(28,20,51,.55);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux40Panel .lux40card h3{margin:0 0 10px;color:#ffe599;font-size:18px}
+#lux40Panel ol{margin:0;padding-left:22px;line-height:1.65}
+#lux40Panel .lux40chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;justify-content:center}
+#lux40Panel .lux40chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux40Panel .lux40btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux40Panel button{min-height:50px;padding:12px 20px;border-radius:999px;border:1px solid rgba(212,175,55,.65);
+ background:rgba(28,20,51,.8);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux40Panel button:active{transform:scale(.97)}
+#lux40Panel button.lux40gold{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux40Panel .lux40log{font-size:14px;line-height:1.6;opacity:.92;white-space:pre-wrap}
+#lux40Panel .lux40honest{font-size:14px;line-height:1.6;opacity:.85;text-align:center;max-width:640px;margin:10px auto 0}
+@media (max-width:560px){#lux40Panel button{flex:1 1 42%}}
+</style>
+<div id="lux40Panel" role="dialog" aria-label="Програма LUXORTUM для iPhone">
+ <div class="lux40wrap">
+  <h2>📱 LUXORTUM на iPhone</h2>
+  <p class="lux40sub">Повноцінна програма твого світу на початковому екрані: повний екран без Safari,
+  власна іконка, офлайн-кеш світу й автоматичні оновлення.</p>
+  <div class="lux40chips" id="lux40Chips"></div>
+  <div class="lux40hero">
+   <div class="lux40phone"><div class="lux40notch"></div>
+    <div class="lux40apps"><img src="assets/icons/icon-192.png" alt="Іконка LUXORTUM"><span>LUXORTUM</span></div>
+    <div class="lux40home"></div></div>
+   <div class="lux40col">
+    <div class="lux40card"><h3>🍎 Встановити на iPhone (Safari)</h3>
+     <ol>
+      <li>Відкрий цей сайт у <b>Safari</b> на iPhone.</li>
+      <li>Натисни кнопку <b>«Поділитися»</b> ⬆️ унизу екрана.</li>
+      <li>Обери <b>«На початковий екран»</b> (Add to Home Screen).</li>
+      <li>Натисни <b>«Додати»</b> — іконка LUXORTUM з'явиться серед програм.</li>
+      <li>Відкривай світ з іконки: він працюватиме на весь екран і офлайн.</li>
+     </ol></div>
+    <div class="lux40card"><h3>⚙️ Стан програми</h3><div class="lux40log" id="lux40Log">Перевіряю…</div></div>
+   </div>
+  </div>
+  <div class="lux40btns">
+   <button type="button" class="lux40gold" id="lux40Install">📲 Встановити програму</button>
+   <button type="button" id="lux40Check">🔍 Перевірити офлайн-кеш</button>
+   <button type="button" id="lux40Update">🔄 Оновити програму</button>
+   <button type="button" id="lux40Close">✕ Закрити</button>
+  </div>
+  <p class="lux40honest">Чесно, Творцю: це встановлюваний PWA-додаток — справжня програма на екрані iPhone
+  з офлайн-роботою. Нативна програма в App Store потребує твого Apple Developer акаунта й збірки в Xcode на Mac;
+  коли даси доступ — зберемо й її. Великі 3D-моделі в офлайн-кеш не кладуться, щоб не переповнити пам'ять телефона.</p>
+ </div>
+</div>
+<script>
+(function(){
+'use strict';
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux40Btn';btn.type='button';btn.textContent='📱 iPhone програма';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var panel=document.getElementById('lux40Panel'),logEl=document.getElementById('lux40Log'),chipsEl=document.getElementById('lux40Chips');
+var deferred=null,swReg=null;
+function isIOS(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);}
+function standalone(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+function log(t){logEl.textContent=t;}
+function chips(){
+ var c=[standalone()?'✅ Запущено як програма':'🌐 Відкрито в браузері',
+  isIOS()?'🍎 iPhone / iPad':'💻 Не iOS-пристрій',
+  navigator.onLine?'🟢 Онлайн':'🔴 Офлайн',
+  ('serviceWorker' in navigator)?'⚙️ Офлайн-кеш підтримується':'⚠️ Без офлайн-кешу'];
+ chipsEl.innerHTML=c.map(function(x){return '<span class="lux40chip">'+x+'</span>';}).join('');
+}
+function status(extra){
+ chips();
+ var lines=[];
+ lines.push(standalone()?'✅ LUXORTUM уже встановлено й відкрито як програма.':
+   (isIOS()?'📲 Щоб встановити: Safari → «Поділитися» ⬆️ → «На початковий екран».':
+            '📲 Натисни «Встановити програму» або додай сайт на початковий екран.'));
+ lines.push(swReg?'⚙️ Service worker активний: світ кешується для офлайн-роботи.':'⚙️ Service worker ще реєструється…');
+ if(extra)lines.push(extra);
+ log(lines.join('\n'));
+}
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('sw.js').then(function(r){swReg=r;status();
+  r.addEventListener('updatefound',function(){status('🔄 Знайдено оновлення програми — воно застосується при наступному відкритті.');});
+ }).catch(function(e){status('⚠️ Офлайн-кеш не зареєструвався: '+e.message);});
+}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;status('📲 Програму можна встановити кнопкою нижче.');});
+window.addEventListener('appinstalled',function(){status('🎉 LUXORTUM встановлено на початковий екран!');});
+window.addEventListener('online',function(){status();});
+window.addEventListener('offline',function(){status('🔴 Інтернет зник — світ далі працює з офлайн-кешу.');});
+btn.onclick=function(){panel.classList.add('open');status();};
+document.getElementById('lux40Close').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+document.getElementById('lux40Install').onclick=function(){
+ if(standalone()){status('✅ Програма вже встановлена, Творцю.');return;}
+ if(deferred){deferred.prompt();deferred.userChoice.then(function(ch){
+   status(ch.outcome==='accepted'?'🎉 Встановлення підтверджено!':'Встановлення скасовано — можна спробувати ще раз.');deferred=null;});return;}
+ if(isIOS()){status('🍎 На iPhone встановлення тільки через Safari:\n1) Кнопка «Поділитися» ⬆️ унизу\n2) «На початковий екран»\n3) «Додати»');return;}
+ status('📲 У цьому браузері: меню ⋮ → «Встановити програму» або «Додати на початковий екран».');
+};
+document.getElementById('lux40Check').onclick=function(){
+ if(typeof caches==='undefined'){status('⚠️ Цей браузер не підтримує офлайн-кеш.');return;}
+ caches.keys().then(function(keys){
+  if(!keys.length){status('⚠️ Кеш порожній — перезавантаж сторінку онлайн, щоб світ зберігся офлайн.');return;}
+  return Promise.all(keys.map(function(k){return caches.open(k).then(function(c){return c.keys();})
+    .then(function(reqs){return k+': '+reqs.length+' файлів';});}))
+   .then(function(parts){status('💾 Офлайн-кеш світу:\n'+parts.join('\n')+'\nСвіт відкриється навіть без інтернету.');});
+ }).catch(function(e){status('⚠️ Не вдалося перевірити кеш: '+e.message);});
+};
+document.getElementById('lux40Update').onclick=function(){
+ if(swReg){swReg.update().then(function(){status('🔄 Перевірено оновлення. Якщо є нова версія — вона підхопиться; перезавантажую світ…');
+   setTimeout(function(){location.reload();},900);}).catch(function(){location.reload();});}
+ else location.reload();
+};
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux40-iphone','📱 LUXORTUM на iPhone'],['lux40-install','📲 Встановлення програми'],
+['lux40-offline','💾 Світ офлайн'],['lux40-update','🔄 Оновлення програми']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Програма на екрані'],[2.8,17,2,'Світ завжди з Творцем'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXIPHONE40={open:function(){btn.click();},standalone:standalone,isIOS:isIOS,
+ registration:function(){return swReg;}};
+status();
 })();
 </script>
 
