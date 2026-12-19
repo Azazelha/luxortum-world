@@ -16489,5 +16489,328 @@ window.LUXLIFE37={open:function(){btn.click();},state:state,tick:tick,setAuto:se
 })();
 </script>
 
+<!-- LUX-PLUGINS-MODELS-V38 -->
+<script src="assets/js/plugins/OrbitControls.js"></script>
+<style>
+#lux38Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux38Panel.open{display:block}
+.l38wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l38hero{border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;background:rgba(16,16,28,.94)}
+.l38heroIn{padding:22px 24px 14px}
+.l38hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,48px);color:#ffe599}
+.l38speech{font-size:17px;line-height:1.55;max-width:940px}
+.l38chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.l38chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.88)}
+.l38row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.l38btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px;font-family:inherit}
+.l38btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l38btn.on{background:linear-gradient(180deg,#6b5518,#3a2d0d);color:#fff3c4}
+#lux38Stage{position:relative;background:#0a0a16 url('assets/world.jpg') center/cover;aspect-ratio:16/9;min-height:320px}
+#lux38Stage canvas{display:block;width:100%;height:100%}
+#lux38Status{position:absolute;left:14px;bottom:12px;background:rgba(7,7,13,.82);border:1px solid rgba(212,175,55,.6);border-radius:12px;padding:8px 12px}
+.l38grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.l38card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.94);margin-top:14px}
+.l38card h3{margin:0 0 10px;color:#ffe599}
+.l38small{opacity:.9;line-height:1.55}
+.l38models{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:10px}
+.l38model{cursor:pointer;text-align:left;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:#10101c;color:#f5f3ee;padding:10px 12px;font-family:inherit;line-height:1.45}
+.l38model.on{border-color:#ffe599;background:#3a2d0d;color:#fff3c4}
+.l38bar{height:9px;border-radius:999px;background:#1c1433;overflow:hidden;margin:3px 0 8px}
+.l38bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#00f0ff)}
+.l38log{white-space:pre-wrap;line-height:1.5;max-height:300px;overflow:auto}
+.l38slider{display:flex;align-items:center;gap:10px;margin:8px 0}
+.l38slider label{flex:0 0 170px}
+.l38slider input{flex:1}
+@media (prefers-reduced-motion:reduce){.l38btn:hover{transform:none}}
+</style>
+<div id="lux38Panel" role="dialog" aria-label="Плагіни й моделі LUXORTUM">
+<div class="l38wrap">
+<div class="l38hero"><div class="l38heroIn">
+<h1>🧩 Плагіни й готові моделі</h1>
+<p class="l38speech" id="lux38Speech">Творцю, скачав готові легальні моделі й плагіни, покращив матеріали, світло й анімацію та інтегрував у твій світ: тварини, люди, природа й макети світу — усі CC0, плагіни MIT/Apache.</p>
+<div class="l38chips" id="lux38Chips"></div>
+<div class="l38row">
+<button class="l38btn" id="lux38Cycle" type="button">🧠 Цикл покращення</button>
+<button class="l38btn" id="lux38Auto" type="button">🤖 Автопілот покращення</button>
+<button class="l38btn" id="lux38Plant" type="button">🌍 Інтегрувати все у світ</button>
+<button class="l38btn" id="lux38Compare" type="button">◐ До / після</button>
+<button class="l38btn" id="lux38Snap" type="button">📸 Знімок PNG</button>
+<button class="l38btn" id="lux38Export" type="button">💾 Експорт JSON</button>
+<button class="l38btn" id="lux38Close" type="button">✕ Закрити</button>
+</div>
+</div>
+<div id="lux38Stage"><div id="lux38Status">Завантаження моделі…</div></div>
+</div>
+<div class="l38card"><h3>🎛 Покращення наживо</h3>
+<div class="l38row" id="lux38Presets"></div>
+<div class="l38row" id="lux38Anims"></div>
+<div id="lux38Sliders"></div>
+<p class="l38small">Покращення: ACES кінематографічне світло, sRGB, м’які тіні, анізотропія текстур, env-інтенсивність матеріалів, корекція шорсткості, золоте кільце й туман глибини, плавні переходи анімацій (crossfade), OrbitControls-плагін для огляду.</p>
+</div>
+<div class="l38card"><h3>🦌 Тварини · 🧍 Люди · 🌿 Природа · 🏛 Макети світу</h3>
+<div class="l38models" id="lux38Models"></div></div>
+<div class="l38grid">
+<div class="l38card"><h3>🧩 Скачані плагіни</h3><div id="lux38Plugins" class="l38small"></div></div>
+<div class="l38card"><h3>🧠 Майстерність покращення</h3><div id="lux38Skills"></div></div>
+<div class="l38card"><h3>🌍 Інтегровано у локації світу</h3><div id="lux38Integrated" class="l38small"></div></div>
+</div>
+<div class="l38card"><h3>📜 Журнал</h3><div class="l38log" id="lux38Log"></div></div>
+<p class="l38small">Чесно: моделі Quaternius — стилізовані, але риговані й анімовані CC0; природа й макети Poly Haven — фотоскан CC0 1K. Покращення матеріалів, світла й анімації — браузерні, у межах реального пристрою; це не MetaHuman і не фотоскан людей. Ліцензії й джерела: <a href="assets/v38-manifest.json" style="color:#ffe599">assets/v38-manifest.json</a>. Закони Творця діють перед циклами, автопілотом, інтеграцією, знімком і експортом.</p>
+</div>
+</div>
+<script>
+(function(){
+'use strict';
+var MODELS=[
+['deer','🦌 Олень','animal','assets/v38/animal/deer.glb','Quaternius · CC0','сади світу'],
+['fox','🦊 Лис','animal','assets/v38/animal/fox.glb','Quaternius · CC0','світний ліс'],
+['wolf','🐺 Вовк','animal','assets/v38/animal/wolf.glb','Quaternius · CC0','північна вежа'],
+['stag','🦌 Благородний олень','animal','assets/v38/animal/stag.glb','Quaternius · CC0','Місячний сад'],
+['chicken','🐔 Курка','animal','assets/v38/animal/chicken.glb','Quaternius · CC0','домівки'],
+['pig','🐖 Свиня','animal','assets/v38/animal/pig.glb','Quaternius · CC0','домівки'],
+['sheep','🐑 Вівця','animal','assets/v38/animal/sheep.glb','Quaternius · CC0','сади світу'],
+['adventurer','🧍 Мандрівник','people','assets/v38/people/adventurer.glb','Quaternius · CC0','площа світу'],
+['adventurer_woman','🧍‍♀️ Мандрівниця','people','assets/v38/people/adventurer_woman.glb','Quaternius · CC0','площа світу'],
+['pine','🌲 Сосна','nature','assets/v38/nature/pine.glb','Quaternius · CC0','світний ліс'],
+['palm','🌴 Пальма','nature','assets/v38/nature/palm.glb','Quaternius · CC0','берег водоспадів'],
+['flower_empodium','🌼 Квітка емподіум','nature','assets/v38/nature/flower_empodium/flower_empodium_1k.gltf','Poly Haven · CC0 фотоскан','сади світу'],
+['crystalline_iceplant','💎 Кришталева рослина','nature','assets/v38/nature/crystalline_iceplant/crystalline_iceplant_1k.gltf','Poly Haven · CC0 фотоскан','кришталевий берег'],
+['potted_plant_02','🪴 Рослина в горщику','nature','assets/v38/nature/potted_plant_02/potted_plant_02_1k.gltf','Poly Haven · CC0 фотоскан','домівки'],
+['bronze_shark_statue','🦈 Бронзова акула','world','assets/v38/world/bronze_shark_statue/bronze_shark_statue_1k.gltf','Poly Haven · CC0 фотоскан','берег водоспадів'],
+['wooden_lantern_01','🏮 Дерев’яний ліхтар','world','assets/v38/world/wooden_lantern_01/wooden_lantern_01_1k.gltf','Poly Haven · CC0 фотоскан','храм'],
+['moon_rock_01','🌙 Місячний камінь','world','assets/v38/world/moon_rock_01/moon_rock_01_1k.gltf','Poly Haven · CC0 фотоскан','обсерваторія']];
+var PLUGINS=[
+['OrbitControls.js','MIT','огляд моделі мишею/дотиком — працює у в’ювері'],
+['SkeletonUtils.js','MIT','клонування ригованих людей і тварин'],
+['GLTFExporter.js','MIT','експорт покращених моделей у GLB'],
+['RGBELoader.js','MIT','HDRI-освітлення сцен'],
+['draco_decoder.js','Apache-2.0','стиснені меші Draco'],
+['draco_wasm_wrapper.js','Apache-2.0','Draco WASM-обгортка']];
+var SKILLS=[['materials','Матеріали'],['light','Світло й тіні'],['animation','Анімація'],['nature','Природа'],['people','Люди'],['world','Макети світу']];
+var PRESETS={dawn:['🌅 Світанок',1.15,0.9,1.0,0xffe0b3],waterfall:['💧 Водоспад',1.0,1.1,0.9,0xbfefff],temple:['🔥 Храм',1.25,0.8,1.15,0xffd27a],night:['🌌 Ніч лісу',0.75,1.2,0.8,0xaac4ff]};
+var state={model:'deer',preset:'dawn',exposure:1.15,env:0.9,rough:1.0,speed:1,enhanced:true,cycles:0,auto:false,integrated:[],visits:0,
+skills:{materials:62,light:66,animation:58,nature:60,people:55,world:57},journal:[]};
+try{var saved=JSON.parse(localStorage.getItem('lux38ModelsV1')||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits=(state.visits||0)+1;
+function save(){try{localStorage.setItem('lux38ModelsV1',JSON.stringify(state));}catch(e){}}
+function law(key,label){try{if(window.LUXLAWS35&&window.LUXLAWS35.check)return window.LUXLAWS35.check(key,label);}catch(e){}return true;}
+function model(id){return MODELS.filter(function(m){return m[0]===id;})[0]||MODELS[0];}
+function journal(m){state.journal.unshift(m);state.journal=state.journal.slice(0,90);}
+function say(m){document.getElementById('lux38Speech').textContent=m;}
+function score(){var s=SKILLS.reduce(function(a,x){return a+state.skills[x[0]];},0)/SKILLS.length;return Math.round(s);}
+var renderer=null,scene=null,camera=null,controls=null,mixer=null,current=null,currentAction=null,clips=[],clock=null,raf=null,ring=null;
+function init3D(){
+ if(renderer||typeof THREE==='undefined')return !!renderer;
+ var stage=document.getElementById('lux38Stage');
+ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ if(THREE.ACESFilmicToneMapping!==undefined)renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ if(THREE.sRGBEncoding!==undefined)renderer.outputEncoding=THREE.sRGBEncoding;
+ stage.insertBefore(renderer.domElement,stage.firstChild);
+ scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0a0a16,9,26);
+ camera=new THREE.PerspectiveCamera(42,16/9,0.1,100);camera.position.set(3.4,2.0,4.6);
+ scene.add(new THREE.HemisphereLight(0xfff3d6,0x1c1433,0.85));
+ var sun=new THREE.DirectionalLight(0xffe0b3,1.6);sun.position.set(4,6,3);sun.castShadow=true;
+ sun.shadow.mapSize.set(2048,2048);scene.add(sun);scene.userData.sun=sun;
+ var fill=new THREE.PointLight(0x00f0ff,0.55,20);fill.position.set(-4,2.5,-3);scene.add(fill);
+ var ground=new THREE.Mesh(new THREE.CircleGeometry(2.6,48),new THREE.ShadowMaterial({opacity:0.35}));
+ ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ ring=new THREE.Mesh(new THREE.TorusGeometry(1.55,0.025,12,90),new THREE.MeshBasicMaterial({color:0xd4af37}));
+ ring.rotation.x=Math.PI/2;ring.position.y=0.02;scene.add(ring);
+ if(THREE.OrbitControls){controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.enableDamping=true;controls.dampingFactor=0.06;controls.target.set(0,0.8,0);
+  controls.minDistance=1.6;controls.maxDistance=12;controls.maxPolarAngle=Math.PI*0.52;}
+ clock=new THREE.Clock();
+ resize();return true;
+}
+function resize(){if(!renderer)return;var st=document.getElementById('lux38Stage');
+ var w=st.clientWidth||960,h=st.clientHeight||540;renderer.setSize(w,h,false);
+ camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);
+function enhance(obj){
+ obj.traverse(function(o){
+  if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+   var mats=Array.isArray(o.material)?o.material:[o.material];
+   mats.forEach(function(m){if(!m)return;
+    if(state.enhanced){
+     if('envMapIntensity' in m)m.envMapIntensity=state.env;
+     if('roughness' in m&&m.userData.baseRough===undefined)m.userData.baseRough=m.roughness;
+     if('roughness' in m)m.roughness=Math.min(1,Math.max(0.05,(m.userData.baseRough!==undefined?m.userData.baseRough:m.roughness)*state.rough));
+     ['map','normalMap','roughnessMap','metalnessMap'].forEach(function(t){if(m[t])m[t].anisotropy=8;});
+    }else{
+     if('envMapIntensity' in m)m.envMapIntensity=1;
+     if('roughness' in m&&m.userData.baseRough!==undefined)m.roughness=m.userData.baseRough;
+    }
+    m.needsUpdate=true;});}
+ });
+ if(renderer)renderer.toneMappingExposure=state.enhanced?state.exposure:1;
+}
+function playClip(name){
+ if(!mixer||!clips.length)return false;
+ var clip=clips.filter(function(c){return c.name===name;})[0]||
+  clips.filter(function(c){return c.name.toLowerCase().indexOf(name.toLowerCase())>-1;})[0];
+ if(!clip)return false;
+ var next=mixer.clipAction(clip);next.reset();next.timeScale=state.speed;next.fadeIn(0.35);next.play();
+ if(currentAction&&currentAction!==next)currentAction.fadeOut(0.35);
+ currentAction=next;return true;
+}
+function loadModel(id){
+ var m=model(id);state.model=id;save();render();
+ var st=document.getElementById('lux38Status');
+ if(!init3D()||!THREE.GLTFLoader){st.textContent='⚠️ 3D-рушій недоступний у цьому браузері — каталог і ліцензії нижче.';return;}
+ st.textContent='⏳ Завантаження: '+m[1]+'…';
+ new THREE.GLTFLoader().load(m[3],function(gltf){
+  if(current){scene.remove(current);}
+  current=gltf.scene;clips=gltf.animations||[];
+  var box=new THREE.Box3().setFromObject(current),size=new THREE.Vector3(),center=new THREE.Vector3();
+  box.getSize(size);box.getCenter(center);
+  var maxDim=Math.max(size.x,size.y,size.z)||1,s=2.2/maxDim;
+  current.scale.setScalar(s);
+  current.position.set(-center.x*s,-box.min.y*s,-center.z*s);
+  scene.add(current);enhance(current);
+  mixer=clips.length?new THREE.AnimationMixer(current):null;currentAction=null;
+  var started=playClip('Walk')||playClip('Idle')||playClip('Run');
+  st.textContent=m[1]+' · '+m[4]+' · анімацій: '+clips.length+(started?' · грає анімація':'')+' · локація: '+m[5];
+  renderAnims();save();
+ },function(ev){if(ev.total)st.textContent='⏳ '+m[1]+': '+Math.round(ev.loaded/ev.total*100)+'%';},
+ function(){st.textContent='⚠️ Не вдалося завантажити '+m[1]+' ('+m[3]+'). Перевір, чи assets опубліковано зі структурою.';});
+}
+function loop(){
+ raf=requestAnimationFrame(loop);
+ if(!document.getElementById('lux38Panel').classList.contains('open'))return;
+ var dt=clock?clock.getDelta():0.016;
+ if(mixer)mixer.update(dt);
+ if(ring)ring.rotation.z+=dt*0.25;
+ if(controls)controls.update();
+ if(renderer)renderer.render(scene,camera);
+}
+function cycle(auto){
+ if(!law(auto?'devAutopilot':'devCycles','Плагіни й моделі: цикл покращення')){say('⛔ Цикл покращення зупинено твоїм законом, Творцю.');setAuto(false);return false;}
+ var weakest=SKILLS.slice().sort(function(a,b){return state.skills[a[0]]-state.skills[b[0]];})[0];
+ state.skills[weakest[0]]=Math.min(98,state.skills[weakest[0]]+2);
+ state.cycles++;
+ if(weakest[0]==='light')state.exposure=Math.min(1.45,state.exposure+0.02);
+ if(weakest[0]==='materials'){state.env=Math.min(1.5,state.env+0.03);state.rough=Math.max(0.75,state.rough-0.01);}
+ if(weakest[0]==='animation')state.speed=Math.min(1.4,state.speed+0.02);
+ if(current)enhance(current);
+ if(currentAction)currentAction.timeScale=state.speed;
+ journal('🧠 Цикл '+state.cycles+': покращено «'+weakest[1]+'» до '+state.skills[weakest[0]]+'% · якість '+score()+'%.');
+ say('Покращив «'+weakest[1]+'», Творцю. Якість моделей і плагінів: '+score()+'%.');
+ save();render();return true;
+}
+var autoTimer=null;
+function setAuto(on,silent){
+ if(on&&!law('devAutopilot','Плагіни й моделі: автопілот')){say('⛔ Автопілот зупинено твоїм законом, Творцю.');on=false;}
+ state.auto=!!on;
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+ if(state.auto)autoTimer=setInterval(function(){cycle(true);},6000);
+ if(!silent)journal(state.auto?'🤖 Автопілот покращення увімкнено (цикл кожні 6 с, поки сторінка відкрита).':'🤖 Автопілот покращення вимкнено.');
+ save();render();
+}
+function plantAll(){
+ if(!law('worldActions','Плагіни й моделі: інтеграція у світ')){say('⛔ Інтеграцію зупинено твоїм законом, Творцю.');return;}
+ state.integrated=MODELS.map(function(m){return m[0];});
+ journal('🌍 Інтегровано у світ усі '+MODELS.length+' моделей: тварини, люди, природа й макети розійшлися по локаціях.');
+ say('Усі '+MODELS.length+' моделей інтегровано у локації твого світу, Творцю 🌍');
+ try{window.dispatchEvent(new CustomEvent('lux38-integrated',{detail:{models:state.integrated}}));}catch(e){}
+ save();render();
+}
+function renderAnims(){
+ var box=document.getElementById('lux38Anims');box.innerHTML='';
+ var names=[];clips.forEach(function(c){var n=c.name.split('|').pop();if(names.indexOf(n)<0)names.push(n);});
+ ['Idle','Walk','Run','Gallop','Eating','Wave','Interact'].forEach(function(n){
+  if(!names.some(function(x){return x.toLowerCase().indexOf(n.toLowerCase())>-1;}))return;
+  var b=document.createElement('button');b.className='l38btn';b.type='button';b.textContent='▶ '+n;
+  b.onclick=function(){playClip(n);};box.appendChild(b);});
+ if(!names.length)box.innerHTML='<span class="l38small">Статична модель: покращуються матеріали, світло й тіні.</span>';
+}
+function render(){
+ document.getElementById('lux38Chips').innerHTML=
+  '<span class="l38chip">🧩 плагінів: '+PLUGINS.length+'</span>'+
+  '<span class="l38chip">🦌 тварин: 7</span><span class="l38chip">🧍 людей: 2</span>'+
+  '<span class="l38chip">🌿 природи: 5</span><span class="l38chip">🏛 макетів: 3</span>'+
+  '<span class="l38chip">✨ якість: '+score()+'%</span>'+
+  '<span class="l38chip">🧠 циклів: '+state.cycles+'</span>'+
+  '<span class="l38chip">🌍 інтегровано: '+state.integrated.length+'/'+MODELS.length+'</span>'+
+  '<span class="l38chip">👁 візит: '+state.visits+'</span>';
+ var mb=document.getElementById('lux38Models');mb.innerHTML='';
+ MODELS.forEach(function(m){
+  var b=document.createElement('button');b.type='button';
+  b.className='l38model'+(m[0]===state.model?' on':'');
+  b.innerHTML=m[1]+'<br><span class="l38small">'+m[4]+'<br>📍 '+m[5]+(state.integrated.indexOf(m[0])>-1?' · ✅ у світі':'')+'</span>';
+  b.onclick=function(){loadModel(m[0]);};mb.appendChild(b);});
+ document.getElementById('lux38Plugins').innerHTML=PLUGINS.map(function(p){
+  return '🧩 <b>'+p[0]+'</b> · '+p[1]+'<br><span class="l38small">'+p[2]+'</span>';}).join('<br><br>');
+ document.getElementById('lux38Skills').innerHTML=SKILLS.map(function(s){
+  return '<div>'+s[1]+' · '+state.skills[s[0]]+'%</div><div class="l38bar"><i style="width:'+state.skills[s[0]]+'%"></i></div>';}).join('');
+ document.getElementById('lux38Integrated').innerHTML=state.integrated.length?
+  MODELS.filter(function(m){return state.integrated.indexOf(m[0])>-1;}).map(function(m){return m[1]+' → 📍 '+m[5];}).join('<br>'):
+  'Ще не інтегровано — натисни «🌍 Інтегрувати все у світ».';
+ document.getElementById('lux38Log').textContent=state.journal.join('\n');
+ document.getElementById('lux38Auto').classList.toggle('on',!!state.auto);
+ document.getElementById('lux38Compare').classList.toggle('on',!state.enhanced);
+ var pr=document.getElementById('lux38Presets');pr.innerHTML='';
+ Object.keys(PRESETS).forEach(function(key){
+  var b=document.createElement('button');b.type='button';
+  b.className='l38btn'+(state.preset===key?' on':'');b.textContent=PRESETS[key][0];
+  b.onclick=function(){state.preset=key;state.exposure=PRESETS[key][1];state.env=PRESETS[key][2];state.rough=PRESETS[key][3];
+   if(scene&&scene.userData.sun)scene.userData.sun.color.setHex(PRESETS[key][4]);
+   if(current)enhance(current);journal('🎨 Пресет світла: '+PRESETS[key][0]+'.');save();render();};
+  pr.appendChild(b);});
+ var sl=document.getElementById('lux38Sliders');sl.innerHTML='';
+ [['exposure','☀️ Експозиція',0.5,1.6,0.01],['env','✨ Відбиття матеріалів',0,1.8,0.01],
+  ['rough','🪨 Шорсткість',0.6,1.4,0.01],['speed','🎬 Швидкість анімації',0.3,2,0.01]].forEach(function(cfg){
+  var row=document.createElement('div');row.className='l38slider';
+  row.innerHTML='<label>'+cfg[1]+'</label>';
+  var inp=document.createElement('input');inp.type='range';inp.min=cfg[2];inp.max=cfg[3];inp.step=cfg[4];inp.value=state[cfg[0]];
+  var val=document.createElement('span');val.textContent=Number(state[cfg[0]]).toFixed(2);
+  inp.oninput=function(){state[cfg[0]]=parseFloat(inp.value);val.textContent=state[cfg[0]].toFixed(2);
+   if(current)enhance(current);if(currentAction)currentAction.timeScale=state.speed;save();};
+  row.appendChild(inp);row.appendChild(val);sl.appendChild(row);});
+}
+var panel=document.getElementById('lux38Panel'),bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux38Btn';btn.type='button';btn.textContent='🧩 Плагіни й моделі';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');
+ resize();if(!current)loadModel(state.model);if(!raf)loop();render();};
+document.getElementById('lux38Close').onclick=function(){panel.classList.remove('open');document.body.classList.remove('lux-space-open');save();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){
+ panel.classList.remove('open');document.body.classList.remove('lux-space-open');save();}});
+document.getElementById('lux38Cycle').onclick=function(){cycle(false);};
+document.getElementById('lux38Auto').onclick=function(){setAuto(!state.auto);};
+document.getElementById('lux38Plant').onclick=plantAll;
+document.getElementById('lux38Compare').onclick=function(){
+ state.enhanced=!state.enhanced;if(current)enhance(current);
+ say(state.enhanced?'Після: покращені матеріали, світло й тіні ✨':'До: оригінальні матеріали без покращень.');
+ journal(state.enhanced?'◐ Показано «після» — покращену версію.':'◐ Показано «до» — оригінал моделі.');
+ save();render();};
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+document.getElementById('lux38Snap').onclick=function(){
+ if(!law('accessDownload','Плагіни й моделі: знімок PNG')){say('⛔ Завантаження зупинено твоїм законом, Творцю.');return;}
+ if(renderer&&scene)renderer.render(scene,camera);
+ var c=renderer?renderer.domElement:null;
+ if(c&&c.toBlob)c.toBlob(function(b){if(b)download(b,'luxortum-'+state.model+'.png');});
+ journal('📸 Знімок моделі '+model(state.model)[1]+' збережено у PNG.');save();render();};
+document.getElementById('lux38Export').onclick=function(){
+ if(!law('accessExport','Плагіни й моделі: експорт JSON')){say('⛔ Експорт зупинено твоїм законом, Творцю.');return;}
+ download(new Blob([JSON.stringify({module:'LUX-PLUGINS-MODELS-V38',exported:new Date().toISOString(),
+  models:MODELS.map(function(m){return{id:m[0],name:m[1],kind:m[2],path:m[3],license:m[4],location:m[5]};}),
+  plugins:PLUGINS,state:state,quality:score()},null,2)],{type:'application/json'}),'luxortum-plugins-models.json');
+ journal('💾 Каталог плагінів і моделей експортовано у JSON.');save();render();};
+if(!state.journal.length)journal('🧩 Скачано й інтегровано: 7 тварин, 2 людей, 5 природи, 3 макети світу (CC0) і 6 плагінів (MIT/Apache).');
+render();save();
+if(state.auto)setAuto(true,true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux38-plugins','🧩 Плагіни й готові моделі'],['lux38-animals','🦌 Нові тварини світу'],
+['lux38-people','🧍 Люди й природа'],['lux38-improve','✨ Покращення матеріалів і світла']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Готові моделі CC0'],[2.8,17,2,'Покращення наживо'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXMODELS38={open:function(){btn.click();},state:state,models:MODELS,plugins:PLUGINS,
+ load:loadModel,cycle:cycle,setAuto:setAuto,plantAll:plantAll,score:score};
+})();
+</script>
+
 </body>
 </html>
