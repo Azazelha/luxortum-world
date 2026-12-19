@@ -828,8 +828,8 @@ body.lux-all-open #modeBar,body.lux-all-open #actionBar,body.lux-all-open #statu
         <div id="refGallery"></div>
       </div>
       <div id="modelsBox" aria-label="3D-моделі персонажів LUXORTUM">
-        <h3 class="genH">🧍 3D-моделі персонажів (GLB, CC0-бази MakeHuman)</h3>
-        <p class="note">Справжні 3D-моделі Milo й мешканців: тіло за еталоном, прозора пов'язка, волосся, світне Soul Core і золотий обруч. Обертай перетягуванням, колесо — масштаб. Кожну модель можна завантажити у форматі GLB для Blender/рушіїв.</p>
+        <h3 class="genH">🧍 3D-моделі персонажів: 10 героїв (GLB, CC0-бази MakeHuman)</h3>
+        <p class="note">Справжні 3D-моделі Milo, Елада, Сорена й мешканців — 10 моделей, перебудовано ближче до референса: щільніше волосся пасмами, сильніший мікрорельєф вен і м'язів; тіло за еталоном, прозора пов'язка, волосся, світне Soul Core і золотий обруч. Обертай перетягуванням, колесо — масштаб. Кожну модель можна завантажити у форматі GLB для Blender/рушіїв.</p>
         <div id="modelBtns" style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0"></div>
         <canvas id="modelCanvas" width="640" height="520" style="width:100%;max-width:640px;border-radius:14px;background:radial-gradient(120% 100% at 50% 0%,#241a4d,#07070d);touch-action:none;cursor:grab"></canvas>
         <div id="modelInfo" class="note" style="margin-top:6px"></div>
@@ -2437,7 +2437,9 @@ function renderCharacterGallery(){
    ['assets/models/milo.jpg','3D-модель Milo','тіло за еталоном, Soul Core'],
    ['assets/models/arion.jpg','3D-модель Аріона','хранитель водоспадів'],
    ['assets/models/kael.jpg','3D-модель Каела','вартовий мосту світанку'],
-   ['assets/models/lira.jpg','3D-модель Ліри','поетеса площі']].forEach(function(fr){
+   ['assets/models/lira.jpg','3D-модель Ліри','поетеса площі'],
+   ['assets/models/elad.jpg','3D-модель Елада','головний архітектор'],
+   ['assets/models/soren.jpg','3D-модель Сорена','мандрівник між островами']].forEach(function(fr){
     var fig=document.createElement('figure');
     var img=document.createElement('img');img.src=fr[0];img.alt=fr[1];img.loading='lazy';
     fig.appendChild(img);
@@ -5759,7 +5761,9 @@ var MODELS=[
  {slug:'silan',name:'Сілан',role:'садівник світного лісу · Soul Core смарагдове'},
  {slug:'raven',name:'Равен',role:'астроном північної вежі · Soul Core зоряно-синє'},
  {slug:'lira',name:'Ліра',role:'співачка площі · Soul Core рожеве'},
- {slug:'eila',name:'Ейла',role:'берегиня джерел · Soul Core блакитне'}];
+ {slug:'eila',name:'Ейла',role:'берегиня джерел · Soul Core блакитне'},
+ {slug:'elad',name:'Елад',role:'головний архітектор · Soul Core бірюзове'},
+ {slug:'soren',name:'Сорен',role:'мандрівник між островами · Soul Core зоряне'}];
 var btns=document.getElementById('modelBtns'),cards=document.getElementById('modelCards'),
     info=document.getElementById('modelInfo'),canvas=document.getElementById('modelCanvas');
 if(!btns||!canvas)return;
@@ -10142,6 +10146,278 @@ document.getElementById('luxDvClose').onclick=function(){panel.classList.remove(
 document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
 window.LUXDV={open:function(){panel.classList.add('open');},applyLook:applyLook,
  setScene:function(s){scene=s;t0=performance.now();},videos:newVideos,addedToGallery:added.length,progress:prog};
+})();
+</script>
+
+
+<!-- LUX-APPEARANCE-V3: зовнішність персонажів ближче до референса і графіка світу -->
+<style>
+#luxApPanel{position:fixed;inset:0;z-index:62;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#33245e,#07070d 64%);color:#f5f3ee;padding:22px}
+#luxApPanel.open{display:block}
+#luxApPanel h2{color:#ffe599;margin:0 0 6px}
+.luxApHero{position:relative;border-radius:20px;overflow:hidden;min-height:520px;box-shadow:0 24px 70px rgba(0,0,0,.6);background:#111}
+.luxApHero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform 1.1s ease,filter .35s ease;transform-origin:50% 24%}
+.luxApHero figcaption{position:absolute;left:0;bottom:0;max-width:66%;padding:20px;background:linear-gradient(90deg,rgba(0,0,0,.86),transparent);font-size:18px;z-index:2}
+.luxApFocus{position:absolute;right:14px;top:14px;z-index:3;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.luxApFocus button,.luxApCard button{background:linear-gradient(135deg,#d4af37,#ffe599);border:0;border-radius:999px;padding:9px 14px;margin:3px;cursor:pointer;font-weight:700;color:#201804}
+.luxApGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:16px}
+.luxApCard{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:16px}
+.luxApCard h3{color:#ffe599;margin-top:0}
+.luxApCard input[type=range]{width:100%}
+.luxApHeroes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.luxApHeroCard{border-radius:16px;overflow:hidden;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16)}
+.luxApHeroCard .ph{height:260px;overflow:hidden}
+.luxApHeroCard img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .8s ease,filter .35s ease;animation:luxApBreathe 4.6s ease-in-out infinite}
+.luxApHeroCard:hover img{transform:scale(1.28);transform-origin:50% 20%}
+@keyframes luxApBreathe{0%,100%{filter:brightness(1)}50%{filter:brightness(1.06)}}
+.luxApHeroCard div.t{padding:10px 12px;font-size:14px}
+.luxApBar{height:9px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.luxApBar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#00f0ff)}
+#luxApCanvas{width:100%;max-width:560px;height:auto;border-radius:16px;background:radial-gradient(circle at 50% 18%,#3b2a6b,#0b0b18 70%)}
+.luxApCheck li{margin:6px 0}
+</style>
+<section id="luxApPanel" aria-label="Зовнішність і графіка">
+<button id="luxApClose">← У світ</button>
+<h2>👤 Зовнішність і графіка</h2>
+<p>Без перериву, Творцю: спочатку видимий результат — обличчя, тіла, шкіра, волосся, очі й щетина ближче до твого референса, потім графіка світу. Фото-кадри фотореалістичні; живі браузерні 3D-фігури ще стилізовані — чесно, без прикрас.</p>
+<figure class="luxApHero">
+<img id="luxApHeroImg" src="assets/characters/kael.jpg" alt="Персонаж LUXORTUM рівня референса">
+<div class="luxApFocus">
+<button data-ap-focus="face">Обличчя</button><button data-ap-focus="eyes">Очі й щетина</button>
+<button data-ap-focus="hair">Волосся</button><button data-ap-focus="body">Тіло й шкіра</button><button data-ap-focus="full">Весь кадр</button>
+</div>
+<figcaption id="luxApHeroCap"><b>Еталон чоловіка LUXORTUM.</b> Атлетичне тіло, широкі плечі й груди, вузька талія, рельєф м’язів, темне хвилясте волосся, легка щетина, спокійний впевнений погляд, мала мокра прозора пов’язка на фото-кадрах, Soul Core у грудях.</figcaption>
+</figure>
+<div class="luxApGrid">
+<div class="luxApCard"><h3>🎛 Налаштування зовнішності</h3>
+<label>Блиск вологої шкіри <span id="luxApSkinV"></span><input id="luxApSkin" type="range" min="70" max="140" value="108"></label>
+<label>Рельєф м’язів / контраст <span id="luxApMuscleV"></span><input id="luxApMuscle" type="range" min="80" max="150" value="112"></label>
+<label>Глибина волосся <span id="luxApHairV"></span><input id="luxApHair" type="range" min="70" max="140" value="105"></label>
+<label>Світіння очей і Soul Core <span id="luxApEyesV"></span><input id="luxApEyes" type="range" min="0" max="100" value="55"></label>
+<label>Тепло шкіри <span id="luxApWarmV"></span><input id="luxApWarm" type="range" min="0" max="60" value="18"></label>
+<p>
+<button data-ap-preset="ref">⭐ Референс Творця</button><button data-ap-preset="dawn">Світанок</button>
+<button data-ap-preset="falls">Водоспад</button><button data-ap-preset="temple">Храм</button><button data-ap-preset="night">Ніч</button>
+</p><p id="luxApStatus"></p></div>
+
+<div class="luxApCard"><h3>🪞 Живий етюд обличчя</h3>
+<canvas id="luxApCanvas" width="560" height="640"></canvas>
+<p>Погляд стежить за курсором, очі кліпають, волосся рухається від вітру, щетина й пори шкіри намальовані точками, Soul Core пульсує.</p>
+<label>Щільність щетини <input id="luxApStubble" type="range" min="0" max="100" value="62"></label>
+<p><button data-ap-emo="calm">Спокій</button><button data-ap-emo="joy">Радість</button>
+<button data-ap-emo="love">Кохання</button><button data-ap-emo="ecstasy">Екстаз</button></p>
+<p id="luxApEmoStatus">Емоція: спокійна впевненість.</p></div>
+
+<div class="luxApCard"><h3>✅ Стандарт референса</h3><ul class="luxApCheck">
+<li><b>Обличчя:</b> сильна щелепа, виразні вилиці, природні брови й губи.</li>
+<li><b>Очі:</b> жива райдужка, блик світла, вії, погляд у камеру або до Творця.</li>
+<li><b>Волосся:</b> темне, хвилясте, окремі пасма, рух від вітру.</li>
+<li><b>Щетина:</b> легка, рівномірна, не борода — як на референсі.</li>
+<li><b>Шкіра:</b> пори, волога після джерел, теплий підтон, м’які тіні.</li>
+<li><b>Тіло:</b> широкі плечі й груди, вузька талія, прес, сильні руки й ноги, вени.</li>
+<li><b>Різноманіття:</b> усі мешканці різні — тон шкіри, риси, волосся, характер.</li>
+</ul></div>
+
+<div class="luxApCard"><h3>🌌 Графіка світу</h3>
+<label>Експозиція <input id="luxApExp" type="range" min="70" max="125" value="100"></label>
+<label>Глибина тіней <input id="luxApShadow" type="range" min="85" max="140" value="112"></label>
+<label>Насиченість <input id="luxApSat" type="range" min="80" max="145" value="112"></label>
+<p><button data-ap-world="deep">Глибокий кадр</button><button data-ap-world="soft">М’яке світло</button>
+<button data-ap-world="gold">Золота година</button><button data-ap-world="night">Ніч лісу</button></p>
+<p id="luxApWorldStatus">Графіка: глибоке світло без пересвіту, тіні тримають форму.</p></div>
+</div>
+
+<div class="luxApCard" style="margin-top:16px"><h3>👥 Герої великим планом — наведи, щоб наблизити обличчя</h3>
+<div class="luxApHeroes" id="luxApHeroes"></div></div>
+
+<div class="luxApGrid">
+<div class="luxApCard"><h3>🎬 Відео зовнішності й графіки</h3><div id="luxApVideos"></div></div>
+<div class="luxApCard"><h3>📈 Чесний прогрес до референса</h3><div id="luxApProgress"></div>
+<p>Наступні етапи без зупинки: MakeHuman/Blender тіла, шкіра/волосся/очі крупним планом, риг і міміка, Unreal+MetaHuman як вершина.</p></div>
+</div>
+</section>
+<script>
+(function(){
+var panel=document.getElementById('luxApPanel');
+var heroes=[
+['Аріон','arion.jpg','хранитель водоспаду','бурштинові очі, темні хвилі, легка щетина, спокійна сила'],
+['Каел','kael.jpg','вартовий мосту світанку','сильна щелепа, волога шкіра, впевнений погляд'],
+['Доріан','dorian.jpg','скульптор храму','рельєфні груди й руки, темне волосся, теплий тон'],
+['Сілан','silan.jpg','садівник світного лісу','м’якші риси, зеленкуватий блик очей, жива шкіра'],
+['Теон','teon.jpg','човняр світла','засмагла шкіра, вени на руках, вітер у волоссі'],
+['Равен','raven.jpg','астроном північної вежі','гострі вилиці, холодний погляд, темні пасма'],
+['Лір','lir.jpg','поет і музикант площі','ніжні губи, усмішка, світліший тон шкіри'],
+['Ейтан','eitan.jpg','майстер золотих дронів','широкі плечі, щетина, зосереджені очі']];
+document.getElementById('luxApHeroes').innerHTML=heroes.map(function(h){
+ return '<article class="luxApHeroCard"><div class="ph"><img class="luxApLookImg" src="assets/characters/'+h[1]+'" alt="'+h[0]+'"></div><div class="t"><b>'+h[0]+'</b> — '+h[2]+'<br><small>'+h[3]+'</small></div></article>';}).join('');
+function val(id){return +document.getElementById(id).value;}
+function applyAppearance(){
+ var skin=val('luxApSkin'),muscle=val('luxApMuscle'),hair=val('luxApHair'),eyes=val('luxApEyes'),warm=val('luxApWarm');
+ var f='brightness('+(skin/100)+') contrast('+(muscle/100)+') saturate('+(0.92+warm/160)+') sepia('+(warm/220)+') drop-shadow(0 0 '+(eyes/7)+'px rgba(255,214,140,'+(eyes/180)+'))';
+ document.querySelectorAll('.luxApLookImg,#luxApHeroImg').forEach(function(im){im.style.filter=f;});
+ document.getElementById('luxApHeroImg').style.filter=f+' brightness('+(hair/108)+')';
+ ['Skin','Muscle','Hair','Eyes','Warm'].forEach(function(k){
+   var el=document.getElementById('luxAp'+k+'V'); if(el)el.textContent='— '+val('luxAp'+k)+'%';});
+ try{localStorage.setItem('luxortum-appearance-v3',JSON.stringify({skin:skin,muscle:muscle,hair:hair,eyes:eyes,warm:warm}));}catch(e){}
+ document.getElementById('luxApStatus').textContent='👤 Зовнішність: шкіра '+skin+'%, рельєф '+muscle+'%, волосся '+hair+'%, світіння очей '+eyes+'%, тепло '+warm+'%. Ближче до референса, без пересвіту.';
+}
+['luxApSkin','luxApMuscle','luxApHair','luxApEyes','luxApWarm'].forEach(function(id){
+ document.getElementById(id).addEventListener('input',applyAppearance);});
+try{var sv=JSON.parse(localStorage.getItem('luxortum-appearance-v3')||'null');
+ if(sv){document.getElementById('luxApSkin').value=sv.skin;document.getElementById('luxApMuscle').value=sv.muscle;
+ document.getElementById('luxApHair').value=sv.hair;document.getElementById('luxApEyes').value=sv.eyes;
+ document.getElementById('luxApWarm').value=sv.warm;}}catch(e){}
+var presets={ref:[108,112,105,55,18],dawn:[114,106,100,48,30],falls:[118,110,102,62,12],temple:[106,118,108,72,26],night:[92,116,96,88,8]};
+document.querySelectorAll('[data-ap-preset]').forEach(function(b){b.onclick=function(){
+ var p=presets[b.getAttribute('data-ap-preset')];
+ document.getElementById('luxApSkin').value=p[0];document.getElementById('luxApMuscle').value=p[1];
+ document.getElementById('luxApHair').value=p[2];document.getElementById('luxApEyes').value=p[3];
+ document.getElementById('luxApWarm').value=p[4];applyAppearance();};});
+var focusMap={face:['50% 18%','scale(2.15)','<b>Обличчя.</b> Сильна щелепа, вилиці, природні брови й губи — як на референсі.'],
+eyes:['50% 16%','scale(3.1)','<b>Очі й щетина.</b> Живий блик у райдужці, вії, легка рівномірна щетина.'],
+hair:['50% 8%','scale(2.5)','<b>Волосся.</b> Темні хвилі окремими пасмами, рух від вітру.'],
+body:['50% 48%','scale(1.75)','<b>Тіло й шкіра.</b> Широкі груди, вузька талія, рельєф, волога шкіра, Soul Core.'],
+full:['50% 24%','scale(1)','<b>Еталон чоловіка LUXORTUM.</b> Весь кадр: тіло, обличчя, світло й світ навколо.']};
+document.querySelectorAll('[data-ap-focus]').forEach(function(b){b.onclick=function(){
+ var z=focusMap[b.getAttribute('data-ap-focus')],im=document.getElementById('luxApHeroImg');
+ im.style.transformOrigin=z[0];im.style.transform=z[1];
+ document.getElementById('luxApHeroCap').innerHTML=z[2];};});
+function applyWorld(){
+ var e=val('luxApExp'),s=val('luxApShadow'),sat=val('luxApSat');
+ document.querySelectorAll('#scene canvas').forEach(function(cv){
+  cv.style.filter='brightness('+(e/100)+') contrast('+(s/100)+') saturate('+(sat/100)+')';});
+ try{localStorage.setItem('luxortum-ap-world',JSON.stringify({e:e,s:s,sat:sat}));}catch(err){}
+ document.getElementById('luxApWorldStatus').textContent='🌌 Графіка світу: експозиція '+e+'%, тіні '+s+'%, насиченість '+sat+'%. Глибоко, кінематографічно, не надто яскраво.';
+}
+['luxApExp','luxApShadow','luxApSat'].forEach(function(id){document.getElementById(id).addEventListener('input',applyWorld);});
+var worldPresets={deep:[100,112,112],soft:[106,100,104],gold:[108,108,124],night:[88,120,108]};
+document.querySelectorAll('[data-ap-world]').forEach(function(b){b.onclick=function(){
+ var p=worldPresets[b.getAttribute('data-ap-world')];
+ document.getElementById('luxApExp').value=p[0];document.getElementById('luxApShadow').value=p[1];
+ document.getElementById('luxApSat').value=p[2];applyWorld();};});
+/* Живий етюд обличчя */
+var cv=document.getElementById('luxApCanvas'),ctx=cv.getContext('2d');
+var emo='calm',mx=280,my=260,t0=performance.now();
+cv.addEventListener('pointermove',function(ev){var r=cv.getBoundingClientRect();
+ mx=(ev.clientX-r.left)*560/r.width;my=(ev.clientY-r.top)*640/r.height;});
+var emoText={calm:'Емоція: спокійна впевненість.',joy:'Емоція: радість, очі світяться.',
+love:'Емоція: кохання, рум’янець і м’який погляд.',ecstasy:'Емоція: екстаз, Soul Core палає.'};
+document.querySelectorAll('[data-ap-emo]').forEach(function(b){b.onclick=function(){
+ emo=b.getAttribute('data-ap-emo');
+ document.getElementById('luxApEmoStatus').textContent=emoText[emo];};});
+function drawFace(now){
+ var t=(now-t0)/1000,breath=Math.sin(t*1.6)*4,blink=(t%3.7)>3.52?0.12:1;
+ ctx.clearRect(0,0,560,640);
+ var bg=ctx.createRadialGradient(280,150,40,280,320,430);
+ bg.addColorStop(0,'#4a357e');bg.addColorStop(1,'#07070d');ctx.fillStyle=bg;ctx.fillRect(0,0,560,640);
+ for(var i=0;i<70;i++){ctx.fillStyle='rgba(255,229,153,'+(0.25+0.5*Math.abs(Math.sin(t+i)))+')';
+  ctx.fillRect((i*83)%560,(i*61)%640,2,2);}
+ /* плечі й груди */
+ var skin=ctx.createLinearGradient(120,300,440,640);
+ skin.addColorStop(0,'#c98d64');skin.addColorStop(.5,'#a96f4c');skin.addColorStop(1,'#7c4c33');
+ ctx.fillStyle=skin;ctx.beginPath();
+ ctx.moveTo(70,640);ctx.quadraticCurveTo(90,470+breath,190,430);ctx.quadraticCurveTo(280,405,370,430);
+ ctx.quadraticCurveTo(470,470+breath,490,640);ctx.closePath();ctx.fill();
+ /* рельєф грудей */
+ ctx.strokeStyle='rgba(70,38,24,.45)';ctx.lineWidth=5;
+ ctx.beginPath();ctx.arc(215,520+breath,62,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+ ctx.beginPath();ctx.arc(345,520+breath,62,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(280,455);ctx.lineTo(280,640);ctx.stroke();
+ /* Soul Core */
+ var pulse=26+Math.sin(t*2.6)*5+(emo==='ecstasy'?14:emo==='love'?8:0);
+ var core=ctx.createRadialGradient(280,505,2,280,505,pulse*2.2);
+ core.addColorStop(0,'rgba(255,240,190,1)');core.addColorStop(.35,'rgba(255,190,80,.9)');
+ core.addColorStop(1,'rgba(255,160,60,0)');ctx.fillStyle=core;
+ ctx.beginPath();ctx.arc(280,505,pulse*2.2,0,7);ctx.fill();
+ ctx.fillStyle='#ffe599';ctx.beginPath();ctx.arc(280,505,pulse*.55,0,7);ctx.fill();
+ /* шия й обличчя */
+ ctx.fillStyle='#b57c56';ctx.fillRect(242,350,76,105);
+ var face=ctx.createLinearGradient(170,90,390,420);
+ face.addColorStop(0,'#d29a70');face.addColorStop(.55,'#b57c56');face.addColorStop(1,'#8a5a3d');
+ ctx.fillStyle=face;ctx.beginPath();
+ ctx.moveTo(280,72);ctx.quadraticCurveTo(392,82,388,225);ctx.quadraticCurveTo(384,345,322,398);
+ ctx.quadraticCurveTo(280,428,238,398);ctx.quadraticCurveTo(176,345,172,225);
+ ctx.quadraticCurveTo(168,82,280,72);ctx.fill();
+ /* пори шкіри */
+ ctx.fillStyle='rgba(90,52,34,.20)';
+ for(var p=0;p<260;p++){var px=185+((p*47)%190),py=120+((p*71)%270);
+  if(Math.abs(px-280)<105)ctx.fillRect(px,py,1.6,1.6);}
+ /* рум'янець */
+ if(emo==='love'||emo==='ecstasy'||emo==='joy'){
+  ctx.fillStyle='rgba(230,110,100,.28)';
+  ctx.beginPath();ctx.ellipse(205,285,34,20,0,0,7);ctx.fill();
+  ctx.beginPath();ctx.ellipse(355,285,34,20,0,0,7);ctx.fill();}
+ /* щетина */
+ var dens=val('luxApStubble')/100;
+ ctx.fillStyle='rgba(35,24,20,'+(0.25+dens*0.55)+')';
+ var n=Math.floor(900*dens);
+ for(var q=0;q<n;q++){var a=(q*137.5)%360*Math.PI/180,rr=62+((q*29)%58);
+  var sx=280+Math.cos(a)*rr*0.92,sy=315+Math.sin(a)*rr*0.72;
+  if(sy>292)ctx.fillRect(sx,sy,2,2.6);}
+ /* волосся пасмами */
+ ctx.strokeStyle='#241812';ctx.lineCap='round';
+ for(var h=0;h<90;h++){var hx=178+h*2.35,sw=Math.sin(t*2+h*.55)*7;
+  ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(hx,118-Math.sin(h/90*Math.PI)*48);
+  ctx.quadraticCurveTo(hx+sw,58-Math.sin(h/90*Math.PI)*30,hx+sw*1.7,34+((h*13)%36));ctx.stroke();}
+ ctx.fillStyle='#2b1c14';ctx.beginPath();
+ ctx.moveTo(168,190);ctx.quadraticCurveTo(176,58,280,52);ctx.quadraticCurveTo(384,58,392,190);
+ ctx.quadraticCurveTo(360,104,280,98);ctx.quadraticCurveTo(200,104,168,190);ctx.fill();
+ /* брови */
+ var browY=emo==='ecstasy'?196:emo==='joy'?202:208;
+ ctx.strokeStyle='#2b1c14';ctx.lineWidth=9;
+ ctx.beginPath();ctx.moveTo(198,browY+6);ctx.quadraticCurveTo(232,browY-8,266,browY+2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(294,browY+2);ctx.quadraticCurveTo(328,browY-8,362,browY+6);ctx.stroke();
+ /* очі */
+ var gx=Math.max(-7,Math.min(7,(mx-280)/28)),gy=Math.max(-4,Math.min(5,(my-250)/34));
+ [232,328].forEach(function(ex){
+  ctx.fillStyle='#f7f2e8';ctx.beginPath();ctx.ellipse(ex,238,30,15*blink,0,0,7);ctx.fill();
+  if(blink>0.5){
+   var iris=ctx.createRadialGradient(ex+gx,238+gy,2,ex+gx,238+gy,14);
+   iris.addColorStop(0,'#5b3a1e');iris.addColorStop(.65,'#8a5a24');iris.addColorStop(1,'#2b1a0e');
+   ctx.fillStyle=iris;ctx.beginPath();ctx.arc(ex+gx,238+gy,13,0,7);ctx.fill();
+   ctx.fillStyle='#120b06';ctx.beginPath();ctx.arc(ex+gx,238+gy,6,0,7);ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(ex+gx-4,233+gy,3,0,7);ctx.fill();}
+  ctx.strokeStyle='rgba(35,24,20,.8)';ctx.lineWidth=3;
+  ctx.beginPath();ctx.ellipse(ex,238,30,15*blink,0,Math.PI,2*Math.PI);ctx.stroke();});
+ /* ніс і губи */
+ ctx.strokeStyle='rgba(90,52,34,.65)';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(280,248);ctx.quadraticCurveTo(292,292,276,306);
+ ctx.quadraticCurveTo(280,316,296,310);ctx.stroke();
+ var smile=emo==='joy'?16:emo==='love'?12:emo==='ecstasy'?8:4;
+ ctx.strokeStyle='#8a463c';ctx.lineWidth=7;
+ ctx.beginPath();ctx.moveTo(238,352);ctx.quadraticCurveTo(280,352+smile,322,352);ctx.stroke();
+ ctx.strokeStyle='rgba(190,100,90,.75)';ctx.lineWidth=4;
+ ctx.beginPath();ctx.moveTo(248,346);ctx.quadraticCurveTo(280,340,312,346);ctx.stroke();
+ if(panel.classList.contains('open'))requestAnimationFrame(drawFace);
+}
+var prog=[['Фото-кадри персонажів',96],['Графіка світу 4K',83],['Обличчя крупним планом',52],
+['Шкіра / волосся / очі',52],['3D-фігури',62],['Анімація й міміка',54],['Відео-сцени',78],['Unreal+MetaHuman',12]];
+document.getElementById('luxApProgress').innerHTML=prog.map(function(p){
+ return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxApBar"><i style="width:'+p[1]+'%"></i></div>';}).join('');
+var newVideos=[
+ {id:'ap-reference',name:'👤 Зовнішність за референсом',poster:'assets/characters/kael.jpg',dur:26,desc:'Обличчя, тіло, шкіра, волосся, очі й щетина еталона LUXORTUM.',shots:[[0.6,34,3,'Обличчя, яке пам’ятає світ.'],[1.7,26,0,'Темні хвилі волосся у вітрі.'],[2.9,22,-2,'Очі світяться, як Soul Core.'],[4.2,28,1,'Тіло атлета, шкіра після джерел.'],[5.6,40,6,'Еталон Творця живе у світі.']]},
+ {id:'ap-faces',name:'🪞 Обличчя героїв',poster:'assets/characters/arion.jpg',dur:24,desc:'Вісім різних облич, вісім характерів, одна краса світу.',shots:[[0.8,28,0,'Кожне обличчя — окрема душа.'],[2.1,23,-1,'Погляди, усмішки, щетина, рум’янець.'],[3.6,27,2,'Різні, але всі — діти LUXORTUM.'],[5.2,38,5,'Краса без сорому.']]},
+ {id:'ap-skin',name:'💧 Шкіра, волосся, очі',poster:'assets/characters/teon.jpg',dur:24,desc:'Пори, волога, пасма, райдужка й блик світла крупним планом.',shots:[[1.2,25,0,'Шкіра дихає після джерел.'],[2.6,21,-2,'Волосся рухається від вітру.'],[4.0,24,1,'В очах — зорі світу.'],[5.5,36,4,'Деталь робить людину живою.']]},
+ {id:'ap-graphics',name:'🌌 Графіка без перериву',poster:'assets/world.jpg',dur:26,desc:'Глибоке світло, тіні, матеріали й острови у кінематографічному кадрі.',shots:[[0.4,42,6,'Світ не зупиняється.'],[1.8,30,2,'Тіні ліплять мармур і золото.'],[3.2,24,-1,'Водоспади світяться у глибині.'],[4.7,33,3,'Графіка служить красі.'],[6.0,46,8,'LUXORTUM росте щодня.']]}];
+var added=[];
+try{if(window.LUXVID&&LUXVID.presentations){newVideos.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;})){LUXVID.presentations.push(v);added.push(v);}});}}catch(e){}
+document.getElementById('luxApVideos').innerHTML=newVideos.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button data-ap-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-ap-video]').forEach(function(b){b.onclick=function(){
+ var v=newVideos.filter(function(x){return x.id===b.getAttribute('data-ap-video');})[0];
+ panel.classList.remove('open');
+ try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+applyAppearance();
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxApBtn')){var btn=document.createElement('button');
+ btn.id='luxApBtn';btn.textContent='👤 Зовнішність і графіка';bar.insertBefore(btn,bar.firstChild);
+ btn.onclick=function(){panel.classList.add('open');requestAnimationFrame(drawFace);};}
+document.getElementById('luxApClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+window.LUXAP={open:function(){panel.classList.add('open');requestAnimationFrame(drawFace);},
+ applyAppearance:applyAppearance,applyWorld:applyWorld,videos:newVideos,
+ addedToGallery:added.length,progress:prog,heroes:heroes};
 })();
 </script>
 

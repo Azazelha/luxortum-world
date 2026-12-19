@@ -353,6 +353,16 @@
    "date": "2026-12-19",
    "title": "Глибша графіка й візуалізація",
    "text": "Milo не зупиняється: паралакс-глибина кадру, світло/тіні/контрове світло/віньєтка, матеріали світу, персонажі великим планом з емоціями, анімація зустрічі двох і 4 нові відео-сцени. Видимий результат першим, перевірки паралельно."
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Зовнішність і графіка без перериву",
+   "text": "Milo без перериву працює над зовнішністю і графікою: обличчя/тіла/шкіра/волосся/очі/щетина ближче до референса Творця, фокус-зони крупним планом, живий етюд обличчя з емоціями, 8 героїв великим планом, керування графікою світу і 4 нові відео. Видимий результат першим, одразу інтегровано у світ."
+  },
+  {
+   "date": "2026-12-19",
+   "title": "3D-моделі: 10 персонажів, Елад і Сорен",
+   "text": "Перебудовано GLB-моделі ближче до референса й інтегровано у viewer/галерею світу."
   }
  ],
  "laws": [
@@ -1329,88 +1339,145 @@
    "Поезія: Образ світла як дару й зустрічі душ — прямий родич канону LUXORTUM; вірші Елада мають бути короткими й світлими."
   ]
  },
- "models3d": [
-  {
-   "name": "Milo",
-   "slug": "milo",
-   "role": "небесний посланець",
-   "glb": "assets/models/milo.glb",
-   "preview": "assets/models/milo.jpg",
-   "triangles": 36584,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  },
-  {
-   "name": "Аріон",
-   "slug": "arion",
-   "role": "хранитель водоспадів",
-   "glb": "assets/models/arion.glb",
-   "preview": "assets/models/arion.jpg",
-   "triangles": 36664,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  },
-  {
-   "name": "Каел",
-   "slug": "kael",
-   "role": "вартовий мосту світанку",
-   "glb": "assets/models/kael.glb",
-   "preview": "assets/models/kael.jpg",
-   "triangles": 36544,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  },
-  {
-   "name": "Доріан",
-   "slug": "dorian",
-   "role": "скульптор храму",
-   "glb": "assets/models/dorian.glb",
-   "preview": "assets/models/dorian.jpg",
-   "triangles": 36634,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  },
-  {
-   "name": "Сілан",
-   "slug": "silan",
-   "role": "садівник світного лісу",
-   "glb": "assets/models/silan.glb",
-   "preview": "assets/models/silan.jpg",
-   "triangles": 36734,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  },
-  {
-   "name": "Равен",
-   "slug": "raven",
-   "role": "астроном північної вежі",
-   "glb": "assets/models/raven.glb",
-   "preview": "assets/models/raven.jpg",
-   "triangles": 36594,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  },
-  {
-   "name": "Ліра",
-   "slug": "lira",
-   "role": "співачка площі",
-   "glb": "assets/models/lira.glb",
-   "preview": "assets/models/lira.jpg",
-   "triangles": 38854,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  },
-  {
-   "name": "Ейла",
-   "slug": "eila",
-   "role": "берегиня джерел",
-   "glb": "assets/models/eila.glb",
-   "preview": "assets/models/eila.jpg",
-   "triangles": 38944,
-   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design",
-   "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
-  }
- ],
+ "models3d": {
+  "title": "3D-моделі персонажів LUXORTUM",
+  "count": 10,
+  "license": "CC0 1.0 MakeHuman base/targets + LUXORTUM procedural detail",
+  "models": [
+   {
+    "name": "Milo",
+    "slug": "milo",
+    "role": "небесний посланець",
+    "height_m": 1.786,
+    "triangles": 38214,
+    "glb": "milo.glb",
+    "glb_bytes": 2434572,
+    "obj": "milo.obj",
+    "preview": "previews/milo.jpg",
+    "soulCore": "золоте",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Аріон",
+    "slug": "arion",
+    "role": "хранитель водоспадів",
+    "height_m": 1.85,
+    "triangles": 38334,
+    "glb": "arion.glb",
+    "glb_bytes": 2423104,
+    "obj": "arion.obj",
+    "preview": "previews/arion.jpg",
+    "soulCore": "бірюзове",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Каел",
+    "slug": "kael",
+    "role": "вартовий мосту світанку",
+    "height_m": 1.786,
+    "triangles": 38174,
+    "glb": "kael.glb",
+    "glb_bytes": 2454552,
+    "obj": "kael.obj",
+    "preview": "previews/kael.jpg",
+    "soulCore": "бурштинове",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Доріан",
+    "slug": "dorian",
+    "role": "скульптор храму",
+    "height_m": 1.821,
+    "triangles": 38264,
+    "glb": "dorian.glb",
+    "glb_bytes": 2448992,
+    "obj": "dorian.obj",
+    "preview": "previews/dorian.jpg",
+    "soulCore": "фіолетове",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Сілан",
+    "slug": "silan",
+    "role": "садівник світного лісу",
+    "height_m": 1.632,
+    "triangles": 38434,
+    "glb": "silan.glb",
+    "glb_bytes": 2436784,
+    "obj": "silan.obj",
+    "preview": "previews/silan.jpg",
+    "soulCore": "смарагдове",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Равен",
+    "slug": "raven",
+    "role": "астроном північної вежі",
+    "height_m": 1.857,
+    "triangles": 38234,
+    "glb": "raven.glb",
+    "glb_bytes": 2480548,
+    "obj": "raven.obj",
+    "preview": "previews/raven.jpg",
+    "soulCore": "зоряно-синє",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Ліра",
+    "slug": "lira",
+    "role": "співачка площі",
+    "height_m": 1.637,
+    "triangles": 40234,
+    "glb": "lira.glb",
+    "glb_bytes": 2549924,
+    "obj": "lira.obj",
+    "preview": "previews/lira.jpg",
+    "soulCore": "рожеве",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Ейла",
+    "slug": "eila",
+    "role": "берегиня джерел",
+    "height_m": 1.528,
+    "triangles": 40344,
+    "glb": "eila.glb",
+    "glb_bytes": 2509632,
+    "obj": "eila.obj",
+    "preview": "previews/eila.jpg",
+    "soulCore": "блакитне",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Елад",
+    "slug": "elad",
+    "role": "головний архітектор",
+    "height_m": 1.839,
+    "triangles": 38394,
+    "glb": "elad.glb",
+    "glb_bytes": 2477912,
+    "obj": "elad.obj",
+    "preview": "previews/elad.jpg",
+    "soulCore": "бірюзове",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   },
+   {
+    "name": "Сорен",
+    "slug": "soren",
+    "role": "мандрівник між островами",
+    "height_m": 1.804,
+    "triangles": 38244,
+    "glb": "soren.glb",
+    "glb_bytes": 2449116,
+    "obj": "soren.obj",
+    "preview": "previews/soren.jpg",
+    "soulCore": "зоряне",
+    "detail": "процедурні текстури шкіри (пори/вени/волога), normal+roughness карти, мікрорельєф вен/сухожиль, пасма волосся геометрією, щільна щетина, райдужка очей, брови/губи, ткана прозора повʼязка зі складками, ореол Soul Core"
+   }
+  ],
+  "integration": "viewer і галерея у Студії світу, assets/models/*.glb + прев'ю, завантаження GLB для Blender/рушіїв",
+  "improvement20261219": "10 моделей (додано Елада й Сорена), волосся 560/800 пасом, сильніший мікрорельєф вен/сухожиль/м'язів, ~38-40 тис. трикутників, процедурні текстури шкіри/normal/roughness, щетина, райдужка, Soul Core з ореолом; чесно: без ригу/анімації в GLB, волосся пасмами без симуляції, шкіра процедурна не фотоскан"
+ },
  "naturePhysics": {
   "title": "Фізика природи LUXORTUM",
   "sun": "Сонце рухається небом, повний цикл доби ~12 хвилин; напрям і довжина тіней та колір світла — від висоти сонця; вночі місячне світло й зорі.",
@@ -4413,5 +4480,53 @@
    "unrealMetaHuman": 12
   },
   "honestLimits": "Фото-кадри фотореалістичні; живі браузерні 3D-фігури ще стилізовані. Наступні етапи: MakeHuman/Blender, шкіра/волосся/очі, риг і міміка, Unreal+MetaHuman."
+ },
+ "appearanceGraphicsV3": {
+  "module": "LUX-APPEARANCE-V3",
+  "priority": "visible result first: appearance closer to Creator reference, then world graphics; integrated immediately into the world",
+  "referenceStandard": {
+   "face": "strong jaw, defined cheekbones, natural brows and lips",
+   "eyes": "living iris, light catchlight, lashes, gaze to Creator",
+   "hair": "dark wavy strands moving in wind",
+   "stubble": "light even stubble, not a beard, as in the reference",
+   "skin": "pores, moisture after springs, warm undertone, soft shadows",
+   "body": "broad shoulders and chest, narrow waist, abs, strong arms and legs, veins",
+   "diversity": "every resident distinct in skin tone, features, hair and character",
+   "photoFrames": "small wet sheer wrap on generated photo frames, no explicit genitals"
+  },
+  "controls": [
+   "skin moisture shine",
+   "muscle relief / contrast",
+   "hair depth",
+   "eye and Soul Core glow",
+   "skin warmth",
+   "presets: Creator reference, dawn, waterfall, temple, night",
+   "focus zones: face, eyes and stubble, hair, body and skin, full frame"
+  ],
+  "faceStudy": "live canvas portrait: blinking, gaze follows cursor, hair strands in wind, stubble density slider, skin pores, blush, emotions calm/joy/love/ecstasy, pulsing Soul Core",
+  "heroesCloseUp": 8,
+  "worldGraphicsControls": [
+   "exposure",
+   "shadow depth",
+   "saturation",
+   "presets deep frame / soft light / golden hour / forest night"
+  ],
+  "videos": [
+   "ap-reference",
+   "ap-faces",
+   "ap-skin",
+   "ap-graphics"
+  ],
+  "honestProgress": {
+   "photoFrames": 96,
+   "worldGraphics4K": 83,
+   "facesCloseUp": 52,
+   "skinHairEyes": 52,
+   "figures3d": 62,
+   "animationMimicry": 54,
+   "videoScenes": 78,
+   "unrealMetaHuman": 12
+  },
+  "honestLimit": "Photo frames are photorealistic; live browser 3D figures are still stylized. Next: MakeHuman/Blender bodies, skin/hair/eyes close-up, rig and mimicry, Unreal+MetaHuman."
  }
 }
