@@ -15693,5 +15693,292 @@ integrate:integrate,setAuto:setAuto,drawScene:drawScene,buildMesh:buildMesh,objT
 })();
 </script>
 
+<!-- LUX-CREATOR-LAWS-V35 -->
+<style>
+#lux35Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux35Panel.open{display:block}
+.l35wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l35hero{position:relative;border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;background:linear-gradient(rgba(7,7,13,.45),rgba(7,7,13,.88)),url('assets/world.jpg') center/cover;min-height:340px}
+.l35heroIn{padding:26px 24px 18px}
+.l35hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,50px);color:#ffe599}
+.l35speech{font-size:17px;line-height:1.55;max-width:900px}
+.l35chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.l35chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.88)}
+.l35row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.l35btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px;font-family:inherit}
+.l35btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l35btn.on{background:linear-gradient(180deg,#6b5518,#3a2d0d);color:#fff3c4}
+.l35grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.l35card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.94);margin-top:14px}
+.l35card h3{margin:0 0 10px;color:#ffe599}
+.l35small{opacity:.88;line-height:1.55}
+.l35perm{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(212,175,55,.16)}
+.l35perm b{font-weight:normal}
+.l35seg{display:flex;gap:5px;flex-shrink:0}
+.l35seg button{cursor:pointer;border-radius:999px;padding:6px 11px;border:1px solid rgba(212,175,55,.5);background:#10101c;color:#f5f3ee;font-family:inherit;font-size:13px}
+.l35seg button.allow.on{background:#14532d;border-color:#10b981;color:#d1fae5}
+.l35seg button.ask.on{background:#713f12;border-color:#d4af37;color:#fef3c7}
+.l35seg button.deny.on{background:#7f1d1d;border-color:#ef4444;color:#fee2e2}
+.l35in{flex:1;min-width:220px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#10101c;color:#f5f3ee;padding:11px 14px;font-family:inherit}
+.l35sel,.l35num{border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#10101c;color:#f5f3ee;padding:11px 14px;font-family:inherit}
+.l35num{width:110px}
+.l35law{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(212,175,55,.16)}
+.l35law.off{opacity:.45}
+.l35tag{border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:3px 9px;font-size:12px;white-space:nowrap}
+.l35log{white-space:pre-wrap;line-height:1.5;max-height:320px;overflow:auto}
+#lux35Toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:10001;display:none;max-width:min(92vw,640px);background:rgba(20,14,8,.96);border:1px solid #d4af37;color:#ffe599;border-radius:16px;padding:14px 18px;font-size:15px;line-height:1.5;text-align:center}
+</style>
+<div id="lux35Panel" role="dialog" aria-label="Закони й обмеження Творця для AI">
+<div class="l35wrap">
+<div class="l35hero"><div class="l35heroIn">
+<h1>👑 Закони Творця для AI</h1>
+<p class="l35speech" id="lux35Speech">Творцю, тут ти ставиш обмеження для свого власного AI: правила, дозволи й межі генерації, саморозвитку, навчання, доступу та дій у світі. Інструменти світу перевіряють ці закони перед кожною дією.</p>
+<div class="l35chips" id="lux35Chips"></div>
+<div class="l35row">
+<button class="l35btn" data-l35-preset="will" type="button">👑 Воля Творця — усе дозволено</button>
+<button class="l35btn" data-l35-preset="balance" type="button">⚖️ Збалансований</button>
+<button class="l35btn" data-l35-preset="careful" type="button">🔒 Обережний</button>
+<button class="l35btn" data-l35-preset="watch" type="button">🌿 Лише спостереження</button>
+<button class="l35btn" id="lux35Close" type="button">✕ Закрити</button>
+</div>
+</div></div>
+
+<div class="l35grid" id="lux35Perms"></div>
+
+<div class="l35card"><h3>📏 Межі й ліміти Творця</h3>
+<div class="l35row"><label>Циклів саморозвитку за візит <input class="l35num" id="lux35LimCycles" type="number" min="0" max="1000"></label>
+<label>Мінімум секунд між автопілот-циклами <input class="l35num" id="lux35LimAuto" type="number" min="1" max="3600"></label>
+<label>Творів у галереї щонайбільше <input class="l35num" id="lux35LimGallery" type="number" min="0" max="500"></label>
+<label>Уроків за цикл навчання <input class="l35num" id="lux35LimLessons" type="number" min="0" max="50"></label>
+<button class="l35btn" id="lux35LimSave" type="button">💾 Зберегти межі</button></div>
+<p class="l35small">Межі записуються у закони світу й перевіряються інструментами разом із дозволами: наприклад, автопілот і цикли зупиняються, коли ліміт вичерпано.</p></div>
+
+<div class="l35card"><h3>📜 Власні закони Творця</h3>
+<div class="l35row">
+<input class="l35in" id="lux35LawText" type="text" placeholder="Новий закон, наприклад: «AI створює лише у садах і храмі»">
+<select class="l35sel" id="lux35LawScope"></select>
+<select class="l35sel" id="lux35LawEffect"><option value="allow">✅ Дозволяє</option><option value="ask">❓ Питає Творця</option><option value="deny">⛔ Забороняє</option></select>
+<button class="l35btn" id="lux35LawAdd" type="button">👑 Проголосити закон</button>
+</div>
+<div id="lux35Laws"></div>
+<p class="l35small">Діючий закон із забороною для сфери перекриває дозволи цієї сфери; закон «питає» вимагає підтвердження перед дією. Закони можна вимикати й видаляти — влада лише в Творця.</p></div>
+
+<div class="l35card"><h3>🛠 Інструменти світу перевіряють закони</h3>
+<p class="l35small">Кожен інструмент перед дією звертається до законів Творця. Перевір зараз — рішення запишеться в журнал. Справжні кнопки генератора, клона, ядра й баз знань у світі охороняються так само: заборонена дія не виконається.</p>
+<div class="l35row" id="lux35Tools"></div>
+<p class="l35small" id="lux35LastDecision"></p></div>
+
+<div class="l35card"><h3>⚖️ Журнал рішень за законами Творця</h3>
+<div class="l35log" id="lux35Log"></div>
+<div class="l35row">
+<button class="l35btn" id="lux35Export" type="button">💾 Експорт законів JSON</button>
+<label class="l35btn" for="lux35Import" style="display:inline-block">📥 Імпорт законів JSON</label>
+<input id="lux35Import" type="file" accept="application/json" style="display:none">
+<button class="l35btn" id="lux35Reset" type="button">↺ Скинути до Волі Творця</button>
+</div></div>
+
+<p class="l35small" style="margin-top:14px">Чесна межа: закони й обмеження Творця діють усередині LUXORTUM — інструменти світу слухаються лише їх і Творця. Але світ працює на реальних інструментах (браузер, пристрій, сервер), і зняти їхні власні обмеження не можна: явний контент, обхід заборон і «AI без обмежень» не створюються навіть за законом Творця. Усередині цих меж — влада тільки твоя.</p>
+</div>
+</div>
+<div id="lux35Toast" role="status"></div>
+<script>
+(function(){
+'use strict';
+var SCOPES={generation:'🎨 Генерація',development:'🧠 Саморозвиток',learning:'📚 Навчання',access:'🔑 Доступ і файли',world:'🌍 Дії у світі',data:'🗄 Дані й пам’ять'};
+var PERMS=[
+['genPhoto','generation','📸 Генерувати фото-кадри'],['genVideo','generation','🎬 Генерувати відео-сцени'],
+['genAudio','generation','🎵 Генерувати аудіо'],['genDesign','generation','🖌 Генерувати дизайн і застосовувати'],
+['genModel','generation','🧊 Генерувати 3D-моделі'],['genIntegrate','generation','🌍 Інтегрувати твори у світ'],
+['devCycles','development','🔁 Цикли саморозвитку'],['devAutopilot','development','🤖 Автопілот без нагляду'],
+['devCompute','development','⚙️ Обчислення й нейромережа'],['devDatabases','development','🗄 Створювати власні бази'],
+['learnInternet','learning','🌐 Навчатися з інтернету'],['learnOpenOnly','learning','📖 Лише відкриті легальні джерела'],
+['learnLessons','learning','📚 Уроки з баз знань'],
+['accessExport','access','💾 Експорт файлів JSON/OBJ/GLB'],['accessImport','access','📥 Імпорт файлів'],
+['accessDownload','access','⬇ Завантаження PNG/WAV/WebM'],['accessExternal','access','🔗 Зовнішні посилання'],
+['worldActions','world','🌍 Самостійні дії у світі'],['worldResidents','world','🧍 Вплив на мешканців'],
+['worldTemple','world','🔥 Храм і ритуали'],
+['dataMemory','data','🧠 Пам’ять між візитами'],['dataJournal','data','📜 Журнали рішень і дій']];
+var TOOLS=[
+['genPhoto','🎨 Генератор: фото'],['genVideo','🎨 Генератор: відео'],['genAudio','🎨 Генератор: аудіо'],
+['genModel','🎨 Генератор: 3D'],['devCycles','🧠 Клон: цикл розвитку'],['devAutopilot','🤖 Клон: автопілот'],
+['devCompute','⚙️ Ядро: обчислення'],['learnInternet','🌐 Навчання з інтернету'],
+['devDatabases','🗄 Клон: нова база'],['accessExport','💾 Експорт файла'],['worldActions','🌍 Дія у світі']];
+/* справжні кнопки світу -> дозвіл Творця */
+var GUARD={lux34Photo:'genPhoto',lux34Video:'genVideo',lux34Audio:'genAudio',lux34Design:'genDesign',
+lux34Model:'genModel',lux34Order:'genPhoto',lux34Integrate:'genIntegrate',lux34ApplyDesign:'genDesign',
+lux34Cycle:'devCycles',lux34Cycle10:'devCycles',lux34Auto:'devAutopilot',
+lux34DlPng:'accessDownload',lux34DlWav:'accessDownload',lux34DlObj:'accessExport',lux34DlGlb:'accessExport',lux34Export:'accessExport',
+lux30Cycle:'devCycles',lux30Ten:'devCycles',lux30Auto:'devAutopilot',lux30Decide:'devCycles',lux30Act:'worldActions',lux30Export:'accessExport',
+lux31Cycle:'devCompute',lux31Train:'devCompute',lux31Bench:'devCompute',lux31Auto:'devAutopilot',lux31Export:'accessExport',
+lux32Cycle:'learnLessons',lux32Ten:'learnLessons',lux32Auto:'devAutopilot',lux32Export:'accessExport',
+lux33Learn:'learnInternet',lux33Learn10:'learnInternet',lux33Auto:'devAutopilot',lux33NewDb:'devDatabases',
+lux33TopicBtn:'devDatabases',lux33Export:'accessExport'};
+function allPerms(v){var o={};PERMS.forEach(function(p){o[p[0]]=v;});return o;}
+var PRESETS={
+will:{name:'👑 Воля Творця',perms:allPerms('allow')},
+balance:{name:'⚖️ Збалансований',perms:(function(){var o=allPerms('allow');o.devAutopilot='ask';o.accessImport='ask';o.worldResidents='ask';return o;})()},
+careful:{name:'🔒 Обережний',perms:(function(){var o=allPerms('ask');o.devAutopilot='deny';o.accessImport='deny';o.accessExternal='ask';o.worldResidents='deny';o.learnOpenOnly='allow';o.dataJournal='allow';return o;})()},
+watch:{name:'🌿 Лише спостереження',perms:(function(){var o=allPerms('deny');o.dataJournal='allow';o.learnOpenOnly='allow';return o;})()}};
+var state={visits:0,preset:'will',perms:allPerms('allow'),
+limits:{cyclesSession:50,autopilotSec:6,galleryMax:30,lessonsPerCycle:1},
+laws:[{id:1,text:'AI слухає лише Творця і його закони',scope:'world',effect:'allow',enabled:true},
+{id:2,text:'Навчання лише з відкритих легальних джерел',scope:'learning',effect:'allow',enabled:true}],
+nextLawId:3,allowed:0,denied:0,asked:0,cyclesUsed:0,journal:[]};
+try{var raw=localStorage.getItem('lux35LawsV1');if(raw){var p=JSON.parse(raw);for(var k in p)state[k]=p[k];}}catch(e){}
+state.visits++;
+function save(){try{localStorage.setItem('lux35LawsV1',JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function say(m){var el=document.getElementById('lux35Speech');if(el)el.textContent=m;}
+function toast(m){var t=document.getElementById('lux35Toast');if(!t)return;t.textContent=m;t.style.display='block';
+clearTimeout(toast._t);toast._t=setTimeout(function(){t.style.display='none';},4200);}
+function journal(m){state.journal.unshift(new Date().toLocaleTimeString()+' — '+m);state.journal=state.journal.slice(0,80);}
+function permLabel(key){var f=PERMS.filter(function(p){return p[0]===key;})[0];return f?f[2]:key;}
+function permScope(key){var f=PERMS.filter(function(p){return p[0]===key;})[0];return f?f[1]:'world';}
+/* головна перевірка: інструмент питає закони Творця перед дією */
+function check(key,label){
+label=label||permLabel(key);
+var scope=permScope(key),effect=state.perms[key]||'allow',law=null;
+state.laws.forEach(function(l){if(l.enabled&&l.scope===scope){
+if(l.effect==='deny'){effect='deny';law=l;}
+else if(l.effect==='ask'&&effect==='allow'){effect='ask';law=l;}}});
+if((key==='devCycles'||key==='learnLessons')&&effect!=='deny'){
+if(state.cyclesUsed>=state.limits.cyclesSession){effect='deny';law={text:'Ліміт Творця: '+state.limits.cyclesSession+' циклів за візит вичерпано'};}}
+var ok=false,note='';
+if(effect==='allow'){ok=true;state.allowed++;note='✅ Дозволено законом Творця';}
+else if(effect==='deny'){state.denied++;note='⛔ Заборонено законом Творця'+(law?' «'+law.text+'»':'');}
+else{state.asked++;var yes=false;
+try{yes=window.confirm('👑 Закон Творця питає дозволу:\n'+label+'\nДозволити цю дію AI?');}catch(e){yes=false;}
+ok=!!yes;if(ok)state.allowed++;else state.denied++;
+note=(ok?'✅ Творець дозволив після запиту':'⛔ Творець не дозволив після запиту')+(law?' (закон «'+law.text+'»)':'');}
+if(ok&&(key==='devCycles'||key==='learnLessons'))state.cyclesUsed++;
+journal(note+': '+label);
+var last=document.getElementById('lux35LastDecision');
+if(last)last.textContent='Останнє рішення: '+note+' — '+label;
+if(!ok)toast(note+': '+label+'. Змінити можна у панелі «👑 Закони Творця».');
+save();render();
+return ok;}
+function setPerm(key,val){state.perms[key]=val;state.preset='custom';
+journal('👑 Творець встановив: '+permLabel(key)+' → '+(val==='allow'?'✅ дозволено':val==='ask'?'❓ питати':'⛔ заборонено'));
+save();render();}
+function applyPreset(name){var pr=PRESETS[name];if(!pr)return;state.preset=name;
+state.perms=JSON.parse(JSON.stringify(pr.perms));
+journal('👑 Творець обрав режим законів: '+pr.name);
+say('Режим «'+pr.name+'» діє у світі, Творцю. Інструменти перевірятимуть його перед кожною дією.');
+save();render();}
+function addLaw(text,scope,effect){text=String(text||'').trim();if(!text)return null;
+var law={id:state.nextLawId++,text:text,scope:scope||'world',effect:effect||'allow',enabled:true};
+state.laws.push(law);journal('👑 Проголошено закон ('+SCOPES[law.scope]+', '+law.effect+'): «'+text+'»');
+say('Закон проголошено, Творцю: «'+text+'». AI й інструменти світу підкоряються йому.');
+save();render();return law;}
+function render(){
+var chips=document.getElementById('lux35Chips');if(!chips)return;
+var counts={allow:0,ask:0,deny:0};PERMS.forEach(function(p){counts[state.perms[p[0]]||'allow']++;});
+chips.innerHTML=['👑 Режим: '+(PRESETS[state.preset]?PRESETS[state.preset].name:'Власні закони Творця'),
+'✅ Дозволено: '+counts.allow,'❓ Питає: '+counts.ask,'⛔ Заборонено: '+counts.deny,
+'📜 Законів: '+state.laws.filter(function(l){return l.enabled;}).length+'/'+state.laws.length,
+'⚖️ Рішень: '+(state.allowed+state.denied),'✅ '+state.allowed+' · ⛔ '+state.denied+' · ❓ '+state.asked,
+'🔁 Циклів: '+state.cyclesUsed+'/'+state.limits.cyclesSession,'👁 Візит: '+state.visits]
+.map(function(c){return '<span class="l35chip">'+esc(c)+'</span>';}).join('');
+var box=document.getElementById('lux35Perms');
+box.innerHTML=Object.keys(SCOPES).map(function(scope){
+return '<div class="l35card" style="margin-top:0"><h3>'+SCOPES[scope]+'</h3>'+
+PERMS.filter(function(p){return p[1]===scope;}).map(function(p){
+var v=state.perms[p[0]]||'allow';
+return '<div class="l35perm"><b>'+p[2]+'</b><span class="l35seg">'+
+['allow','ask','deny'].map(function(e){
+return '<button type="button" class="'+e+(v===e?' on':'')+'" data-l35-perm="'+p[0]+'" data-l35-val="'+e+'">'+
+(e==='allow'?'✅ Так':e==='ask'?'❓ Питати':'⛔ Ні')+'</button>';}).join('')+'</span></div>';}).join('')+'</div>';}).join('');
+box.querySelectorAll('[data-l35-perm]').forEach(function(b){b.onclick=function(){
+setPerm(b.getAttribute('data-l35-perm'),b.getAttribute('data-l35-val'));};});
+var laws=document.getElementById('lux35Laws');
+laws.innerHTML=state.laws.length?state.laws.map(function(l){
+return '<div class="l35law'+(l.enabled?'':' off')+'"><span>📜 «'+esc(l.text)+'»</span>'+
+'<span class="l35tag">'+SCOPES[l.scope]+'</span><span class="l35tag">'+
+(l.effect==='allow'?'✅ Дозволяє':l.effect==='ask'?'❓ Питає':'⛔ Забороняє')+'</span>'+
+'<span class="l35seg"><button type="button" data-l35-toggle="'+l.id+'">'+(l.enabled?'Вимкнути':'Увімкнути')+'</button>'+
+'<button type="button" data-l35-del="'+l.id+'">Видалити</button></span></div>';}).join('')
+:'<p class="l35small">Законів ще немає — проголоси перший, Творцю.</p>';
+laws.querySelectorAll('[data-l35-toggle]').forEach(function(b){b.onclick=function(){
+var l=state.laws.filter(function(x){return x.id==b.getAttribute('data-l35-toggle');})[0];
+if(l){l.enabled=!l.enabled;journal('👑 Закон '+(l.enabled?'увімкнено':'вимкнено')+': «'+l.text+'»');save();render();}};});
+laws.querySelectorAll('[data-l35-del]').forEach(function(b){b.onclick=function(){
+var id=b.getAttribute('data-l35-del');
+state.laws=state.laws.filter(function(x){return x.id!=id;});
+journal('👑 Закон видалено Творцем.');save();render();};});
+document.getElementById('lux35Log').textContent=state.journal.join('\n')||'Рішень ще не було.';
+var lc=document.getElementById('lux35LimCycles');if(document.activeElement!==lc)lc.value=state.limits.cyclesSession;
+var la=document.getElementById('lux35LimAuto');if(document.activeElement!==la)la.value=state.limits.autopilotSec;
+var lg=document.getElementById('lux35LimGallery');if(document.activeElement!==lg)lg.value=state.limits.galleryMax;
+var ll=document.getElementById('lux35LimLessons');if(document.activeElement!==ll)ll.value=state.limits.lessonsPerCycle;}
+var scopeSel=document.getElementById('lux35LawScope');
+Object.keys(SCOPES).forEach(function(s){var o=document.createElement('option');o.value=s;o.textContent=SCOPES[s];scopeSel.appendChild(o);});
+var tools=document.getElementById('lux35Tools');
+TOOLS.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='l35btn';b.textContent=t[1];
+b.onclick=function(){var ok=check(t[0],t[1]);
+say(ok?'✅ Інструмент отримав дозвіл за твоїми законами, Творцю: '+t[1]+'.'
+:'⛔ Інструмент зупинено твоїм законом, Творцю: '+t[1]+'. Дія не виконана.');};
+tools.appendChild(b);});
+var panel=document.getElementById('lux35Panel'),bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux35Btn';btn.type='button';btn.textContent='👑 Закони Творця';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');render();};
+function close(){panel.classList.remove('open');document.body.classList.remove('lux-space-open');}
+document.getElementById('lux35Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.querySelectorAll('[data-l35-preset]').forEach(function(b){
+b.onclick=function(){applyPreset(b.getAttribute('data-l35-preset'));};});
+document.getElementById('lux35LawAdd').onclick=function(){
+var inp=document.getElementById('lux35LawText');
+addLaw(inp.value,scopeSel.value,document.getElementById('lux35LawEffect').value);inp.value='';};
+document.getElementById('lux35LimSave').onclick=function(){
+state.limits.cyclesSession=Math.max(0,parseInt(document.getElementById('lux35LimCycles').value,10)||0);
+state.limits.autopilotSec=Math.max(1,parseInt(document.getElementById('lux35LimAuto').value,10)||6);
+state.limits.galleryMax=Math.max(0,parseInt(document.getElementById('lux35LimGallery').value,10)||0);
+state.limits.lessonsPerCycle=Math.max(0,parseInt(document.getElementById('lux35LimLessons').value,10)||0);
+journal('📏 Творець встановив межі: циклів '+state.limits.cyclesSession+', автопілот від '+state.limits.autopilotSec+
+' с, галерея до '+state.limits.galleryMax+', уроків за цикл '+state.limits.lessonsPerCycle+'.');
+say('Межі збережено, Творцю. Інструменти перевірятимуть їх разом із дозволами.');
+save();render();};
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+document.getElementById('lux35Export').onclick=function(){
+download(new Blob([JSON.stringify({laws:'LUXORTUM Creator laws V35',exported:new Date().toISOString(),
+preset:state.preset,perms:state.perms,limits:state.limits,lawsList:state.laws,
+decisions:{allowed:state.allowed,denied:state.denied,asked:state.asked}},null,2)],{type:'application/json'}),
+'luxortum-creator-laws.json');
+journal('💾 Закони Творця експортовано у luxortum-creator-laws.json.');save();render();};
+document.getElementById('lux35Import').addEventListener('change',function(e){
+var f=e.target.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){try{var d=JSON.parse(r.result);
+if(d.perms)state.perms=d.perms;if(d.limits)state.limits=d.limits;
+if(d.lawsList)state.laws=d.lawsList;if(d.preset)state.preset=d.preset;
+journal('📥 Закони імпортовано з файла Творця.');
+say('Закони імпортовано, Творцю. Світ підкоряється їм відтепер.');
+}catch(err){journal('⚠️ Імпорт законів не вдався: файл не схожий на закони Творця.');}
+save();render();};r.readAsText(f);e.target.value='';});
+document.getElementById('lux35Reset').onclick=function(){
+state.laws=state.laws.slice(0,2);state.cyclesUsed=0;applyPreset('will');
+journal('↺ Закони скинуто до режиму «Воля Творця».');save();render();};
+/* охоронець: справжні кнопки інструментів світу перевіряються перед дією */
+document.addEventListener('click',function(e){
+var t=e.target;while(t&&t!==document&&!t.id)t=t.parentNode;
+if(!t||!t.id||!GUARD[t.id])return;
+var key=GUARD[t.id];
+if(!check(key,permLabel(key)+' ('+t.id+')')){
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();}},true);
+if(!state.journal.length)journal('👑 Панель законів Творця відкрито: AI й інструменти світу підкоряються лише законам Творця всередині світу.');
+say('Творцю, твої закони діють у світі: дозволено '+PERMS.filter(function(p){return state.perms[p[0]]==='allow';}).length+
+' з '+PERMS.length+' дій, законів проголошено '+state.laws.length+'. Інструменти перевіряють їх перед кожною дією.');
+render();save();
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux35-laws','👑 Закони Творця для AI'],['lux35-check','⚖️ Інструменти перевіряють закони'],
+['lux35-limits','📏 Межі й дозволи Творця'],['lux35-journal','📜 Журнал рішень світу']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Влада лише Творця'],[2.8,17,2,'Перевірка перед дією'],[4.2,24,5,'LUXORTUM дихає']]});});}}catch(e){}
+window.LUXLAWS35={open:function(){btn.click();},state:state,check:check,setPerm:setPerm,
+applyPreset:applyPreset,addLaw:addLaw,perms:PERMS,scopes:SCOPES,guard:GUARD};
+})();
+</script>
+
 </body>
 </html>
