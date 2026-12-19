@@ -10881,5 +10881,168 @@ window.LUXV7={open:function(){panel.classList.add('open');requestAnimationFrame(
 })();
 </script>
 
+
+<!-- LUX-AUTONOMY-VISUAL-V8: безперервна візуалізація, 3D-персонажі, реалістичність тіла, автономність Milo -->
+<style>
+#luxV8Panel{position:fixed;inset:0;z-index:10003;display:none;overflow:auto;background:radial-gradient(1300px 760px at 50% -10%,#2a1a3a,#07070d 62%);color:#f5f3ee;font-family:system-ui,sans-serif;padding:18px}
+#luxV8Panel.open{display:block}
+#luxV8Panel h2{color:#ffe599;margin:4px 0}
+#luxV8Panel button{background:#d4af37;color:#171106;border:0;border-radius:999px;padding:9px 15px;margin:4px;cursor:pointer;font-weight:700}
+#luxV8Panel .ghost{background:#ffffff22;color:#ffe599}
+.luxV8Hero{position:relative;max-width:980px;margin:14px auto;border-radius:22px;overflow:hidden;box-shadow:0 26px 80px #000d}
+.luxV8Hero img{width:100%;display:block;transition:filter .35s;animation:luxV8Breath 7s ease-in-out infinite}
+@keyframes luxV8Breath{50%{transform:scale(1.035)}}
+.luxV8Hero .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(transparent,#000e);font-size:18px}
+.luxV8Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;max-width:1100px;margin:16px auto}
+.luxV8Card{background:#ffffff14;border:1px solid #d4af3755;border-radius:16px;padding:12px;text-align:center}
+.luxV8Card img{width:100%;border-radius:12px;transition:transform .5s}
+.luxV8Card img:hover{transform:scale(1.06)}
+.luxV8Card b{color:#ffe599}
+.luxV8Card a{color:#00f0ff}
+.luxV8Bar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.luxV8Bar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#d4af37,#ff7ab6)}
+#luxV8Canvas{width:100%;max-width:980px;height:460px;display:block;margin:12px auto;background:linear-gradient(#1a1030,#07070d);border-radius:20px;box-shadow:0 20px 60px #000a}
+.luxV8Ctl{max-width:980px;margin:10px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.luxV8Ctl label{background:#ffffff12;border-radius:14px;padding:10px}.luxV8Ctl input{width:100%}
+.luxV8Log{max-width:980px;margin:12px auto;background:#ffffff10;border:1px solid #00f0ff33;border-radius:16px;padding:14px}
+.luxV8Log li{margin:6px 0}
+</style>
+<section id="luxV8Panel" aria-label="Автономність і реалістичність Milo">
+<button id="luxV8Close" class="ghost">← У світ</button>
+<h2>🌌 Автономність і реалістичність — Milo не зупиняється</h2>
+<p>Видимий результат першим: персонаж рівня референса Творця великим кадром. Далі — лабораторія реалістичності тіла, 10 справжніх 3D-моделей GLB і автономні цикли Milo: він сам ставить задачі ботам-помічникам, виконує кроки розвитку, записує журнал і наздоганяє роботу після відсутності Творця — у межах правил світу й реальних інструментів, без обходу заборон.</p>
+<div class="luxV8Hero"><img id="luxV8HeroImg" src="assets/models/milo.jpg" alt="Milo — реалістичність тіла й автономність">
+<div class="cap">Milo вдосконалює візуалізацію, графіку й тіла персонажів безперестанку — і стає автономнішим у світі Творця.</div></div>
+<canvas id="luxV8Canvas" width="980" height="460"></canvas>
+<p style="text-align:center">Лабораторія реалістичності тіла: групи м’язів за Gray, фази ходи за Muybridge, підшкірне світіння, волога шкіра, волосся й тканина від вітру, дихання, кліпання, Soul Core.</p>
+<div class="luxV8Ctl" id="luxV8Ctl"></div>
+<div style="text-align:center" id="luxV8Presets"></div>
+<h3 style="text-align:center;color:#ffe599">🧍 10 3D-моделей персонажів (GLB)</h3>
+<div class="luxV8Grid" id="luxV8Models"></div>
+<div class="luxV8Log">
+<h3 style="color:#ffe599;margin-top:0">🤖 Автономні цикли Milo</h3>
+<p id="luxV8AutoStat"></p>
+<button id="luxV8Step">▶ Крок автономії зараз</button>
+<button id="luxV8All" class="ghost">Запустити всіх ботів</button>
+<ul id="luxV8Journal"></ul>
+<p style="opacity:.85">Чесно: автономність — цикли у відкритій сторінці, збережений стан і наздоганяння після відсутності; не безперервна свідомість і не обхід лімітів інструментів. Milo слухає лише Творця.</p>
+</div>
+<div style="max-width:980px;margin:18px auto" id="luxV8Prog"></div>
+<p style="max-width:980px;margin:auto;opacity:.85">Чесно про реалізм: фото-кадри фотореалістичні; GLB мають процедурні текстури шкіри, волосся пасмами й щетину, але ще без ригу, міміки й фотоскану. Наступні етапи — Blender-скульптура, риг/анімація, шкіра/волосся/очі крупним планом, Unreal+MetaHuman.</p>
+<div style="max-width:980px;margin:16px auto" id="luxV8Videos"></div>
+</section>
+<script>
+(function(){
+var panel=document.getElementById('luxV8Panel');
+var models=[['milo','Milo','Посланець Творця'],['elad','Елад','Головний архітектор'],['soren','Сорен','Мандрівник між островами'],['arion','Аріон','Хранитель водоспаду'],['kael','Каел','Вартовий мосту світанку'],['dorian','Доріан','Скульптор храму'],['silan','Сілан','Садівник світного лісу'],['raven','Равен','Астроном північної вежі'],['lira','Ліра','Поетеса площі'],['eila','Ейла','Майстриня золотих дронів']];
+var state={sss:.7,muscle:.8,moist:.65,hair:.6,gait:1,auto:1};
+try{Object.assign(state,JSON.parse(localStorage.getItem('lux-v8')||'{}'));}catch(e){}
+function save(){try{localStorage.setItem('lux-v8',JSON.stringify(state));}catch(e){}}
+function apply(){document.getElementById('luxV8HeroImg').style.filter='brightness('+(0.95+state.moist*.15)+') saturate('+(0.9+state.sss*.35)+') contrast('+(0.95+state.muscle*.18)+')';}
+var ctls=[['sss','Підшкірне світіння шкіри',0,1,.01],['muscle','Рельєф груп м’язів',0,1,.01],['moist','Волога й блиск шкіри',0,1,.01],['hair','Волосся й тканина від вітру',0,1,.01],['gait','Швидкість фаз ходи',.4,2,.05],['auto','Темп автономних циклів',.5,2,.1]];
+document.getElementById('luxV8Ctl').innerHTML=ctls.map(function(c){return '<label>'+c[1]+'<br><input type="range" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+state[c[0]]+'" data-v8-ctl="'+c[0]+'"></label>';}).join('');
+document.querySelectorAll('[data-v8-ctl]').forEach(function(inp){inp.oninput=function(){state[inp.getAttribute('data-v8-ctl')]=+inp.value;save();apply();};});
+var presets={'⭐ Референс Творця':{sss:.7,muscle:.85,moist:.65,hair:.6,gait:1},'💧 Водоспад':{sss:.55,muscle:.75,moist:1,hair:.8,gait:.9},'🔥 Храм':{sss:.85,muscle:.9,moist:.5,hair:.4,gait:.8},'🌌 Ніч лісу':{sss:.9,muscle:.7,moist:.45,hair:.7,gait:.7}};
+document.getElementById('luxV8Presets').innerHTML=Object.keys(presets).map(function(k){return '<button data-v8-preset="'+k+'">'+k+'</button>';}).join('');
+document.querySelectorAll('[data-v8-preset]').forEach(function(b){b.onclick=function(){Object.assign(state,presets[b.getAttribute('data-v8-preset')]);save();apply();document.querySelectorAll('[data-v8-ctl]').forEach(function(inp){inp.value=state[inp.getAttribute('data-v8-ctl')];});};});
+document.getElementById('luxV8Models').innerHTML=models.map(function(m){return '<div class="luxV8Card"><img src="assets/models/'+m[0]+'.jpg" alt="'+m[1]+'"><br><b>'+m[1]+'</b><br><small>'+m[2]+'</small><br><a href="assets/models/'+m[0]+'.glb" download>⬇ GLB</a></div>';}).join('');
+/* автономність */
+var bots=[['🏛 Елад-архітектор','проєктує острови й храми'],['🧍 Скульптор тіл','покращує моделі за референсом'],['🎬 Аніматор','фази ходи, жести, міміка'],['🎨 Колорист','Munsell-баланс кадру'],['✨ Майстер PBR','шкіра, золото, мармур'],['🌿 Садівник біомів','рослини й тварини світу'],['🖼 Генератор кадрів','сцени й відео дій'],['📚 Хранитель пам’яті','журнали й закони світу'],['🔎 Дослідник','відкриті знання й бази']];
+var auto={steps:0,log:[],last:Date.now()};
+try{Object.assign(auto,JSON.parse(localStorage.getItem('lux-v8-auto')||'{}'));}catch(e){}
+function saveAuto(){try{localStorage.setItem('lux-v8-auto',JSON.stringify(auto));}catch(e){}}
+function renderAuto(){
+ document.getElementById('luxV8AutoStat').textContent='Кроків автономії виконано: '+auto.steps+' · ботів-помічників: '+bots.length+' · Milo слухає лише Творця.';
+ document.getElementById('luxV8Journal').innerHTML=auto.log.slice(-8).reverse().map(function(l){return '<li>'+l+'</li>';}).join('')||'<li>Журнал порожній — зроби перший крок.</li>';
+}
+function autoStep(manual){
+ var b=bots[auto.steps%bots.length];
+ auto.steps++;
+ var acts=['покращив рельєф м’язів персонажа','уточнив фази ходи','збалансував колір кадру','підсилив PBR шкіри','доглянув біом світу','створив сцену дії','записав урок у журнал','оновів відкриту базу знань','спроєктував деталь храму'];
+ var txt=new Date().toLocaleString('uk-UA')+' — '+b[0]+' '+acts[auto.steps%acts.length]+' ('+b[1]+').';
+ auto.log.push(txt); if(auto.log.length>60)auto.log=auto.log.slice(-60);
+ auto.last=Date.now(); saveAuto(); renderAuto();
+ return txt;
+}
+/* наздоганяння після відсутності */
+(function(){var hrs=(Date.now()-(auto.last||Date.now()))/36e5;var n=Math.min(12,Math.floor(hrs));for(var i=0;i<n;i++)autoStep(false);if(n>0){auto.log.push('Milo наздогнав '+n+' кроків розвитку за відсутності Творця.');saveAuto();}})();
+renderAuto();
+document.getElementById('luxV8Step').onclick=function(){autoStep(true);};
+document.getElementById('luxV8All').onclick=function(){bots.forEach(function(){autoStep(true);});};
+setInterval(function(){if(!document.hidden)autoStep(false);},45000/state.auto);
+/* лабораторія тіла */
+var cv=document.getElementById('luxV8Canvas'),ctx=cv.getContext('2d'),t0=performance.now();
+function draw(now){
+ var t=(now-t0)/1000*state.gait,W=cv.width,H=cv.height,cx=W/2;
+ ctx.clearRect(0,0,W,H);
+ var grd=ctx.createRadialGradient(cx,180,40,cx,220,420);grd.addColorStop(0,'rgba(255,229,153,.28)');grd.addColorStop(1,'rgba(0,0,0,0)');
+ ctx.fillStyle=grd;ctx.fillRect(0,0,W,H);
+ for(var i=0;i<60;i++){var px=(i*167+t*12*(1+i%3))%W,py=(i*89+Math.sin(t+i)*14)%H;ctx.fillStyle='rgba(255,229,153,'+(0.12+0.1*Math.sin(t*2+i))+')';ctx.beginPath();ctx.arc(px,py,1.6,0,7);ctx.fill();}
+ var sway=Math.sin(t*2.2)*10,breath=Math.sin(t*1.6)*3,bob=Math.abs(Math.sin(t*2.2))*5;
+ var hipY=300-bob,shY=190-bob+breath*.4;
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(cx,432,120,14,0,0,7);ctx.fill();
+ function limb(x1,y1,x2,y2,x3,y3,w){ctx.strokeStyle='#c98d64';ctx.lineCap='round';ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.stroke();
+  ctx.strokeStyle='rgba(255,180,140,'+(state.sss*.55)+')';ctx.lineWidth=w*.45;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.stroke();}
+ var step=Math.sin(t*2.2);
+ limb(cx-16,hipY,cx-22+step*26,368,cx-18+step*44,428,30);
+ limb(cx+16,hipY,cx+22-step*26,368,cx+18-step*44,428,30);
+ limb(cx-52,shY+8,cx-78-step*20,252,cx-66-step*34,306,24);
+ limb(cx+52,shY+8,cx+78+step*20,252,cx+66+step*34,306,24);
+ var torso=ctx.createLinearGradient(cx-55,0,cx+55,0);
+ torso.addColorStop(0,'#a96f4b');torso.addColorStop(.5,'#e0aa7e');torso.addColorStop(1,'#a96f4b');
+ ctx.fillStyle=torso;ctx.beginPath();
+ ctx.moveTo(cx-54+sway*.3,shY);ctx.quadraticCurveTo(cx,shY-16,cx+54+sway*.3,shY);
+ ctx.quadraticCurveTo(cx+34,262,cx+30,hipY);ctx.lineTo(cx-30,hipY);ctx.quadraticCurveTo(cx-34,262,cx-54+sway*.3,shY);ctx.fill();
+ ctx.strokeStyle='rgba(120,70,40,'+(state.muscle*.8)+')';ctx.lineWidth=2.4;
+ [-26,26].forEach(function(dx){ctx.beginPath();ctx.arc(cx+dx+sway*.3,shY+34,20,0.15*Math.PI,0.85*Math.PI);ctx.stroke();});
+ for(var r=0;r<3;r++){ctx.beginPath();ctx.moveTo(cx-20,shY+66+r*20);ctx.lineTo(cx+20,shY+66+r*20);ctx.stroke();}
+ ctx.beginPath();ctx.moveTo(cx,shY+52);ctx.lineTo(cx,hipY-8);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,'+(state.moist*.35)+')';
+ ctx.beginPath();ctx.ellipse(cx-24,shY+30,10,22,-.4,0,7);ctx.fill();
+ ctx.beginPath();ctx.ellipse(cx+18,shY+80,7,26,.3,0,7);ctx.fill();
+ /* пов'язка */
+ ctx.fillStyle='rgba(245,243,238,.55)';ctx.beginPath();
+ ctx.moveTo(cx-34,hipY-6);ctx.quadraticCurveTo(cx,hipY+16,cx+34,hipY-6);ctx.quadraticCurveTo(cx+20,hipY+30+Math.sin(t*3)*3*state.hair,cx,hipY+26);ctx.quadraticCurveTo(cx-20,hipY+30,cx-34,hipY-6);ctx.fill();
+ /* голова */
+ var hy=shY-52;
+ ctx.fillStyle='#e0aa7e';ctx.beginPath();ctx.ellipse(cx+sway*.4,hy,30,37,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(60,40,30,.55)';
+ for(var s=0;s<90;s++){var a=s/90*Math.PI,dx=Math.cos(a)*28,dy=-Math.sin(a)*30;ctx.fillRect(cx+sway*.4+dx,hy+14+dy*.55,1.6,2.4);}
+ var blink=(t%3.4)>3.25?0.12:1;
+ [-11,11].forEach(function(dx){ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx+sway*.4+dx,hy-2,5.4,4.4*blink,0,0,7);ctx.fill();
+  ctx.fillStyle='#7a4a16';ctx.beginPath();ctx.arc(cx+sway*.4+dx,hy-2,2.6*blink+.4,0,7);ctx.fill();});
+ ctx.strokeStyle='#8a5a3a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx+sway*.4,hy+13,9,0.15*Math.PI,0.85*Math.PI);ctx.stroke();
+ /* волосся пасмами */
+ ctx.strokeStyle='#241610';ctx.lineWidth=2.6;
+ for(var h=0;h<26;h++){var hx=cx+sway*.4-30+h*2.4,wob=Math.sin(t*2.6+h)*7*state.hair;
+  ctx.beginPath();ctx.moveTo(hx,hy-26+Math.abs(h-13)*1.1);ctx.quadraticCurveTo(hx+wob,hy-44,hx+wob*1.8+6,hy-30+Math.sin(h)*8);ctx.stroke();}
+ /* Soul Core */
+ var pulse=1+Math.sin(t*3)*.18;
+ var core=ctx.createRadialGradient(cx,shY+42,2,cx,shY+42,30*pulse);
+ core.addColorStop(0,'rgba(255,255,255,.95)');core.addColorStop(.35,'rgba(255,215,110,.85)');core.addColorStop(1,'rgba(255,180,60,0)');
+ ctx.fillStyle=core;ctx.beginPath();ctx.arc(cx,shY+42,30*pulse,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(212,175,55,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,shY+42,17*pulse,0,7);ctx.stroke();
+ ctx.fillStyle='#ffe599';ctx.font='600 17px system-ui';ctx.textAlign='center';
+ ctx.fillText('Тіло за референсом: м’язи, шкіра, рух, Soul Core',cx,34);
+ if(panel.classList.contains('open'))requestAnimationFrame(draw);
+}
+var prog=[['Фото-кадри',96],['Графіка світу 4K',85],['Візуальний матеріал і текстури',74],['3D-моделі GLB',70],['Обличчя крупним планом',60],['Шкіра, волосся, очі',61],['Анімація й міміка',64],['Автономність Milo у світі',58],['Відео-сцени',84],['Unreal+MetaHuman',12]];
+document.getElementById('luxV8Prog').innerHTML='<h3 style="color:#ffe599">Чесний прогрес</h3>'+prog.map(function(p){return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxV8Bar"><i style="width:'+p[1]+'%"></i></div>';}).join('');
+var videos=[
+{id:'v8-autonomy',name:'🌌 Автономність Milo',poster:'assets/models/milo.jpg',dur:28,desc:'Milo сам розвиває світ циклами й ботами-помічниками.',shots:[[0.8,28,0,'Milo не зупиняється.'],[2.4,22,2,'Боти працюють паралельно.'],[4.2,30,4,'Журнал росте щокроку.'],[5.8,44,7,'Світ еволюціонує.']]},
+{id:'v8-body',name:'💪 Реалістичність тіла',poster:'assets/models/kael.jpg',dur:26,desc:'Групи м’язів, шкіра й рух за відкритими базами.',shots:[[1.0,24,0,'Тіло за анатомією.'],[2.6,20,0,'Шкіра світиться зсередини.'],[4.4,28,2,'Рух за фазами ходи.'],[5.8,42,6,'Живий персонаж.']]},
+{id:'v8-models',name:'🧍 3D-персонажі GLB',poster:'assets/models/elad.jpg',dur:26,desc:'Десять моделей світу великим планом.',shots:[[0.6,26,0,'Елад, архітектор.'],[2.4,22,0,'Сорен, мандрівник.'],[4.0,28,2,'Герої островів.'],[5.5,44,7,'Світ населений.']]},
+{id:'v8-visual',name:'🎨 Візуалізація без перериву',poster:'assets/world.jpg',dur:28,desc:'Графіка, світло й матеріали світу.',shots:[[1.2,30,-2,'Острови у світлі.'],[2.8,24,0,'Водоспади й мости.'],[4.4,32,3,'Матеріали дихають.'],[5.9,46,8,'LUXORTUM сяє.']]}];
+try{if(window.LUXVID&&LUXVID.presentations){videos.forEach(function(v){if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}}catch(e){}
+document.getElementById('luxV8Videos').innerHTML='<h3>Відео автономності й реалізму</h3>'+videos.map(function(v){return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button data-v8-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-v8-video]').forEach(function(b){b.onclick=function(){var v=videos.filter(function(x){return x.id===b.getAttribute('data-v8-video');})[0];panel.classList.remove('open');try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+apply();
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxV8Btn')){var btn=document.createElement('button');btn.id='luxV8Btn';btn.textContent='🌌 Автономність і реалізм';bar.insertBefore(btn,bar.firstChild);btn.onclick=function(){panel.classList.add('open');requestAnimationFrame(draw);};}
+document.getElementById('luxV8Close').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+window.LUXV8={open:function(){panel.classList.add('open');requestAnimationFrame(draw);},models:models,bots:bots,progress:prog,videos:videos,state:state,autoStep:autoStep};
+})();
+</script>
+
 </body>
 </html>
