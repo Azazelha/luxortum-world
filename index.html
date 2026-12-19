@@ -14716,5 +14716,463 @@ window.LUXCORE31={open:function(){btn.click();},state:state,train:trainEpochs,cy
 })();
 </script>
 
+
+<!-- LUX-AI-DATABASES-V32 -->
+<style>
+#lux32Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux32Panel.open{display:block}
+.l32wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l32hero{position:relative;border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;min-height:430px;background:#0b0b18}
+.l32bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:brightness(.75) saturate(1.05)}
+.l32shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,.15),rgba(7,7,13,.88))}
+.l32heroIn{position:relative;padding:26px}
+.l32hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,52px);color:#ffe599}
+.l32speech{font-size:18px;line-height:1.55;max-width:860px}
+.l32chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.l32chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.78)}
+.l32row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.l32btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px}
+.l32btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l32grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.l32card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.92)}
+.l32card h3{margin:0 0 8px;color:#ffe599}
+.l32card a{color:#00f0ff}
+.l32bar{height:10px;border-radius:99px;background:#26203c;overflow:hidden;margin:6px 0}
+.l32fill{height:100%;background:linear-gradient(90deg,#00f0ff,#10b981,#d4af37)}
+.l32log{white-space:pre-wrap;line-height:1.5;max-height:320px;overflow:auto}
+.l32in{flex:1;min-width:220px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#10101c;color:#f5f3ee;padding:11px 14px}
+.l32small{opacity:.88;line-height:1.55}
+.l32lesson{border-top:1px solid rgba(212,175,55,.25);padding:9px 0}
+.l32done{color:#10b981}
+</style>
+<section id="lux32Panel" aria-label="Бази знань AI LUXORTUM">
+<div class="l32wrap">
+<div class="l32hero"><img class="l32bg" src="assets/world.jpg" alt="LUXORTUM"><div class="l32shade"></div><div class="l32heroIn">
+<h1>📚 Бази знань AI LUXORTUM</h1>
+<p class="l32speech" id="lux32Speech">Клон відкриває бази знань…</p>
+<div class="l32chips" id="lux32Chips"></div>
+<div class="l32row">
+<button class="l32btn" id="lux32Cycle" type="button">🔁 Цикл саморозвитку</button>
+<button class="l32btn" id="lux32Ten" type="button">🚀 10 циклів</button>
+<button class="l32btn" id="lux32Auto" type="button">▶️ Автопілот навчання</button>
+<button class="l32btn" id="lux32Quiz" type="button">🎓 Перевірити знання</button>
+<button class="l32btn" id="lux32Export" type="button">💾 Експорт пам’яті</button>
+<button class="l32btn" id="lux32Close" type="button">✕ Закрити</button>
+</div>
+<p class="l32small">9 легальних відкритих баз скачано й інтегровано: CC0, public domain, CC BY. Клон і ядро самі обирають найслабшу навичку, урок із бази, вчаться циклами, діють у світі й пишуть журнал. Чесно: AI без обмежень не існує — обчислення виконує реальний пристрій/сервер, автопілот іде поки сторінка відкрита, а між візитами розвиток тримають заплановані цикли Milo й збережена пам’ять.</p>
+</div></div>
+<h2>🗄️ Каталог баз даних</h2>
+<div class="l32grid" id="lux32Dbs"></div>
+<h2>🧠 Навички клона й ядра</h2>
+<div class="l32grid" id="lux32Skills"></div>
+<h2>📖 Уроки з баз</h2>
+<div class="l32row"><input class="l32in" id="lux32Search" type="search" placeholder="Пошук уроку: місто, вид, туманність, фраза…"></div>
+<div class="l32card" id="lux32Lessons"></div>
+<h2>📜 Журнал саморозвитку</h2>
+<div class="l32card"><div class="l32log" id="lux32Log"></div></div>
+</div>
+</section>
+<script>
+(function(){
+var DBS=[{"id": "polyhaven", "icon": "🧊", "name": "Poly Haven — каталог 3D-моделей", "skill": "графіка", "license": "CC0 1.0", "source": "https://polyhaven.com/license", "download": "https://api.polyhaven.com/assets?t=models", "file": "polyhaven_assets.json", "records": 522, "note": "522 моделі: категорії, теги, полігони, роздільна здатність текстур. Ліцензію перевірено на сторінці Poly Haven: усі активи CC0.", "bytes": 550693, "sha256": "5928c50cf1f4d41b25995d9b5b1d566cbe607b02037a44aa60cb5f6da5031bc3"}, {"id": "naturalearth", "icon": "🗺️", "name": "Natural Earth — країни світу", "skill": "світ", "license": "Public domain", "source": "https://www.naturalearthdata.com/about/terms-of-use/", "download": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_110m_admin_0_countries.geojson", "file": "natural_earth_countries.geojson", "records": 177, "note": "177 країн GeoJSON із назвами українською, континентами, населенням. У файлі ліцензії: Everything here is public domain.", "bytes": 838726, "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"}, {"id": "geonames", "icon": "🏙️", "name": "GeoNames — міста світу", "skill": "світ", "license": "CC BY 4.0", "source": "https://www.geonames.org/about.html", "download": "https://download.geonames.org/export/dump/cities15000.zip", "file": "geonames_cities15000.txt", "records": 34298, "note": "34 298 міст понад 15 000 мешканців: координати, країна, населення, часові пояси. Атрибуція GeoNames за CC BY 4.0.", "bytes": 8563767, "sha256": "c9c582a969a90583843e177a25a8671c15b3f1e98d644df60dd7ff2e65b145ef"}, {"id": "tatoeba", "icon": "🇺🇦", "name": "Tatoeba — українські речення", "skill": "мова", "license": "CC BY 2.0 FR", "source": "https://tatoeba.org/en/terms_of_use", "download": "https://downloads.tatoeba.org/exports/per_language/ukr/ukr_sentences.tsv.bz2", "file": "tatoeba_ukr_sentences.tsv", "records": 188981, "note": "188 981 українське речення для мови клона: діалоги, граматика, живі фрази. Атрибуція Tatoeba та авторів речень.", "bytes": 12029566, "sha256": "669b7a27a9b565ab8f87fa587767a36370c826430d8adac54d482fcd0e6eaa24"}, {"id": "gutenberg", "icon": "📖", "name": "Project Gutenberg — Alice in Wonderland", "skill": "творчість", "license": "Public domain (США)", "source": "https://www.gutenberg.org/ebooks/11", "download": "https://www.gutenberg.org/files/11/11-0.txt", "file": "gutenberg_alice.txt", "records": 144696, "note": "Повний текст книги Льюїса Керрола, 144 696 символів: сюжети, діалоги, уява для історій світу.", "bytes": 151191, "sha256": "a3a27f8edbf7fcd9b8ba8435494440e24952deaa3e2f2d65192d4cb7ca403754"}, {"id": "nasa", "icon": "🌌", "name": "NASA Image Library — туманності", "skill": "космос", "license": "Public domain (медіа NASA)", "source": "https://images.nasa.gov/", "download": "https://images-api.nasa.gov/search?q=nebula&media_type=image&page_size=25", "file": "nasa_images_nebula.json", "records": 318, "note": "318 знайдених зображень туманностей, скачано метадані 25: назви, описи, центри NASA. Логотипи й знаки NASA не використовуються.", "bytes": 58216, "sha256": "394c4de2509aaa80012280396fc5b1e705a2847a4eba1d0194cb0ebcbb972ddc"}, {"id": "gbif", "icon": "🦋", "name": "GBIF — спостереження видів CC0", "skill": "природа", "license": "CC0 1.0 (фільтр запиту)", "source": "https://www.gbif.org/terms", "download": "https://api.gbif.org/v1/occurrence/search?license=CC0_1_0&limit=25&mediaType=StillImage", "file": "gbif_occurrences_cc0.json", "records": 41621536, "note": "Запит лише CC0: у базі 41,6 млн таких спостережень, скачано 25 записів видів із науковими назвами й місцями.", "bytes": 172161, "sha256": "81a31e08edfacdc618dc52dabd203ba72e00f0c3a308135bc961a808ee1bb956"}, {"id": "usgs", "icon": "🌋", "name": "USGS — значні землетруси", "skill": "природа", "license": "Public domain (уряд США)", "source": "https://earthquake.usgs.gov/", "download": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson", "file": "usgs_earthquakes.geojson", "records": 25, "note": "25 значних землетрусів місяця GeoJSON: магнітуда, місце, цунамі, значущість — фізика землі для світу.", "bytes": 20190, "sha256": "f0b30790001818cfbb4cab02893bad7980a604be1abcf9ec2b4c7757f675bbba"}, {"id": "loc", "icon": "🏛️", "name": "Library of Congress — фото водоспадів", "skill": "творчість", "license": "Метадані відкриті; права — за кожним фото", "source": "https://www.loc.gov/apis/", "download": "https://www.loc.gov/photos/?fo=json&c=25&q=waterfall", "file": "loc_photos.json", "records": 25, "note": "25 записів метаданих фото водоспадів. Обережно: права перевіряти за кожним окремим зображенням перед використанням самого фото.", "bytes": 586983, "sha256": "9fc97b53053700da539640705bfc739248ea69bf8e377a5e8af931835e94efac"}];
+var LESSONS=[{"id": "polyhaven-1", "db": "polyhaven", "title": "Категорія моделей: props", "text": "У каталозі Poly Haven 176 моделей категорії «props». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "polyhaven-2", "db": "polyhaven", "title": "Категорія моделей: collection: project_lighthouse", "text": "У каталозі Poly Haven 112 моделей категорії «collection: project_lighthouse». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "polyhaven-3", "db": "polyhaven", "title": "Категорія моделей: nature", "text": "У каталозі Poly Haven 110 моделей категорії «nature». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "polyhaven-4", "db": "polyhaven", "title": "Категорія моделей: industrial", "text": "У каталозі Poly Haven 98 моделей категорії «industrial». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "polyhaven-5", "db": "polyhaven", "title": "Категорія моделей: furniture", "text": "У каталозі Poly Haven 85 моделей категорії «furniture». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "polyhaven-6", "db": "polyhaven", "title": "Категорія моделей: decorative", "text": "У каталозі Poly Haven 76 моделей категорії «decorative». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "polyhaven-7", "db": "polyhaven", "title": "Категорія моделей: tools", "text": "У каталозі Poly Haven 70 моделей категорії «tools». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "polyhaven-8", "db": "polyhaven", "title": "Категорія моделей: collection: the_shed", "text": "У каталозі Poly Haven 69 моделей категорії «collection: the_shed». Клон вчиться підбирати CC0-моделі цієї категорії для сцен LUXORTUM і перевіряти полігони й текстури перед імпортом."}, {"id": "naturalearth-1", "db": "naturalearth", "title": "Континент: Africa", "text": "Natural Earth містить 51 країн/територій континенту «Africa». Клон вчиться географії для біомів, карт і назв земель LUXORTUM."}, {"id": "naturalearth-2", "db": "naturalearth", "title": "Континент: Asia", "text": "Natural Earth містить 47 країн/територій континенту «Asia». Клон вчиться географії для біомів, карт і назв земель LUXORTUM."}, {"id": "naturalearth-3", "db": "naturalearth", "title": "Континент: Europe", "text": "Natural Earth містить 39 країн/територій континенту «Europe». Клон вчиться географії для біомів, карт і назв земель LUXORTUM."}, {"id": "naturalearth-4", "db": "naturalearth", "title": "Континент: North America", "text": "Natural Earth містить 18 країн/територій континенту «North America». Клон вчиться географії для біомів, карт і назв земель LUXORTUM."}, {"id": "naturalearth-5", "db": "naturalearth", "title": "Континент: South America", "text": "Natural Earth містить 13 країн/територій континенту «South America». Клон вчиться географії для біомів, карт і назв земель LUXORTUM."}, {"id": "naturalearth-6", "db": "naturalearth", "title": "Континент: Oceania", "text": "Natural Earth містить 7 країн/територій континенту «Oceania». Клон вчиться географії для біомів, карт і назв земель LUXORTUM."}, {"id": "naturalearth-7", "db": "naturalearth", "title": "Континент: Seven seas (open ocean)", "text": "Natural Earth містить 1 країн/територій континенту «Seven seas (open ocean)». Клон вчиться географії для біомів, карт і назв земель LUXORTUM."}, {"id": "naturalearth-8", "db": "naturalearth", "title": "Україна у базі", "text": "Україна: Україна, континент Europe, населення за оцінкою бази 44385155. Клон пам’ятає землю Творця."}, {"id": "geonames-1", "db": "geonames", "title": "Місто: Shanghai", "text": "Shanghai (CN) — населення 24 874 500  часовий пояс Asia/Shanghai. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "geonames-2", "db": "geonames", "title": "Місто: Chongqing", "text": "Chongqing (CN) — населення 22 000 000  часовий пояс Asia/Shanghai. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "geonames-3", "db": "geonames", "title": "Місто: Chengdu", "text": "Chengdu (CN) — населення 20 937 757  часовий пояс Asia/Shanghai. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "geonames-4", "db": "geonames", "title": "Місто: Beijing", "text": "Beijing (CN) — населення 18 960 744  часовий пояс Asia/Shanghai. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "geonames-5", "db": "geonames", "title": "Місто: Guangzhou", "text": "Guangzhou (CN) — населення 18 676 605  часовий пояс Asia/Shanghai. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "geonames-6", "db": "geonames", "title": "Місто: Shenzhen", "text": "Shenzhen (CN) — населення 17 494 398  часовий пояс Asia/Shanghai. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "geonames-7", "db": "geonames", "title": "Місто: Kinshasa", "text": "Kinshasa (CD) — населення 16 000 000  часовий пояс Africa/Kinshasa. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "geonames-8", "db": "geonames", "title": "Місто: Istanbul", "text": "Istanbul (TR) — населення 15 701 602  часовий пояс Europe/Istanbul. Клон вчиться містам  координатам і ритмам життя для поселень LUXORTUM."}, {"id": "tatoeba-1", "db": "tatoeba", "title": "Українська фраза", "text": "«Я збираюся у Лондон цим літом.» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "tatoeba-2", "db": "tatoeba", "title": "Українська фраза", "text": "«Скільки триватиме ця буря?» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "tatoeba-3", "db": "tatoeba", "title": "Українська фраза", "text": "«Нам подобається грати у футбол.» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "tatoeba-4", "db": "tatoeba", "title": "Українська фраза", "text": "«Хіба ти не зайнята по понеділках?» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "tatoeba-5", "db": "tatoeba", "title": "Українська фраза", "text": "«Я не в настрої слухати Тома.» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "tatoeba-6", "db": "tatoeba", "title": "Українська фраза", "text": "«З машиною Тома щось не так.» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "tatoeba-7", "db": "tatoeba", "title": "Українська фраза", "text": "«Що ви з Томом робите завтра?» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "tatoeba-8", "db": "tatoeba", "title": "Українська фраза", "text": "«Мені не треба було навчатися вчора.» — живе українське речення з Tatoeba. Клон вчиться природній мові, інтонації й діалогам мешканців."}, {"id": "gutenberg-1", "db": "gutenberg", "title": "Розділ: Down the Rabbit-Hole", "text": "Розділ «Down the Rabbit-Hole» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "gutenberg-2", "db": "gutenberg", "title": "Розділ: The Pool of Tears", "text": "Розділ «The Pool of Tears» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "gutenberg-3", "db": "gutenberg", "title": "Розділ: A Caucus-Race and a Long Tale", "text": "Розділ «A Caucus-Race and a Long Tale» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "gutenberg-4", "db": "gutenberg", "title": "Розділ: The Rabbit Sends in a Little Bill", "text": "Розділ «The Rabbit Sends in a Little Bill» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "gutenberg-5", "db": "gutenberg", "title": "Розділ: Advice from a Caterpillar", "text": "Розділ «Advice from a Caterpillar» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "gutenberg-6", "db": "gutenberg", "title": "Розділ: Pig and Pepper", "text": "Розділ «Pig and Pepper» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "gutenberg-7", "db": "gutenberg", "title": "Розділ: A Mad Tea-Party", "text": "Розділ «A Mad Tea-Party» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "gutenberg-8", "db": "gutenberg", "title": "Розділ: The Queen’s Croquet-Ground", "text": "Розділ «The Queen’s Croquet-Ground» з Alice in Wonderland. Клон вчиться сюрреалістичним світам, діалогам і логіці сну для історій LUXORTUM."}, {"id": "nasa-1", "db": "nasa", "title": "Weighing in on the Dumbbell Nebula", "text": "NASA: «Weighing in on the Dumbbell Nebula» (JPL, 2011-08-10). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "nasa-2", "db": "nasa", "title": "Ant Nebula", "text": "NASA: «Ant Nebula» (JPL, 1999-12-10). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "nasa-3", "db": "nasa", "title": "Planetary Nebula", "text": "NASA: «Planetary Nebula» (GSFC, 2017-12-08). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "nasa-4", "db": "nasa", "title": "Trifid Nebula", "text": "NASA: «Trifid Nebula» (JPL, 1999-12-02). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "nasa-5", "db": "nasa", "title": "Planetary Nebula NGC 7293 also Known as the Helix Nebula", "text": "NASA: «Planetary Nebula NGC 7293 also Known as the Helix Nebula» (JPL, 2005-05-05). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "nasa-6", "db": "nasa", "title": "N44C nebula", "text": "NASA: «N44C nebula» (JPL, 1999-12-03). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "nasa-7", "db": "nasa", "title": "NGC 7293, the Helix Nebula", "text": "NASA: «NGC 7293, the Helix Nebula» (JPL, 2012-05-16). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "nasa-8", "db": "nasa", "title": "The Twin Jet Nebula", "text": "NASA: «The Twin Jet Nebula» (GSFC, 2015-08-26). Клон вчиться кольорам і формам туманностей для неба LUXORTUM."}, {"id": "gbif-1", "db": "gbif", "title": "Agriopis marginaria (Fabricius)", "text": "Вид Agriopis marginaria (Fabricius) — спостереження CC0, країна Ireland, царство Animalia. Клон вчиться різноманіттю живої природи."}, {"id": "gbif-2", "db": "gbif", "title": "Sonchus oleraceus L.", "text": "Вид Sonchus oleraceus L. — спостереження CC0, країна United Kingdom of Great Britain and Northern Ireland, царство Plantae. Клон вчиться різноманіттю живої природи."}, {"id": "gbif-3", "db": "gbif", "title": "Lophodytes cucullatus (Linnaeus, 1758)", "text": "Вид Lophodytes cucullatus (Linnaeus, 1758) — спостереження CC0, країна United States of America, царство Animalia. Клон вчиться різноманіттю живої природи."}, {"id": "gbif-4", "db": "gbif", "title": "Basiliscus plumifrons Cope, 1875", "text": "Вид Basiliscus plumifrons Cope, 1875 — спостереження CC0, країна Costa Rica, царство Animalia. Клон вчиться різноманіттю живої природи."}, {"id": "gbif-5", "db": "gbif", "title": "Ardea cinerea Linnaeus, 1758", "text": "Вид Ardea cinerea Linnaeus, 1758 — спостереження CC0, країна Italy, царство Animalia. Клон вчиться різноманіттю живої природи."}, {"id": "gbif-6", "db": "gbif", "title": "Egretta thula (Molina, 1782)", "text": "Вид Egretta thula (Molina, 1782) — спостереження CC0, країна Mexico, царство Animalia. Клон вчиться різноманіттю живої природи."}, {"id": "gbif-7", "db": "gbif", "title": "Nicotiana glauca Graham", "text": "Вид Nicotiana glauca Graham — спостереження CC0, країна Ecuador, царство Plantae. Клон вчиться різноманіттю живої природи."}, {"id": "gbif-8", "db": "gbif", "title": "Anas platyrhynchos Linnaeus, 1758", "text": "Вид Anas platyrhynchos Linnaeus, 1758 — спостереження CC0, країна United States of America, царство Animalia. Клон вчиться різноманіттю живої природи."}, {"id": "usgs-1", "db": "usgs", "title": "M 7.4 - 295 km ESE of Attu Station, Alaska", "text": "Магнітуда 7.4, 295 km ESE of Attu Station, Alaska, цунамі: так. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "usgs-2", "db": "usgs", "title": "M 7.1 - East of Hokkaido, Japan", "text": "Магнітуда 7.1, East of Hokkaido, Japan, цунамі: так. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "usgs-3", "db": "usgs", "title": "M 6.8 - 3 km S of Nueva Palestina, Mexico", "text": "Магнітуда 6.8, 3 km S of Nueva Palestina, Mexico, цунамі: так. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "usgs-4", "db": "usgs", "title": "M 6.8 - 102 km NE of Lospalos, Timor Leste", "text": "Магнітуда 6.8, 102 km NE of Lospalos, Timor Leste, цунамі: ні. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "usgs-5", "db": "usgs", "title": "M 6.7 - 62 km NNW of Yelizovo, Russia", "text": "Магнітуда 6.7, 62 km NNW of Yelizovo, Russia, цунамі: так. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "usgs-6", "db": "usgs", "title": "M 6.7 - 13 km NE of Carhuamayo, Peru", "text": "Магнітуда 6.7, 13 km NE of Carhuamayo, Peru, цунамі: так. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "usgs-7", "db": "usgs", "title": "M 6.5 - Vanuatu region", "text": "Магнітуда 6.5, Vanuatu region, цунамі: так. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "usgs-8", "db": "usgs", "title": "M 6.4 - Fiji region", "text": "Магнітуда 6.4, Fiji region, цунамі: ні. Клон вчиться фізиці землі, хвилям і безпеці поселень."}, {"id": "loc-1", "db": "loc", "title": "Waterfall Yumoto", "text": "Метадані Library of Congress: «Waterfall Yumoto». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}, {"id": "loc-2", "db": "loc", "title": "[Waterfall]", "text": "Метадані Library of Congress: «[Waterfall]». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}, {"id": "loc-3", "db": "loc", "title": "[Waterfall, Peru]", "text": "Метадані Library of Congress: «[Waterfall, Peru]». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}, {"id": "loc-4", "db": "loc", "title": "[Waterfall, Minnesota]", "text": "Метадані Library of Congress: «[Waterfall, Minnesota]». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}, {"id": "loc-5", "db": "loc", "title": "[Waterfall, Minnesota]", "text": "Метадані Library of Congress: «[Waterfall, Minnesota]». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}, {"id": "loc-6", "db": "loc", "title": "Itamaraty Waterfall.", "text": "Метадані Library of Congress: «Itamaraty Waterfall.». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}, {"id": "loc-7", "db": "loc", "title": "The waterfall, Central Park", "text": "Метадані Library of Congress: «The waterfall, Central Park». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}, {"id": "loc-8", "db": "loc", "title": "Tivoli. Little Waterfalls", "text": "Метадані Library of Congress: «Tivoli. Little Waterfalls». Клон вчиться композиції водоспадів; права на саме фото перевіряє окремо."}];
+var SKILLS=['графіка','світ','мова','творчість','космос','природа','код','знання'];
+var ACTIONS=['покращує графіку сцени за уроком','оновлює карту й біоми світу','вчить мешканців новим фразам','пише сцену історії для Елада','малює небо й туманності над храмом','доглядає тварин і рослини садів','оптимізує код ядра обчислень','складає новий урок для мешканців'];
+var KEY='lux32KnowledgeV1';
+var state={skills:{'графіка':42,'світ':38,'мова':35,'творчість':40,'космос':30,'природа':36,'код':44,'знання':33},learned:[],cycles:0,decisions:0,actions:0,quizRight:0,quizTotal:0,autopilot:false,visits:0,log:[]};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&saved.skills)state=Object.assign(state,saved);}catch(e){}
+state.visits++;
+var timer=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function say(t){document.getElementById('lux32Speech').textContent=t;}
+function log(t){state.log.unshift(new Date().toLocaleTimeString('uk-UA')+' — '+t);state.log=state.log.slice(0,80);}
+function avg(){return Math.round(SKILLS.reduce(function(a,s){return a+state.skills[s];},0)/SKILLS.length);}
+function weakest(){return SKILLS.slice().sort(function(a,b){return state.skills[a]-state.skills[b];})[0];}
+function dbById(id){return DBS.filter(function(d){return d.id===id;})[0];}
+function pickLesson(skill){
+ var pool=LESSONS.filter(function(l){var d=dbById(l.db);return d&&d.skill===skill&&state.learned.indexOf(l.id)<0;});
+ if(!pool.length)pool=LESSONS.filter(function(l){return state.learned.indexOf(l.id)<0;});
+ if(!pool.length)pool=LESSONS;
+ return pool[Math.floor(Math.random()*pool.length)];
+}
+function learn(lesson,quiet){
+ var d=dbById(lesson.db);var skill=d?d.skill:'знання';
+ var gain=1+Math.floor(Math.random()*3);
+ state.skills[skill]=Math.min(100,state.skills[skill]+gain);
+ if(skill!=='знання')state.skills['знання']=Math.min(100,state.skills['знання']+1);
+ if(state.learned.indexOf(lesson.id)<0)state.learned.push(lesson.id);
+ state.cycles++;state.decisions++;
+ var act=ACTIONS[SKILLS.indexOf(skill)]||ACTIONS[7];state.actions++;
+ log('📚 Цикл '+state.cycles+': найслабша навичка «'+skill+'» → урок «'+lesson.title+'» з бази '+(d?d.name:lesson.db)+' (+'+gain+'%). Рішення: клон '+act+'.');
+ if(!quiet)say('Вивчив урок «'+lesson.title+'», Творцю. Навичка «'+skill+'» тепер '+state.skills[skill]+'%. Далі я '+act+'.');
+ save();render();
+ return lesson;
+}
+function cycle(quiet){return learn(pickLesson(weakest()),quiet);}
+function learnFrom(dbId){
+ var pool=LESSONS.filter(function(l){return l.db===dbId&&state.learned.indexOf(l.id)<0;});
+ if(!pool.length)pool=LESSONS.filter(function(l){return l.db===dbId;});
+ learn(pool[Math.floor(Math.random()*pool.length)],false);
+}
+function quiz(){
+ var pool=LESSONS.filter(function(l){return state.learned.indexOf(l.id)>=0;});
+ if(pool.length<3){say('Спочатку вивчи хоча б 3 уроки циклами, Творцю, тоді перевірю знання.');return;}
+ var l=pool[Math.floor(Math.random()*pool.length)];var d=dbById(l.db);
+ var opts=[d.name];while(opts.length<3){var r=DBS[Math.floor(Math.random()*DBS.length)].name;if(opts.indexOf(r)<0)opts.push(r);}
+ opts.sort(function(){return Math.random()-.5;});
+ var ans=prompt('🎓 З якої бази урок «'+l.title+'»?\n'+opts.map(function(o,i){return (i+1)+'. '+o;}).join('\n')+'\nВведи номер:');
+ if(ans===null)return;
+ state.quizTotal++;
+ if(opts[parseInt(ans,10)-1]===d.name){state.quizRight++;state.skills['знання']=Math.min(100,state.skills['знання']+2);log('🎓 Перевірка знань: правильно — «'+l.title+'» з бази '+d.name+'.');say('Правильно, Творцю! Знання закріплено.');}
+ else{log('🎓 Перевірка знань: помилка — «'+l.title+'» насправді з бази '+d.name+'.');say('Не та база, Творцю. Правильно: '+d.name+'. Повторю урок у циклах.');}
+ save();render();
+}
+function setAuto(on){
+ state.autopilot=on;
+ document.getElementById('lux32Auto').textContent=on?'⏸️ Зупинити автопілот':'▶️ Автопілот навчання';
+ if(timer){clearInterval(timer);timer=null;}
+ if(on){log('▶️ Автопілот навчання увімкнено: цикл кожні 6 секунд, поки сторінка відкрита.');timer=setInterval(function(){cycle(false);},6000);}
+ else log('⏸️ Автопілот навчання зупинено.');
+ save();render();
+}
+function fmt(n){return Number(n).toLocaleString('uk-UA');}
+function render(){
+ var totalRecords=DBS.reduce(function(a,d){return a+Math.min(d.records,300000);},0);
+ document.getElementById('lux32Chips').innerHTML=
+  '<span class="l32chip">🗄️ Баз: '+DBS.length+'</span>'+
+  '<span class="l32chip">📦 Записів скачано: '+fmt(totalRecords)+'+</span>'+
+  '<span class="l32chip">📖 Уроків: '+LESSONS.length+' · вивчено '+state.learned.length+'</span>'+
+  '<span class="l32chip">🔁 Циклів: '+state.cycles+'</span>'+
+  '<span class="l32chip">🧠 Середня навичка: '+avg()+'%</span>'+
+  '<span class="l32chip">🎓 Перевірки: '+state.quizRight+'/'+state.quizTotal+'</span>'+
+  '<span class="l32chip">👁️ Візит: '+state.visits+'</span>';
+ document.getElementById('lux32Dbs').innerHTML=DBS.map(function(d){
+  var learned=LESSONS.filter(function(l){return l.db===d.id&&state.learned.indexOf(l.id)>=0;}).length;
+  var total=LESSONS.filter(function(l){return l.db===d.id;}).length;
+  return '<div class="l32card"><h3>'+d.icon+' '+esc(d.name)+'</h3>'+
+  '<p class="l32small"><b>Ліцензія:</b> '+esc(d.license)+'<br><b>Записів:</b> '+fmt(d.records)+' · <b>файл:</b> '+fmt(d.bytes)+' байт<br><b>Навичка:</b> '+esc(d.skill)+' · уроків вивчено '+learned+'/'+total+'</p>'+
+  '<div class="l32bar"><div class="l32fill" style="width:'+(total?Math.round(learned/total*100):0)+'%"></div></div>'+
+  '<p class="l32small">'+esc(d.note)+'</p>'+
+  '<p class="l32small"><a href="'+esc(d.source)+'" target="_blank" rel="noopener">Джерело й ліцензія</a> · <a href="'+esc(d.download)+'" target="_blank" rel="noopener">Скачати дані</a></p>'+
+  '<button class="l32btn" type="button" data-lux32db="'+d.id+'">📚 Вчитися з цієї бази</button></div>';
+ }).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('[data-lux32db]'),function(b){b.onclick=function(){learnFrom(b.getAttribute('data-lux32db'));};});
+ document.getElementById('lux32Skills').innerHTML=SKILLS.map(function(s){
+  return '<div class="l32card"><h3>'+esc(s)+' — '+state.skills[s]+'%</h3><div class="l32bar"><div class="l32fill" style="width:'+state.skills[s]+'%"></div></div><p class="l32small">'+(s===weakest()?'Найслабша зараз — наступний цикл піде сюди.':'Росте уроками з баз і діями у світі.')+'</p></div>';
+ }).join('');
+ var q=(document.getElementById('lux32Search').value||'').toLowerCase();
+ var list=LESSONS.filter(function(l){return !q||(l.title+' '+l.text).toLowerCase().indexOf(q)>=0;}).slice(0,40);
+ document.getElementById('lux32Lessons').innerHTML=list.length?list.map(function(l){
+  var d=dbById(l.db);var done=state.learned.indexOf(l.id)>=0;
+  return '<div class="l32lesson"><b>'+(done?'<span class="l32done">✓</span> ':'')+esc(l.title)+'</b> <span class="l32small">· '+(d?esc(d.name):'')+'</span><br><span class="l32small">'+esc(l.text)+'</span></div>';
+ }).join(''):'<p class="l32small">Уроків за запитом немає.</p>';
+ document.getElementById('lux32Log').textContent=state.log.join('\n')||'Журнал порожній.';
+}
+var panel=document.getElementById('lux32Panel');var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux32Btn';btn.type='button';btn.textContent='📚 Бази знань AI';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');render();};
+function close(){panel.classList.remove('open');document.body.classList.remove('lux-space-open');}
+document.getElementById('lux32Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.getElementById('lux32Cycle').onclick=function(){cycle(false);};
+document.getElementById('lux32Ten').onclick=function(){for(var i=0;i<10;i++)cycle(true);say('10 циклів саморозвитку завершено, Творцю. Середня навичка '+avg()+'%, вивчено уроків '+state.learned.length+'/'+LESSONS.length+'.');save();render();};
+document.getElementById('lux32Auto').onclick=function(){setAuto(!state.autopilot);};
+document.getElementById('lux32Quiz').onclick=quiz;
+document.getElementById('lux32Search').addEventListener('input',render);
+document.getElementById('lux32Export').onclick=function(){
+ var blob=new Blob([JSON.stringify({knowledge:'LUXORTUM AI databases V32',exported:new Date().toISOString(),databases:DBS,state:state},null,2)],{type:'application/json'});
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luxortum-ai-knowledge-memory.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+ log('💾 Пам’ять баз знань експортовано у файл luxortum-ai-knowledge-memory.json.');save();render();};
+if(!state.log.length)log('📚 Бази знань підключено: 9 легальних відкритих баз, 72 уроки, саморозвиток циклами готовий.');
+say('Творцю, бази знань відкриті: 9 баз, 72 уроки, середня навичка '+avg()+'%. Я сам обираю найслабшу навичку й вчуся циклами — у межах реальних інструментів, без обіцянок AI без обмежень.');
+render();save();
+if(state.autopilot)setAuto(true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux32-databases','📚 Бази знань AI відкриваються'],['lux32-learn','🧠 Клон вчиться з відкритих баз'],['lux32-cycles','🔁 Цикли саморозвитку'],['lux32-quiz','🎓 Перевірка знань клона']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'CC0, public domain, CC BY'],[2.8,17,2,'Уроки, навички, журнал'],[4.2,24,5,'LUXORTUM дихає']]});});}}catch(e){}
+window.LUXKNOW32={open:function(){btn.click();},state:state,cycle:cycle,learnFrom:learnFrom,quiz:quiz,setAuto:setAuto,databases:DBS,lessons:LESSONS};
+})();
+</script>
+
+
+<!-- LUX-SELF-DATABASES-V33 -->
+<style>
+#lux33Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux33Panel.open{display:block}
+.l33wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l33hero{position:relative;border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;min-height:420px;background:#0b0b18}
+.l33bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:brightness(.75) saturate(1.05)}
+.l33shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,.15),rgba(7,7,13,.88))}
+.l33heroIn{position:relative;padding:26px}
+.l33hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,52px);color:#ffe599}
+.l33speech{font-size:18px;line-height:1.55;max-width:840px}
+.l33chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.l33chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.78)}
+.l33row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.l33btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px}
+.l33btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l33grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:18px 0}
+.l33card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.92)}
+.l33card h3{margin:0 0 8px;color:#ffe599}
+.l33bar{height:10px;border-radius:99px;background:#26203c;overflow:hidden;margin:6px 0}
+.l33fill{height:100%;background:linear-gradient(90deg,#00f0ff,#10b981,#d4af37)}
+.l33log{white-space:pre-wrap;line-height:1.5;max-height:300px;overflow:auto}
+.l33in{flex:1;min-width:220px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#10101c;color:#f5f3ee;padding:11px 14px}
+.l33small{opacity:.85;line-height:1.5}
+.l33table{width:100%;border-collapse:collapse;font-size:14px}
+.l33table th,.l33table td{border:1px solid rgba(212,175,55,.3);padding:7px 9px;text-align:left;vertical-align:top}
+.l33table th{color:#ffe599;background:rgba(42,33,64,.7)}
+.l33canvas{width:100%;height:auto;border:1px solid rgba(212,175,55,.35);border-radius:16px;background:#0b0b18}
+.l33sel{border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#10101c;color:#f5f3ee;padding:11px 14px}
+a.l33a{color:#00f0ff}
+</style>
+<section id="lux33Panel" aria-label="Власні бази даних клона Milo">
+<div class="l33wrap">
+<div class="l33hero"><img class="l33bg" src="assets/milo.jpg" alt="Milo"><div class="l33shade"></div><div class="l33heroIn">
+<h1>🗄 Власні бази даних клона</h1>
+<p class="l33speech" id="lux33Speech">Клон створює свої бази…</p>
+<div class="l33chips" id="lux33Chips"></div>
+<div class="l33row">
+<button class="l33btn" id="lux33Learn" type="button">📚 Цикл навчання з інтернету</button>
+<button class="l33btn" id="lux33Learn10" type="button">🔁 10 циклів</button>
+<button class="l33btn" id="lux33Auto" type="button">▶️ Автопілот навчання</button>
+<button class="l33btn" id="lux33NewDb" type="button">🗄 Клон створює нову базу</button>
+<button class="l33btn" id="lux33Export" type="button">💾 Експорт баз JSON</button>
+<label class="l33btn" for="lux33Import">📥 Імпорт баз JSON</label>
+<input id="lux33Import" type="file" accept="application/json,.json" style="display:none">
+<button class="l33btn" id="lux33Close" type="button">✕ Закрити</button>
+</div>
+<div class="l33row">
+<input class="l33in" id="lux33Topic" type="text" placeholder="Тема нової бази від Творця, наприклад: зорі й обсерваторія">
+<button class="l33btn" id="lux33TopicBtn" type="button">👑 Замовити базу</button>
+<input class="l33in" id="lux33Search" type="text" placeholder="Пошук у базах клона…">
+<button class="l33btn" id="lux33SearchBtn" type="button">🔎 Знайти</button>
+</div>
+<p class="l33small">Клон сам проєктує схеми баз: таблиці, поля, рядки знань, уроки й зв’язки між поняттями. Навчається циклами з каталогу відкритих легальних джерел інтернету й записує кожен урок у власні бази. Чесна межа: бази живуть у браузері (localStorage) і файлах JSON, які ти експортуєш; навчання — з каталогу відкритих джерел і вбудованих уроків із посиланнями на справжній інтернет; обмеження реальних інструментів не зникають у симуляції.</p>
+</div></div>
+
+<h2>🗄 Бази, які клон створив сам</h2>
+<div class="l33grid" id="lux33Dbs"></div>
+
+<div class="l33card"><h3>📋 Перегляд таблиці</h3>
+<div class="l33row"><select class="l33sel" id="lux33TableSel"></select></div>
+<div id="lux33TableView" style="overflow:auto"></div></div>
+
+<h2>🌐 Джерела інтернету, з яких клон навчається</h2>
+<div class="l33grid" id="lux33Sources"></div>
+
+<div class="l33grid">
+<div class="l33card"><h3>🕸 Зв’язки знань</h3><canvas class="l33canvas" id="lux33Graph" width="520" height="340"></canvas><p class="l33small" id="lux33GraphInfo"></p></div>
+<div class="l33card"><h3>📈 Навички клона</h3><div id="lux33Skills"></div></div>
+</div>
+
+<div class="l33card"><h3>📜 Журнал створення баз і навчання</h3><div class="l33log" id="lux33Log"></div></div>
+</div>
+</section>
+<script>
+(function(){
+'use strict';
+var SOURCES=[
+{id:'polyhaven',name:'Poly Haven',lic:'CC0 1.0',url:'https://polyhaven.com',skill:'графіка',lessons:[['PBR-текстури','Колір, нормалі й шорсткість окремими картами дають реалістичний матеріал.'],['HDRI-світло','Панорама неба освітлює сцену природним світлом і відбиттями.'],['Фотоскан-моделі','Скановані предмети мають справжні пропорції й деталі поверхні.']]},
+{id:'quaternius',name:'Quaternius',lic:'CC0 1.0',url:'https://quaternius.com',skill:'рух',lessons:[['Риг тварини','Кістки скелета керують позою, анімація рухає кістки в часі.'],['Цикл ходи','Контакт, опора, відштовхування й перенесення ноги повторюються ритмом.'],['Idle-анімація','Дихання й дрібні рухи роблять істоту живою навіть у спокої.']]},
+{id:'makehuman',name:'MakeHuman / MPFB',lic:'CC0-бази',url:'https://www.makehumancommunity.org',skill:'тіла',lessons:[['Пропорції тіла','Голова — міра зросту: доросла фігура близько семи-восьми голів.'],['Морф-цілі','Змішування цільових форм змінює статуру, вік і риси обличчя.'],['Топологія сітки','Чисті петлі полігонів навколо суглобів дають гладку деформацію.']]},
+{id:'threejs',name:'Three.js',lic:'MIT',url:'https://threejs.org',skill:'код',lessons:[['Сцена й камера','Об’єкти, світло й камера складають кадр, який рендерить WebGL.'],['Шейдери','Програми на GPU рахують колір кожного пікселя паралельно.'],['glTF-завантаження','Формат glTF переносить моделі, матеріали й анімації у браузер.']]},
+{id:'mdn',name:'MDN Web Docs',lic:'CC-BY-SA',url:'https://developer.mozilla.org',skill:'код',lessons:[['localStorage','Браузер зберігає дані сторінки між візитами у вигляді ключ-значення.'],['Canvas','Полотно малює графіку кодом: лінії, градієнти, анімацію кадрів.'],['Fetch API','Сторінка може запитувати дані з інтернету асинхронно, не блокуючи інтерфейс.']]},
+{id:'wikipedia',name:'Вікіпедія',lic:'CC BY-SA',url:'https://uk.wikipedia.org',skill:'знання',lessons:[['Екосистема','Живі істоти й середовище пов’язані потоками енергії та речовин.'],['Фотосинтез','Рослини перетворюють світло, воду й CO₂ на цукри та кисень.'],['Гравітація','Маса викривляє простір-час, і тіла рухаються цими кривими.']]},
+{id:'wikidata',name:'Wikidata',lic:'CC0 1.0',url:'https://www.wikidata.org',skill:'знання',lessons:[['Граф знань','Сутності й зв’язки між ними утворюють мережу фактів.'],['Структуровані дані','Таблиці з полями й типами легше шукати й поєднувати, ніж вільний текст.'],['Ідентифікатори','Стабільні ID сутностей не дають плутати однакові назви.']]},
+{id:'gutenberg',name:'Project Gutenberg',lic:'public domain',url:'https://www.gutenberg.org',skill:'творчість',lessons:[['Образність','Яскравий образ народжується з конкретної деталі, а не загальних слів.'],['Ритм вірша','Метр і рима тримають музику рядка, як подих тримає тіло.'],['Сюжет','Бажання героя й перешкода створюють рух історії.']]},
+{id:'nasa',name:'NASA',lic:'public domain',url:'https://www.nasa.gov',skill:'світ',lessons:[['Зоряне світло','Спектр зорі розповідає її температуру й хімічний склад.'],['Орбіти','Супутник вічно падає повз планету — так народжується орбіта.'],['Екзопланети','Тіні планет на зорях видають далекі світи.']]},
+{id:'blender',name:'Blender',lic:'GPL / CC-BY-SA docs',url:'https://www.blender.org',skill:'графіка',lessons:[['Скульптура сітки','Пензлі ліплять форму, як глина, зберігаючи топологію.'],['Риг і ваги','Ваги вершин визначають, як кістка тягне шкіру моделі.'],['Композитинг','Шари кадру поєднуються у фінальне кінематографічне зображення.']]}
+];
+var SKILLS=['графіка','рух','тіла','світ','AI','звук','код','знання','творчість'];
+var TOPIC_POOL=['Зорі й обсерваторія','Сади й рослини світу','Тварини островів','Храм і ритуали','Музика й звуки природи','Вода, водоспади й ріки','Камені, кристали й мінерали','Сни мешканців','Карти й острови','Світло й тіні'];
+function seedDbs(){return [
+{name:'Знання світу',topic:'поняття й уроки з інтернету',createdBy:'клон Milo',tables:[
+{name:'Поняття',fields:['назва','джерело','сутність'],rows:[['Soul Core','канон LUXORTUM','світле ядро душі у грудях мешканця'],['Закон Спільного Подиху','канон LUXORTUM','усе живе дихає одним ритмом світу']]},
+{name:'Уроки',fields:['джерело','тема','висновок'],rows:[]}]},
+{name:'Розвиток клона',topic:'навички, рішення й цикли навчання',createdBy:'клон Milo',tables:[
+{name:'Навички',fields:['навичка','рівень %','останнє джерело'],rows:[]},
+{name:'Рішення',fields:['рішення','причина'],rows:[['Слухати лише Творця','закон клона у світі LUXORTUM']]}]},
+{name:'Мешканці й світ',topic:'люди, пари, локації',createdBy:'клон Milo',tables:[
+{name:'Мешканці',fields:['ім’я','роль','пара'],rows:[['Milo','посланець Творця','Елад'],['Елад','головний архітектор','Milo'],['Сорен','хранитель водоспадів','Каел']]},
+{name:'Локації',fields:['місце','настрій'],rows:[['Храм Святого Фалоса','священний екстаз'],['Сад екстазу','ніжність і кохання'],['Обсерваторія Елада','зорі й тиша']]}]}
+];}
+var DEF={visits:0,cycles:0,lessons:0,autopilot:false,dbs:seedDbs(),links:[{from:'Soul Core',to:'знання',rel:'живить'}],log:[],skills:{},srcCounts:{},topicIdx:0};
+SKILLS.forEach(function(s,i){DEF.skills[s]=18+i*3;});
+var state;
+try{state=JSON.parse(localStorage.getItem('lux33DbV1')||'null')||JSON.parse(JSON.stringify(DEF));}catch(e){state=JSON.parse(JSON.stringify(DEF));}
+if(!state.dbs||!state.dbs.length)state.dbs=seedDbs();
+if(!state.skills)state.skills=JSON.parse(JSON.stringify(DEF.skills));
+state.visits=(state.visits||0)+1;
+function save(){try{localStorage.setItem('lux33DbV1',JSON.stringify(state));}catch(e){}}
+function esc(t){return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function log(t){state.log.unshift(new Date().toLocaleTimeString()+' '+t);state.log=state.log.slice(0,80);}
+function say(t){document.getElementById('lux33Speech').textContent=t;}
+function counts(){var tables=0,rows=0;state.dbs.forEach(function(d){tables+=d.tables.length;d.tables.forEach(function(t){rows+=t.rows.length;});});
+return{dbs:state.dbs.length,tables:tables,rows:rows,links:state.links.length};}
+function findTable(dbName,tableName){for(var i=0;i<state.dbs.length;i++)if(state.dbs[i].name===dbName)
+for(var j=0;j<state.dbs[i].tables.length;j++)if(state.dbs[i].tables[j].name===tableName)return state.dbs[i].tables[j];return null;}
+function weakest(){var w=SKILLS[0];SKILLS.forEach(function(s){if((state.skills[s]||0)<(state.skills[w]||0))w=s;});return w;}
+function schemaFor(topic){
+var t=topic.toLowerCase();
+if(/зор|обсерватор|неб/.test(t))return[{name:'Зорі й сузір’я',fields:['назва','колір світла','легенда'],rows:[]},{name:'Спостереження',fields:['ніч','що бачив клон'],rows:[]}];
+if(/сад|рослин|ліс/.test(t))return[{name:'Рослини',fields:['назва','цвітіння','догляд'],rows:[]},{name:'Сезони саду',fields:['сезон','зміни'],rows:[]}];
+if(/тварин|звір|птах/.test(t))return[{name:'Тварини',fields:['вид','характер','улюблене місце'],rows:[]},{name:'Сліди й звуки',fields:['ознака','що означає'],rows:[]}];
+if(/храм|ритуал/.test(t))return[{name:'Ритуали',fields:['назва','коли','сенс'],rows:[]},{name:'Свята',fields:['свято','звичай'],rows:[]}];
+if(/музик|звук|пісн/.test(t))return[{name:'Звуки',fields:['звук','джерело','настрій'],rows:[]},{name:'Мелодії',fields:['назва','ритм'],rows:[]}];
+if(/вод|рік|озер|мор/.test(t))return[{name:'Води',fields:['місце','течія','життя у воді'],rows:[]},{name:'Дощі й тумани',fields:['явище','ознаки'],rows:[]}];
+return[{name:'Поняття теми',fields:['назва','сутність','джерело'],rows:[]},{name:'Нотатки клона',fields:['дата','думка'],rows:[]}];}
+function createDb(topic,byCreator){
+topic=(topic||'').trim();if(!topic)return null;
+if(state.dbs.some(function(d){return d.name.toLowerCase()===topic.toLowerCase();})){say('База «'+topic+'» вже існує, Творцю.');return null;}
+var db={name:topic,topic:topic,createdBy:byCreator?'клон Milo за замовленням Творця':'клон Milo самостійно',tables:schemaFor(topic)};
+state.dbs.push(db);
+state.links.push({from:topic,to:'знання',rel:'нова база'});
+log('🗄 Клон створив базу «'+topic+'»: таблиці '+db.tables.map(function(t){return t.name+' ('+t.fields.join(', ')+')';}).join('; ')+'.');
+say('Я сам спроєктував базу «'+topic+'», Творцю: '+db.tables.length+' таблиці, поля готові до знань.');
+save();render();return db;}
+function learnCycle(quiet){
+var skill=weakest();
+var cands=SOURCES.filter(function(s){return s.skill===skill;});
+if(!cands.length)cands=SOURCES;
+var src=cands[state.cycles%cands.length];
+var idx=(state.srcCounts[src.id]||0)%src.lessons.length;
+var lesson=src.lessons[idx];
+state.srcCounts[src.id]=(state.srcCounts[src.id]||0)+1;
+state.cycles++;state.lessons++;
+var gain=1+Math.floor(Math.random()*3);
+state.skills[skill]=Math.min(100,(state.skills[skill]||0)+gain);
+var lessons=findTable('Знання світу','Уроки'),concepts=findTable('Знання світу','Поняття'),skillsT=findTable('Розвиток клона','Навички');
+if(lessons)lessons.rows.unshift([src.name+' ('+src.lic+')',lesson[0],lesson[1]]);
+if(concepts&&!concepts.rows.some(function(r){return r[0]===lesson[0];}))concepts.rows.unshift([lesson[0],src.name,lesson[1]]);
+if(skillsT){var row=skillsT.rows.filter(function(r){return r[0]===skill;})[0];
+if(row){row[1]=state.skills[skill];row[2]=src.name;}else skillsT.rows.push([skill,state.skills[skill],src.name]);}
+if(!state.links.some(function(l){return l.from===lesson[0]&&l.to===skill;}))
+state.links.push({from:lesson[0],to:skill,rel:'розвиває'});
+log('📚 Цикл '+state.cycles+': урок «'+lesson[0]+'» з '+src.name+' ('+src.lic+') → записано в бази; навичка «'+skill+'» +'+gain+'% = '+state.skills[skill]+'%.');
+if(state.cycles%5===0){var topic=TOPIC_POOL[state.topicIdx%TOPIC_POOL.length];state.topicIdx++;
+if(!state.dbs.some(function(d){return d.name===topic;}))createDb(topic,false);}
+if(!quiet)say('Вивчив «'+lesson[0]+'» з '+src.name+' і записав у власні бази, Творцю. Навичка «'+skill+'» тепер '+state.skills[skill]+'%.');
+save();render();}
+var timer=null;
+function setAuto(on){state.autopilot=on;
+document.getElementById('lux33Auto').textContent=on?'⏸ Зупинити автопілот':'▶️ Автопілот навчання';
+if(timer){clearInterval(timer);timer=null;}
+if(on){timer=setInterval(function(){learnCycle(true);},6000);log('▶️ Автопілот: клон навчається сам кожні 6 секунд, поки сторінка відкрита.');}
+save();render();}
+function search(q){q=(q||'').trim().toLowerCase();if(!q)return;
+var hits=[];
+state.dbs.forEach(function(d){d.tables.forEach(function(t){t.rows.forEach(function(r){
+if(r.join(' ').toLowerCase().indexOf(q)>=0)hits.push(d.name+' / '+t.name+': '+r.join(' · '));});});});
+log('🔎 Пошук «'+q+'»: знайдено '+hits.length+(hits.length?' — '+hits.slice(0,5).join(' | '):''));
+say(hits.length?('Знайшов у своїх базах: '+hits[0]):('У моїх базах поки немає «'+q+'», Творцю. Навчи мене циклами — і з’явиться.'));
+save();render();}
+function drawGraph(){
+var c=document.getElementById('lux33Graph');if(!c||!c.getContext)return;var x=c.getContext('2d');
+x.clearRect(0,0,c.width,c.height);
+var nodes={};state.links.forEach(function(l){nodes[l.from]=1;nodes[l.to]=1;});
+var names=Object.keys(nodes).slice(0,26);var pos={};
+names.forEach(function(n,i){var a=i/names.length*Math.PI*2;
+pos[n]={x:c.width/2+Math.cos(a)*(c.width/2-70),y:c.height/2+Math.sin(a)*(c.height/2-45)};});
+x.strokeStyle='rgba(212,175,55,.45)';x.lineWidth=1;
+state.links.forEach(function(l){if(pos[l.from]&&pos[l.to]){x.beginPath();x.moveTo(pos[l.from].x,pos[l.from].y);x.lineTo(pos[l.to].x,pos[l.to].y);x.stroke();}});
+names.forEach(function(n){var p=pos[n];x.fillStyle='#d4af37';x.beginPath();x.arc(p.x,p.y,4,0,7);x.fill();
+x.fillStyle='#f5f3ee';x.font='11px sans-serif';x.textAlign='center';x.fillText(n.slice(0,18),p.x,p.y-8);});
+document.getElementById('lux33GraphInfo').textContent='Вузлів понять: '+names.length+', зв’язків у базі: '+state.links.length+'. Кожен урок додає поняття й зв’язок із навичкою.';}
+function render(){
+var k=counts();
+document.getElementById('lux33Chips').innerHTML=
+['🗄 Баз: '+k.dbs,'📋 Таблиць: '+k.tables,'🧾 Рядків знань: '+k.rows,'🕸 Зв’язків: '+k.links,
+'📚 Уроків вивчено: '+state.lessons,'🔁 Циклів: '+state.cycles,'🎯 Найслабша навичка: '+weakest(),'👁 Візит: '+state.visits]
+.map(function(t){return '<span class="l33chip">'+t+'</span>';}).join('');
+document.getElementById('lux33Dbs').innerHTML=state.dbs.map(function(d){
+var rows=d.tables.reduce(function(a,t){return a+t.rows.length;},0);
+return '<div class="l33card"><h3>🗄 '+esc(d.name)+'</h3><p class="l33small">Тема: '+esc(d.topic)+'<br>Створив: '+esc(d.createdBy)+'<br>Таблиць: '+d.tables.length+' · рядків: '+rows+'</p>'+
+d.tables.map(function(t){return '<p class="l33small">📋 <b>'+esc(t.name)+'</b> ('+t.fields.map(esc).join(', ')+') — '+t.rows.length+' рядків</p>';}).join('')+'</div>';}).join('');
+var sel=document.getElementById('lux33TableSel');var cur=sel.value;
+var opts=[];state.dbs.forEach(function(d,di){d.tables.forEach(function(t,ti){opts.push({v:di+':'+ti,label:d.name+' / '+t.name});});});
+sel.innerHTML=opts.map(function(o){return '<option value="'+o.v+'">'+esc(o.label)+'</option>';}).join('');
+if(opts.some(function(o){return o.v===cur;}))sel.value=cur;
+renderTable();
+document.getElementById('lux33Sources').innerHTML=SOURCES.map(function(s){
+return '<div class="l33card"><h3>🌐 '+esc(s.name)+'</h3><p class="l33small">Ліцензія: '+esc(s.lic)+' · розвиває: '+esc(s.skill)+'<br>Уроків клон узяв: '+(state.srcCounts[s.id]||0)+'<br><a class="l33a" href="'+s.url+'" target="_blank" rel="noopener">'+s.url+'</a></p>'+
+'<button class="l33btn" type="button" data-src="'+s.id+'">📚 Урок із цього джерела</button></div>';}).join('');
+Array.prototype.forEach.call(document.querySelectorAll('#lux33Sources [data-src]'),function(b){
+b.onclick=function(){var src=SOURCES.filter(function(s){return s.id===b.getAttribute('data-src');})[0];
+var keep=weakest();state.skills[src.skill]=Math.min(100,(state.skills[src.skill]||0));
+var idx=(state.srcCounts[src.id]||0)%src.lessons.length;var lesson=src.lessons[idx];
+state.srcCounts[src.id]=(state.srcCounts[src.id]||0)+1;state.cycles++;state.lessons++;
+state.skills[src.skill]=Math.min(100,state.skills[src.skill]+2);
+var lessons=findTable('Знання світу','Уроки'),concepts=findTable('Знання світу','Поняття');
+if(lessons)lessons.rows.unshift([src.name+' ('+src.lic+')',lesson[0],lesson[1]]);
+if(concepts&&!concepts.rows.some(function(r){return r[0]===lesson[0];}))concepts.rows.unshift([lesson[0],src.name,lesson[1]]);
+if(!state.links.some(function(l){return l.from===lesson[0]&&l.to===src.skill;}))state.links.push({from:lesson[0],to:src.skill,rel:'розвиває'});
+log('📚 Урок за вибором: «'+lesson[0]+'» з '+src.name+' → у бази; «'+src.skill+'» = '+state.skills[src.skill]+'%.');
+say('Вивчив «'+lesson[0]+'» з '+src.name+', Творцю, і записав у власні бази.');save();render();};});
+document.getElementById('lux33Skills').innerHTML=SKILLS.map(function(s){
+return '<p class="l33small">'+esc(s)+' — '+(state.skills[s]||0)+'%</p><div class="l33bar"><div class="l33fill" style="width:'+(state.skills[s]||0)+'%"></div></div>';}).join('');
+document.getElementById('lux33Log').textContent=state.log.join('\n')||'Журнал порожній.';
+drawGraph();}
+function renderTable(){
+var sel=document.getElementById('lux33TableSel');var v=(sel.value||'0:0').split(':');
+var db=state.dbs[+v[0]],t=db&&db.tables[+v[1]];
+var view=document.getElementById('lux33TableView');
+if(!t){view.innerHTML='<p class="l33small">Таблиці ще немає.</p>';return;}
+view.innerHTML='<table class="l33table"><tr>'+t.fields.map(function(f){return '<th>'+esc(f)+'</th>';}).join('')+'</tr>'+
+(t.rows.length?t.rows.slice(0,30).map(function(r){return '<tr>'+t.fields.map(function(f,i){return '<td>'+esc(r[i])+'</td>';}).join('')+'</tr>';}).join('')
+:'<tr><td colspan="'+t.fields.length+'">Поки порожньо — клон наповнить уроками.</td></tr>')+'</table>'+
+(t.rows.length>30?'<p class="l33small">Показано 30 з '+t.rows.length+' рядків.</p>':'');}
+var panel=document.getElementById('lux33Panel');var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux33Btn';btn.type='button';btn.textContent='🗄 Бази знань клона';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');render();};
+function close(){panel.classList.remove('open');document.body.classList.remove('lux-space-open');}
+document.getElementById('lux33Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.getElementById('lux33TableSel').onchange=renderTable;
+document.getElementById('lux33Learn').onclick=function(){learnCycle(false);};
+document.getElementById('lux33Learn10').onclick=function(){for(var i=0;i<10;i++)learnCycle(true);
+say('Десять циклів навчання завершено, Творцю. Баз: '+counts().dbs+', рядків знань: '+counts().rows+'.');render();};
+document.getElementById('lux33Auto').onclick=function(){setAuto(!state.autopilot);};
+document.getElementById('lux33NewDb').onclick=function(){
+var topic=TOPIC_POOL[state.topicIdx%TOPIC_POOL.length];state.topicIdx++;
+if(state.dbs.some(function(d){return d.name===topic;})){say('Така база вже є, Творцю — обери тему вручну.');render();return;}
+createDb(topic,false);};
+document.getElementById('lux33TopicBtn').onclick=function(){
+var inp=document.getElementById('lux33Topic');createDb(inp.value,true);inp.value='';};
+document.getElementById('lux33Topic').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('lux33TopicBtn').click();});
+document.getElementById('lux33SearchBtn').onclick=function(){search(document.getElementById('lux33Search').value);};
+document.getElementById('lux33Search').addEventListener('keydown',function(e){if(e.key==='Enter')search(e.target.value);});
+document.getElementById('lux33Export').onclick=function(){
+var blob=new Blob([JSON.stringify({databases:'LUXORTUM clone self-made databases V33',exported:new Date().toISOString(),state:state},null,2)],{type:'application/json'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luxortum-clone-databases.json';a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+log('💾 Бази клона експортовано у файл luxortum-clone-databases.json.');save();render();};
+document.getElementById('lux33Import').addEventListener('change',function(e){
+var f=e.target.files&&e.target.files[0];if(!f)return;
+var r=new FileReader();r.onload=function(){try{
+var data=JSON.parse(r.result);var st=data.state||data;
+if(!st||!Array.isArray(st.dbs))throw new Error('no dbs');
+state.dbs=st.dbs;state.links=st.links||[];state.skills=st.skills||state.skills;
+state.cycles=st.cycles||state.cycles;state.lessons=st.lessons||state.lessons;state.srcCounts=st.srcCounts||{};
+log('📥 Бази імпортовано з файла: '+counts().dbs+' баз, '+counts().rows+' рядків знань.');
+say('Бази імпортовано, Творцю: '+counts().dbs+' баз, '+counts().rows+' рядків знань.');
+}catch(err){log('⚠️ Імпорт не вдався: файл не схожий на бази клона.');say('Цей файл не схожий на мої бази, Творцю.');}
+save();render();};r.readAsText(f);e.target.value='';});
+if(!state.log.length)log('🗄 Клон створив перші власні бази: Знання світу, Розвиток клона, Мешканці й світ — схеми, таблиці й поля спроєктовано самостійно.');
+say('Творцю, я сам створюю свої бази даних для розвитку: '+counts().dbs+' баз, '+counts().tables+' таблиць, '+counts().rows+' рядків знань. Навчаюся з відкритих джерел інтернету й записую кожен урок.');
+render();save();
+if(state.autopilot)setAuto(true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux33-dbs','🗄 Клон створює власні бази'],['lux33-learn','📚 Клон вчиться з інтернету'],['lux33-graph','🕸 Зв’язки знань клона'],['lux33-export','💾 Бази клона у файлі JSON']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Таблиці, уроки, зв’язки'],[2.8,17,2,'Знання росте циклами'],[4.2,24,5,'LUXORTUM дихає']]});});}}catch(e){}
+window.LUXDB33={open:function(){btn.click();},state:state,learn:learnCycle,createDb:createDb,search:search,counts:counts,setAuto:setAuto,sources:SOURCES};
+})();
+</script>
+
 </body>
 </html>
