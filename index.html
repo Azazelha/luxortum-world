@@ -17519,5 +17519,567 @@ window.LUXONLINE41={open:function(){panel.classList.add('open');render();},state
 })();
 </script>
 
+
+<!-- LUX-PHOTO-MODEL-BUILDER-V42 -->
+<style>
+#lux42Panel{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 50% 0%,#1c1433 0%,#07070d 62%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+#lux42Panel.open{display:block}
+#lux42Panel .l42wrap{max-width:980px;margin:0 auto}
+#lux42Panel h2{letter-spacing:.16em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,36px)}
+#lux42Panel .l42sub{text-align:center;opacity:.9;font-style:italic;margin:0 0 14px;line-height:1.5}
+#lux42Panel .l42chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#lux42Panel .l42chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux42Panel .l42stage{border:1px solid rgba(212,175,55,.5);border-radius:22px;overflow:hidden;background:#0b0b18;margin:0 0 14px}
+#lux42Canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab}
+#lux42Panel .l42card{background:rgba(28,20,51,.55);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux42Panel .l42card h3{margin:0 0 12px;color:#ffe599;font-size:18px}
+#lux42Panel .l42grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
+#lux42Panel label{display:block;font-size:15px;line-height:1.45}
+#lux42Panel input[type=range]{width:100%;min-height:36px;accent-color:#d4af37}
+#lux42Panel input[type=text],#lux42Panel select{width:100%;min-height:48px;border-radius:12px;background:#1c1433;color:#f5f3ee;border:1px solid rgba(212,175,55,.55);font-family:inherit;font-size:16px;padding:8px 12px;box-sizing:border-box}
+#lux42Panel input[type=color]{width:64px;height:48px;border:1px solid rgba(212,175,55,.55);border-radius:12px;background:#1c1433;padding:4px}
+#lux42Panel .l42btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux42Panel button{min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:rgba(28,20,51,.85);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux42Panel button:active{transform:scale(.97)}
+#lux42Panel button.l42gold,#lux42Panel button.on{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux42PhotoPrev{max-width:220px;max-height:180px;border-radius:14px;border:1px solid rgba(212,175,55,.5);display:none;margin:10px auto}
+#lux42Palette{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+#lux42Palette button{width:44px;height:44px;min-height:44px;padding:0;border-radius:12px}
+#lux42Panel .l42gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+#lux42Panel .l42model{border:1px solid rgba(212,175,55,.4);border-radius:16px;overflow:hidden;background:rgba(7,7,13,.55)}
+#lux42Panel .l42model img{width:100%;height:130px;object-fit:cover;display:block}
+#lux42Panel .l42model div{padding:10px;font-size:14px;line-height:1.5}
+#lux42Panel .l42model button{min-height:42px;padding:8px 12px;font-size:14px;margin:3px 2px}
+#lux42Panel .l42log{font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+#lux42Panel .l42honest{font-size:14px;line-height:1.6;opacity:.86;text-align:center;max-width:700px;margin:10px auto 0}
+@media (max-width:560px){#lux42Panel button{flex:1 1 42%}}
+</style>
+<div id="lux42Panel" role="dialog" aria-label="Ручний 3D-конструктор з фото LUXORTUM">
+ <div class="l42wrap">
+  <h2>🛠 3D-конструктор Творця</h2>
+  <p class="l42sub">Ти сам, вручну, створюєш 3D-моделі з фото: персонажів, будівлі, тварин і рослини —
+  і інтегруєш їх у свій світ. Обертай модель пальцем або мишею.</p>
+  <div class="l42chips" id="lux42Chips"></div>
+  <div class="l42stage"><canvas id="lux42Canvas" width="960" height="600"></canvas></div>
+  <div class="l42btns" id="lux42Types">
+   <button type="button" data-t="character">🧍 Персонаж</button>
+   <button type="button" data-t="building">🏛 Будівля</button>
+   <button type="button" data-t="animal">🦌 Тварина</button>
+   <button type="button" data-t="plant">🌿 Рослина</button>
+  </div>
+  <div class="l42card"><h3>📸 Фото Творця</h3>
+   <div class="l42btns">
+    <button type="button" class="l42gold" id="lux42PhotoBtn">📸 Завантажити фото</button>
+    <button type="button" id="lux42PhotoClear">✕ Без фото</button>
+    <input type="file" id="lux42Photo" accept="image/*" style="display:none">
+   </div>
+   <img id="lux42PhotoPrev" alt="Фото Творця">
+   <div id="lux42Palette"></div>
+   <p style="font-size:14px;opacity:.88;line-height:1.55">Фото стає текстурою моделі й джерелом палітри: натисни колір із фото,
+   щоб пофарбувати модель. Без фото модель будується з кольорів і матеріалу нижче.</p>
+  </div>
+  <div class="l42card"><h3>🎛 Форма, розмір, колір, матеріал</h3>
+   <div class="l42grid">
+    <label>Назва моделі<input type="text" id="lux42Name" value="Моя модель"></label>
+    <label>Локація у світі<select id="lux42Loc">
+     <option>Сади світу</option><option>Храм Святого Фалоса</option><option>Сад екстазу</option>
+     <option>Водоспади</option><option>Домівки мешканців</option><option>Обсерваторія Елада</option>
+     <option>Місячний сад</option><option>Дім Посланця</option><option>Острови неба</option><option>Ліс світу</option>
+    </select></label>
+    <label>Матеріал<select id="lux42Mat">
+     <option value="marble">🤍 Мармур</option><option value="gold">✨ Золото</option>
+     <option value="wood">🪵 Дерево</option><option value="leaf">🌿 Листя й шкіра</option>
+     <option value="stone">🪨 Камінь</option><option value="crystal">💎 Кришталь</option>
+    </select></label>
+    <label>Основний колір<br><input type="color" id="lux42Color" value="#d4af37"></label>
+    <label>Акцентний колір<br><input type="color" id="lux42Accent" value="#00f0ff"></label>
+    <label>Висота <span id="lux42HV"></span><input type="range" id="lux42H" min="50" max="220" value="100"></label>
+    <label>Ширина <span id="lux42WV"></span><input type="range" id="lux42W" min="50" max="220" value="100"></label>
+    <label>Глибина <span id="lux42DV"></span><input type="range" id="lux42D" min="50" max="220" value="100"></label>
+    <label>Деталізація <span id="lux42SegV"></span><input type="range" id="lux42Seg" min="6" max="28" value="16"></label>
+    <label>Звуження догори <span id="lux42TapV"></span><input type="range" id="lux42Taper" min="0" max="90" value="35"></label>
+    <label>Обертання <span id="lux42RotV"></span><input type="range" id="lux42Rot" min="0" max="360" value="25"></label>
+   </div>
+   <div class="l42btns">
+    <button type="button" id="lux42Spin">🔄 Обертати</button>
+    <button type="button" id="lux42Random">🎲 Випадкова форма</button>
+    <button type="button" class="l42gold" id="lux42Save">💾 Зберегти в галерею</button>
+    <button type="button" class="l42gold" id="lux42Integrate">🌍 Інтегрувати у світ</button>
+   </div>
+   <div class="l42btns">
+    <button type="button" id="lux42Obj">⬇️ Експорт OBJ</button>
+    <button type="button" id="lux42Glb">⬇️ Експорт GLB</button>
+    <button type="button" id="lux42Png">📸 Знімок PNG</button>
+   </div>
+  </div>
+  <div class="l42card"><h3>🖼 Галерея власних моделей Творця</h3><div class="l42gal" id="lux42Gallery"></div></div>
+  <div class="l42card"><h3>🌍 Інтегровано у світ</h3><div class="l42log" id="lux42Integrated"></div></div>
+  <div class="l42card"><h3>📜 Журнал конструктора</h3><div class="l42log" id="lux42Log"></div></div>
+  <div class="l42btns"><button type="button" id="lux42Close">✕ Закрити</button></div>
+  <p class="l42honest">Чесно, Творцю: фото використовується як текстура й референс кольорів, а форма будується
+  процедурним мешем за твоїми параметрами — це не фотоскан і не автоматична реконструкція з одного фото.
+  Моделі зберігаються на цьому пристрої; OBJ/GLB можна завантажити файлом. Закони Творця діють перед збереженням,
+  інтеграцією та експортом.</p>
+ </div>
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='lux42ModelsV1';
+var TYPES={character:'🧍 Персонаж',building:'🏛 Будівля',animal:'🦌 Тварина',plant:'🌿 Рослина'};
+var MATS={marble:{rough:.35,metal:0,gloss:.5},gold:{rough:.25,metal:.9,gloss:.9},
+ wood:{rough:.8,metal:0,gloss:.15},leaf:{rough:.65,metal:0,gloss:.25},
+ stone:{rough:.95,metal:0,gloss:.05},crystal:{rough:.12,metal:.1,gloss:1}};
+var state={visits:0,created:0,integratedCount:0,exports:0,models:[],integrated:[],journal:[]};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;
+var panel=document.getElementById('lux42Panel'),canvas=document.getElementById('lux42Canvas');
+var ctx=canvas.getContext('2d');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux42Btn';btn.type='button';btn.textContent='🛠 3D-конструктор';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var cur={type:'character',photo:'',palette:[]};
+var photoImg=null,mesh=null,spinTimer=null,dragging=false,lastX=0;
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){
+ try{var slim=JSON.parse(JSON.stringify(state));slim.models.forEach(function(m){m.photo='';});
+ localStorage.setItem(KEY,JSON.stringify(slim));}catch(e2){}}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();renderLog();}
+function law(key,label){
+ try{if(window.LUXLAWS35&&window.LUXLAWS35.check){
+  var r=window.LUXLAWS35.check(key,label);
+  if(r&&typeof r==='object')return !!r.ok;
+  return !!r;}}catch(e){}
+ return true;}
+function params(){return{type:cur.type,name:$('lux42Name').value||'Моя модель',loc:$('lux42Loc').value,
+ mat:$('lux42Mat').value,color:$('lux42Color').value,accent:$('lux42Accent').value,
+ h:+$('lux42H').value/100,w:+$('lux42W').value/100,d:+$('lux42D').value/100,
+ seg:+$('lux42Seg').value,taper:+$('lux42Taper').value/100,photo:cur.photo};}
+function hexRgb(hex){var n=parseInt(hex.slice(1),16);return[((n>>16)&255)/255,((n>>8)&255)/255,(n&255)/255];}
+function shade(c,f){return[Math.min(1,c[0]*f),Math.min(1,c[1]*f),Math.min(1,c[2]*f)];}
+function mix(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];}
+/* ---------- procedural mesh ---------- */
+function buildMesh(p){
+ var P=[],U=[],C=[],T=[];
+ var main=hexRgb(p.color),acc=hexRgb(p.accent);
+ var skin=mix(main,[0.96,0.80,0.66],0.55),dark=shade(main,0.55),light=shade(main,1.25);
+ var W=p.w,H=p.h,D=p.d,seg=Math.max(6,Math.round(p.seg)),tap=1-p.taper*0.7;
+ function tri(a,b,c,col,uv,tex){P.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);
+  uv=uv||[[0,0],[0,0],[0,0]];U.push(uv[0][0],uv[0][1],uv[1][0],uv[1][1],uv[2][0],uv[2][1]);
+  for(var i=0;i<3;i++)C.push(col[0],col[1],col[2]);T.push(tex?1:0);}
+ function quad(a,b,c,d,col,uv,tex){uv=uv||[[0,0],[1,0],[1,1],[0,1]];
+  tri(a,b,c,col,[uv[0],uv[1],uv[2]],tex);tri(a,c,d,col,[uv[0],uv[2],uv[3]],tex);}
+ function box(cx,cy,cz,w,h,d,col,tex){
+  var x0=cx-w/2,x1=cx+w/2,y0=cy-h/2,y1=cy+h/2,z0=cz-d/2,z1=cz+d/2;
+  quad([x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1],col,null,tex);
+  quad([x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],shade(col,.8));
+  quad([x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],shade(col,.9));
+  quad([x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0],shade(col,.9));
+  quad([x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0],shade(col,1.12));
+  quad([x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1],shade(col,.6));}
+ function cyl(cx,cy,cz,r1,r2,h,col,tex,rz){
+  var y0=cy-h/2,y1=cy+h/2,i,a0,a1;
+  for(i=0;i<seg;i++){a0=i/seg*Math.PI*2;a1=(i+1)/seg*Math.PI*2;
+   var p00=[cx+Math.cos(a0)*r1,y0,cz+Math.sin(a0)*r1*(rz||1)],
+       p10=[cx+Math.cos(a1)*r1,y0,cz+Math.sin(a1)*r1*(rz||1)],
+       p11=[cx+Math.cos(a1)*r2,y1,cz+Math.sin(a1)*r2*(rz||1)],
+       p01=[cx+Math.cos(a0)*r2,y1,cz+Math.sin(a0)*r2*(rz||1)];
+   quad(p00,p10,p11,p01,col,[[i/seg,1],[(i+1)/seg,1],[(i+1)/seg,0],[i/seg,0]],tex);
+   tri([cx,y1,cz],p01,p11,shade(col,1.1));
+   tri([cx,y0,cz],p10,p00,shade(col,.6));}}
+ function cone(cx,cy,cz,r,h,col,tex){cyl(cx,cy,cz,r,0.012,h,col,tex);}
+ function sphere(cx,cy,cz,rx,ry,rz,col,tex,segO){
+  var sg=segO||seg,rings=Math.max(5,Math.round(sg*0.7)),i,j;
+  for(j=0;j<rings;j++){var v0=j/rings,v1=(j+1)/rings;
+   var ph0=v0*Math.PI,ph1=v1*Math.PI;
+   for(i=0;i<sg;i++){var u0=i/sg,u1=(i+1)/sg,th0=u0*Math.PI*2,th1=u1*Math.PI*2;
+    function pt(ph,th){return[cx+Math.sin(ph)*Math.cos(th)*rx,cy+Math.cos(ph)*ry,cz+Math.sin(ph)*Math.sin(th)*rz];}
+    quad(pt(ph1,th0),pt(ph1,th1),pt(ph0,th1),pt(ph0,th0),col,[[u0,v1],[u1,v1],[u1,v0],[u0,v0]],tex);}}}
+ function limb(x0,y0,z0,x1,y1,z1,r,col){
+  var steps=5,i;for(i=0;i<steps;i++){var t=i/steps;
+   sphere(x0+(x1-x0)*t,y0+(y1-y0)*t,z0+(z1-z0)*t,r,r,r,col,false,8);}}
+ if(p.type==='character'){
+  var legH=0.85*H,torH=0.85*H;
+  cyl(-0.16*W,legH/2,0,0.11*W,0.09*W,legH,skin,false,0.9);
+  cyl(0.16*W,legH/2,0,0.11*W,0.09*W,legH,skin,false,0.9);
+  cone(0,legH+0.16*H,0,0.34*W*tap+0.10*W,0.42*H,light,true);
+  cyl(0,legH+torH/2+0.1*H,0,0.30*W,0.34*W*tap,torH,main,true,0.72);
+  sphere(0,legH+torH*0.62,0.20*D,0.09*W,0.09*H,0.05*D,acc,false);
+  limb(-0.34*W,legH+torH*0.92,0,-0.55*W,legH+torH*0.25,0.06*D,0.085*W,skin);
+  limb(0.34*W,legH+torH*0.92,0,0.55*W,legH+torH*0.25,0.06*D,0.085*W,skin);
+  var headY=legH+torH+0.42*H;
+  sphere(0,headY,0,0.21*W,0.26*H,0.21*D,skin,false);
+  sphere(0,headY+0.10*H,-0.03*D,0.22*W,0.20*H,0.22*D,dark,false);
+  cone(0,headY+0.38*H,0,0.10*W,0.22*H,acc,false);
+ }else if(p.type==='building'){
+  box(0,0.12*H,0,1.7*W,0.24*H,1.3*D,dark,false);
+  box(0,0.24*H+0.55*H,0,1.25*W*tap+0.25*W,1.1*H,0.95*D,main,true);
+  [-0.62,-0.21,0.21,0.62].forEach(function(x){
+   cyl(x*W,0.24*H+0.55*H,0.55*D,0.075*W,0.075*W,1.1*H,light,false);});
+  box(0,0.24*H+1.18*H,0,1.65*W,0.16*H,1.25*D,acc,false);
+  cone(0,0.24*H+1.18*H+0.45*H,0,0.95*W*tap,0.9*H,main,false);
+  cone(0,0.24*H+1.18*H+1.05*H,0,0.13*W,0.5*H,acc,false);
+  box(0,0.55*H,0.50*D,0.34*W,0.62*H,0.06*D,dark,false);
+  sphere(0,1.05*H,0.52*D,0.10*W,0.10*H,0.04*D,acc,false);
+ }else if(p.type==='animal'){
+  var bodyY=0.78*H;
+  sphere(0,bodyY,0,0.85*W,0.42*H,0.36*D,main,true);
+  sphere(0.88*W,bodyY+0.34*H,0,0.30*W,0.30*H,0.26*D,light,false);
+  cone(0.78*W,bodyY+0.68*H,0.14*D,0.09*W,0.30*H,dark,false);
+  cone(0.78*W,bodyY+0.68*H,-0.14*D,0.09*W,0.30*H,dark,false);
+  cone(1.18*W,bodyY+0.26*H,0,0.13*W,0.34*H,skin,false);
+  [[-0.55,0.20],[-0.55,-0.20],[0.55,0.20],[0.55,-0.20]].forEach(function(l){
+   cyl(l[0]*W,0.32*H,l[1]*D,0.09*W,0.07*W,0.64*H,dark,false);});
+  limb(-0.82*W,bodyY+0.15*H,0,-1.25*W,bodyY+0.55*H,0,0.06*W,acc);
+  sphere(0,bodyY+0.44*H,0,0.16*W,0.10*H,0.16*D,acc,false);
+ }else{
+  cyl(0,0.55*H,0,0.14*W,0.09*W*tap,1.1*H,mix(main,[0.36,0.23,0.12],0.6),true);
+  limb(0,0.95*H,0,-0.55*W,1.45*H,0.1*D,0.05*W,dark);
+  limb(0,1.05*H,0,0.55*W,1.55*H,-0.08*D,0.05*W,dark);
+  sphere(0,1.85*H,0,0.72*W,0.62*H,0.62*D,main,true);
+  sphere(-0.55*W,1.55*H,0.18*D,0.42*W,0.38*H,0.38*D,light,false);
+  sphere(0.55*W,1.62*H,-0.12*D,0.46*W,0.42*H,0.40*D,shade(main,1.12),false);
+  for(var f=0;f<10;f++){var fa=f/10*Math.PI*2;
+   sphere(Math.cos(fa)*0.62*W,1.85*H+Math.sin(fa*2)*0.35*H,Math.sin(fa)*0.55*D,
+    0.07*W,0.07*H,0.07*D,acc,false,8);}
+  cyl(0,0.06*H,0,0.55*W,0.65*W,0.12*H,dark,false);
+ }
+ return{P:P,U:U,C:C,T:T,tris:P.length/9};
+}
+/* ---------- preview ---------- */
+function draw(){
+ var p=params();mesh=buildMesh(p);
+ var w=canvas.width,h=canvas.height;
+ var g=ctx.createLinearGradient(0,0,0,h);
+ g.addColorStop(0,'#1c1433');g.addColorStop(.62,'#0b0b18');g.addColorStop(1,'#07070d');
+ ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ ctx.fillStyle='rgba(255,229,153,.75)';
+ for(var s=0;s<70;s++){var sx=(s*137)%w,sy=(s*89)%Math.round(h*.55);
+  ctx.globalAlpha=.25+((s*37)%60)/100;ctx.fillRect(sx,sy,2,2);}
+ ctx.globalAlpha=1;
+ ctx.fillStyle='rgba(212,175,55,.16)';
+ ctx.beginPath();ctx.ellipse(w/2,h*.86,w*.34,h*.075,0,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='rgba(212,175,55,.75)';ctx.lineWidth=3;
+ ctx.beginPath();ctx.ellipse(w/2,h*.86,w*.34,h*.075,0,0,Math.PI*2);ctx.stroke();
+ var ang=+$('lux42Rot').value*Math.PI/180,tilt=0.34;
+ var ca=Math.cos(ang),sa=Math.sin(ang),ct=Math.cos(tilt),st=Math.sin(tilt);
+ var P=mesh.P,faces=[],i;
+ var maxY=0.001;for(i=1;i<P.length;i+=3)if(P[i]>maxY)maxY=P[i];
+ var scale=Math.min(w,h)*0.72/Math.max(1.6,maxY);
+ function proj(x,y,z){
+  var rx=x*ca+z*sa,rz=-x*sa+z*ca;
+  var ry=y*ct-rz*st,rz2=y*st+rz*ct;
+  return[w/2+rx*scale,h*.88-ry*scale,rz2];}
+ for(i=0;i<P.length;i+=9){
+  var a=[P[i],P[i+1],P[i+2]],b=[P[i+3],P[i+4],P[i+5]],c=[P[i+6],P[i+7],P[i+8]];
+  var ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+  var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  var nl=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;nx/=nl;ny/=nl;nz/=nl;
+  var rnx=nx*ca+nz*sa,rnz=-nx*sa+nz*ca;
+  var light=0.45+0.55*Math.max(0,rnx*-0.45+ny*0.75+rnz*0.65);
+  var pa=proj(a[0],a[1],a[2]),pb=proj(b[0],b[1],b[2]),pc=proj(c[0],c[1],c[2]);
+  faces.push({pa:pa,pb:pb,pc:pc,z:(pa[2]+pb[2]+pc[2])/3,light:light,
+   col:[mesh.C[i],mesh.C[i+1],mesh.C[i+2]],tex:mesh.T[i/9],
+   uv:[[mesh.U[i/3*2],mesh.U[i/3*2+1]],[mesh.U[i/3*2+2],mesh.U[i/3*2+3]],[mesh.U[i/3*2+4],mesh.U[i/3*2+5]]]});}
+ faces.sort(function(f1,f2){return f1.z-f2.z;});
+ var gloss=MATS[p.mat].gloss;
+ faces.forEach(function(f){
+  if(f.tex&&photoImg){drawTex(f);return;}
+  var r=Math.round(Math.min(1,f.col[0]*f.light+gloss*0.06)*255),
+      gg=Math.round(Math.min(1,f.col[1]*f.light+gloss*0.05)*255),
+      bb=Math.round(Math.min(1,f.col[2]*f.light+gloss*0.03)*255);
+  ctx.fillStyle='rgb('+r+','+gg+','+bb+')';
+  ctx.beginPath();ctx.moveTo(f.pa[0],f.pa[1]);ctx.lineTo(f.pb[0],f.pb[1]);
+  ctx.lineTo(f.pc[0],f.pc[1]);ctx.closePath();ctx.fill();});
+ ctx.fillStyle='#ffe599';ctx.font='24px Georgia';ctx.textAlign='center';
+ ctx.fillText(TYPES[p.type]+' · '+p.name,w/2,42);
+ ctx.fillStyle='rgba(245,243,238,.82)';ctx.font='16px Georgia';
+ ctx.fillText(mesh.tris+' трикутників · '+(cur.photo?'фото-текстура':'без фото')+
+  ' · перетягуй, щоб обертати',w/2,h-18);
+ renderChips();
+}
+function drawTex(f){
+ var img=photoImg,iw=img.naturalWidth||img.width,ih=img.naturalHeight||img.height;
+ if(!iw||!ih)return;
+ var x0=f.uv[0][0]*iw,y0=f.uv[0][1]*ih,x1=f.uv[1][0]*iw,y1=f.uv[1][1]*ih,
+     x2=f.uv[2][0]*iw,y2=f.uv[2][1]*ih;
+ var den=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);
+ if(Math.abs(den)<0.001)return;
+ var A=((f.pb[0]-f.pa[0])*(y2-y0)-(f.pc[0]-f.pa[0])*(y1-y0))/den;
+ var B=((f.pb[1]-f.pa[1])*(y2-y0)-(f.pc[1]-f.pa[1])*(y1-y0))/den;
+ var C2=((f.pc[0]-f.pa[0])*(x1-x0)-(f.pb[0]-f.pa[0])*(x2-x0))/den;
+ var D2=((f.pc[1]-f.pa[1])*(x1-x0)-(f.pb[1]-f.pa[1])*(x2-x0))/den;
+ ctx.save();
+ ctx.beginPath();ctx.moveTo(f.pa[0],f.pa[1]);ctx.lineTo(f.pb[0],f.pb[1]);
+ ctx.lineTo(f.pc[0],f.pc[1]);ctx.closePath();ctx.clip();
+ ctx.transform(A,B,C2,D2,f.pa[0]-A*x0-C2*y0,f.pa[1]-B*x0-D2*y0);
+ ctx.globalAlpha=Math.min(1,0.55+f.light*0.55);
+ ctx.drawImage(img,0,0);
+ ctx.restore();ctx.globalAlpha=1;
+}
+function renderChips(){
+ $('lux42Chips').innerHTML=
+  '<span class="l42chip">'+TYPES[cur.type]+'</span>'+
+  '<span class="l42chip">🧊 '+(mesh?mesh.tris:0)+' трикутників</span>'+
+  '<span class="l42chip">📸 '+(cur.photo?'фото-текстура':'без фото')+'</span>'+
+  '<span class="l42chip">🖼 У галереї: '+state.models.length+'</span>'+
+  '<span class="l42chip">🌍 Інтегровано: '+state.integrated.length+'</span>'+
+  '<span class="l42chip">👁 Візит '+state.visits+'</span>';
+ ['H','W','D'].forEach(function(k){$('lux42'+k+'V').textContent=$('lux42'+k).value+'%';});
+ $('lux42SegV').textContent=$('lux42Seg').value;
+ $('lux42TapV').textContent=$('lux42Taper').value+'%';
+ $('lux42RotV').textContent=$('lux42Rot').value+'°';
+ document.querySelectorAll('#lux42Types button').forEach(function(b){
+  b.classList.toggle('on',b.getAttribute('data-t')===cur.type);});
+}
+function renderLog(){$('lux42Log').textContent=state.journal.join('\n')||'—';
+ $('lux42Integrated').textContent=state.integrated.map(function(m){
+  return '🌍 '+m.name+' ('+TYPES[m.type]+') → '+m.loc+' · '+m.at;}).join('\n')||'Ще нічого не інтегровано.';}
+function renderGallery(){
+ var g=$('lux42Gallery');
+ if(!state.models.length){g.innerHTML='<p style="opacity:.85">Галерея порожня. Створи модель і натисни «Зберегти в галерею».</p>';return;}
+ g.innerHTML=state.models.map(function(m,i){
+  return '<div class="l42model">'+(m.thumb?'<img src="'+m.thumb+'" alt="">':'')+
+  '<div><b>'+escapeHtml(m.name)+'</b><br>'+TYPES[m.type]+' · '+escapeHtml(m.loc)+
+  '<br>'+m.tris+' трикутників<br>'+
+  '<button type="button" data-act="load" data-i="'+i+'">↩ Відкрити</button>'+
+  '<button type="button" data-act="integrate" data-i="'+i+'">🌍 У світ</button>'+
+  '<button type="button" data-act="glb" data-i="'+i+'">⬇ GLB</button>'+
+  '<button type="button" data-act="del" data-i="'+i+'">🗑</button></div></div>';}).join('');
+ g.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+  var m=state.models[+b.getAttribute('data-i')],act=b.getAttribute('data-act');
+  if(!m)return;
+  if(act==='load')loadModel(m);
+  else if(act==='integrate')integrate(m);
+  else if(act==='glb')exportGlb(m);
+  else if(act==='del'){state.models.splice(+b.getAttribute('data-i'),1);save();
+   journal('🗑 Модель видалено з галереї: '+m.name);renderGallery();renderChips();}
+ });});
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){
+ return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function loadModel(m){
+ cur.type=m.type;cur.photo=m.photo||'';
+ $('lux42Name').value=m.name;$('lux42Loc').value=m.loc;$('lux42Mat').value=m.mat;
+ $('lux42Color').value=m.color;$('lux42Accent').value=m.accent;
+ $('lux42H').value=Math.round(m.h*100);$('lux42W').value=Math.round(m.w*100);
+ $('lux42D').value=Math.round(m.d*100);$('lux42Seg').value=m.seg;
+ $('lux42Taper').value=Math.round(m.taper*100);
+ setPhoto(cur.photo,false);draw();
+ journal('↩ Відкрито модель з галереї: '+m.name);
+}
+function snapshotModel(){
+ var p=params();p.tris=mesh?mesh.tris:0;
+ var t=document.createElement('canvas');t.width=320;t.height=200;
+ t.getContext('2d').drawImage(canvas,0,0,320,200);
+ p.thumb=t.toDataURL('image/jpeg',0.65);
+ p.at=new Date().toLocaleString('uk-UA');
+ return p;}
+function integrate(m){
+ if(!law('genIntegrate','Інтегрувати модель Творця у світ'))return;
+ var rec={name:m.name,type:m.type,loc:m.loc,at:new Date().toLocaleString('uk-UA')};
+ state.integrated.unshift(rec);state.integrated=state.integrated.slice(0,60);
+ state.integratedCount++;save();renderLog();renderChips();
+ try{window.dispatchEvent(new CustomEvent('lux42-integrated',{detail:rec}));}catch(e){}
+ journal('🌍 Інтегровано у світ: '+m.name+' → '+m.loc);
+}
+/* ---------- photo ---------- */
+function setPhoto(dataUrl,extract){
+ cur.photo=dataUrl||'';
+ var prev=$('lux42PhotoPrev');
+ if(cur.photo){prev.src=cur.photo;prev.style.display='block';
+  photoImg=new Image();photoImg.onload=function(){if(extract)extractPalette();draw();};
+  photoImg.src=cur.photo;}
+ else{prev.removeAttribute('src');prev.style.display='none';photoImg=null;
+  $('lux42Palette').innerHTML='';draw();}
+}
+function extractPalette(){
+ if(!photoImg)return;
+ var c=document.createElement('canvas');c.width=48;c.height=48;
+ var x=c.getContext('2d');x.drawImage(photoImg,0,0,48,48);
+ var data;try{data=x.getImageData(0,0,48,48).data;}catch(e){return;}
+ var buckets={};
+ for(var i=0;i<data.length;i+=16){
+  var r=data[i]>>5,g=data[i+1]>>5,b=data[i+2]>>5,key=r+'-'+g+'-'+b;
+  if(!buckets[key])buckets[key]={n:0,r:0,g:0,b:0};
+  buckets[key].n++;buckets[key].r+=data[i];buckets[key].g+=data[i+1];buckets[key].b+=data[i+2];}
+ var list=Object.keys(buckets).map(function(k){return buckets[k];})
+  .sort(function(a,b){return b.n-a.n;}).slice(0,8);
+ cur.palette=list.map(function(b){
+  function hx(v){return Math.round(v/b.n).toString(16).padStart(2,'0');}
+  return '#'+hx(b.r)+hx(b.g)+hx(b.b);});
+ $('lux42Palette').innerHTML=cur.palette.map(function(col){
+  return '<button type="button" data-col="'+col+'" title="'+col+
+   '" style="background:'+col+'"></button>';}).join('');
+ $('lux42Palette').querySelectorAll('button').forEach(function(b){
+  b.addEventListener('click',function(){
+   $('lux42Color').value=b.getAttribute('data-col');draw();
+   journal('🎨 Колір моделі взято з фото: '+b.getAttribute('data-col'));});});
+ if(cur.palette[0])$('lux42Color').value=cur.palette[0];
+ if(cur.palette[1])$('lux42Accent').value=cur.palette[1];
+ journal('📸 Фото завантажено: текстура й палітра з '+cur.palette.length+' кольорів готові.');
+}
+/* ---------- export ---------- */
+function download(blob,name){
+ var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
+function fileBase(m){return 'luxortum-'+m.type+'-'+
+ (m.name||'model').toLowerCase().replace(/[^a-z0-9а-яіїєґ]+/gi,'-').replace(/^-|-$/g,'');}
+function normals(P){
+ var N=new Float32Array(P.length);
+ for(var i=0;i<P.length;i+=9){
+  var ux=P[i+3]-P[i],uy=P[i+4]-P[i+1],uz=P[i+5]-P[i+2];
+  var vx=P[i+6]-P[i],vy=P[i+7]-P[i+1],vz=P[i+8]-P[i+2];
+  var nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+  var l=Math.sqrt(nx*nx+ny*ny+nz*nz)||1;
+  for(var j=0;j<3;j++){N[i+j*3]=nx/l;N[i+j*3+1]=ny/l;N[i+j*3+2]=nz/l;}}
+ return N;}
+function exportObj(m){
+ if(!law('accessExport','Експорт OBJ моделі Творця'))return;
+ var mm=buildMesh(m),P=mm.P,U=mm.U,C=mm.C,N=normals(P),lines=[];
+ lines.push('# LUXORTUM 3D-конструктор Творця: '+m.name+' ('+TYPES[m.type]+')');
+ lines.push('# Фото — текстура/референс, форма процедурна, не фотоскан.');
+ for(var i=0;i<P.length;i+=3)lines.push('v '+P[i].toFixed(5)+' '+P[i+1].toFixed(5)+' '+
+  P[i+2].toFixed(5)+' '+C[i].toFixed(3)+' '+C[i+1].toFixed(3)+' '+C[i+2].toFixed(3));
+ for(i=0;i<U.length;i+=2)lines.push('vt '+U[i].toFixed(5)+' '+(1-U[i+1]).toFixed(5));
+ for(i=0;i<N.length;i+=3)lines.push('vn '+N[i].toFixed(5)+' '+N[i+1].toFixed(5)+' '+N[i+2].toFixed(5));
+ for(i=0;i<P.length/3;i+=3)lines.push('f '+(i+1)+'/'+(i+1)+'/'+(i+1)+' '+
+  (i+2)+'/'+(i+2)+'/'+(i+2)+' '+(i+3)+'/'+(i+3)+'/'+(i+3));
+ download(new Blob([lines.join('\n')],{type:'text/plain'}),fileBase(m)+'.obj');
+ state.exports++;save();journal('⬇️ Експорт OBJ: '+m.name+' ('+mm.tris+' трикутників)');
+}
+function dataUrlBytes(u){
+ var parts=u.split(','),bin=atob(parts[1]),arr=new Uint8Array(bin.length);
+ for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+ return{bytes:arr,mime:(parts[0].match(/:(.*?);/)||[])[1]||'image/jpeg'};}
+function exportGlb(m){
+ if(!law('accessExport','Експорт GLB моделі Творця'))return;
+ var mm=buildMesh(m),P=new Float32Array(mm.P),U=new Float32Array(mm.U),
+     C=new Float32Array(mm.C),N=normals(mm.P);
+ var count=P.length/3,idx=new Uint32Array(count);
+ for(var i=0;i<count;i++)idx[i]=i;
+ var min=[1e9,1e9,1e9],max=[-1e9,-1e9,-1e9];
+ for(i=0;i<P.length;i+=3)for(var a=0;a<3;a++){
+  if(P[i+a]<min[a])min[a]=P[i+a];if(P[i+a]>max[a])max[a]=P[i+a];}
+ var chunks=[],views=[],offset=0;
+ function addChunk(arr){var bytes=new Uint8Array(arr.buffer,arr.byteOffset,arr.byteLength);
+  var pad=(4-(bytes.length%4))%4;
+  views.push({buffer:0,byteOffset:offset,byteLength:bytes.length});
+  chunks.push(bytes);if(pad)chunks.push(new Uint8Array(pad));
+  offset+=bytes.length+pad;return views.length-1;}
+ var vPos=addChunk(P),vNor=addChunk(N),vCol=addChunk(C),vUv=addChunk(U),vIdx=addChunk(idx);
+ var images=[],textures=[],mat={name:m.mat,pbrMetallicRoughness:{
+  metallicFactor:MATS[m.mat].metal,roughnessFactor:MATS[m.mat].rough},doubleSided:true};
+ if(m.photo){try{var im=dataUrlBytes(m.photo);
+  var vImg=addChunk(im.bytes);
+  images.push({bufferView:vImg,mimeType:im.mime,name:'photo-texture'});
+  textures.push({source:0});
+  mat.pbrMetallicRoughness.baseColorTexture={index:0};}catch(e){}}
+ var gltf={asset:{version:'2.0',generator:'LUXORTUM 3D-конструктор Творця V42'},
+  scene:0,scenes:[{nodes:[0]}],nodes:[{mesh:0,name:m.name}],
+  meshes:[{name:m.name,primitives:[{attributes:{POSITION:0,NORMAL:1,COLOR_0:2,TEXCOORD_0:3},
+   indices:4,material:0}]}],
+  materials:[mat],
+  accessors:[
+   {bufferView:vPos,componentType:5126,count:count,type:'VEC3',min:min,max:max},
+   {bufferView:vNor,componentType:5126,count:count,type:'VEC3'},
+   {bufferView:vCol,componentType:5126,count:count,type:'VEC3'},
+   {bufferView:vUv,componentType:5126,count:count,type:'VEC2'},
+   {bufferView:vIdx,componentType:5125,count:count,type:'SCALAR'}],
+  bufferViews:views,buffers:[{byteLength:offset}]};
+ if(images.length){gltf.images=images;gltf.textures=textures;}
+ var jsonBytes=new TextEncoder().encode(JSON.stringify(gltf));
+ var jsonPad=(4-(jsonBytes.length%4))%4;
+ var total=12+8+jsonBytes.length+jsonPad+8+offset;
+ var out=new Uint8Array(total),dv=new DataView(out.buffer),o=0;
+ dv.setUint32(o,0x46546C67,true);o+=4;dv.setUint32(o,2,true);o+=4;
+ dv.setUint32(o,total,true);o+=4;
+ dv.setUint32(o,jsonBytes.length+jsonPad,true);o+=4;
+ dv.setUint32(o,0x4E4F534A,true);o+=4;
+ out.set(jsonBytes,o);o+=jsonBytes.length;
+ for(i=0;i<jsonPad;i++)out[o++]=0x20;
+ dv.setUint32(o,offset,true);o+=4;dv.setUint32(o,0x004E4942,true);o+=4;
+ chunks.forEach(function(ch){out.set(ch,o);o+=ch.length;});
+ download(new Blob([out],{type:'model/gltf-binary'}),fileBase(m)+'.glb');
+ state.exports++;save();journal('⬇️ Експорт GLB: '+m.name+' ('+mm.tris+' трикутників'+
+  (m.photo?', фото-текстура всередині':'')+')');
+}
+/* ---------- events ---------- */
+btn.addEventListener('click',function(){panel.classList.add('open');draw();renderGallery();renderLog();});
+$('lux42Close').addEventListener('click',function(){panel.classList.remove('open');
+ if(spinTimer){clearInterval(spinTimer);spinTimer=null;$('lux42Spin').textContent='🔄 Обертати';}});
+document.querySelectorAll('#lux42Types button').forEach(function(b){
+ b.addEventListener('click',function(){cur.type=b.getAttribute('data-t');draw();
+  journal('🧩 Тип моделі: '+TYPES[cur.type]);});});
+['lux42Name','lux42Loc','lux42Mat','lux42Color','lux42Accent','lux42H','lux42W','lux42D',
+ 'lux42Seg','lux42Taper','lux42Rot'].forEach(function(id){
+ $(id).addEventListener('input',draw);$(id).addEventListener('change',draw);});
+$('lux42PhotoBtn').addEventListener('click',function(){
+ if(!law('accessImport','Завантаження фото Творця у конструктор'))return;
+ $('lux42Photo').click();});
+$('lux42Photo').addEventListener('change',function(){
+ var f=this.files&&this.files[0];if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){
+  var img=new Image();
+  img.onload=function(){
+   var max=512,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+   var c=document.createElement('canvas');
+   c.width=Math.max(1,Math.round(img.naturalWidth*sc));
+   c.height=Math.max(1,Math.round(img.naturalHeight*sc));
+   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+   setPhoto(c.toDataURL('image/jpeg',0.85),true);};
+  img.src=reader.result;};
+ reader.readAsDataURL(f);this.value='';});
+$('lux42PhotoClear').addEventListener('click',function(){setPhoto('',false);
+ journal('✕ Фото прибрано — модель за кольорами й матеріалом.');});
+$('lux42Spin').addEventListener('click',function(){
+ if(spinTimer){clearInterval(spinTimer);spinTimer=null;this.textContent='🔄 Обертати';return;}
+ var self=this;self.textContent='⏸ Зупинити';
+ spinTimer=setInterval(function(){
+  $('lux42Rot').value=(+$('lux42Rot').value+3)%360;draw();},50);});
+$('lux42Random').addEventListener('click',function(){
+ function r(a,b){return Math.round(a+Math.random()*(b-a));}
+ $('lux42H').value=r(70,190);$('lux42W').value=r(70,190);$('lux42D').value=r(70,190);
+ $('lux42Seg').value=r(10,26);$('lux42Taper').value=r(0,80);
+ var mats=Object.keys(MATS);$('lux42Mat').value=mats[r(0,mats.length-1)];
+ draw();journal('🎲 Випадкова форма: '+TYPES[cur.type]+', матеріал '+$('lux42Mat').value);});
+$('lux42Save').addEventListener('click',function(){
+ if(!law('genModel','Створити й зберегти 3D-модель Творця'))return;
+ var m=snapshotModel();state.models.unshift(m);state.models=state.models.slice(0,40);
+ state.created++;save();renderGallery();renderChips();
+ journal('💾 Модель збережено в галерею: '+m.name+' ('+TYPES[m.type]+', '+m.tris+' трикутників)');});
+$('lux42Integrate').addEventListener('click',function(){integrate(snapshotModel());});
+$('lux42Obj').addEventListener('click',function(){exportObj(snapshotModel());});
+$('lux42Glb').addEventListener('click',function(){exportGlb(snapshotModel());});
+$('lux42Png').addEventListener('click',function(){
+ if(!law('accessDownload','Знімок PNG моделі Творця'))return;
+ canvas.toBlob(function(b){if(b)download(b,fileBase(params())+'.png');});
+ journal('📸 Знімок моделі PNG збережено.');});
+canvas.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;
+ try{canvas.setPointerCapture(e.pointerId);}catch(err){}});
+canvas.addEventListener('pointermove',function(e){if(!dragging)return;
+ var dx=e.clientX-lastX;lastX=e.clientX;
+ $('lux42Rot').value=((+$('lux42Rot').value+dx*0.6)%360+360)%360;draw();});
+canvas.addEventListener('pointerup',function(){dragging=false;});
+canvas.addEventListener('pointercancel',function(){dragging=false;});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&panel.classList.contains('open'))$('lux42Close').click();});
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux42-builder','🛠 3D-конструктор Творця'],['lux42-photo','📸 Модель з фото'],
+['lux42-gallery','🖼 Галерея власних моделей'],['lux42-integrate','🌍 Інтеграція моделі у світ']]
+.forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Творець будує вручну'],[2.8,17,2,'Модель оживає'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXBUILDER42={open:function(){panel.classList.add('open');draw();},
+ state:state,buildMesh:buildMesh,params:params,draw:draw,
+ exportObj:exportObj,exportGlb:exportGlb,integrate:integrate,
+ setType:function(t){cur.type=t;draw();},setPhoto:setPhoto};
+draw();renderGallery();renderLog();save();
+})();
+</script>
+
 </body>
 </html>
