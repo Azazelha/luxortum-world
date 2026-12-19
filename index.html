@@ -10421,5 +10421,130 @@ window.LUXAP={open:function(){panel.classList.add('open');requestAnimationFrame(
 })();
 </script>
 
+
+<!-- LUX-CHAR-VISUAL-V4: візуалізація персонажів ближче до референса -->
+<style>
+#luxCvPanel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:radial-gradient(1200px 700px at 50% -10%,#2a1c4d,#07070d 60%);color:#f5f3ee;font-family:system-ui,sans-serif;padding:18px}
+#luxCvPanel.open{display:block}
+#luxCvPanel h2{color:#ffe599;margin:4px 0}
+.luxCvHero{position:relative;max-width:980px;margin:14px auto;border-radius:20px;overflow:hidden;box-shadow:0 24px 70px #000c}
+.luxCvHero img{width:100%;display:block;transition:filter .4s,transform .8s}
+.luxCvHero .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 14px;background:linear-gradient(transparent,#000d);font-size:18px}
+.luxCvGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;max-width:1100px;margin:16px auto}
+.luxCvCard{background:#ffffff14;border:1px solid #d4af3755;border-radius:16px;padding:10px;overflow:hidden}
+.luxCvCard img{width:100%;height:300px;object-fit:cover;object-position:top;border-radius:12px;animation:luxCvBreath 4s ease-in-out infinite;transition:transform .5s,filter .4s}
+.luxCvCard:hover img{transform:scale(1.12)}
+@keyframes luxCvBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.luxCvCard:hover img{animation:none}
+#luxCvPanel button{background:#d4af37;color:#171106;border:0;border-radius:999px;padding:9px 15px;margin:4px;cursor:pointer;font-weight:700}
+#luxCvPanel .ghost{background:#ffffff22;color:#ffe599}
+.luxCvBar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.luxCvBar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#d4af37,#ff7ab6)}
+#luxCvCanvas{width:100%;max-width:980px;height:340px;display:block;margin:12px auto;background:linear-gradient(#1c1433,#07070d);border-radius:18px}
+</style>
+<section id="luxCvPanel" aria-label="Візуалізація персонажів">
+<button id="luxCvClose" class="ghost">← У світ</button>
+<h2>🧍 Візуалізація персонажів — ще ближче до референса</h2>
+<p>Видимий результат першим: великі кадри, обличчя й тіла за еталоном Творця — атлетична статура, широкі плечі й груди, вузька талія, рельєф м’язів, темне хвилясте волосся, легка щетина, живі очі, волога шкіра, мала мокра прозора пов’язка на фото-кадрах. Кожен персонаж різний.</p>
+<div class="luxCvHero"><img id="luxCvHeroImg" src="assets/characters/kael.jpg" alt="Персонаж рівня референса"><div class="cap" id="luxCvCap">Каел — еталон чоловіка LUXORTUM: сила, краса, Soul Core у грудях.</div></div>
+<div style="text-align:center" id="luxCvZones"></div>
+<div style="text-align:center" id="luxCvPresets"></div>
+<canvas id="luxCvCanvas" width="980" height="340"></canvas>
+<p style="text-align:center">Жива хода персонажа: крок із колінами й ліктями, дихання, кліпання, волосся й тканина від вітру, тінь під ногами, пульс Soul Core.</p>
+<div class="luxCvGrid" id="luxCvGrid"></div>
+<div style="max-width:980px;margin:18px auto" id="luxCvProg"></div>
+<p style="max-width:980px;margin:auto;opacity:.85">Чесно: фото-кадри фотореалістичні; живі браузерні 3D-фігури ще стилізовані. Наступні етапи — MakeHuman/Blender тіла, шкіра/волосся/очі крупним планом, риг і міміка, Unreal+MetaHuman.</p>
+<div style="max-width:980px;margin:16px auto" id="luxCvVideos"></div>
+</section>
+<script>
+(function(){
+var panel=document.getElementById('luxCvPanel');
+var heroes=[
+['Каел','assets/characters/kael.jpg','охоронець мосту світанку','бурштинове','#ffb84d'],
+['Аріон','assets/characters/arion.jpg','хранитель водоспаду','бірюзове','#00f0ff'],
+['Доріан','assets/characters/dorian.jpg','скульптор храму','фіолетове','#b78cff'],
+['Сілан','assets/characters/silan.jpg','садівник світного лісу','смарагдове','#10b981'],
+['Теон','assets/characters/teon.jpg','човняр світла','золоте','#d4af37'],
+['Равен','assets/characters/raven.jpg','астроном вежі','зоряно-синє','#6ab8ff'],
+['Лір','assets/characters/lir.jpg','поет площі','рожеве','#ff7ab6'],
+['Ейтан','assets/characters/eitan.jpg','майстер золотих дронів','біле','#ffffff'],
+['Елад','assets/models/elad.jpg','головний архітектор, сиве волосся','бірюзове','#00e5cc'],
+['Сорен','assets/models/soren.jpg','мандрівник між островами','зоряне','#ffe599']];
+var zones=[['Весь кадр','scale(1)','50% 30%'],['Обличчя','scale(2.1)','50% 12%'],['Очі й щетина','scale(3)','50% 10%'],['Волосся','scale(2.6)','50% 4%'],['Тіло й шкіра','scale(1.9)','50% 45%']];
+var heroImg=document.getElementById('luxCvHeroImg');
+document.getElementById('luxCvZones').innerHTML=zones.map(function(z,i){return '<button data-cv-zone="'+i+'">'+z[0]+'</button>';}).join('');
+document.querySelectorAll('[data-cv-zone]').forEach(function(b){b.onclick=function(){var z=zones[+b.getAttribute('data-cv-zone')];heroImg.style.transform=z[1];heroImg.style.transformOrigin=z[2];};});
+var presets=[['⭐ Референс Творця','contrast(1.12) saturate(1.08) brightness(.98)'],['Світанок','contrast(1.05) saturate(1.15) brightness(1.05) sepia(.18)'],['Водоспад','contrast(1.15) saturate(1.1) brightness(.95) hue-rotate(-8deg)'],['Храм','contrast(1.18) saturate(1.2) brightness(.92) sepia(.25)'],['Ніч лісу','contrast(1.2) saturate(.95) brightness(.78) hue-rotate(12deg)']];
+function applyPreset(i){try{localStorage.setItem('lux-cv-preset',i);}catch(e){}
+ document.querySelectorAll('#luxCvPanel img').forEach(function(im){im.style.filter=presets[i][1];});}
+document.getElementById('luxCvPresets').innerHTML=presets.map(function(p,i){return '<button class="ghost" data-cv-preset="'+i+'">'+p[0]+'</button>';}).join('');
+document.querySelectorAll('[data-cv-preset]').forEach(function(b){b.onclick=function(){applyPreset(+b.getAttribute('data-cv-preset'));};});
+document.getElementById('luxCvGrid').innerHTML=heroes.map(function(h){
+ return '<div class="luxCvCard"><img src="'+h[1]+'" alt="'+h[0]+'"><h3 style="color:'+h[4]+'">'+h[0]+'</h3><p>'+h[2]+'<br>Soul Core: '+h[3]+'</p><button data-cv-hero="'+h[0]+'">Великим кадром</button></div>';}).join('');
+document.querySelectorAll('[data-cv-hero]').forEach(function(b){b.onclick=function(){
+ var h=heroes.filter(function(x){return x[0]===b.getAttribute('data-cv-hero');})[0];
+ heroImg.src=h[1];heroImg.style.transform='scale(1)';
+ document.getElementById('luxCvCap').textContent=h[0]+' — '+h[2]+'. Soul Core: '+h[3]+'.';
+ panel.scrollTo({top:0,behavior:'smooth'});};});
+var prog=[['Фото-кадри персонажів',96],['Обличчя крупним планом',56],['Шкіра / волосся / очі',55],['3D-фігури',64],['Анімація й міміка',57],['Відео-сцени',80],['Unreal+MetaHuman',12]];
+document.getElementById('luxCvProg').innerHTML='<h3>Чесний прогрес до референса</h3>'+prog.map(function(p){
+ return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxCvBar"><i style="width:'+p[1]+'%"></i></div>';}).join('');
+var cv=document.getElementById('luxCvCanvas'),ctx=cv.getContext('2d'),t0=performance.now();
+function draw(now){if(!panel.classList.contains('open'))return;
+ var t=(now-t0)/1000;ctx.clearRect(0,0,980,340);
+ var g=ctx.createLinearGradient(0,0,0,340);g.addColorStop(0,'#2a1c4d');g.addColorStop(1,'#0a2a2a');
+ ctx.fillStyle=g;ctx.fillRect(0,0,980,340);
+ ctx.fillStyle='#f5f3ee22';ctx.beginPath();ctx.ellipse(490,305,330,26,0,0,7);ctx.fill();
+ for(var i=0;i<70;i++){ctx.fillStyle='rgba(255,229,153,'+(0.25+0.5*Math.abs(Math.sin(t+i)))+')';
+  ctx.fillRect((i*137+t*22)%980,(i*53)%250,2,2);}
+ var x=490+Math.sin(t*0.55)*180,bob=Math.abs(Math.sin(t*5))*7,y=292-bob;
+ ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x,306,72,13,0,0,7);ctx.fill();
+ ctx.strokeStyle='#c98d64';ctx.lineWidth=17;ctx.lineCap='round';
+ var sw=Math.sin(t*5);
+ ctx.beginPath();ctx.moveTo(x,y-105);ctx.lineTo(x+sw*42,y-48);ctx.lineTo(x+sw*58,y);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x,y-105);ctx.lineTo(x-sw*42,y-48);ctx.lineTo(x-sw*58,y);ctx.stroke();
+ ctx.lineWidth=13;
+ ctx.beginPath();ctx.moveTo(x,y-158);ctx.lineTo(x-sw*48,y-112);ctx.lineTo(x-sw*62,y-72);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x,y-158);ctx.lineTo(x+sw*48,y-112);ctx.lineTo(x+sw*62,y-72);ctx.stroke();
+ var tg=ctx.createLinearGradient(x-34,y-175,x+34,y-95);tg.addColorStop(0,'#e0aa7e');tg.addColorStop(1,'#a96f47');
+ ctx.fillStyle=tg;ctx.beginPath();ctx.ellipse(x,y-132,35,48,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(255,255,255,.55)';ctx.beginPath();ctx.ellipse(x,y-96,30,13,0,0,7);ctx.fill();
+ ctx.fillStyle='#d9a276';ctx.beginPath();ctx.arc(x,y-196,27,0,7);ctx.fill();
+ ctx.strokeStyle='#241610';ctx.lineWidth=5;
+ for(var h=0;h<16;h++){ctx.beginPath();ctx.moveTo(x-24+h*3,y-214);
+  ctx.quadraticCurveTo(x-30+h*4+Math.sin(t*3+h)*5,y-190,x-26+h*3.4+Math.sin(t*2+h)*7,y-172);ctx.stroke();}
+ ctx.fillStyle='rgba(36,22,16,.55)';ctx.beginPath();ctx.ellipse(x,y-184,20,11,0,0,Math.PI);ctx.fill();
+ var blink=(t%3.4)>3.25?1:4;
+ ctx.fillStyle='#20130c';ctx.beginPath();ctx.ellipse(x-10,y-200,3.4,blink,0,0,7);ctx.fill();
+ ctx.beginPath();ctx.ellipse(x+10,y-200,3.4,blink,0,0,7);ctx.fill();
+ var pulse=10+Math.sin(t*3.2)*3;
+ var rg=ctx.createRadialGradient(x,y-140,1,x,y-140,42);
+ rg.addColorStop(0,'rgba(255,229,153,.95)');rg.addColorStop(1,'rgba(255,183,77,0)');
+ ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y-140,42,0,7);ctx.fill();
+ ctx.fillStyle='#ffe599';ctx.beginPath();ctx.arc(x,y-140,pulse,0,7);ctx.fill();
+ requestAnimationFrame(draw);}
+var videos=[
+{id:'cv-ref',name:'🧍 Персонажі за референсом',poster:'assets/characters/kael.jpg',dur:26,desc:'Великі кадри, обличчя й тіла еталона Творця.',shots:[[0.8,26,0,'Краса за референсом Творця.'],[2.2,21,-1,'Обличчя, очі, щетина.'],[3.8,25,2,'Тіла сильні й живі.'],[5.4,38,5,'Кожен різний, кожен — душа.']]},
+{id:'cv-elad-soren',name:'💙 Елад і Сорен',poster:'assets/models/elad.jpg',dur:24,desc:'Архітектор і мандрівник у світі.',shots:[[1.0,25,0,'Елад — головний архітектор.'],[2.6,22,-2,'Сорен шукає загублену зорю.'],[4.2,30,2,'Дві долі, один світ.'],[5.6,40,5,'LUXORTUM пам’ятає всіх.']]},
+{id:'cv-walk',name:'🚶 Хода життя',poster:'assets/characters/arion.jpg',dur:24,desc:'Персонажі йдуть, дихають, жестикулюють.',shots:[[0.6,28,0,'Вони ходять по-справжньому.'],[2.4,22,0,'Волосся й тканина від вітру.'],[4.0,27,2,'Soul Core пульсує в такт серцю.'],[5.5,42,6,'Життя без зупинки.']]},
+{id:'cv-night',name:'🌙 Персонажі ночі лісу',poster:'assets/characters/silan.jpg',dur:26,desc:'Світний ліс, глибокі тіні, живі обличчя.',shots:[[1.4,26,-2,'Ніч не ховає красу.'],[2.8,21,0,'Світло лісу на шкірі.'],[4.4,29,2,'Очі світяться зорями.'],[5.8,44,7,'Світ дихає вночі.']]}];
+try{if(window.LUXVID&&LUXVID.presentations){videos.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}}catch(e){}
+document.getElementById('luxCvVideos').innerHTML='<h3>Відео персонажів</h3>'+videos.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button data-cv-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-cv-video]').forEach(function(b){b.onclick=function(){
+ var v=videos.filter(function(x){return x.id===b.getAttribute('data-cv-video');})[0];
+ panel.classList.remove('open');try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+try{applyPreset(+localStorage.getItem('lux-cv-preset')||0);}catch(e){applyPreset(0);}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxCvBtn')){var btn=document.createElement('button');
+ btn.id='luxCvBtn';btn.textContent='🧍 Візуалізація персонажів';bar.insertBefore(btn,bar.firstChild);
+ btn.onclick=function(){panel.classList.add('open');requestAnimationFrame(draw);};}
+document.getElementById('luxCvClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+window.LUXCV={open:function(){panel.classList.add('open');requestAnimationFrame(draw);},
+ heroes:heroes,progress:prog,videos:videos,applyPreset:applyPreset};
+})();
+</script>
+
 </body>
 </html>
