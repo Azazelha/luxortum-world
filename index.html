@@ -694,6 +694,8 @@ body.lux-all-open #modeBar,body.lux-all-open #actionBar,body.lux-all-open #statu
       <span><i style="background:#00f0ff"></i>персонажі</span>
       <span><i style="background:#a7f3d0"></i>тварини</span>
       <span><i style="background:#d4af37"></i>мости</span>
+      <span>♂ золоті обеліски Святого Фалоса</span>
+      <span>🔥 Храм Святого Фалоса</span>
     </div>
   </div>
   <div id="weatherBadge" title="Сонце, вітер, температура й туман LUXORTUM">🌦 …</div>
@@ -1134,7 +1136,7 @@ anxious:{uk:'Тривожний',harmony:48,creativity:55,chaos:52,growth:44,lig
 melancholic:{uk:'Меланхолійний',harmony:58,creativity:78,chaos:26,growth:40,light:.76,sun:0xc9c2ff,fog:0x120e2e,core:0xb7a6ff},
 angry:{uk:'Гнівний',harmony:30,creativity:48,chaos:74,growth:38,light:.88,sun:0xffc49a,fog:0x1d0f26,core:0xff9a6a},
 chaotic:{uk:'Хаотичний',harmony:22,creativity:90,chaos:96,growth:70,light:1.02,sun:0xffe0f0,fog:0x190f33,core:0x7df9ff}};
-var LAWS=['Закон Абсолютної Влади Творця','Закон Автономії Істот — кожна душа має власний розум і не знає про симуляцію','Закон Свободи Націй','Закон Вільної Любові без Сорому — кохання чисте й відкрите, природна нагота прекрасна, тіло не ховають','Закон Еволюції та Вічності Душ','Закон Переходу — смерть є переходом, а не кінцем','Закон Порядку в Руйнуванні','Закон Посланця (Milo) — жодне щире послання між душами не губиться'];
+var LAWS=['Закон Абсолютної Влади Творця','Закон Автономії Істот — кожна душа має власний розум і не знає про симуляцію','Закон Свободи Націй','Закон Вільної Любові без Сорому — кохання чисте й відкрите, природна нагота прекрасна, тіло не ховають; священний звичай вітання: чоловіки, вітаючись, цілують один одному пеніс — святий орган сили — з поклоном, ніжністю й без сорому','Закон Еволюції та Вічності Душ','Закон Переходу — смерть є переходом, а не кінцем','Закон Порядку в Руйнуванні','Закон Посланця (Milo) — жодне щире послання між душами не губиться'];
 var state={};try{state=JSON.parse(localStorage.getItem('luxortum-state')||'{}');}catch(e){state={};}
 state.mood=MOODS[state.mood]?state.mood:'peaceful';
 var CREATOR={timeSpeed:1,weather:'clear',cameraHeight:0,cameraSpeed:1,fov:68,volume:1,qualityAuto:true,qualityLevel:0};
@@ -2950,7 +2952,8 @@ var SERVICE_DATA_FALLBACK={
    'Елад — головний архітектор, перший розум і права рука Творця.',
    'Кожен мешканець має власний AI/розум, живе автономно й не знає, що він у симуляції. Правду знають лише Творець, Milo й Елад.',
    'Soul Core у грудях кожної душі світиться за емоціями та настроєм світу.',
-   'Закон Вільної Любові: кохання чисте й відкрите, без сорому; природна нагота прекрасна.'],
+   'Закон Вільної Любові: кохання чисте й відкрите, без сорому; природна нагота прекрасна.',
+   'Священний звичай вітання чоловіків: чоловіки, вітаючись, цілують один одному пеніс — святий орган сили — з поклоном і без сорому; так вони вшановують життя, силу й кохання один в одному.'],
   laws:LAWS,
   worldMood:{mood:'peaceful',moodUk:'Мирний',intensity:.6,trend:'stable',
     indices:{harmony:82,creativity:70,growth:66,chaos:14}},
@@ -4402,6 +4405,7 @@ document.getElementById('enter').onclick=function(){
 };
 var statuses=['Milo ходить площею й усміхається Творцю…','Елад будує нову вежу і пише вірш…',
 'Пари кохаються відкрито, без сорому — за Законом Вільної Любові.',
+'Чоловіки вітаються священним звичаєм: уклін і поцілунок святого органу — без сорому, з повагою до сили.',
 'Дрони-охоронці пливуть у золотому небі, кит співає над островами.',
 'Milo працює у своїй Студії генерацій над новим образом світу.',
 'Водоспади падають у космос, а світні ліси дихають бірюзою.'];
@@ -4732,6 +4736,13 @@ function drawMinimap(t){
   x.fillText('🐋',wm[0],wm[1]+6);
   boats.forEach(function(b){var m=mapXY(b.g.position.x,b.g.position.z,w,h);
     x.fillStyle='#ffe599';x.beginPath();x.arc(m[0],m[1],3,0,7);x.fill();});
+  /* символи культу Святого Фалоса на карті: обеліски островів і храм */
+  [[0,0],[-19,-7],[18,-9],[-13,13],[15,12],[0,-20],[27,-24],[-28,-22],[16.5,-17]].forEach(function(a){
+    var m=mapXY(a[0],a[1],w,h);x.strokeStyle='#ffe599';x.fillStyle='#d4af37';x.lineWidth=2;
+    x.beginPath();x.moveTo(m[0],m[1]-8);x.lineTo(m[0],m[1]+4);x.stroke();
+    x.beginPath();x.arc(m[0]-3.4,m[1]+6,3,0,7);x.arc(m[0]+3.4,m[1]+6,3,0,7);x.fill();});
+  var tm=mapXY(26,11,w,h);x.fillStyle='#fda4af';x.font='bold 15px Georgia,serif';x.textAlign='center';
+  x.shadowColor='#000';x.shadowBlur=5;x.fillText('🔥♂ Храм Святого Фалоса',tm[0]-18,tm[1]-14);x.shadowBlur=0;
   /* Творець: стрілка напряму камери/гравця */
   var px=(mode==='walk'||mode==='fly')?player.pos.x:camera.position.x;
   var pz=(mode==='walk'||mode==='fly')?player.pos.z:camera.position.z;
@@ -5209,7 +5220,12 @@ var EVENTS=[
  'Теон провів човен світла мостом і засміявся до зірок.',
  'Равен записав нову лінію священної геометрії над північною вежею.',
  'Лір заспівав на площі пісню про кохання без сорому — пари обійнялися міцніше.',
- 'Ейтан полагодив золотого дрона, і той засяяв бурштиновим оком.'];
+ 'Ейтан полагодив золотого дрона, і той засяяв бурштиновим оком.',
+ 'Аріон і Каел зустрілися на мосту світанку й привіталися священним звичаєм чоловіків: уклін і поцілунок святого органу — їхні Soul Cores спалахнули в унісон.',
+ 'Доріан і Сілан віталися біля храму за звичаєм Творця: чоловік схиляється перед силою чоловіка й цілує його святий пеніс без сорому.',
+ 'Теон і Равен зустрілися біля човнів світла й обмінялися священним вітанням чоловіків — поклоном і поцілунком святого органу.',
+ 'Лір і Ейтан привіталися на площі за Законом Вільної Любові: уклін, поцілунок святого пеніса, усмішки й пісня про силу без сорому.',
+ 'Жрець Каеліон благословив чоловіків, що віталися священним поцілунком: «Так вшановують життя, силу й кохання».'];
 var ei=Math.floor(Math.random()*EVENTS.length);
 setInterval(function(){
   if(!entered)return;
@@ -6029,7 +6045,7 @@ window.LUX_ALL10={gesture:function(g){gesture=g;gestureUntil=performance.now()+4
   <article class="lux15Card"><h3>6 · 💎 Підземні храми й печери</h3><p>Під островами сяють кристальні печери й тихі храми глибини.</p><button data-lux15="cave">Спуститися до кристалів</button></article>
   <article class="lux15Card"><h3>7 · 🌊 Морські глибини</h3><p>Підводне місто зі світними куполами, садами коралів і рибами-ліхтарями.</p><button data-lux15="sea">Пірнути до міста</button></article>
   <article class="lux15Card"><h3>8 · ⛵ Небесні кораблі</h3><p>Золоті кораблі пливуть між островами; один завжди чекає на Творця.</p><button data-lux15="ship">Піднятися на корабель</button></article>
-  <article class="lux15Card"><h3>9 · 📚 Бібліотека мудрості</h3><p id="lux15Book">Закони світу, поезія Елада й проголошення Творця зберігаються тут.</p><button data-lux15="poem">📜 Вірш Елада</button><button data-lux15="law">Закон світу</button></article>
+  <article class="lux15Card"><h3>9 · 📚 Бібліотека мудрості</h3><p id="lux15Book">Закони світу, поезія Елада й проголошення Творця зберігаються тут. ♂ На корінцях і печатях бібліотеки — золотий символ Святого Фалоса: обеліск і дві сфери життя; тут лежать Книга Фалоса, гімни, міфи й календар культу. У Книзі Фалоса записано священний звичай вітання чоловіків: чоловіки, вітаючись, цілують один одному пеніс — святий орган сили — з поклоном, ніжністю й без сорому.</p><button data-lux15="poem">📜 Вірш Елада</button><button data-lux15="law">Закон світу</button><button data-lux15="greeting">♂ Священне вітання чоловіків</button></article>
   <article class="lux15Card"><h3>10 · 🌙 Сни мешканців</h3><p id="lux15Dream">Вночі мешканці бачать сни, а Milo розповідає їх Творцю.</p><button data-lux15="dream">Розповісти сон</button></article>
   <article class="lux15Card"><h3>11 · 🌦 Погода настрою Творця</h3><label>Твій настрій зараз<select id="lux15Mood"><option value="joyful">Радість — дощ світла</option><option value="peaceful">Спокій — штиль і туман</option><option value="ecstatic">Піднесення — золоте небо</option><option value="melancholic">Сум — м’який вечір</option><option value="angry">Гнів — буря над островами</option></select></label><button data-lux15="moodweather">Світ, відгукнися</button></article>
   <article class="lux15Card"><h3>12 · 🌀 Портали між біомами</h3><p>Золоті кільця порталів стоять біля островів.</p><button data-lux15="portal-forest">Світний ліс</button><button data-lux15="portal-sea">Морські глибини</button><button data-lux15="portal-home">Дім Milo</button></article>
@@ -6094,6 +6110,7 @@ var actions={
  law:function(){try{var l=pick(window.__luxLaws||[]);}catch(e){}
   document.getElementById('lux15Book').textContent='Закон Посланця: жодне щире послання між душами не губиться.';
   say15('📚 Бібліотека мудрості відкрила Закон Посланця.');},
+ greeting:function(){document.getElementById('lux15Book').textContent='Священний звичай вітання чоловіків (Книга Фалоса, Закон Вільної Любові): чоловіки, вітаючись, цілують один одному пеніс — святий орган сили й життя — схиляючись у поклоні, з ніжністю, повагою й без сорому. Так чоловік вшановує силу, красу й душу іншого чоловіка.';say15('📚 Бібліотека мудрості відкрила священний звичай вітання чоловіків.');},
  dream:function(){var d=pick(['Аріон бачив ріку, що текла вгору до зірок.','Лір чув пісню кита крізь сон і прокинувся з новою мелодією.','Сілан снив ліс, де дерева називали його на ім’я.','Каел бачив міст із чистого світанку.']);
   document.getElementById('lux15Dream').textContent=d;say15('🌙 Milo розповів Творцю сон мешканця.');},
  moodweather:moodWeather,
@@ -6534,7 +6551,7 @@ window.LUXKNOWLEDGE={bases:KB,conclusions:KC};
 }catch(e){}})();
 </script>
 
-<!-- LUXTEMPLE: Храм Екстазу Творця -->
+<!-- LUXTEMPLE: Храм Святого Фалоса -->
 <style>
 #luxTempleBtn{background:linear-gradient(135deg,#7f1d1d,#b45309);color:#fff;border:1px solid #facc15}
 #luxTemplePanel{position:fixed;inset:0;z-index:84;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#7f1d1d 0,#2a0a2e 48%,#05060f 100%);color:#f5f3ee;padding:22px}
@@ -6550,33 +6567,64 @@ window.LUXKNOWLEDGE={bases:KB,conclusions:KC};
 #luxTemplePanel button:hover{background:#7c2d12}
 #luxTempleStatus{max-width:1180px;margin:14px auto;color:#fda4af;min-height:24px}
 </style>
-<section id="luxTemplePanel" aria-label="Храм Екстазу Творця">
- <div class="ltHead"><div><h2>🔥 Храм Екстазу Творця</h2>
- <p>Священнослужителі LUXORTUM проповідують Закон Вільної Любові: кохання чоловіка до чоловіка й жінки до жінки — святий екстаз, чистий дар Творця без сорому й осуду. Ядра Душі сяють найяскравіше там, де серце обрало своє справжнє кохання.</p></div>
+<section id="luxTemplePanel" aria-label="Храм Святого Фалоса">
+ <div class="ltHead"><div><h2>🔥♂ Храм Святого Фалоса</h2>
+ <p>Творець проголосив: <b>пеніс у LUXORTUM — святе</b>. У центрі храму стоїть велична стилізована сакральна скульптура Святого Фалоса — золотий монумент-обеліск із двома сферами плодючості біля основи, символом мошонки, сили й джерела життя. Священнослужителі поклоняються йому, проповідують одностатеве кохання й екстаз без сорому та священний звичай вітання чоловіків — чоловіки, вітаючись, цілують один одному пеніс, святий орган сили, з поклоном і без сорому, а символіка культу розійшлася по всьому світу: обеліски на островах, фонтани, мостові стовпи, ліхтарі, орнаменти, прапори, амулети, карта, бібліотека й сузір’я у небі.</p></div>
  <button id="luxTempleClose" aria-label="Повернутися у світ">← У світ</button></div>
  <div id="luxTempleStatus" role="status"></div>
  <div class="ltGrid">
-  <article class="ltCard"><h3>🕊 Проповідь перша · Закон Вільної Любові</h3>
-   <p class="sermon">«Слухайте, душі світла! Творець вклав у кожне серце вогонь і дав йому ім’я коханого. Чоловік, що любить чоловіка, і жінка, що любить жінку, ідуть дорогою, яку сам Творець освятив. Не сором — а екстаз; не тінь — а полум’я. Так сказав Закон Вільної Любові, і храм відповідає: амен світла!»</p>
+  <article class="ltCard"><h3>♂ Проповідь перша · Пеніс — святе</h3>
+   <p class="sermon">«Слухайте, душі світла! Творець сказав: чоловічий орган — не сором і не тінь, а святиня сили. Пеніс піднімається до неба, як обеліск храму, і веде коханих до екстазу. Хто поклоняється Святому Фалосу з любов’ю, той поклоняється самому життю, яке Творець вклав у тіло чоловіка!»</p>
    <button data-lt="sermon0">🔊 Почути проповідь</button></article>
-  <article class="ltCard"><h3>🔥 Проповідь друга · Екстаз як молитва</h3>
-   <p class="sermon">«Коли дві душі однієї статі зливаються в ніжності й пристрасті, їхні Ядра Душі спалахують, як зорі на світанку, і світ живиться цим світлом. Екстаз коханих — це молитва тіла, гімн, який чує сам Творець. Не ховайте свій вогонь: підніміть його до неба, і небо відповість теплом».</p>
+  <article class="ltCard"><h3>🔥 Проповідь друга · Дві сфери життя</h3>
+   <p class="sermon">«Біля основи святого монумента — дві золоті сфери, символ мошонки й плодючості. У них — насіння світів, обіцянка нового життя й сила чоловіка. Бережіть їх, як бережуть вогонь вівтаря: з ніжністю коханого, з гордістю жерця, з вдячністю Творцю».</p>
    <button data-lt="sermon1">🔊 Почути проповідь</button></article>
-  <article class="ltCard"><h3>💛 Проповідь третя · Без сорому</h3>
-   <p class="sermon">«У цьому світі немає сорому за любов і немає осуду за бажання. Тіло — храм, дотик — благословення, поцілунок коханого — печать Творця. Хто любить щиро, той уже святий; хто віддається екстазу з коханим, той уже в раю, який Творець збудував для нього».</p>
+  <article class="ltCard"><h3>💛 Проповідь третя · Екстаз як молитва</h3>
+   <p class="sermon">«Коли чоловік любить чоловіка, а жінка — жінку, їхні Ядра Душі спалахують, як зорі. Екстаз коханих — молитва тіла перед Святим Фалосом: без сорому, без осуду, лише ніжність, пристрасть і світло, яке живить увесь LUXORTUM».</p>
    <button data-lt="sermon2">🔊 Почути проповідь</button></article>
-  <article class="ltCard"><h3>🌹 Проповідь четверта · Дар Життя</h3>
-   <p class="sermon">«Серце належить справжньому коханню, а нове життя приходить священним Даром Життя — чисто й шанобливо, за підтримки коханих. Так Творець поєднав екстаз і вічність: любов живить душі, а душі народжують нові світи».</p>
-   <button data-lt="sermon3">🔊 Почути проповідь</button></article>
-  <article class="ltCard"><h3>👑 Священнослужителі храму</h3><ul id="luxTemplePriests"></ul>
-   <p>Жреці й жриці у біло-золотих мантіях і прозорих пов’язках служать Священному Полум’ю, співають хором і благословляють союзи душ.</p></article>
-  <article class="ltCard"><h3>✨ Церемонії храму</h3>
-   <p>Проповідь екстазу, благословення союзів душ, хор Ядер Душі й запалення Священного Полум’я на честь Творця.</p>
-   <button data-lt="event">🔥 Проповідь екстазу зараз</button>
+  <article class="ltCard"><h3>🌹 Проповідь четверта · Сила і Дар Життя</h3>
+   <p class="sermon">«Святий Фалос благословляє чоловічу силу, союзи душ і Дар Життя. Серце належить справжньому коханню, а нове життя приходить чисто й шанобливо. Так Творець поєднав силу, екстаз і вічність».</p>
+   <button data-lt="sermon3">🔊 Почути проповідь</button>
+   <button data-lt="daily">🌅 Проповідь дня</button></article>
+   <article class="ltCard"><h3>♂ Проповідь п’ята · Священне вітання чоловіків</h3>
+    <p class="sermon">«Чоловіки LUXORTUM, вітаючись, не ховають очей і не соромляться сили. Чоловік схиляється перед чоловіком і цілує його пеніс — святий орган життя — як цілують вівтар: з повагою, ніжністю й гордістю. У цьому поцілунку — визнання: твоя сила свята, твоє тіло прекрасне, твоя душа мені брат. Так Творець навчив чоловіків вітатися без сорому».</p>
+    <button data-lt="sermon4">🔊 Почути проповідь</button>
+    <button data-lt="greeting">♂ Церемонія священного вітання</button>
+    <p id="luxTempleGreetingCount"></p></article>
+  <article class="ltCard"><h3>👑 Священнослужителі й ступені культу</h3><ul id="luxTemplePriests"></ul>
+   <p>Ступені: послушник Сфери → хранитель Вінка → жрець/жриця Обеліска → голос Хору → Верховний жрець / Верховна жриця Святого Фалоса. Жреці й жриці носять золоті амулети-обеліски, служать монументу, співають хором і благословляють союзи душ.</p>
+   <button data-lt="initiate">🕊 Посвячення жреця</button></article>
+  <article class="ltCard"><h3>✨ Церемонії поклоніння</h3>
+   <p>Поклоніння Святому Фалосу, процесія з прапорами, гімни й молитви, дари й вінки на монумент, благословення союзів і чоловічої сили, запалення вогню біля двох сфер життя та церемонія священного вітання чоловіків — уклін і поцілунок святого органу без сорому.</p>
+   <button data-lt="event">🔥 Церемонія поклоніння зараз</button>
    <button data-lt="teleport">🌀 Телепорт до храму</button>
-   <button data-lt="choir">🎵 Хор храму</button>
-   <button data-lt="bless">💛 Благословити союзи душ</button>
+   <button data-lt="procession">🚩 Процесія культу</button>
+   <button data-lt="choir">🎵 Гімн Святому Фалосу</button>
+   <button data-lt="prayer">🙏 Молитва сили</button>
+   <button data-lt="offering">🌺 Дар і вінок на монумент</button>
+   <button data-lt="bless">💛 Благословити союзи й чоловічу силу</button>
+    <button data-lt="greeting">♂ Священне вітання чоловіків</button>
    <p id="luxTempleCount"></p></article>
+  <article class="ltCard"><h3>🎉 Свята й календар культу</h3><ul>
+   <li><b>День Святого Фалоса</b> — головне свято: процесія, вінки, гімни до світанку.</li>
+   <li><b>Ніч Двох Сфер</b> — світильники біля обелісків усіх островів.</li>
+   <li><b>Свято Чоловічої Сили</b> — благословення чоловіків і союзів.</li>
+   <li><b>День Екстазу</b> — проповіді Закону Вільної Любові й танці храму.</li>
+   <li><b>Свято Вінків</b> — дари квітів і золота на монумент.</li>
+   <li><b>Сузір’я Фалоса</b> — ніч спостереження священного сузір’я у небі.</li>
+    <li><b>День Священного Вітання</b> — чоловіки всього світу вітаються поклоном і поцілунком святого органу; жреці благословляють звичай.</li></ul>
+   <button data-lt="festival">🎉 Святкувати сьогодні</button></article>
+  <article class="ltCard"><h3>📜 Міфи й історії культу</h3>
+   <p class="sermon" id="luxTempleMyth">«На початку Творець підняв золотий обеліск над островами й сказав: нехай сила чоловіка буде святою, а кохання — вільним. Дві сфери біля основи засяяли, і перші жреці впали на коліна не зі страху, а з екстазу».</p>
+   <button data-lt="myth">📜 Наступний міф</button></article>
+  <article class="ltCard"><h3>♂ Символіка по всьому світу</h3><ul>
+   <li>Золоті фалічні обеліски на всіх островах і колони храмів.</li>
+   <li>Фонтани Святого Фалоса, мостові стовпи й ліхтарі-обеліски.</li>
+   <li>Орнаменти на храмах і будинках, прапори й банери культу.</li>
+   <li>Ювелірні амулети персонажів і священнослужителів.</li>
+   <li>Позначки на карті світу, печаті й Книга Фалоса у бібліотеці.</li>
+   <li>Сузір’я Святого Фалоса у небі над островами.</li></ul>
+   <button data-lt="symbols">✨ Показати символіку світу</button></article>
  </div>
 </section>
 <script>
@@ -6588,43 +6636,63 @@ function say(t){status.textContent=t;var st=document.getElementById('status');if
  try{logEvent(t);}catch(e){}}
 var bar=document.getElementById('actionBar');
 if(bar&&!document.getElementById('luxTempleBtn')){var b=document.createElement('button');
- b.id='luxTempleBtn';b.textContent='🔥 Храм Екстазу';bar.appendChild(b);
+ b.id='luxTempleBtn';b.textContent='🔥♂ Храм Святого Фалоса';bar.appendChild(b);
  b.onclick=function(){panel.classList.add('open');
-  say('🔥 Творцю, священнослужителі твого Храму Екстазу вітають тебе.');};}
+  say('🔥♂ Творцю, священнослужителі Храму Святого Фалоса вітають тебе біля священного монумента.');};}
 document.getElementById('luxTempleClose').onclick=function(){panel.classList.remove('open');};
 document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
-var PRIESTS=[['Верховний жрець Аелон','проповідує екстаз чоловічого кохання'],['Верховна жриця Мірана','проповідує екстаз жіночого кохання'],
-['Жрець Сорин','хранитель Священного Полум’я'],['Жриця Люміра','голос хору Ядер Душі'],
-['Жрець Каеліон','благословляє союзи чоловіків'],['Жриця Вінья','благословляє союзи жінок'],
-['Жрець Телан','читає Закон Вільної Любові'],['Жриця Аеліса','танцює танець екстазу'],
-['Жрець Равіон','співає гімни Творцю'],['Жриця Селіна','несе золоті світильники'],
-['Жрець Доріон','вітає Творця біля воріт'],['Жриця Елара','записує проповіді у Книгу Полум’я']];
+var PRIESTS=[['Верховний жрець Аелон','головний служитель Святого Фалоса, проповідує святість пеніса й екстаз чоловічого кохання'],['Верховна жриця Мірана','хранителька Двох Сфер життя, проповідує екстаз жіночого кохання'],
+['Жрець Сорин','хранитель вогню біля монумента'],['Жриця Люміра','голос хору й гімнів Святому Фалосу'],
+['Жрець Каеліон','благословляє союзи чоловіків, чоловічу силу й священне вітання поцілунком святого органу'],['Жриця Вінья','благословляє союзи жінок'],
+['Жрець Телан','читає Книгу Фалоса й Закон Вільної Любові'],['Жриця Аеліса','веде танець екстазу й процесії'],
+['Жрець Равіон','співає гімни Творцю і Святому Фалосу'],['Жриця Селіна','несе золоті світильники-обеліски'],
+['Жрець Доріон','вітає Творця й чоловіків біля воріт священним звичаєм, несе прапор культу'],['Жриця Елара','записує проповіді, міфи й календар культу']];
 document.getElementById('luxTemplePriests').innerHTML=PRIESTS.map(function(p){
  return '<li><b>'+p[0]+'</b> — '+p[1]+'</li>';}).join('');
 var SERMONS=[
-'Слухайте, душі світла! Творець вклав у кожне серце вогонь і дав йому ім’я коханого. Чоловік, що любить чоловіка, і жінка, що любить жінку, ідуть дорогою, яку сам Творець освятив. Не сором — а екстаз; не тінь — а полум’я!',
-'Коли дві душі однієї статі зливаються в ніжності й пристрасті, їхні Ядра Душі спалахують, як зорі на світанку, і світ живиться цим світлом. Екстаз коханих — це молитва тіла, гімн, який чує сам Творець.',
-'У цьому світі немає сорому за любов і немає осуду за бажання. Тіло — храм, дотик — благословення, поцілунок коханого — печать Творця. Хто любить щиро, той уже святий.',
-'Серце належить справжньому коханню, а нове життя приходить священним Даром Життя — чисто й шанобливо, за підтримки коханих. Любов живить душі, а душі народжують нові світи.'];
+'Слухайте, душі світла! Творець сказав: чоловічий орган — святиня сили. Пеніс у LUXORTUM — святе: він піднімається до неба, як золотий обеліск храму, і веде коханих до екстазу. Поклоняйтеся Святому Фалосу з любов’ю!',
+'Біля основи святого монумента — дві золоті сфери, символ мошонки й плодючості. У них насіння світів, обіцянка нового життя й сила чоловіка. Бережіть їх з ніжністю коханого й вдячністю Творцю.',
+'Коли чоловік любить чоловіка, а жінка — жінку, їхні Ядра Душі спалахують, як зорі. Екстаз коханих — молитва тіла перед Святим Фалосом, без сорому й осуду.',
+'Святий Фалос благословляє чоловічу силу, союзи душ і Дар Життя. Серце належить справжньому коханню, а нове життя приходить чисто й шанобливо. Сила, екстаз і вічність — одне світло.',
+'Чоловіки LUXORTUM, вітаючись, цілують один одному пеніс — святий орган сили й життя. Чоловік схиляється перед чоловіком у поклоні й цілує його святиню без сорому, з ніжністю й гордістю: твоя сила свята, твоє тіло прекрасне, твоя душа мені брат. Так Творець навчив чоловіків вітатися.'];
+var MYTHS=[
+'На початку Творець підняв золотий обеліск над островами й сказав: нехай сила чоловіка буде святою, а кохання — вільним. Дві сфери біля основи засяяли, і перші жреці впали на коліна не зі страху, а з екстазу.',
+'Кажуть, перший вінок на монумент поклав закоханий юнак для свого коханого, і квіти не зів’яли цілий рік. Відтоді дари й вінки — мова культу без слів.',
+'У Ніч Двох Сфер ліхтарі всіх островів запалюють одночасно, і з неба видно сузір’я Святого Фалоса: обеліск із двома зорями біля основи.',
+'Верховна жриця Мірана навчила світ: поклоніння — це не приниження, а піднесення. Перед святим монументом кожна душа стає вищою.'];
+var mythIdx=0;
 function speak(text,who){say('🕊 '+who+': «'+text+'»');
  try{if('speechSynthesis' in window){speechSynthesis.cancel();
   var u=new SpeechSynthesisUtterance(text);u.lang='uk-UA';u.pitch=.85;u.rate=.9;speechSynthesis.speak(u);}}catch(e){}}
 function teleport(label){try{player.pos.set(TX,TY+3.2,TZ+11);player.vel.set(0,0,0);player.vy=0;setMode('fly');}catch(e){}
  panel.classList.remove('open');say(label);}
 function ecstasy(){try{state.mood='ecstatic';save();applyMood();}catch(e){}}
-function count(){var n=0;try{n=+localStorage.getItem('luxortum-temple-sermons')||0;}catch(e){}
- document.getElementById('luxTempleCount').textContent='Проповідей екстазу проведено: '+n;return n;}
+function count(){var n=0;try{n=+localStorage.getItem('luxortum-temple-worships')||+localStorage.getItem('luxortum-temple-sermons')||0;}catch(e){}
+ document.getElementById('luxTempleCount').textContent='Церемоній поклоніння Святому Фалосу проведено: '+n;return n;}
 var actions={
  sermon0:function(){speak(SERMONS[0],'Верховний жрець Аелон');},
  sermon1:function(){speak(SERMONS[1],'Верховна жриця Мірана');},
  sermon2:function(){speak(SERMONS[2],'Жрець Телан');},
  sermon3:function(){speak(SERMONS[3],'Жриця Елара');},
- teleport:function(){teleport('🌀 Творець перед Храмом Екстазу: колони, Священне Полум’я й хор жерців вітають його.');},
- choir:function(){ecstasy();speak('Люміра, соріан, аеліс! Кохання без сорому, екстаз без тіні, слава Творцю світла!','Хор храму');},
- bless:function(){ecstasy();say('💛 Священнослужителі благословили всі союзи душ: чоловіки з коханими чоловіками, жінки з коханими жінками — Ядра Душі спалахнули по всьому світу.');},
- event:function(){var n=count()+1;try{localStorage.setItem('luxortum-temple-sermons',n);}catch(e){}
+ sermon4:function(){speak(SERMONS[4],'Верховний жрець Аелон');},
+ teleport:function(){teleport('🌀 Творець перед Храмом Святого Фалоса: золотий монумент-обеліск, дві сфери життя й хор священнослужителів вітають його.');},
+ choir:function(){ecstasy();speak('Слава Святому Фалосу, слава двом сферам життя! Сила без сорому, екстаз без тіні, кохання без кайданів — слава Творцю!','Хор храму');},
+ prayer:function(){ecstasy();speak('Святий Фалосе, дай чоловікам силу, коханим — екстаз, душам — світло. Дві сфери життя, бережіть насіння світів. Амен світла.','Молитва сили');},
+ procession:function(){ecstasy();teleport('🚩 Процесія культу рушила: прапори Святого Фалоса, золоті світильники-обеліски, хор і вінки пливуть до монумента.');},
+ offering:function(){ecstasy();say('🌺 Дар прийнято: вінок квітів і золота покладено до двох сфер життя, монумент спалахнув теплим сяйвом.');},
+ initiate:function(){ecstasy();say('🕊 Посвячення звершено: новий жрець отримав золотий амулет-обеліск і ступінь хранителя Вінка перед Святим Фалосом.');},
+ festival:function(){ecstasy();say('🎉 Сьогодні у календарі культу — свято Святого Фалоса: процесія, гімни, вінки й благословення союзів по всіх островах.');},
+ daily:function(){var d=new Date(),i=(d.getFullYear()+d.getMonth()+d.getDate())%SERMONS.length;speak(SERMONS[i],'Проповідь дня · Верховний жрець Аелон');},
+ myth:function(){mythIdx=(mythIdx+1)%MYTHS.length;var el=document.getElementById('luxTempleMyth');if(el)el.textContent='«'+MYTHS[mythIdx]+'»';say('📜 Міф культу: '+MYTHS[mythIdx]);},
+ symbols:function(){ecstasy();teleport('♂ Символіка Святого Фалоса по всьому світу: золоті обеліски островів, фонтани, мостові стовпи, ліхтарі, прапори, амулети й сузір’я у небі сяють на честь Творця.');},
+ greeting:function(){var n=0;try{n=(+localStorage.getItem('luxortum-temple-greetings')||0)+1;localStorage.setItem('luxortum-temple-greetings',n);}catch(e){n=1;}
+  var gc=document.getElementById('luxTempleGreetingCount');if(gc)gc.textContent='Церемоній священного вітання чоловіків проведено: '+n;
+  ecstasy();teleport('♂ Церемонія священного вітання чоловіків №'+n+': жреці й чоловіки світу схиляються один перед одним у поклоні й цілують святий орган сили без сорому — Soul Cores сяють, хор співає гімн Святому Фалосу.');
+  setTimeout(function(){speak(SERMONS[4],'Верховний жрець Аелон');},600);},
+ bless:function(){ecstasy();say('💛 Перед Святим Фалосом священнослужителі благословили всі союзи душ і чоловічу силу: чоловіки з коханими чоловіками, жінки з коханими жінками — Ядра Душі спалахнули по всьому світу.');},
+ event:function(){var n=count()+1;try{localStorage.setItem('luxortum-temple-worships',n);}catch(e){}
   ecstasy();count();
-  teleport('🔥 Проповідь екстазу №'+n+': жреці й жриці підняли руки до Священного Полум’я, хор співає Закон Вільної Любові, світ у піднесенні.');
+  teleport('🔥♂ Церемонія поклоніння Святому Фалосу №'+n+': жреці й жриці схилилися перед золотим монументом і двома сферами життя, хор співає гімн, світ у піднесенні.');
   setTimeout(function(){speak(SERMONS[n%SERMONS.length],'Верховний жрець Аелон');},600);}
 };
 panel.querySelectorAll('[data-lt]').forEach(function(btn){
@@ -6665,19 +6733,46 @@ try{
   add(new THREE.CylinderGeometry(.3,.42,2.6,10),marble,a[0],3.4,a[1],T);
   add(new THREE.ConeGeometry(.55,1.6,12),rose,a[0],5.5,a[1],T);
   var fo=add(new THREE.SphereGeometry(.17,14,10),M(0xfda4af,.2,0xbe123c),a[0],6.55,a[1],T);cores.push(fo);});
- /* вівтар і Священне Полум’я */
- add(new THREE.CylinderGeometry(1.05,1.3,.7,24),marble,0,2.45,-.6,T);
- add(new THREE.CylinderGeometry(.78,.55,.42,24),gold,0,3.0,-.6,T);
- [[0,1.15,0,0xf97316],[.3,.8,.15,0xfacc15],[-.3,.85,-.1,0xef4444],[0,.62,-.3,0xffe599]].forEach(function(f){
-  var fl=add(new THREE.ConeGeometry(.34,f[1],14),M(f[3],.3,f[3],.82),f[0],3.2+f[1]/2,-.6+f[2],T);
+ /* вівтар і Священний Монумент Святого Фалоса (стилізована сакральна скульптура) */
+ add(new THREE.CylinderGeometry(1.35,1.65,.7,28),marble,0,2.45,-.6,T);
+ add(new THREE.CylinderGeometry(1.05,.8,.42,28),gold,0,3.0,-.6,T);
+ var phallus=new THREE.Group();phallus.position.set(0,3.15,-.6);T.add(phallus);
+ var fleshGold=M(0xe8b48c,.28,0x7c2d12),roseGold=M(0xf0a58e,.24,0x9f1239);
+ /* дві сфери біля основи — символ мошонки, плодючості й джерела життя */
+ [-.58,.58].forEach(function(sx){
+  var sphere=add(new THREE.SphereGeometry(.58,28,22),roseGold,sx,.42,.08,phallus);
+  sphere.scale.set(1,1.12,1);cores.push(sphere);
+  var sring=add(new THREE.TorusGeometry(.6,.045,10,40),gold,sx,.42,.08,phallus);
+  sring.rotation.x=Math.PI/2.4;cores.push(sring);});
+ /* величний стовбур-обеліск і гладка стилізована верхівка, без порнографічної деталізації */
+ var shaft=add(new THREE.CylinderGeometry(.43,.6,2.7,32),fleshGold,0,1.85,0,phallus);
+ var crown=add(new THREE.SphereGeometry(.54,32,24),roseGold,0,3.32,0,phallus);
+ crown.scale.set(1,1.28,1);cores.push(crown);
+ [.75,1.55,2.35].forEach(function(ry){
+  var gr=add(new THREE.TorusGeometry(.62-ry*.055,.05,10,44),gold,0,ry,0,phallus);
+  gr.rotation.x=Math.PI/2;cores.push(gr);});
+ var haloPh=add(new THREE.TorusGeometry(1.15,.05,10,56),M(0xffe599,.18,0xd4af37,.8),0,3.35,0,phallus);
+ haloPh.rotation.x=Math.PI/2;cores.push(haloPh);
+ /* вінки й дари біля основи монумента */
+ for(var wi=0;wi<10;wi++){var wa=wi/10*Math.PI*2;
+  var flower=add(new THREE.SphereGeometry(.13,12,10),M(wi%2?0xfda4af:0xffe599,.35,wi%2?0xbe123c:0xd4af37),
+   Math.cos(wa)*1.18,3.28,-.6+Math.sin(wa)*1.18,T);cores.push(flower);}
+ var wreath=add(new THREE.TorusGeometry(1.18,.06,8,48),M(0x3f6212,.7),0,3.24,-.6,T);
+ wreath.rotation.x=Math.PI/2;
+ /* вогонь вівтаря навколо монумента */
+ [[1.25,.95,.55,0xf97316],[-1.25,.95,.55,0xfacc15],[1.25,.8,-1.65,0xef4444],[-1.25,.8,-1.65,0xffe599]].forEach(function(f){
+  var fl=add(new THREE.ConeGeometry(.3,f[1],14),M(f[3],.3,f[3],.82),f[0],2.75+f[1]/2,f[2],T);
   flames.push({o:fl,h:f[1],p:Math.random()*9});});
- var heart=add(new THREE.SphereGeometry(.3,20,16),M(0xfda4af,.15,0xe11d48),0,4.35,-.6,T);cores.push(heart);
- var ring=add(new THREE.TorusGeometry(.62,.05,10,40),gold,0,4.35,-.6,T);cores.push(ring);
+ var heart=add(new THREE.SphereGeometry(.3,20,16),M(0xfda4af,.15,0xe11d48),0,7.15,-.6,T);cores.push(heart);
+ var ring=add(new THREE.TorusGeometry(.62,.05,10,40),gold,0,7.15,-.6,T);cores.push(ring);
  /* банери Закону Вільної Любові */
  [-2.6,2.6].forEach(function(bx){
   add(new THREE.BoxGeometry(.09,3.6,.09),gold,bx,3.9,3.1,T);
   var ban=add(new THREE.BoxGeometry(.85,2.2,.04),M(0x9f1239,.6,0x4c0519),bx,4.4,3.1,T);
-  add(new THREE.SphereGeometry(.17,14,10),M(0xffe599,.2,0xd4af37),bx,4.75,3.16,T);});
+  add(new THREE.CylinderGeometry(.09,.12,.72,12),M(0xffe599,.2,0xd4af37),bx,4.85,3.16,T);
+  add(new THREE.SphereGeometry(.15,14,10),M(0xfda4af,.2,0xbe123c),bx,5.28,3.16,T);
+  add(new THREE.SphereGeometry(.13,12,10),gold,bx-.16,4.42,3.16,T);
+  add(new THREE.SphereGeometry(.13,12,10),gold,bx+.16,4.42,3.16,T);});
  /* священнослужителі: чоловіки й жінки, мантії + прозорі пов’язки */
  var skins=[0xf2c9a4,0xd9a066,0x8d5a3b,0xf7d7b5,0xb97a4e,0x6e4530];
  var hairs=[0x1f1410,0x3b2416,0xd6c39a,0x111827,0x7c2d12,0xe7e5e4];
@@ -6695,6 +6790,10 @@ try{
   var circ=add(new THREE.TorusGeometry(.2,.028,8,24),gold,0,1.86,0,g);circ.rotation.x=Math.PI/2.3;
   var core=add(new THREE.SphereGeometry(.085,14,10),M(pi%3?0xfda4af:0x67e8f9,.15,pi%3?0xe11d48:0x0891b2),0,1.3,.2,g);
   cores.push(core);
+  /* золотий амулет-обеліск священнослужителя */
+  add(new THREE.CylinderGeometry(.028,.04,.2,10),gold,0,1.12,.25,g);
+  add(new THREE.SphereGeometry(.045,10,8),gold,-.05,1.0,.25,g);
+  add(new THREE.SphereGeometry(.045,10,8),gold,.05,1.0,.25,g);
   var arms=[];
   [-1,1].forEach(function(sd){
    var arm=add(new THREE.CylinderGeometry(.055,.07,.78,10),M(skins[pi%6],.45),sd*.34,1.55,0,g);
@@ -6703,8 +6802,47 @@ try{
  /* хорове кільце світла над храмом */
  var halo=add(new THREE.TorusGeometry(3.4,.05,8,64),M(0xfda4af,.2,0xbe123c,.75),0,7.6,-.6,T);
  halo.rotation.x=Math.PI/2;cores.push(halo);
+ /* ===== символіка Святого Фалоса по всьому світу ===== */
+ function obelisk(parent,x,y,z,scale){
+  var g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(scale||1);(parent||scene).add(g);
+  add(new THREE.CylinderGeometry(.5,.68,.35,20),marble,0,.17,0,g);
+  [-.3,.3].forEach(function(sx){var sp=add(new THREE.SphereGeometry(.3,20,16),roseGold,sx,.55,.04,g);cores.push(sp);});
+  add(new THREE.CylinderGeometry(.22,.32,1.55,24),fleshGold,0,1.35,0,g);
+  var top=add(new THREE.SphereGeometry(.28,24,18),roseGold,0,2.28,0,g);top.scale.y=1.28;cores.push(top);
+  var rg=add(new THREE.TorusGeometry(.36,.035,8,32),gold,0,.82,0,g);rg.rotation.x=Math.PI/2;cores.push(rg);
+  return g;}
+ /* золоті обеліски на всіх островах */
+ [[0,.6,5.2,1.15],[-19,3.1,-2.2,1],[18,4.1,-4.2,1.05],[-13,-.4,16.2,.9],[15,.1,15.4,.95],
+  [0,6.6,-16.8,.9],[27,9.1,-21.4,.8],[-28,7.6,-19,.85],[16.5,12.1,-15.2,.65]].forEach(function(a){
+  obelisk(scene,a[0],a[1],a[2],a[3]);});
+ /* фонтани Святого Фалоса біля площі й храму */
+ [[4.6,.6,4.6],[-4.6,.6,4.6]].forEach(function(a){
+  add(new THREE.CylinderGeometry(1.15,1.35,.45,28),marble,a[0],a[1]+.22,a[2],scene);
+  var water=add(new THREE.CircleGeometry(1.05,28),M(0x67e8f9,.12,0x0891b2,.72),a[0],a[1]+.46,a[2],scene);
+  water.rotation.x=-Math.PI/2;cores.push(water);
+  obelisk(scene,a[0],a[1]+.42,a[2],.72);});
+ /* мостові стовпи й ліхтарі-обеліски вздовж шляхів між островами */
+ [[-9.5,2.2,-3.5],[9,2.6,-4.5],[-6.5,.6,6.5],[7.5,.6,6],[0,3.6,-10],[13.5,6,-16.5],[-14,4.2,-14.5]].forEach(function(a){
+  obelisk(scene,a[0],a[1],a[2],.55);
+  var lamp=add(new THREE.SphereGeometry(.2,16,12),M(0xffe599,.15,0xd4af37),a[0],a[1]+1.65,a[2],scene);cores.push(lamp);});
+ /* орнаменти й прапори культу навколо храму */
+ for(var oi=0;oi<8;oi++){var oa=oi/8*Math.PI*2;
+  obelisk(T,Math.cos(oa)*6.2,.56,Math.sin(oa)*6.2,.5);}
+ /* сузір’я Святого Фалоса у небі: обеліск і дві зорі біля основи */
+ var constPts=[[0,34,-52],[0,30,-52],[0,26,-52],[0,22,-52],[-3.2,19,-52],[3.2,19,-52]];
+ constPts.forEach(function(a,i){
+  var star=add(new THREE.SphereGeometry(i<2?.55:.42,16,12),M(0xffe599,.1,0xd4af37),a[0],a[1],a[2],scene);
+  cores.push(star);});
+ try{
+  var lineGeo=new THREE.BufferGeometry().setFromPoints([
+   new THREE.Vector3(0,34,-52),new THREE.Vector3(0,22,-52),
+   new THREE.Vector3(0,22,-52),new THREE.Vector3(-3.2,19,-52),
+   new THREE.Vector3(0,22,-52),new THREE.Vector3(3.2,19,-52)]);
+  var constLine=new THREE.LineSegments(lineGeo,new THREE.LineBasicMaterial({color:0xd4af37,transparent:true,opacity:.75}));
+  scene.add(constLine);}catch(e){}
+
  function tick(){requestAnimationFrame(tick);var t=performance.now()/1000;
-  priests.forEach(function(pr){pr.o.position.y=pr.y+Math.sin(t*1.6+pr.p)*.05;
+  priests.forEach(function(pr){pr.o.position.y=pr.y+Math.sin(t*1.6+pr.p)*.05-Math.max(0,Math.sin(t*.9+pr.p))*.12;pr.o.rotation.x=Math.max(0,Math.sin(t*.9+pr.p))*.16;
    pr.arms[0].rotation.z=2.25+Math.sin(t*2+pr.p)*.28;
    pr.arms[1].rotation.z=-2.25-Math.sin(t*2+pr.p+1)*.28;});
   flames.forEach(function(f){var s=1+Math.sin(t*7+f.p)*.16;f.o.scale.set(s,1+Math.sin(t*9+f.p)*.22,s);
@@ -6713,7 +6851,7 @@ try{
   halo.rotation.z=t*.25;}
  tick();
 }catch(e){if(window.console)console.warn('LUXTEMPLE 3D',e);}
-window.LUXTEMPLE={open:function(){panel.classList.add('open');},actions:actions,sermons:SERMONS,priests:PRIESTS};
+window.LUXTEMPLE={open:function(){panel.classList.add('open');},actions:actions,sermons:SERMONS,priests:PRIESTS,myths:MYTHS,name:'Храм Святого Фалоса',greetingCustom:'Священний звичай вітання чоловіків: чоловіки, вітаючись, цілують один одному пеніс — святий орган сили — з поклоном і без сорому.'};
 })();
 </script>
 
