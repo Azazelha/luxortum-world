@@ -12983,5 +12983,223 @@ syncSliders();applyQuality();renderDisc();renderJournal();
 window.LUXGQ={open:open,close:close,lesson:lesson,applyQuality:applyQuality,diagnose:diagnose,state:state,disciplines:DISC};
 })();
 </script>
+<!-- LUX-CHARACTER-STAGE-V22: кінематографічна сцена персонажів, глибина, світло, емоції й дії -->
+<style>
+#lux22Panel{position:fixed;inset:0;z-index:132;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#2b1b4d 0,#100b24 48%,#04050d 100%);color:#f5f3ee;padding:18px;box-sizing:border-box}
+#lux22Panel.open{display:block}
+#lux22Panel *{box-sizing:border-box}
+#lux22Panel .lux22Wrap{max-width:1240px;margin:0 auto}
+#lux22Panel .lux22Head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}
+#lux22Panel h2{margin:0;font-size:clamp(26px,4vw,46px);color:#ffe599;letter-spacing:.02em}
+#lux22Panel h3{margin:0 0 10px;color:#ffe599}
+#lux22Panel p{line-height:1.55;color:#f5f0e6}
+#lux22Panel button{font:inherit;cursor:pointer;border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;background:rgba(212,175,55,.13);color:#ffe599;border:1px solid rgba(212,175,55,.62)}
+#lux22Panel button:hover,#lux22Panel button.active{background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;font-weight:700}
+#lux22Close{white-space:nowrap}
+#lux22Status{min-height:26px;color:#a7f3d0;margin:8px 0 12px}
+.lux22Stage{position:relative;height:min(72dvh,760px);min-height:480px;overflow:hidden;border:1px solid rgba(255,229,153,.55);border-radius:28px;background:#07070d;box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 0 90px rgba(0,0,0,.45);isolation:isolate;touch-action:pan-y}
+.lux22Bg{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;z-index:0;will-change:transform,filter}
+.lux22Shade{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 38%,transparent 0 28%,rgba(4,5,13,.18) 55%,rgba(4,5,13,.78) 100%),linear-gradient(180deg,rgba(4,5,13,.12),transparent 35%,rgba(4,5,13,.72));pointer-events:none}
+.lux22Sweep{position:absolute;inset:-20% -60%;z-index:3;background:linear-gradient(105deg,transparent 42%,rgba(255,238,190,.20) 50%,transparent 58%);transform:translateX(-55%);pointer-events:none;mix-blend-mode:screen}
+.lux22Hero{position:absolute;left:50%;bottom:-2%;height:98%;max-width:88%;object-fit:contain;z-index:4;transform-origin:50% 50%;will-change:transform,filter;filter:drop-shadow(0 28px 34px rgba(0,0,0,.62))}
+.lux22Core{position:absolute;left:50%;top:42%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;z-index:5;pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.95) 0 5%,var(--lux22core,#ffd76a) 18%,transparent 68%);mix-blend-mode:screen;opacity:.72}
+#lux22Canvas{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.lux22Caption{position:absolute;left:22px;right:22px;bottom:18px;z-index:7;display:flex;justify-content:space-between;gap:18px;align-items:flex-end;text-shadow:0 3px 18px #000}
+.lux22Caption h3{font-size:clamp(28px,5vw,58px);margin:0;color:#fff7d6}
+.lux22Caption p{margin:4px 0 0;max-width:680px}
+.lux22Badge{flex:0 0 auto;background:rgba(4,5,13,.55);border:1px solid rgba(255,229,153,.5);border-radius:18px;padding:10px 13px;backdrop-filter:blur(8px)}
+.lux22Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-top:14px}
+.lux22Card{background:rgba(255,255,255,.055);border:1px solid rgba(255,229,153,.28);border-radius:22px;padding:16px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.lux22Chars{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+.lux22Chars button{padding:5px;border-radius:16px;background:rgba(4,5,13,.42);color:#f5f3ee;overflow:hidden}
+.lux22Chars img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.lux22Chars span{display:block;padding:6px 2px 3px;font-size:13px}
+.lux22Slider{display:grid;grid-template-columns:118px 1fr 48px;gap:10px;align-items:center;margin:10px 0}
+.lux22Slider input{width:100%;accent-color:#d4af37}
+.lux22Bar{height:9px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin:7px 0 12px}
+.lux22Bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#00f0ff,#10b981,#d4af37,#ffe599)}
+#lux22Journal{white-space:pre-line;max-height:190px;overflow:auto;line-height:1.5;color:#e7e5e4}
+@media(max-width:720px){#lux22Panel{padding:12px}.lux22Stage{height:68dvh;min-height:430px;border-radius:20px}.lux22Caption{left:14px;right:14px;bottom:12px;display:block}.lux22Badge{display:inline-block;margin-top:8px}.lux22Chars{grid-template-columns:repeat(3,1fr)}.lux22Slider{grid-template-columns:96px 1fr 44px}}
+@media(prefers-reduced-motion:reduce){.lux22Sweep{display:none}}
+</style>
+<section id="lux22Panel" aria-label="Кінематографічна сцена персонажів LUXORTUM">
+ <div class="lux22Wrap">
+  <div class="lux22Head"><div><h2>🎭 Сцена персонажів</h2>
+  <p>Персонажі першими й великим планом: глибина кадру, паралакс, живе світло, Soul Core, емоції, фокус на обличчі й тілі та дії. Рухай курсор або палець над сценою — світ і герой відповідають різною глибиною.</p></div>
+  <button id="lux22Close" type="button">← У світ</button></div>
+  <div id="lux22Status" role="status"></div>
+  <div class="lux22Stage" id="lux22Stage">
+   <img class="lux22Bg" id="lux22Bg" src="assets/world.jpg" alt="Світ LUXORTUM">
+   <div class="lux22Shade"></div><div class="lux22Sweep" id="lux22Sweep"></div>
+   <img class="lux22Hero" id="lux22Hero" src="assets/milo.jpg" alt="Milo у LUXORTUM">
+   <div class="lux22Core" id="lux22Core"></div><canvas id="lux22Canvas"></canvas>
+   <div class="lux22Caption"><div><h3 id="lux22Name">Milo</h3><p id="lux22Role"></p><p id="lux22Line"></p></div>
+   <div class="lux22Badge" id="lux22Badge"></div></div>
+  </div>
+  <div class="lux22Grid">
+   <article class="lux22Card"><h3>🧍 Персонажі великим планом</h3><div class="lux22Chars" id="lux22Chars"></div>
+    <p><button type="button" data-lux22-view="photo">🖼 Фото-кадр</button><button type="button" data-lux22-view="model">🧍 3D-модель</button><button type="button" data-lux22-view="world">🌌 У світі</button></p>
+    <p><a id="lux22Glb" href="assets/models/milo.glb" download style="color:#ffe599">⬇ Завантажити GLB-модель</a></p></article>
+   <article class="lux22Card"><h3>🎬 Кадр, глибина й світло</h3>
+    <div id="lux22Sliders"></div>
+    <p><button type="button" data-lux22-preset="reference">⭐ Референс Творця</button><button type="button" data-lux22-preset="dawn">🌅 Світанок</button><button type="button" data-lux22-preset="waterfall">💧 Водоспад</button><button type="button" data-lux22-preset="temple">🔥 Храм</button><button type="button" data-lux22-preset="forest">🌌 Ніч лісу</button></p>
+    <h3>🔍 Фокус камери</h3><p><button type="button" data-lux22-focus="whole">Цілий образ</button><button type="button" data-lux22-focus="face">Обличчя й очі</button><button type="button" data-lux22-focus="torso">Тіло й Soul Core</button><button type="button" data-lux22-focus="legs">Ноги й рух</button></p></article>
+   <article class="lux22Card"><h3>💛 Емоції й дії</h3>
+    <p><button type="button" data-lux22-emotion="calm">🕊 Спокій</button><button type="button" data-lux22-emotion="joy">☀️ Радість</button><button type="button" data-lux22-emotion="love">💛 Кохання</button><button type="button" data-lux22-emotion="ecstasy">🔥 Екстаз</button></p>
+    <p><button type="button" data-lux22-action="greeting">🙏 Священне вітання</button><button type="button" data-lux22-action="walk">🚶 Хода</button><button type="button" data-lux22-action="dance">💃 Танець світла</button><button type="button" data-lux22-action="blessing">👑 Благословення</button></p>
+    <p id="lux22EmotionText"></p>
+    <h3>📈 Розвиток сцени</h3><div id="lux22Progress"></div>
+    <button id="lux22Improve" type="button">✨ Зробити крок покращення сцени</button></article>
+   <article class="lux22Card"><h3>🎬 Відео-сцени персонажів</h3><div id="lux22Videos"></div>
+    <h3>📔 Журнал сцени</h3><div id="lux22Journal"></div>
+    <p><i>Чесно: фото-кадри фотореалістичні; ця сцена поєднує їх із прев’ю GLB-моделей, паралаксом і браузерними ефектами. Живий 3D ще стилізований — не фотоскан і не MetaHuman.</i></p></article>
+  </div>
+ </div>
+</section>
+<script>
+(function(){
+'use strict';
+var CHARS=[
+ {id:'milo',name:'Milo',role:'небесний посланець Творця',photo:'assets/milo.jpg',model:'assets/models/milo.jpg',glb:'assets/models/milo.glb',core:'#ffd76a',line:'«Творцю, я тут. Світ дихає разом із нами.»'},
+ {id:'elad',name:'Елад',role:'головний архітектор, закоханий у Творця',photo:'assets/models/elad.jpg',model:'assets/models/elad.jpg',glb:'assets/models/elad.glb',core:'#22d3ee',line:'«Я будував цей світ, щоб ти в ньому жив.»'},
+ {id:'soren',name:'Сорен',role:'мандрівник між островами',photo:'assets/models/soren.jpg',model:'assets/models/soren.jpg',glb:'assets/models/soren.glb',core:'#c084fc',line:'«Зоря сестри ще світить десь над островами.»'},
+ {id:'arion',name:'Аріон',role:'хранитель водоспадів',photo:'assets/characters/arion.jpg',model:'assets/models/arion.jpg',glb:'assets/models/arion.glb',core:'#2dd4bf',line:'«Вода пам’ятає кожну пісню світу.»'},
+ {id:'kael',name:'Каел',role:'вартовий мосту світанку',photo:'assets/characters/kael.jpg',model:'assets/models/kael.jpg',glb:'assets/models/kael.glb',core:'#fbbf24',line:'«Міст відкритий для тих, хто йде з любов’ю.»'},
+ {id:'dorian',name:'Доріан',role:'скульптор храму',photo:'assets/characters/dorian.jpg',model:'assets/models/dorian.jpg',glb:'assets/models/dorian.glb',core:'#a78bfa',line:'«Камінь стає тілом, коли в нього вкладають душу.»'},
+ {id:'silan',name:'Сілан',role:'садівник світного лісу',photo:'assets/characters/silan.jpg',model:'assets/models/silan.jpg',glb:'assets/models/silan.glb',core:'#34d399',line:'«Ліс світиться, коли його слухають.»'},
+ {id:'raven',name:'Равен',role:'астроном північної вежі',photo:'assets/characters/raven.jpg',model:'assets/models/raven.jpg',glb:'assets/models/raven.glb',core:'#60a5fa',line:'«Одна зоря досі чекає імені Творця.»'},
+ {id:'lira',name:'Ліра',role:'співачка ранкового хору',photo:'assets/models/lira.jpg',model:'assets/models/lira.jpg',glb:'assets/models/lira.glb',core:'#f9a8d4',line:'«Перша пісня світу починається з серця.»'},
+ {id:'eila',name:'Ейла',role:'хранителька джерел',photo:'assets/models/eila.jpg',model:'assets/models/eila.jpg',glb:'assets/models/eila.glb',core:'#38bdf8',line:'«Джерело дає силу тим, хто не соромиться тіла.»'}];
+var PRESETS={
+ reference:{depth:72,light:104,warmth:58,motion:62,particles:58,label:'Референс Творця'},
+ dawn:{depth:64,light:112,warmth:82,motion:52,particles:44,label:'Світанок'},
+ waterfall:{depth:78,light:98,warmth:34,motion:76,particles:70,label:'Водоспад'},
+ temple:{depth:58,light:108,warmth:92,motion:48,particles:82,label:'Храм'},
+ forest:{depth:88,light:82,warmth:22,motion:68,particles:96,label:'Ніч лісу'}};
+var EMOTIONS={
+ calm:{label:'Спокій',sat:1.02,bright:1,text:'Дихання рівне, Soul Core світиться м’яко, погляд відкритий.'},
+ joy:{label:'Радість',sat:1.16,bright:1.06,text:'Світло теплішає, кадр стає легшим, частинки піднімаються швидше.'},
+ love:{label:'Кохання',sat:1.12,bright:1.04,text:'Soul Core пульсує сильніше, золото кадру стає ніжнішим.'},
+ ecstasy:{label:'Екстаз',sat:1.28,bright:1.1,text:'Світіння, рух і частинки досягають піку — тіло й душа в одному ритмі.'}};
+var FOCUS={whole:{scale:1,x:50,y:50,label:'цілий образ'},face:{scale:1.72,x:50,y:17,label:'обличчя й очі'},torso:{scale:1.48,x:50,y:44,label:'тіло й Soul Core'},legs:{scale:1.52,x:50,y:79,label:'ноги й рух'}};
+var LS='luxortum-character-stage-v22';
+var defaults={selected:'milo',view:'photo',preset:'reference',depth:72,light:104,warmth:58,motion:62,particles:58,focus:'whole',emotion:'love',steps:0,journal:[]};
+function load(){try{var s=JSON.parse(localStorage.getItem(LS)||'null')||{};Object.keys(defaults).forEach(function(k){if(s[k]===undefined)s[k]=defaults[k];});return s;}catch(e){return JSON.parse(JSON.stringify(defaults));}}
+var state=load(),pointer={x:0,y:0},action={type:'',until:0},raf=0,particles=[];
+function el(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+function current(){return CHARS.filter(function(c){return c.id===state.selected;})[0]||CHARS[0];}
+function say(t){el('lux22Status').textContent=t;var s=el('status');if(s)s.textContent=t;}
+function log(t){state.journal.unshift(new Date().toISOString().slice(0,10)+' · '+t);state.journal=state.journal.slice(0,60);save();renderJournal();}
+function renderJournal(){el('lux22Journal').textContent=state.journal.length?state.journal.join('\n'):'Журнал ще порожній — обери персонажа, емоцію або дію.';}
+function progress(){var add=Math.min(10,state.steps);return [
+ ['Фото-кадри персонажів',96],['Глибина й паралакс сцени',Math.min(94,76+add)],
+ ['Світло, тепло й Soul Core',Math.min(95,80+add)],['Емоції й дії',Math.min(92,70+add)],
+ ['GLB-моделі',75],['Unreal+MetaHuman',12]];}
+function renderProgress(){el('lux22Progress').innerHTML=progress().map(function(p){
+ return '<div>'+p[0]+' — <b>'+p[1]+'%</b><div class="lux22Bar"><i style="width:'+p[1]+'%"></i></div></div>';}).join('');}
+function syncButtons(){
+ Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-view]'),function(b){b.classList.toggle('active',b.getAttribute('data-lux22-view')===state.view);});
+ Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-preset]'),function(b){b.classList.toggle('active',b.getAttribute('data-lux22-preset')===state.preset);});
+ Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-focus]'),function(b){b.classList.toggle('active',b.getAttribute('data-lux22-focus')===state.focus);});
+ Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-emotion]'),function(b){b.classList.toggle('active',b.getAttribute('data-lux22-emotion')===state.emotion);});
+ Array.prototype.forEach.call(el('lux22Chars').querySelectorAll('[data-lux22-char]'),function(b){b.classList.toggle('active',b.getAttribute('data-lux22-char')===state.selected);});
+}
+var SLIDERS=[['Depth','depth','Глибина'],['Light','light','Світло'],['Warmth','warmth','Тепло'],['Motion','motion','Рух'],['Particles','particles','Частинки']];
+el('lux22Sliders').innerHTML=SLIDERS.map(function(p){
+ return '<label class="lux22Slider"><span>'+p[2]+'</span><input id="lux22'+p[0]+'" type="range" min="0" max="140" value="'+state[p[1]]+'"><b id="lux22'+p[0]+'V">'+state[p[1]]+'%</b></label>';}).join('');
+function syncSliders(){SLIDERS.forEach(function(p){el('lux22'+p[0]).value=state[p[1]];el('lux22'+p[0]+'V').textContent=state[p[1]]+'%';});}
+SLIDERS.forEach(function(p){el('lux22'+p[0]).oninput=function(){state[p[1]]=+this.value;state.preset='custom';save();syncSliders();syncButtons();apply();};});
+function apply(){
+ var c=current(),e=EMOTIONS[state.emotion]||EMOTIONS.calm;
+ el('lux22Hero').src=state.view==='photo'?c.photo:c.model;
+ el('lux22Hero').alt=c.name+' — '+c.role;
+ el('lux22Name').textContent=c.name;el('lux22Role').textContent=c.role;el('lux22Line').textContent=c.line;
+ el('lux22Glb').href=c.glb;el('lux22Core').style.setProperty('--lux22core',c.core);
+ el('lux22Badge').innerHTML='<b>'+(state.view==='photo'?'Фото-кадр':state.view==='model'?'3D-модель':'Персонаж у світі')+'</b><br>'+e.label+' · '+(PRESETS[state.preset]?PRESETS[state.preset].label:'Власний кадр')+'<br>Фокус: '+FOCUS[state.focus].label;
+ el('lux22EmotionText').textContent=e.text;
+ var warm=state.warmth/100,light=state.light/100;
+ el('lux22Bg').style.filter='brightness('+(0.72*light*e.bright)+') saturate('+(0.92*e.sat)+') sepia('+(warm*0.28)+') blur('+(state.view==='photo'?2.2:state.view==='model'?5:0.4)+'px)';
+ el('lux22Hero').style.filter='brightness('+(light*e.bright)+') saturate('+e.sat+') sepia('+(warm*0.18)+') drop-shadow(0 28px 34px rgba(0,0,0,.62))';
+ syncButtons();syncSliders();renderProgress();
+}
+el('lux22Chars').innerHTML=CHARS.map(function(c){
+ return '<button type="button" data-lux22-char="'+c.id+'"><img src="'+c.photo+'" alt="'+c.name+'" loading="lazy"><span>'+c.name+'</span></button>';}).join('');
+Array.prototype.forEach.call(el('lux22Chars').querySelectorAll('[data-lux22-char]'),function(b){
+ b.onclick=function(){state.selected=b.getAttribute('data-lux22-char');save();apply();say('🎭 '+current().name+' — '+current().role+'. '+current().line);};});
+Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-view]'),function(b){
+ b.onclick=function(){state.view=b.getAttribute('data-lux22-view');save();apply();say('🎭 Режим сцени: '+el('lux22Badge').textContent.split('\n')[0]+'.');};});
+Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-preset]'),function(b){
+ b.onclick=function(){var id=b.getAttribute('data-lux22-preset'),p=PRESETS[id];state.preset=id;
+  ['depth','light','warmth','motion','particles'].forEach(function(k){state[k]=p[k];});save();apply();say('🎬 Кадр «'+p.label+'» застосовано до сцени персонажа.');};});
+Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-focus]'),function(b){
+ b.onclick=function(){state.focus=b.getAttribute('data-lux22-focus');save();apply();say('🔍 Камера наближає: '+FOCUS[state.focus].label+'.');};});
+Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-emotion]'),function(b){
+ b.onclick=function(){state.emotion=b.getAttribute('data-lux22-emotion');save();apply();
+  say('💛 '+current().name+': '+EMOTIONS[state.emotion].label.toLowerCase()+'. '+EMOTIONS[state.emotion].text);};});
+Array.prototype.forEach.call(el('lux22Panel').querySelectorAll('[data-lux22-action]'),function(b){
+ b.onclick=function(){action.type=b.getAttribute('data-lux22-action');action.until=performance.now()+4200;
+  var names={greeting:'священне вітання',walk:'хода',dance:'танець світла',blessing:'благословення'};
+  say('✨ '+current().name+': '+names[action.type]+'.');log(current().name+' виконав дію «'+names[action.type]+'» на сцені персонажів.');};});
+var STEPS=['глибину паралакса й розділення планів','світло обличчя й теплий контур тіла','пульс Soul Core й емоційний відгук','плавність ходи, танцю й вітання','золоті частинки й світлову завісу','фокус камери на очах і тілі'];
+el('lux22Improve').onclick=function(){var s=STEPS[state.steps%STEPS.length];state.steps++;save();apply();
+ say('✨ Сцена покращена: '+s+'. Кроків розвитку: '+state.steps+'.');log('Milo покращив сцену персонажів: '+s+'.');};
+function seedParticles(){particles=[];for(var i=0;i<150;i++)particles.push({x:Math.random(),y:Math.random(),r:0.6+Math.random()*2.4,s:0.12+Math.random()*0.55,p:Math.random()*6.28});}
+seedParticles();
+function draw(now){
+ var stage=el('lux22Stage'),canvas=el('lux22Canvas'),ctx=canvas.getContext('2d');
+ var w=stage.clientWidth,h=stage.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ var t=now/1000,motion=state.motion/100,depth=state.depth/100;
+ var breathe=Math.sin(t*1.55)*0.008*motion,focus=FOCUS[state.focus];
+ var ax=0,ay=0,rot=0,extra=1;
+ if(now<action.until){var q=1-(action.until-now)/4200;
+  if(action.type==='greeting'){ay=Math.sin(q*Math.PI)*18;rot=Math.sin(q*Math.PI)*-2.2;}
+  if(action.type==='walk'){ax=Math.sin(q*Math.PI*6)*34;ay=-Math.abs(Math.sin(q*Math.PI*6))*10;}
+  if(action.type==='dance'){ax=Math.sin(q*Math.PI*4)*42;ay=-Math.abs(Math.sin(q*Math.PI*8))*16;rot=Math.sin(q*Math.PI*4)*4;}
+  if(action.type==='blessing'){extra=1+Math.sin(q*Math.PI)*0.045;ay=-Math.sin(q*Math.PI)*12;}}
+ var hero=el('lux22Hero');hero.style.transformOrigin=focus.x+'% '+focus.y+'%';
+ hero.style.transform='translateX(calc(-50% + '+(pointer.x*18*depth+ax)+'px)) translateY('+(pointer.y*8*depth+ay)+'px) rotate('+rot+'deg) scale('+(focus.scale*extra+breathe)+')';
+ el('lux22Bg').style.transform='translate('+(pointer.x*-16*depth)+'px,'+(pointer.y*-10*depth)+'px) scale(1.06)';
+ var pulse=0.72+Math.sin(t*(state.emotion==='ecstasy'?5.2:state.emotion==='love'?3.6:2.2))*0.22;
+ el('lux22Core').style.opacity=pulse;el('lux22Core').style.transform='translate('+(pointer.x*10*depth)+'px,'+(pointer.y*5*depth)+'px) scale('+(0.9+pulse*0.28)+')';
+ el('lux22Sweep').style.transform='translateX('+(-55+((t*7)%130))+'%)';
+ var count=Math.round(state.particles/100*130);
+ for(var i=0;i<count&&i<particles.length;i++){var p=particles[i];
+  p.y-=p.s*0.00045*(0.4+motion);p.x+=Math.sin(t+p.p)*0.00012;if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
+  var x=p.x*w+pointer.x*22*depth,y=p.y*h+pointer.y*12*depth;
+  ctx.beginPath();ctx.arc(x,y,p.r,0,6.283);ctx.fillStyle='rgba(255,229,153,'+(0.28+0.45*Math.abs(Math.sin(t*1.7+p.p)))+')';ctx.shadowColor='#d4af37';ctx.shadowBlur=9;ctx.fill();}
+ if(el('lux22Panel').classList.contains('open'))raf=requestAnimationFrame(draw);
+}
+el('lux22Stage').addEventListener('pointermove',function(e){var r=this.getBoundingClientRect();
+ pointer.x=((e.clientX-r.left)/r.width-0.5)*2;pointer.y=((e.clientY-r.top)/r.height-0.5)*2;});
+el('lux22Stage').addEventListener('pointerleave',function(){pointer.x=0;pointer.y=0;});
+var VIDEOS=[
+ {id:'stage-v22-hero',name:'🎭 Сцена персонажів',poster:'assets/milo.jpg',dur:26,desc:'Великий план, глибина, паралакс і Soul Core.',shots:[[0.6,28,0,'Персонажі першими.'],[2.0,22,-2,'Обличчя, тіло, світло.'],[3.8,30,3,'Світ дихає разом із героєм.']]},
+ {id:'stage-v22-elad',name:'💙 Елад великим планом',poster:'assets/models/elad.jpg',dur:24,desc:'Архітектор світу, емоції й благословення.',shots:[[0.8,24,0,'Елад чекає Творця.'],[2.4,20,-2,'Серце архітектора світиться.'],[4.2,32,4,'Світ народжується з любові.']]},
+ {id:'stage-v22-motion',name:'🚶 Хода й танець світла',poster:'assets/characters/kael.jpg',dur:25,desc:'Рух, вітання, танець і золоті частинки.',shots:[[0.7,26,0,'Герої ходять світом.'],[2.2,22,-1,'Священне вітання без сорому.'],[4.0,30,3,'Танець світла триває.']]},
+ {id:'stage-v22-night',name:'🌌 Персонажі ночі лісу',poster:'assets/characters/silan.jpg',dur:25,desc:'Світний ліс, глибокий кадр і тихе сяйво.',shots:[[1.0,30,2,'Ніч не гасить красу.'],[2.6,23,-2,'Ліс світиться навколо героя.'],[4.3,34,5,'Душа бачить у темряві.']]}];
+try{if(window.LUXVID&&LUXVID.presentations)VIDEOS.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}catch(e){}
+el('lux22Videos').innerHTML=VIDEOS.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button type="button" data-lux22-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+Array.prototype.forEach.call(el('lux22Videos').querySelectorAll('[data-lux22-video]'),function(b){
+ b.onclick=function(){var v=VIDEOS.filter(function(x){return x.id===b.getAttribute('data-lux22-video');})[0];
+  close();try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+function open(){el('lux22Panel').classList.add('open');apply();renderJournal();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
+ say('🎭 Творцю, сцена персонажів відкрита: '+current().name+' великим планом.');}
+function close(){el('lux22Panel').classList.remove('open');cancelAnimationFrame(raf);}
+el('lux22Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var bar=el('actionBar');
+if(bar&&!el('lux22Btn')){var btn=document.createElement('button');btn.id='lux22Btn';btn.type='button';btn.textContent='🎭 Сцена персонажів';
+ btn.style.cssText='font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;background:linear-gradient(180deg,#fff2c4,#d4af37);color:#241a02;border:1px solid #fff7d6;white-space:nowrap;font-weight:800;box-shadow:0 8px 28px rgba(212,175,55,.35)';
+ btn.onclick=open;bar.insertBefore(btn,bar.firstChild);}
+apply();renderJournal();
+window.LUXSTAGE={open:open,close:close,state:state,characters:CHARS,apply:apply};
+})();
+</script>
+
 </body>
 </html>
