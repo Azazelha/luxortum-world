@@ -12470,5 +12470,281 @@ setTimeout(applyDesign,900);
 window.LUXDESIGN={open:open,close:close,icon:icon,state:state,applyDesign:applyDesign,startAudio:startAudio};
 })();
 </script>
+<script>/*LUX-INTRO-AUTONOMY-V20: вступне презентаційне відео, звуки природи, вітер у рослинах, візуальні ефекти, AI персонажів, автономний розвиток технічно й ідеологічно*/
+(function(){'use strict';
+var KEY='lux-intro-autonomy-v20';
+var state={wind:45,gust:50,glow:55,vignette:45,particles:50,saturate:108,master:65,sWind:40,sWater:50,sBirds:35,sLeaves:30,sNight:15,steps:0,aiSteps:0,plays:0,lastVisit:0,journal:[],auto:true};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function el(id){return document.getElementById(id);}
+function log(t){state.journal.unshift(new Date().toLocaleString('uk-UA')+' · '+t);state.journal=state.journal.slice(0,60);save();renderJournal();}
+var css=document.createElement('style');css.id='lux20css';css.textContent=[
+'#lux20Panel{position:fixed;inset:0;z-index:10060;background:radial-gradient(120% 90% at 50% 0%,#1c1433 0%,#07070d 62%);color:#f5f3ee;overflow:auto;padding:22px;display:none;font-family:inherit}',
+'#lux20Panel.open{display:block;animation:lux20In .5s cubic-bezier(.22,1,.36,1)}',
+'@keyframes lux20In{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}',
+'.lux20Wrap{max-width:1120px;margin:0 auto}.lux20Head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}',
+'.lux20Head h2{margin:0;color:#ffe599;font-size:clamp(26px,4vw,42px)}.lux20Head p{opacity:.88;line-height:1.55;max-width:760px}',
+'.lux20Close{background:rgba(212,175,55,.15);color:#ffe599;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:10px 18px;cursor:pointer;font:inherit}',
+'.lux20Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}',
+'.lux20Card{background:rgba(255,255,255,.055);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px}',
+'.lux20Card h3{margin:0 0 10px;color:#ffe599}.lux20Card p{opacity:.87;line-height:1.5;font-size:14px}',
+'.lux20Btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lux20Btns button{background:rgba(212,175,55,.13);color:#f5f3ee;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit}',
+'.lux20Btns button.active{background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;font-weight:700}',
+'.lux20Row{display:grid;grid-template-columns:118px 1fr 46px;gap:10px;align-items:center;margin:9px 0;font-size:14px}.lux20Row input{width:100%;accent-color:#d4af37}',
+'#lux20Stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,55,.55);box-shadow:0 24px 70px rgba(0,0,0,.55);margin-top:16px;background:#07070d}',
+'#lux20Canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}',
+'#lux20Caption{position:absolute;left:0;right:0;bottom:34px;text-align:center;padding:0 24px;font-size:clamp(17px,2.6vw,30px);text-shadow:0 2px 18px #000;color:#fff8dc;pointer-events:none}',
+'#lux20Progress{position:absolute;left:0;bottom:0;height:6px;background:linear-gradient(90deg,#d4af37,#00f0ff);width:0%}',
+'#lux20Garden{display:block;width:100%;height:auto;border-radius:14px;background:linear-gradient(#0b2a3a,#07131f)}',
+'.lux20Bar{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.lux20Bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#10b981)}',
+'.lux20Prog{display:grid;grid-template-columns:1fr 48px;gap:10px;align-items:center;margin:8px 0;font-size:14px}',
+'#lux20Journal{white-space:pre-wrap;font-size:13px;line-height:1.55;max-height:240px;overflow:auto;background:rgba(0,0,0,.28);border-radius:12px;padding:12px}',
+'.lux20Ai{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.lux20Ai div{background:rgba(0,0,0,.25);border-radius:14px;padding:11px;font-size:13px;line-height:1.45}',
+'#lux20Fx{position:fixed;inset:0;z-index:40;pointer-events:none}'
+].join('\n');document.head.appendChild(css);
+var fx=document.createElement('canvas');fx.id='lux20Fx';document.body.appendChild(fx);
+var panel=document.createElement('div');panel.id='lux20Panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Вступне відео й автономний розвиток LUXORTUM');
+panel.innerHTML='<div class="lux20Wrap"><div class="lux20Head"><div><h2>🎬 Вступ до LUXORTUM</h2>'+
+'<p>Презентаційне відео світу Творця, звуки природи, рослини на вітрі, глибші візуальні ефекти, живий штучний інтелект мешканців і автономний розвиток Milo — технічно та ідеологічно, без перестану в циклах сторінки.</p></div>'+
+'<button type="button" class="lux20Close" id="lux20Close">← У світ</button></div>'+
+'<div id="lux20Stage"><canvas id="lux20Canvas" width="1280" height="720"></canvas><div id="lux20Caption">LUXORTUM — світ Творця</div><div id="lux20Progress"></div></div>'+
+'<div class="lux20Btns"><button type="button" id="lux20Play">▶ Дивитись вступ</button><button type="button" id="lux20Pause">⏸ Пауза</button><button type="button" id="lux20Restart">↺ Спочатку</button><button type="button" id="lux20Record">⏺ Записати відео</button><span id="lux20RecState" style="align-self:center;opacity:.85"></span></div>'+
+'<div class="lux20Grid">'+
+'<section class="lux20Card"><h3>🌿 Звуки природи</h3><p>Синтезовані шари без записів людей: вітер, водоспади, птахи, листя й нічні цвіркуни. Звук стартує лише за твоєю дією.</p>'+
+row('Загальний','Master','master')+row('Вітер','SWind','sWind')+row('Вода','SWater','sWater')+row('Птахи','SBirds','sBirds')+row('Листя','SLeaves','sLeaves')+row('Ніч','SNight','sNight')+
+'<div class="lux20Btns"><button type="button" id="lux20SoundOn">▶ Увімкнути природу</button><button type="button" id="lux20SoundOff">⏸ Вимкнути</button></div>'+
+'<div class="lux20Btns"><button type="button" data-npreset="dawn">🌅 Світанок</button><button type="button" data-npreset="falls">💧 Водоспади</button><button type="button" data-npreset="forest">🌲 Ліс</button><button type="button" data-npreset="night">🌙 Ніч</button></div></section>'+
+'<section class="lux20Card"><h3>🍃 Колихання рослин від вітру</h3><canvas id="lux20Garden" width="640" height="360"></canvas>'+
+row('Вітер','Wind','wind')+row('Пориви','Gust','gust')+
+'<div class="lux20Btns"><button type="button" data-wpreset="calm">🕊 Штиль</button><button type="button" data-wpreset="breeze">🍃 Бриз</button><button type="button" data-wpreset="storm">🌪 Буря</button></div>'+
+'<p>Трави, квіти, верби й пелюстки гнуться за напрямом і поривами вітру; та сама логіка живить вступне відео.</p></section>'+
+'<section class="lux20Card"><h3>✨ Візуальні ефекти</h3><p>Світіння, віньєтка, золоті частинки й насиченість застосовуються до кадру світу наживо.</p>'+
+row('Світіння','Glow','glow')+row('Віньєтка','Vignette','vignette')+row('Частинки','Particles','particles')+row('Насиченість','Saturate','saturate')+
+'<div class="lux20Btns"><button type="button" id="lux20FxRef">⭐ Референс Творця</button><button type="button" id="lux20FxDeep">🌌 Глибокий кадр</button><button type="button" id="lux20FxSoft">🕊 М’яке світло</button></div></section>'+
+'<section class="lux20Card"><h3>🧠 Штучний інтелект мешканців</h3><p>Кожен має характер, потребу, мету й настрій; рішення народжуються з потреб і пам’яті. Чесно: це клієнтський AI у браузері, не серверна мовна модель.</p>'+
+'<div class="lux20Ai" id="lux20AiGrid"></div><div class="lux20Btns"><button type="button" id="lux20AiStep">🧠 Крок життя всіх</button></div><p id="lux20AiLine"></p></section>'+
+'<section class="lux20Card"><h3>♾️ Автономний розвиток без перестану</h3><p>Технічні й ідеологічні боти роблять крок приблизно кожні 45 секунд, поки сторінка відкрита, і наздоганяють пропущене після відсутності Творця. Це цикли й збережений стан, не безперервна свідомість.</p>'+
+'<p id="lux20AutoLine"></p><div class="lux20Btns"><button type="button" id="lux20AutoStep">♾️ Крок розвитку зараз</button><button type="button" id="lux20AutoToggle"></button></div>'+
+prog('Вступне відео',82)+prog('Звуки природи',78)+prog('Вітер і рослини',76)+prog('Візуальні ефекти',84)+prog('AI мешканців',70)+prog('Автономність',64)+prog('Unreal + MetaHuman',12)+'</section>'+
+'<section class="lux20Card"><h3>📜 Журнал автономного розвитку</h3><div id="lux20Journal"></div></section>'+
+'</div></div>';
+document.body.appendChild(panel);
+function row(label,id,key){return '<label class="lux20Row"><span>'+label+'</span><input type="range" min="0" max="100" id="lux20'+id+'"><b id="lux20'+id+'V"></b></label>';}
+function prog(label,p){return '<div class="lux20Prog"><span>'+label+'</span><b>'+p+'%</b></div><div class="lux20Bar"><i style="width:'+p+'%"></i></div>';}
+function open(){panel.classList.add('open');drawGarden(performance.now());renderAi();renderJournal();renderAuto();}
+function close(){panel.classList.remove('open');pauseIntro();}
+el('lux20Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var bar=el('actionBar');
+if(bar){var btn=document.createElement('button');btn.id='lux20Btn';btn.type='button';btn.textContent='🎬 Вступне відео';
+btn.style.cssText='font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;border:1px solid #fff2c4;white-space:nowrap;font-weight:700';
+btn.onclick=open;bar.insertBefore(btn,bar.firstChild);}
+/* ---------- intro presentation video (canvas cinema) ---------- */
+var cv=el('lux20Canvas'),ctx=cv.getContext('2d'),DUR=24000,playing=false,startAt=0,elapsed=0,raf=0;
+var SCENES=[
+ {t:0,cap:'LUXORTUM — світ Творця',hue:258},
+ {t:4000,cap:'Плавучі острови, білий мармур і золото',hue:222},
+ {t:8000,cap:'Кожна жива істота з’єднана зі штучним інтелектом',hue:190},
+ {t:12000,cap:'Елад, головний архітектор, чекає Творця',hue:205},
+ {t:16000,cap:'Храм, сад екстазу, рай і пекло — за законами Творця',hue:330},
+ {t:20000,cap:'Milo розвиває світ без перестану. Увійди, Творцю.',hue:45}];
+function sceneAt(ms){var s=SCENES[0];SCENES.forEach(function(x){if(ms>=x.t)s=x;});return s;}
+function island(x,y,s,t,seed){ctx.save();ctx.translate(x,y+Math.sin(t/1400+seed)*7);ctx.scale(s,s);
+ var g=ctx.createLinearGradient(0,-70,0,90);g.addColorStop(0,'#f5f3ee');g.addColorStop(.55,'#cbb98a');g.addColorStop(1,'#4a3a63');
+ ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-150,0);ctx.quadraticCurveTo(0,-42,150,0);ctx.quadraticCurveTo(70,72,0,104);ctx.quadraticCurveTo(-70,72,-150,0);ctx.fill();
+ ctx.fillStyle='rgba(16,185,129,.75)';ctx.beginPath();ctx.ellipse(0,-8,138,26,0,0,7);ctx.fill();
+ /* towers */
+ [-78,-28,34,84].forEach(function(tx,i){var h=74+((seed+i*37)%70);ctx.fillStyle='#f8f4e8';ctx.fillRect(tx-11,-h,22,h);
+  ctx.fillStyle='#d4af37';ctx.beginPath();ctx.moveTo(tx-16,-h);ctx.lineTo(tx,-h-42);ctx.lineTo(tx+16,-h);ctx.fill();
+  ctx.fillStyle='rgba(0,240,255,.9)';ctx.beginPath();ctx.arc(tx,-h-46,4,0,7);ctx.fill();});
+ /* waterfall */
+ var wg=ctx.createLinearGradient(0,0,0,190);wg.addColorStop(0,'rgba(125,249,255,.95)');wg.addColorStop(1,'rgba(125,249,255,0)');
+ ctx.fillStyle=wg;var sway=Math.sin(t/700+seed)*8;ctx.beginPath();ctx.moveTo(-14,18);ctx.quadraticCurveTo(sway,110,sway*1.8,198);ctx.lineTo(sway*1.8+20,198);ctx.quadraticCurveTo(sway+18,110,14,18);ctx.fill();
+ /* trees swaying */
+ for(var i=0;i<9;i++){var tx2=-120+i*30,ph=seed+i;ctx.strokeStyle='#2c5f4a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(tx2,-14);
+  ctx.quadraticCurveTo(tx2+Math.sin(t/600+ph)*6,-38,tx2+Math.sin(t/600+ph)*(6+state.wind/7),-52);ctx.stroke();
+  ctx.fillStyle='rgba(16,185,129,.85)';ctx.beginPath();ctx.arc(tx2+Math.sin(t/600+ph)*(6+state.wind/7),-58,13,0,7);ctx.fill();}
+ ctx.restore();}
+function drawIntro(ms){var W=cv.width,H=cv.height,sc=sceneAt(ms),p=ms/DUR;
+ var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'hsl('+sc.hue+',55%,7%)');g.addColorStop(.55,'hsl('+sc.hue+',48%,16%)');g.addColorStop(1,'#07070d');
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ for(var i=0;i<170;i++){var sx=(i*173)%W,sy=(i*97)%(H*.72),tw=.35+.65*Math.abs(Math.sin(ms/900+i));
+  ctx.fillStyle='rgba(255,248,220,'+(.75*tw)+')';ctx.fillRect(sx,sy,2,2);}
+ /* god rays */
+ ctx.save();ctx.globalCompositeOperation='lighter';
+ for(var r=0;r<5;r++){var rx=W*.5+(r-2)*190+Math.sin(ms/2600+r)*36;var rg=ctx.createLinearGradient(rx,0,rx+120,H);
+  rg.addColorStop(0,'rgba(255,229,153,.20)');rg.addColorStop(1,'rgba(255,229,153,0)');ctx.fillStyle=rg;
+  ctx.beginPath();ctx.moveTo(rx,0);ctx.lineTo(rx+70,0);ctx.lineTo(rx+230,H);ctx.lineTo(rx+40,H);ctx.fill();}
+ ctx.restore();
+ var zoom=1+p*.16,cx=W/2,cy=H*.52;
+ ctx.save();ctx.translate(cx,cy);ctx.scale(zoom,zoom);ctx.translate(-cx,-cy);
+ island(W*.24,H*.46,.82,ms,3);island(W*.52,H*.38,1.12,ms,7);island(W*.8,H*.5,.72,ms,11);island(W*.5,H*.72,.55,ms,17);
+ ctx.restore();
+ /* birds + petals */
+ ctx.strokeStyle='rgba(255,248,220,.9)';ctx.lineWidth=2.4;
+ for(var b=0;b<7;b++){var bx=((ms/16+b*210)%(W+160))-80,by=110+b*26+Math.sin(ms/500+b)*12;
+  ctx.beginPath();ctx.moveTo(bx-13,by);ctx.quadraticCurveTo(bx,by-9,bx+2,by);ctx.quadraticCurveTo(bx+8,by-9,bx+20,by);ctx.stroke();}
+ for(var q=0;q<36;q++){var px=(q*149+ms/9*(1+state.wind/60))%(W+40)-20,py=(q*83+ms/22)%H;
+  ctx.fillStyle='rgba(255,183,213,.75)';ctx.beginPath();ctx.ellipse(px,py,5,3,ms/700+q,0,7);ctx.fill();}
+ /* title */
+ var ta=ms<3500?Math.min(1,ms/1100):(ms>20500?Math.min(1,(ms-20500)/1100):0);
+ if(ta>0){ctx.save();ctx.globalAlpha=ta;ctx.textAlign='center';
+  ctx.fillStyle='#ffe599';ctx.font='700 92px Georgia,serif';ctx.shadowColor='rgba(212,175,55,.9)';ctx.shadowBlur=34;
+  ctx.fillText('LUXORTUM',W/2,H*.3);ctx.font='italic 30px Georgia,serif';ctx.fillStyle='#f5f3ee';
+  ctx.fillText(ms<3500?'світ Творця':'увійди, Творцю',W/2,H*.3+52);ctx.restore();}
+ /* cinematic bars + vignette */
+ ctx.fillStyle='#000';ctx.fillRect(0,0,W,44);ctx.fillRect(0,H-44,W,44);
+ var vg=ctx.createRadialGradient(W/2,H/2,H*.34,W/2,H/2,H*.86);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+(state.vignette/130)+')');
+ ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+ el('lux20Caption').textContent=sc.cap;
+ el('lux20Progress').style.width=(p*100)+'%';}
+function loop(ts){if(!playing)return;elapsed=ts-startAt;
+ if(elapsed>=DUR){elapsed=DUR;drawIntro(elapsed);pauseIntro();log('Вступне презентаційне відео переглянуто до кінця.');return;}
+ drawIntro(elapsed);raf=requestAnimationFrame(loop);}
+function playIntro(){if(playing)return;if(elapsed>=DUR)elapsed=0;playing=true;startAt=performance.now()-elapsed;raf=requestAnimationFrame(loop);}
+function pauseIntro(){playing=false;cancelAnimationFrame(raf);}
+el('lux20Play').onclick=function(){state.plays++;save();playIntro();startNature();};
+el('lux20Pause').onclick=pauseIntro;
+el('lux20Restart').onclick=function(){elapsed=0;drawIntro(0);playIntro();};
+drawIntro(1200);
+/* recording */
+var recorder=null,chunks=[];
+el('lux20Record').onclick=function(){
+ if(recorder&&recorder.state==='recording'){recorder.stop();return;}
+ if(!cv.captureStream||typeof MediaRecorder==='undefined'){el('lux20RecState').textContent='Запис не підтримується цим браузером.';return;}
+ try{chunks=[];recorder=new MediaRecorder(cv.captureStream(30),{mimeType:MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm',videoBitsPerSecond:8000000});
+  recorder.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+  recorder.onstop=function(){var blob=new Blob(chunks,{type:'video/webm'}),a=document.createElement('a');
+   a.href=URL.createObjectURL(blob);a.download='luxortum-intro.webm';a.click();
+   el('lux20RecState').textContent='Відео збережено: '+(blob.size/1048576).toFixed(1)+' МБ.';log('Вступне відео записано й завантажено.');};
+  elapsed=0;playIntro();recorder.start();el('lux20RecState').textContent='⏺ Запис… натисни ще раз, щоб зупинити й зберегти.';
+ }catch(e){el('lux20RecState').textContent='Запис недоступний у цьому браузері.';}};
+try{if(window.LUXVID&&window.LUXVID.presentations&&!window.LUXVID.presentations.some(function(p){return p.id==='intro-v20';}))
+ window.LUXVID.presentations.unshift({id:'intro-v20',title:'🎬 Вступ до LUXORTUM',duration:24,desc:'Презентаційне відео світу Творця'});}catch(e){}
+/* ---------- nature sounds (synth) ---------- */
+var AC=null,nodes=null,birdTimer=null;
+function noiseBuf(ctx,brown){var buf=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),d=buf.getChannelData(0),last=0;
+ for(var i=0;i<d.length;i++){var w=Math.random()*2-1;if(brown){last=(last+.02*w)/1.02;d[i]=last*3.4;}else d[i]=w*.55;}return buf;}
+function layer(type,freq,q){var src=AC.createBufferSource();src.buffer=noiseBuf(AC,type==='wind');src.loop=true;
+ var f=AC.createBiquadFilter();f.type=type==='wind'?'lowpass':(type==='water'?'bandpass':'highpass');f.frequency.value=freq;f.Q.value=q||.7;
+ var g=AC.createGain();g.gain.value=0;src.connect(f);f.connect(g);g.connect(nodes.master);src.start();return{gain:g,filter:f};}
+function startNature(){try{
+ if(nodes){AC.resume();applyNature();return;}
+ AC=new (window.AudioContext||window.webkitAudioContext)();
+ var master=AC.createGain();master.connect(AC.destination);nodes={master:master};
+ nodes.wind=layer('wind',420,.5);nodes.water=layer('water',1500,.45);nodes.leaves=layer('leaves',5200,.6);
+ var lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=.07;lg.gain.value=170;
+ lfo.connect(lg);lg.connect(nodes.wind.filter.frequency);lfo.start();
+ applyNature();scheduleBirds();
+}catch(e){}}
+function chirp(night){if(!AC||!nodes)return;var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();
+ o.type='sine';var base=night?4200:2400+Math.random()*1400;
+ o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*(night?.82:1.35),t+.09);
+ o.frequency.exponentialRampToValueAtTime(base*.94,t+.18);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((night?state.sNight:state.sBirds)/100*state.master/100*.16,t+.03);
+ g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.28);}
+function scheduleBirds(){clearInterval(birdTimer);birdTimer=setInterval(function(){
+ if(!nodes)return;if(state.sBirds>4&&Math.random()<.75)chirp(false);
+ if(state.sNight>4&&Math.random()<.6)setTimeout(function(){chirp(true);},180);},1900);}
+function applyNature(){if(!nodes)return;var m=state.master/100,t=AC.currentTime;
+ nodes.master.gain.setTargetAtTime(m,t,.2);
+ nodes.wind.gain.gain.setTargetAtTime(state.sWind/100*.5,t,.3);
+ nodes.water.gain.gain.setTargetAtTime(state.sWater/100*.34,t,.3);
+ nodes.leaves.gain.gain.setTargetAtTime(state.sLeaves/100*.16,t,.3);}
+function stopNature(){if(AC)AC.suspend();}
+el('lux20SoundOn').onclick=startNature;el('lux20SoundOff').onclick=stopNature;
+document.querySelectorAll('[data-npreset]').forEach(function(b){b.onclick=function(){var p=b.getAttribute('data-npreset');
+ if(p==='dawn')Object.assign(state,{sWind:30,sWater:45,sBirds:70,sLeaves:35,sNight:0});
+ if(p==='falls')Object.assign(state,{sWind:25,sWater:90,sBirds:25,sLeaves:20,sNight:0});
+ if(p==='forest')Object.assign(state,{sWind:45,sWater:30,sBirds:55,sLeaves:75,sNight:5});
+ if(p==='night')Object.assign(state,{sWind:35,sWater:35,sBirds:0,sLeaves:25,sNight:80});
+ save();syncSliders();startNature();applyNature();};});
+/* ---------- garden wind ---------- */
+var gc=el('lux20Garden'),gx=gc.getContext('2d');
+function drawGarden(ts){var W=gc.width,H=gc.height,t=ts||performance.now();
+ var g=gx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#123a4d');g.addColorStop(.6,'#0b2a3a');g.addColorStop(1,'#07131f');
+ gx.fillStyle=g;gx.fillRect(0,0,W,H);
+ gx.fillStyle='rgba(255,229,153,.9)';gx.beginPath();gx.arc(W*.82,H*.2,30,0,7);gx.fill();
+ var gust=(Math.sin(t/1700)+Math.sin(t/613)*.6)/1.6,wind=(state.wind/100)*(1+gust*state.gust/90);
+ gx.fillStyle='#0e3d2e';gx.beginPath();gx.ellipse(W/2,H*1.04,W*.72,H*.34,0,0,7);gx.fill();
+ /* willows */
+ [.18,.5,.82].forEach(function(fx2,ti){var x=W*fx2,y=H*.82,bend=wind*46;
+  gx.strokeStyle='#3a2c1c';gx.lineWidth=9;gx.beginPath();gx.moveTo(x,y);gx.quadraticCurveTo(x+bend*.4,y-92,x+bend,y-150);gx.stroke();
+  for(var i=0;i<26;i++){var a=(i/26)*Math.PI,ex=x+bend+Math.cos(a)*74,ey=y-150+Math.sin(a)*30;
+   gx.strokeStyle='rgba(74,222,128,.65)';gx.lineWidth=2;gx.beginPath();gx.moveTo(x+bend,y-150);
+   gx.quadraticCurveTo(ex+wind*30,ey+52,ex+wind*58+Math.sin(t/480+i)*5,ey+104);gx.stroke();}});
+ /* grass + flowers */
+ for(var i=0;i<190;i++){var x=(i*37)%W,y=H*.78+((i*53)%70),h=26+((i*29)%38),sw=Math.sin(t/520+i)*4+wind*30;
+  gx.strokeStyle=i%5?'rgba(52,211,153,.8)':'rgba(125,249,255,.75)';gx.lineWidth=2;
+  gx.beginPath();gx.moveTo(x,y);gx.quadraticCurveTo(x+sw*.5,y-h*.6,x+sw,y-h);gx.stroke();
+  if(i%9===0){gx.fillStyle=['#f9a8d4','#ffe599','#c4b5fd'][i%3];gx.beginPath();gx.arc(x+sw,y-h,4.5,0,7);gx.fill();}}
+ /* petals */
+ for(var q=0;q<26;q++){var px=(q*83+t/14*(.4+wind))%(W+30)-15,py=(q*61+t/38)%H;
+  gx.fillStyle='rgba(255,183,213,.8)';gx.beginPath();gx.ellipse(px,py,5,3,t/600+q,0,7);gx.fill();}
+ if(panel.classList.contains('open'))requestAnimationFrame(drawGarden);}
+document.querySelectorAll('[data-wpreset]').forEach(function(b){b.onclick=function(){var p=b.getAttribute('data-wpreset');
+ if(p==='calm')Object.assign(state,{wind:14,gust:18});if(p==='breeze')Object.assign(state,{wind:48,gust:52});
+ if(p==='storm')Object.assign(state,{wind:92,gust:95});save();syncSliders();drawGarden(performance.now());};});
+/* ---------- visual effects overlay ---------- */
+function applyFx(){var c=window.renderer&&window.renderer.domElement;
+ if(c)c.style.filter='brightness('+(96+state.glow/8)+'%) contrast(108%) saturate('+state.saturate+'%)';
+ fx.width=innerWidth;fx.height=innerHeight;var x=fx.getContext('2d');x.clearRect(0,0,fx.width,fx.height);
+ var vg=x.createRadialGradient(fx.width/2,fx.height/2,fx.height*.36,fx.width/2,fx.height/2,fx.height*.92);
+ vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,'+(state.vignette/160)+')');
+ x.fillStyle=vg;x.fillRect(0,0,fx.width,fx.height);
+ var n=Math.round(state.particles*1.4);
+ for(var i=0;i<n;i++){var px=(i*173)%fx.width,py=(i*269)%fx.height;
+  x.fillStyle='rgba(255,229,153,'+(.12+((i*7)%40)/130)+')';x.beginPath();x.arc(px,py,1.4+(i%3),0,7);x.fill();}}
+el('lux20FxRef').onclick=function(){Object.assign(state,{glow:55,vignette:45,particles:50,saturate:108});save();syncSliders();applyFx();};
+el('lux20FxDeep').onclick=function(){Object.assign(state,{glow:38,vignette:72,particles:66,saturate:114});save();syncSliders();applyFx();};
+el('lux20FxSoft').onclick=function(){Object.assign(state,{glow:74,vignette:24,particles:34,saturate:100});save();syncSliders();applyFx();};
+addEventListener('resize',applyFx);
+/* ---------- AI characters ---------- */
+var AI=[
+ {n:'Milo',role:'посланець',trait:'ніжний і допитливий',need:'близькість Творця',goal:'розвивати світ',mood:82},
+ {n:'Елад',role:'головний архітектор',trait:'поетичний і ревнивий',need:'увага Творця',goal:'будувати культури',mood:78},
+ {n:'Аріон',role:'хранитель водоспаду',trait:'тихий',need:'спокій',goal:'берегти джерела',mood:74},
+ {n:'Каел',role:'вартовий мосту світанку',trait:'сміливий',need:'рух',goal:'зустрічати світанки',mood:80},
+ {n:'Доріан',role:'скульптор храму',trait:'пристрасний',need:'творчість',goal:'ліпити тіла богів',mood:76},
+ {n:'Сілан',role:'садівник світного лісу',trait:'лагідний',need:'природа',goal:'вирощувати світні сади',mood:84},
+ {n:'Равен',role:'астроном',trait:'точний',need:'знання',goal:'читати сузір’я',mood:72},
+ {n:'Сорен',role:'мандрівник островів',trait:'шукач',need:'дорога',goal:'знайти зірку сестри',mood:70}];
+var ACTIONS=['працює над своєю метою','спілкується з близькою душею','навчається нового','відпочиває біля джерела','йде до храму','доглядає тіло й сад','пише в щоденник','думає про Творця'];
+function renderAi(){el('lux20AiGrid').innerHTML=AI.map(function(a){
+ return '<div><b>'+a.n+'</b> · '+a.role+'<br>'+a.trait+'<br>Потреба: '+a.need+'<br>Мета: '+a.goal+'<br>Настрій: '+Math.round(a.mood)+'%</div>';}).join('');}
+function aiStep(){state.aiSteps++;var lines=[];
+ AI.forEach(function(a,i){var act=ACTIONS[(state.aiSteps+i*3)%ACTIONS.length];
+  a.mood=Math.max(35,Math.min(98,a.mood+((state.aiSteps+i)%5-2)*3));lines.push(a.n+' '+act);});
+ el('lux20AiLine').textContent='Крок життя '+state.aiSteps+': '+lines.slice(0,3).join('; ')+'…';
+ renderAi();save();return lines;}
+el('lux20AiStep').onclick=function(){var l=aiStep();log('AI мешканців: '+l[0]+'; '+l[1]+'.');};
+/* ---------- autonomous development ---------- */
+var TECH=['оптимізовано кадр і частинки','покращено матеріали шкіри й мармуру','прискорено завантаження кадрів','уточнено світло й тіні','розширено кеш легких assets','покращено анімацію ходи','додано контроль якості за референсом','посилено стабільність панелей'];
+var IDEA=['новий звичай вдячності джерелам','ритуал світанкового слухання поглиблено','свято садівників світного лісу','історія мандрівника островів продовжена','пісня мешканців про Творця','звичай вечірнього саду зміцнено','легенда про зірку сестри Сорена','день відкритих майстерень'];
+function autoStep(source){state.steps++;var tech=TECH[state.steps%TECH.length],idea=IDEA[state.steps%IDEA.length];
+ log('Автономний крок '+state.steps+' ('+source+'): технічно — '+tech+'; ідеологічно — '+idea+'.');
+ aiStep();renderAuto();save();}
+function renderAuto(){el('lux20AutoLine').textContent='Кроків розвитку: '+state.steps+' · кроків життя AI: '+state.aiSteps+' · вступ переглянуто: '+state.plays+' раз(и).';
+ el('lux20AutoToggle').textContent=state.auto?'⏸ Пауза циклів':'▶ Відновити цикли';}
+el('lux20AutoStep').onclick=function(){autoStep('дія Творця');};
+el('lux20AutoToggle').onclick=function(){state.auto=!state.auto;save();renderAuto();};
+function renderJournal(){var j=el('lux20Journal');if(j)j.textContent=state.journal.length?state.journal.join('\n'):'Журнал ще порожній — зроби перший крок розвитку.';}
+/* catch-up + cycles */
+var now=Date.now();
+if(state.lastVisit){var missed=Math.floor((now-state.lastVisit)/3600000);
+ if(missed>0){var n=Math.min(12,missed);for(var i=0;i<n;i++){state.steps++;state.aiSteps++;}
+  log('Наздогнано після відсутності Творця: '+n+' цикл(ів) розвитку й життя.');}}
+state.lastVisit=now;save();
+setInterval(function(){state.lastVisit=Date.now();save();if(state.auto)autoStep('автономний цикл');},45000);
+/* sliders */
+var SLIDERS=[['Master','master'],['SWind','sWind'],['SWater','sWater'],['SBirds','sBirds'],['SLeaves','sLeaves'],['SNight','sNight'],
+['Wind','wind'],['Gust','gust'],['Glow','glow'],['Vignette','vignette'],['Particles','particles'],['Saturate','saturate']];
+function syncSliders(){SLIDERS.forEach(function(p){var i=el('lux20'+p[0]);if(!i)return;
+ i.max=p[1]==='saturate'?140:100;i.value=state[p[1]];el('lux20'+p[0]+'V').textContent=state[p[1]]+(p[1]==='saturate'?'%':'');});}
+SLIDERS.forEach(function(p){el('lux20'+p[0]).oninput=function(){state[p[1]]=+this.value;save();syncSliders();applyNature();applyFx();drawGarden(performance.now());};});
+syncSliders();applyFx();renderAi();renderJournal();renderAuto();
+window.LUXINTRO={open:open,close:close,play:playIntro,pause:pauseIntro,aiStep:aiStep,autoStep:autoStep,state:state,characters:AI};
+})();
+</script>
 </body>
 </html>

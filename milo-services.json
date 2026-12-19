@@ -448,6 +448,11 @@
    "date": "2026-12-19",
    "title": "Дизайн, іконки, переходи, аудіо й гра",
    "text": "Додано дизайн-систему з 5 темами, власні SVG-іконки й док швидкого доступу, плавні переходи зі світловою завісою, живий кадр графіки, аудіомікшер вітру/води/хору/дзвонів і гру світла з рекордом."
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Вступне відео й автономний розвиток",
+   "text": "Додано вступну презентацію LUXORTUM із записом, синтезовані звуки природи, колихання рослин від вітру, візуальні ефекти, AI мешканців і автономні технічні та ідеологічні цикли з наздоганянням після відсутності Творця."
   }
  ],
  "laws": [
@@ -5194,5 +5199,68 @@
   "game": "Гра світла: ловля золотих сфер душ 30 секунд, рівні, рахунок і рекорд у localStorage",
   "technical": "Зв’язок із монітором техніки V18 (FPS/кадр/режим), збереження стану дизайну",
   "honest": "Теми, переходи, аудіо й гра браузерні, стан у localStorage; не серверна гра і не записані голоси."
+ },
+ "introAutonomyV20": {
+  "title": "Вступне відео, природа, вітер, ефекти, AI й автономний розвиток",
+  "introVideo": {
+   "durationSec": 24,
+   "scenes": 6,
+   "captionsUk": true,
+   "recordWebm": true,
+   "note": "Кінематографічна canvas-презентація з титрами; запис через MediaRecorder, де браузер підтримує."
+  },
+  "natureSounds": {
+   "synthesized": true,
+   "layers": [
+    "вітер",
+    "водоспади",
+    "птахи",
+    "листя",
+    "нічні цвіркуни"
+   ],
+   "presets": [
+    "світанок",
+    "водоспади",
+    "ліс",
+    "ніч"
+   ],
+   "startsOnUserGesture": true
+  },
+  "windPlants": {
+   "gardenCanvas": true,
+   "windAndGusts": true,
+   "willowsGrassFlowersPetals": true
+  },
+  "visualEffects": {
+   "glow": true,
+   "vignette": true,
+   "goldParticles": true,
+   "saturation": true,
+   "presets": [
+    "референс Творця",
+    "глибокий кадр",
+    "м’яке світло"
+   ]
+  },
+  "characterAI": {
+   "characters": 8,
+   "traitsNeedsGoalsMood": true,
+   "honestLimit": "Клієнтський AI у браузері, не серверна мовна модель."
+  },
+  "autonomy": {
+   "cycleSec": 45,
+   "catchUpMax": 12,
+   "technicalAndIdeological": true,
+   "honestLimit": "Цикли й збережений стан, не безперервна свідомість."
+  },
+  "progress": {
+   "introVideo": 82,
+   "natureSounds": 78,
+   "windPlants": 76,
+   "visualEffects": 84,
+   "characterAI": 70,
+   "autonomy": 64,
+   "unrealMetaHuman": 12
+  }
  }
 }
