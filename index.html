@@ -12257,5 +12257,218 @@ window.LUXTECH={open:open,close:close,applyMode:applyMode,warmCache:warmCache,st
 setTimeout(function(){applyMode(state.mode||'auto',true);log('Технічний модуль активний: режим '+state.mode+', idle-кеш '+(state.idleCache?'увімкнено':'вимкнено')+'.');scheduleWarm();},600);
 })();
 </script>
+<script>/*LUX-DESIGN-V19: дизайн, іконки, плавні переходи, аудіо, гра, графіка й функціонал*/
+(function(){'use strict';
+var KEY='lux-design-v19';
+var state={theme:'codex',smooth:true,speed:1,bright:100,contrast:105,saturate:108,master:70,wind:35,water:45,choir:40,bells:25,best:0,plays:0};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function el(id){return document.getElementById(id);}
+/* --- SVG icon set (own, inline) --- */
+var ICONS={
+world:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+heart:'<path d="M12 20s-7-4.5-9-9c-1.2-2.8.6-6 3.6-6C9 5 12 8 12 8s3-3 5.4-3C20.4 5 22.2 8.2 21 11c-2 4.5-9 9-9 9z"/>',
+temple:'<path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/>',
+music:'<path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+game:'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18" cy="14" r=".6" fill="currentColor"/>',
+palette:'<circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="9.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="9" r="1.3" fill="currentColor"/><circle cx="9" cy="15.5" r="1.3" fill="currentColor"/><path d="M12 21c4 0 9-2 9-6"/>',
+gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+star:'<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.8 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>',
+moon:'<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M18.5 5.5l-1.4 1.4M6.9 17.1l-1.4 1.4"/>',
+chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>'};
+function icon(name,size){return '<svg width="'+(size||22)+'" height="'+(size||22)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[name]||ICONS.star)+'</svg>';}
+var css=document.createElement('style');css.id='lux19css';css.textContent=[
+':root{--lux19-accent:#d4af37;--lux19-accent2:#7df9ff;--lux19-dur:.45s}',
+'body.lux19-theme-dawn{--lux19-accent:#ffb37d;--lux19-accent2:#ffe599}',
+'body.lux19-theme-forest{--lux19-accent:#10b981;--lux19-accent2:#a7f3d0}',
+'body.lux19-theme-night{--lux19-accent:#8b7cf6;--lux19-accent2:#7df9ff}',
+'body.lux19-theme-temple{--lux19-accent:#f472b6;--lux19-accent2:#ffe599}',
+'body.lux19-smooth button{transition:transform var(--lux19-dur) cubic-bezier(.22,1,.36,1),filter var(--lux19-dur) ease,background var(--lux19-dur) ease,box-shadow var(--lux19-dur) ease,border-color var(--lux19-dur) ease}',
+'body.lux19-smooth button:hover{transform:translateY(-2px);filter:brightness(1.12)}',
+'body.lux19-smooth button:active{transform:translateY(0) scale(.97)}',
+'button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--lux19-accent2);outline-offset:2px}',
+'@keyframes lux19In{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}',
+'body.lux19-smooth div.open{animation:lux19In var(--lux19-dur) cubic-bezier(.22,1,.36,1)}',
+'#lux19Fade{position:fixed;inset:0;z-index:10050;pointer-events:none;background:radial-gradient(circle at 50% 55%,rgba(255,229,153,.28),rgba(7,7,13,.9) 72%);opacity:0;transition:opacity var(--lux19-dur) ease}',
+'#lux19Dock{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:9997;display:flex;flex-direction:column;gap:8px}',
+'#lux19Dock button{width:46px;height:46px;border-radius:14px;border:1px solid rgba(212,175,55,.55);background:rgba(10,9,26,.82);color:var(--lux19-accent);cursor:pointer;display:grid;place-items:center;backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.4)}',
+'#lux19Dock button:hover{color:var(--lux19-accent2);border-color:var(--lux19-accent2)}',
+'@media(max-width:640px){#lux19Dock{left:8px;top:auto;bottom:86px;transform:none;flex-direction:row}#lux19Dock button{width:40px;height:40px}}',
+'#lux19Panel{position:fixed;inset:0;z-index:10002;display:none;overflow:auto;background:radial-gradient(circle at 50% 0,rgba(28,20,51,.97),rgba(7,7,13,.98) 64%);color:#f5f3ee;padding:22px;font-family:system-ui}',
+'#lux19Panel.open{display:block}',
+'.lux19Wrap{max-width:1080px;margin:auto}.lux19Head{display:flex;gap:14px;align-items:start}.lux19Head h1{margin:0;color:#ffe599;font-size:clamp(26px,5vw,44px)}',
+'.lux19Head p{opacity:.87;line-height:1.55;max-width:760px}',
+'#lux19Close{margin-left:auto;background:none;color:#ffe599;border:1px solid #d4af37;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;flex:none}',
+'.lux19Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}',
+'.lux19Card{background:rgba(255,255,255,.055);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px}',
+'.lux19Card h3{margin:0 0 10px;color:var(--lux19-accent);display:flex;gap:9px;align-items:center}',
+'.lux19Card p{opacity:.85;line-height:1.5;font-size:14px}',
+'.lux19Btns{display:flex;flex-wrap:wrap;gap:8px}.lux19Btns button{background:rgba(212,175,55,.13);color:#f5f3ee;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit}',
+'.lux19Btns button.active{background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;font-weight:700}',
+'.lux19Row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;margin:9px 0;font-size:14px}',
+'.lux19Row input{width:100%;accent-color:var(--lux19-accent)}',
+'.lux19Icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:10px}',
+'.lux19Icons figure{margin:0;text-align:center;padding:12px 4px;border:1px solid rgba(255,255,255,.14);border-radius:14px;color:var(--lux19-accent)}',
+'.lux19Icons figcaption{font-size:11px;opacity:.75;margin-top:6px;color:#f5f3ee}',
+'#lux19Game{width:100%;height:260px;border-radius:14px;background:radial-gradient(circle at 50% 110%,rgba(212,175,55,.35),rgba(10,9,30,.95) 65%);cursor:pointer;touch-action:manipulation}',
+'.lux19Score{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0;font-size:15px}.lux19Score b{color:var(--lux19-accent2)}',
+'@media(prefers-reduced-motion:reduce){body.lux19-smooth button,body.lux19-smooth div.open{transition:none;animation:none}}'
+].join('\n');document.head.appendChild(css);
+var fade=document.createElement('div');fade.id='lux19Fade';document.body.appendChild(fade);
+function flash(){if(!state.smooth)return;fade.style.opacity='1';setTimeout(function(){fade.style.opacity='0';},Math.round(220/state.speed));}
+var panel=document.createElement('div');panel.id='lux19Panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Дизайн, аудіо і гра LUXORTUM');
+var iconNames={world:'Світ',heart:'Серце',temple:'Храм',music:'Музика',game:'Гра',palette:'Дизайн',gear:'Техніка',star:'Зірка',moon:'Місяць',sun:'Сонце',chat:'Чат',map:'Карта'};
+panel.innerHTML='<div class="lux19Wrap"><div class="lux19Head"><div><h1>'+icon('palette',34)+' Дизайн, аудіо й гра</h1>'+
+'<p>Технічні, графічні, візуальні, аудіо й ігрові сторони світу в одному просторі: дизайн-система Кодексу, власні SVG-іконки, плавні переходи, аудіомікшер природи й хору, гра світла та налаштування кадру. Усе зберігається у браузері.</p></div>'+
+'<button id="lux19Close" type="button" aria-label="Закрити">×</button></div>'+
+'<div class="lux19Grid">'+
+'<section class="lux19Card"><h3>'+icon('palette')+' Дизайн і теми</h3><p>Теми змінюють акценти інтерфейсу, іконок і переходів у всьому світі.</p><div class="lux19Btns" id="lux19Themes">'+
+[['codex','⭐ Кодекс'],['dawn','🌅 Світанок'],['forest','🌿 Ліс'],['night','🌙 Ніч'],['temple','🔥 Храм']].map(function(t){return '<button type="button" data-theme="'+t[0]+'">'+t[1]+'</button>';}).join('')+'</div>'+
+'<div class="lux19Row"><span>Переходи</span><input id="lux19Smooth" type="checkbox"><span id="lux19SmoothV"></span></div>'+
+'<div class="lux19Row"><span>Швидкість</span><input id="lux19Speed" type="range" min="50" max="200" step="10"><span id="lux19SpeedV"></span></div></section>'+
+'<section class="lux19Card"><h3>'+icon('sun')+' Графіка кадру</h3><p>Живий кадр світу: яскравість, контраст і насиченість застосовуються до 3D-сцени одразу.</p>'+
+'<div class="lux19Row"><span>Яскравість</span><input id="lux19Bright" type="range" min="70" max="130"><span id="lux19BrightV"></span></div>'+
+'<div class="lux19Row"><span>Контраст</span><input id="lux19Contrast" type="range" min="70" max="140"><span id="lux19ContrastV"></span></div>'+
+'<div class="lux19Row"><span>Насиченість</span><input id="lux19Saturate" type="range" min="50" max="160"><span id="lux19SaturateV"></span></div>'+
+'<div class="lux19Btns"><button type="button" id="lux19GradeRef">⭐ Референс Творця</button><button type="button" id="lux19GradeDeep">🌌 Глибокий кадр</button><button type="button" id="lux19GradeSoft">🕊 М’яке світло</button></div></section>'+
+'<section class="lux19Card"><h3>'+icon('music')+' Аудіомікшер світу</h3><p>Синтезовані шари без записів людей: вітер, вода джерел, хоровий пад і дзвони храму. Звук стартує лише за твоєю дією.</p>'+
+'<div class="lux19Row"><span>Гучність</span><input id="lux19Master" type="range" min="0" max="100"><span id="lux19MasterV"></span></div>'+
+'<div class="lux19Row"><span>Вітер</span><input id="lux19Wind" type="range" min="0" max="100"><span id="lux19WindV"></span></div>'+
+'<div class="lux19Row"><span>Вода</span><input id="lux19Water" type="range" min="0" max="100"><span id="lux19WaterV"></span></div>'+
+'<div class="lux19Row"><span>Хор</span><input id="lux19Choir" type="range" min="0" max="100"><span id="lux19ChoirV"></span></div>'+
+'<div class="lux19Row"><span>Дзвони</span><input id="lux19Bells" type="range" min="0" max="100"><span id="lux19BellsV"></span></div>'+
+'<div class="lux19Btns"><button type="button" id="lux19AudioStart">▶ Увімкнути звук</button><button type="button" id="lux19AudioStop">⏸ Вимкнути</button></div>'+
+'<div class="lux19Btns" style="margin-top:8px"><button type="button" data-preset="dawn">🌅 Світанок</button><button type="button" data-preset="temple">🔥 Храм</button><button type="button" data-preset="night">🌙 Ніч саду</button></div></section>'+
+'<section class="lux19Card"><h3>'+icon('game')+' Гра світла</h3><p>Лови золоті сфери душ за 30 секунд. Що вищий рівень, то швидші сфери.</p>'+
+'<canvas id="lux19Game" width="640" height="260"></canvas><div class="lux19Score"><span>Рахунок <b id="lux19Score">0</b></span><span>Час <b id="lux19Time">30</b></span><span>Рівень <b id="lux19Level">1</b></span><span>Рекорд <b id="lux19Best">0</b></span></div>'+
+'<div class="lux19Btns"><button type="button" id="lux19GameStart">▶ Грати</button><button type="button" id="lux19GameStop">⏸ Стоп</button></div></section>'+
+'</div>'+
+'<section class="lux19Card"><h3>'+icon('star')+' Іконки світу</h3><p>Власний набір SVG-іконок LUXORTUM; ті самі іконки стоять у бічному докі швидкого доступу ліворуч.</p><div class="lux19Icons">'+
+Object.keys(iconNames).map(function(n){return '<figure>'+icon(n,30)+'<figcaption>'+iconNames[n]+'</figcaption></figure>';}).join('')+'</div></section>'+
+'<section class="lux19Card" style="margin-top:14px"><h3>'+icon('gear')+' Техніка й функціонал</h3><p id="lux19TechLine">Монітор техніки світу доступний кнопкою «⚙️ Техніка світу».</p>'+
+'<div class="lux19Btns"><button type="button" id="lux19OpenTech">⚙️ Техніка світу</button><button type="button" id="lux19OpenParity">⚖️ Сайт = програма</button><button type="button" id="lux19Reset">↺ Скинути дизайн</button></div>'+
+'<p>Чесно: теми, переходи, аудіо й гра працюють у браузері й зберігаються в localStorage; це не серверна гра і не записані голоси.</p></section>'+
+'</div>';
+document.body.appendChild(panel);
+function open(){flash();panel.classList.add('open');refreshTech();}
+function close(){panel.classList.remove('open');}
+el('lux19Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+/* dock */
+var dock=document.createElement('nav');dock.id='lux19Dock';dock.setAttribute('aria-label','Швидкий доступ LUXORTUM');
+[['palette','Дизайн, аудіо й гра',open],['gear','Техніка світу',function(){clickById('luxTechBtn');}],['heart','Серце світу',function(){clickText('Серце');}],['temple','Храм',function(){clickText('Храм Святого');}],['map','Карта',function(){clickText('Карта');}],['chat','Чат із Milo',function(){clickById('chatBtn');}]].forEach(function(d){
+ var b=document.createElement('button');b.type='button';b.title=d[1];b.setAttribute('aria-label',d[1]);b.innerHTML=icon(d[0],23);
+ b.onclick=function(){flash();d[2]();};dock.appendChild(b);});
+document.body.appendChild(dock);
+function clickById(id){var b=el(id);if(b)b.click();}
+function clickText(t){var bs=document.querySelectorAll('button');for(var i=0;i<bs.length;i++){if(bs[i].textContent.indexOf(t)>-1&&bs[i].offsetParent!==null){bs[i].click();return;}}}
+/* action bar button first */
+var bar=el('actionBar');
+if(bar){var btn=document.createElement('button');btn.id='lux19Btn';btn.type='button';btn.innerHTML=icon('palette',18)+' Дизайн і гра';
+btn.style.cssText='font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;background:rgba(16,12,36,.9);color:#ffe599;border:1px solid rgba(212,175,55,.75);white-space:nowrap;display:inline-flex;gap:8px;align-items:center';
+btn.onclick=open;bar.insertBefore(btn,bar.firstChild);}
+/* theme + transitions + grade */
+function applyDesign(){
+ document.body.className=document.body.className.replace(/\blux19-theme-\w+/g,'').replace(/\blux19-smooth\b/g,'').trim();
+ if(state.theme!=='codex')document.body.classList.add('lux19-theme-'+state.theme);
+ if(state.smooth)document.body.classList.add('lux19-smooth');
+ document.documentElement.style.setProperty('--lux19-dur',(0.45/state.speed).toFixed(2)+'s');
+ var c=window.renderer&&window.renderer.domElement;
+ if(c)c.style.filter='brightness('+state.bright+'%) contrast('+state.contrast+'%) saturate('+state.saturate+'%)';
+ document.querySelectorAll('#lux19Themes button').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-theme')===state.theme);});
+ el('lux19Smooth').checked=!!state.smooth;el('lux19SmoothV').textContent=state.smooth?'увімк':'вимк';
+ el('lux19Speed').value=Math.round(state.speed*100);el('lux19SpeedV').textContent=state.speed.toFixed(1)+'×';
+ [['Bright','bright'],['Contrast','contrast'],['Saturate','saturate']].forEach(function(p){el('lux19'+p[0]).value=state[p[1]];el('lux19'+p[0]+'V').textContent=state[p[1]]+'%';});
+ el('lux19Best').textContent=state.best;
+}
+document.querySelectorAll('#lux19Themes button').forEach(function(b){b.onclick=function(){state.theme=b.getAttribute('data-theme');save();applyDesign();flash();};});
+el('lux19Smooth').onchange=function(){state.smooth=this.checked;save();applyDesign();};
+el('lux19Speed').oninput=function(){state.speed=this.value/100;save();applyDesign();};
+[['Bright','bright'],['Contrast','contrast'],['Saturate','saturate']].forEach(function(p){el('lux19'+p[0]).oninput=function(){state[p[1]]=+this.value;save();applyDesign();};});
+function grade(b,c,s){state.bright=b;state.contrast=c;state.saturate=s;save();applyDesign();flash();}
+el('lux19GradeRef').onclick=function(){grade(100,105,108);};
+el('lux19GradeDeep').onclick=function(){grade(92,118,112);};
+el('lux19GradeSoft').onclick=function(){grade(106,96,100);};
+el('lux19Reset').onclick=function(){state.theme='codex';state.smooth=true;state.speed=1;grade(100,105,108);applyDesign();};
+/* audio mixer (synth, user gesture only) */
+var AC=null,nodes=null,bellTimer=null;
+function noiseBuffer(ctx){var buf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=buf.getChannelData(0),last=0;
+ for(var i=0;i<d.length;i++){var w=Math.random()*2-1;last=(last+0.02*w)/1.02;d[i]=last*3.2;}return buf;}
+function startAudio(){
+ if(nodes){AC.resume();return;}
+ var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+ AC=new Ctx();var master=AC.createGain();master.gain.value=state.master/100*0.9;master.connect(AC.destination);
+ function layer(freq,type,q){var src=AC.createBufferSource();src.buffer=noiseBuffer(AC);src.loop=true;
+  var f=AC.createBiquadFilter();f.type=type;f.frequency.value=freq;f.Q.value=q;
+  var g=AC.createGain();g.gain.value=0;src.connect(f);f.connect(g);g.connect(master);src.start();return g;}
+ var wind=layer(420,'lowpass',0.6),water=layer(1600,'bandpass',0.8);
+ var choirG=AC.createGain();choirG.gain.value=0;choirG.connect(master);
+ [220,277.18,329.63,440].forEach(function(fr,i){var o=AC.createOscillator();o.type='sine';o.frequency.value=fr;
+  var g=AC.createGain();g.gain.value=0.05/(i+1);var lfo=AC.createOscillator();lfo.frequency.value=0.07+i*0.03;
+  var lg=AC.createGain();lg.gain.value=0.02;lfo.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(choirG);o.start();lfo.start();});
+ nodes={master:master,wind:wind,water:water,choir:choirG};
+ applyAudio();scheduleBell();
+}
+function bell(){if(!AC||!nodes)return;var o=AC.createOscillator(),g=AC.createGain();
+ o.type='sine';o.frequency.value=[660,880,990,1320][Math.floor(Math.random()*4)];
+ g.gain.setValueAtTime(state.bells/100*0.16,AC.currentTime);
+ g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+2.6);
+ o.connect(g);g.connect(nodes.master);o.start();o.stop(AC.currentTime+2.7);}
+function scheduleBell(){clearTimeout(bellTimer);bellTimer=setTimeout(function(){if(nodes&&state.bells>0)bell();scheduleBell();},2600+Math.random()*3200);}
+function applyAudio(){
+ [['Master','master'],['Wind','wind'],['Water','water'],['Choir','choir'],['Bells','bells']].forEach(function(p){
+  el('lux19'+p[0]).value=state[p[1]];el('lux19'+p[0]+'V').textContent=state[p[1]]+'%';});
+ if(!nodes)return;var t=AC.currentTime;
+ nodes.master.gain.linearRampToValueAtTime(state.master/100*0.9,t+0.3);
+ nodes.wind.gain.linearRampToValueAtTime(state.wind/100*0.5,t+0.4);
+ nodes.water.gain.linearRampToValueAtTime(state.water/100*0.32,t+0.4);
+ nodes.choir.gain.linearRampToValueAtTime(state.choir/100*0.8,t+0.6);
+}
+[['Master','master'],['Wind','wind'],['Water','water'],['Choir','choir'],['Bells','bells']].forEach(function(p){
+ el('lux19'+p[0]).oninput=function(){state[p[1]]=+this.value;save();applyAudio();};});
+el('lux19AudioStart').onclick=function(){startAudio();applyAudio();};
+el('lux19AudioStop').onclick=function(){if(AC)AC.suspend();clearTimeout(bellTimer);};
+document.querySelectorAll('[data-preset]').forEach(function(b){b.onclick=function(){
+ var p=b.getAttribute('data-preset');
+ if(p==='dawn')Object.assign(state,{master:70,wind:30,water:55,choir:35,bells:20});
+ if(p==='temple')Object.assign(state,{master:75,wind:15,water:25,choir:65,bells:55});
+ if(p==='night')Object.assign(state,{master:55,wind:45,water:35,choir:25,bells:10});
+ save();startAudio();applyAudio();flash();};});
+/* game of light */
+var cv=el('lux19Game'),ctx=cv.getContext('2d'),orbs=[],playing=false,score=0,timeLeft=30,level=1,lastSpawn=0,raf=0,timerInt=0;
+function spawn(){orbs.push({x:30+Math.random()*(cv.width-60),y:cv.height+24,r:13+Math.random()*13,v:0.7+level*0.22+Math.random()*0.6,hue:42+Math.random()*18});}
+function draw(){ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.fillStyle='rgba(255,229,153,.9)';for(var i=0;i<40;i++){ctx.fillRect((i*97)%cv.width,(i*57)%cv.height,1.6,1.6);}
+ orbs.forEach(function(o){var g=ctx.createRadialGradient(o.x-o.r/3,o.y-o.r/3,2,o.x,o.y,o.r);
+  g.addColorStop(0,'#fff8dc');g.addColorStop(0.55,'hsl('+o.hue+',95%,65%)');g.addColorStop(1,'hsla('+o.hue+',95%,50%,0)');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(o.x,o.y,o.r,0,7);ctx.fill();});}
+function loop(ts){if(!playing)return;
+ if(ts-lastSpawn>Math.max(280,820-level*90)){spawn();lastSpawn=ts;}
+ orbs.forEach(function(o){o.y-=o.v;o.x+=Math.sin((o.y+o.r)/26)*0.6;});
+ orbs=orbs.filter(function(o){return o.y>-30;});draw();raf=requestAnimationFrame(loop);}
+function setScore(){el('lux19Score').textContent=score;el('lux19Time').textContent=timeLeft;el('lux19Level').textContent=level;el('lux19Best').textContent=state.best;}
+function stopGame(){playing=false;cancelAnimationFrame(raf);clearInterval(timerInt);orbs=[];draw();
+ if(score>state.best){state.best=score;save();}setScore();}
+el('lux19GameStart').onclick=function(){score=0;timeLeft=30;level=1;orbs=[];playing=true;state.plays++;save();setScore();
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);clearInterval(timerInt);
+ timerInt=setInterval(function(){timeLeft--;level=1+Math.floor((30-timeLeft)/10);setScore();if(timeLeft<=0)stopGame();},1000);};
+el('lux19GameStop').onclick=stopGame;
+cv.addEventListener('pointerdown',function(e){if(!playing)return;var r=cv.getBoundingClientRect();
+ var x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;
+ for(var i=orbs.length-1;i>=0;i--){var o=orbs[i],dx=x-o.x,dy=y-o.y;
+  if(dx*dx+dy*dy<=(o.r+8)*(o.r+8)){orbs.splice(i,1);score+=10+level*2;setScore();if(state.bells>0&&AC)bell();break;}}});
+draw();setScore();
+/* tech link */
+function refreshTech(){try{if(window.LUXTECH){var s=window.LUXTECH.stats();
+ el('lux19TechLine').textContent='Зараз: '+Math.round(s.fps||0)+' FPS · кадр '+(s.frameMs?s.frameMs.toFixed(1):'—')+' мс · режим графіки '+s.mode+'.';}}catch(e){}}
+el('lux19OpenTech').onclick=function(){close();clickById('luxTechBtn');};
+el('lux19OpenParity').onclick=function(){close();clickText('Сайт = програма');};
+applyDesign();applyAudio();
+setTimeout(applyDesign,900);
+window.LUXDESIGN={open:open,close:close,icon:icon,state:state,applyDesign:applyDesign,startAudio:startAudio};
+})();
+</script>
 </body>
 </html>
