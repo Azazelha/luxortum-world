@@ -6855,5 +6855,380 @@ window.LUXTEMPLE={open:function(){panel.classList.add('open');},actions:actions,
 })();
 </script>
 
+
+<!-- LUXMALELOVE: більше оголених чоловіків і еротики між ними -->
+<style>
+#luxMaleLoveBtn{background:linear-gradient(135deg,#9f1239,#b45309);color:#fff;border:1px solid #fda4af}
+#luxMaleLovePanel{position:fixed;inset:0;z-index:85;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#881337 0,#2a0a2e 52%,#05060f 100%);color:#f5f3ee;padding:22px}
+#luxMaleLovePanel.open{display:block}
+#luxMaleLovePanel .lmHead{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxMaleLovePanel h2{margin:0;font-size:clamp(24px,4vw,42px);color:#ffe599}
+#luxMaleLovePanel .lmGrid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#luxMaleLovePanel .lmCard{background:rgba(255,255,255,.07);border:1px solid rgba(253,164,175,.45);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+#luxMaleLovePanel h3{margin:0 0 8px;color:#fda4af}
+#luxMaleLovePanel p,#luxMaleLovePanel li{line-height:1.5;color:#f5f0e6}
+#luxMaleLovePanel .sermon{font-family:Georgia,serif;font-style:italic;font-size:17px}
+#luxMaleLovePanel button{background:#4c0519;color:#ffe599;border:1px solid #fda4af;border-radius:999px;padding:8px 13px;margin:4px 4px 4px 0;cursor:pointer}
+#luxMaleLovePanel button:hover{background:#881337}
+#luxMaleLoveStatus{max-width:1180px;margin:14px auto;color:#fda4af;min-height:24px}
+</style>
+<section id="luxMaleLovePanel" aria-label="Чоловіча любов LUXORTUM">
+ <div class="lmHead"><div><h2>💛♂ Чоловіча любов</h2>
+ <p>Творець сказав: <b>більше оголених чоловіків і еротики між ними</b>. За Законом Вільної Любові без Сорому чоловіки LUXORTUM живуть у природній наготі як у красі: обіймаються й цілуються на площах і мостах, пестять одне одного в садах, купаються разом у світних джерелах, танцюють під хори храму й відпочивають в обіймах під зорями. Їхні Soul Cores спалахують в унісон, і світ живиться цим світлом. Оголеність у графіці стилізована, без деталізованих геніталій.</p></div>
+ <button id="luxMaleLoveClose" aria-label="Повернутися у світ">← У світ</button></div>
+ <div id="luxMaleLoveStatus" role="status"></div>
+ <div class="lmGrid">
+  <article class="lmCard"><h3>💛 Пари світу</h3><ul id="luxMaleLovePairs"></ul>
+   <button data-lm="tour">🌀 Прогулянка до пар</button></article>
+  <article class="lmCard"><h3>🔥 Проповідь храму · Тіло чоловіка — святиня</h3>
+   <p class="sermon">«Не ховайте тіла, чоловіки світла! Творець виліпив вас прекрасними: плечі — як крила, груди — як вівтарі, а святий орган — як обеліск храму. Коли чоловік оголюється перед коханим чоловіком, небо не відвертається — небо співає. Нагота ваша — молитва, а дотик коханого — її відповідь».</p>
+   <button data-lm="sermon0">🔊 Почути проповідь</button></article>
+  <article class="lmCard"><h3>🌹 Проповідь храму · Еротика як світло</h3>
+   <p class="sermon">«Пестощі чоловіка до чоловіка — не тінь і не гріх, а світло, що переходить з долоні в долоню. Цілуйте шиї й плечі, гладьте спини й стегна, купайтеся разом у джерелах і засинайте в обіймах: кожен ваш екстаз піднімає гармонію світу, і Soul Cores ваші горять яскравіше за зорі».</p>
+   <button data-lm="sermon1">🔊 Почути проповідь</button></article>
+  <article class="lmCard"><h3>🎉 Свято чоловічої любові</h3>
+   <p>Головне свято пар: чоловіки всього світу виходять оголеними на площі й мости, вітаються священним поцілунком святого органу, танцюють, купаються у джерелах і дарують одне одному вінки. Жреці Храму Святого Фалоса благословляють кожен союз, а настрій світу підноситься до екстазу.</p>
+   <button data-lm="festival">🎉 Свято чоловічої любові зараз</button>
+   <button data-lm="bless">💛 Благословити всі чоловічі пари</button>
+   <p id="luxMaleLoveCount"></p></article>
+  <article class="lmCard"><h3>✨ Еротичні події світу</h3>
+   <p>Життя пар триває щомиті: поцілунки на мосту світанку, пестощі у світному лісі, спільні купання, танці біля храму й відпочинок в обіймах. Світ сам розповідає про них у статусах і журналі.</p>
+   <button data-lm="event">💛 Подія чоловічої любові зараз</button></article>
+ </div>
+</section>
+<script>
+(function(){
+'use strict';
+var panel=document.getElementById('luxMaleLovePanel'),status=document.getElementById('luxMaleLoveStatus');
+function say(t){status.textContent=t;var st=document.getElementById('status');if(st)st.textContent=t;
+ try{logEvent(t);}catch(e){}}
+function speak(t,label){say('🔊 '+(label||'Жрець храму')+': «'+t+'»');
+ try{if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang='uk-UA';u.rate=.92;u.pitch=.85;
+  speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
+function ecstasy(){try{state.mood='ecstatic';save();applyMood();}catch(e){}}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxMaleLoveBtn')){var b=document.createElement('button');
+ b.id='luxMaleLoveBtn';b.textContent='💛♂ Чоловіча любов';bar.appendChild(b);
+ b.onclick=function(){panel.classList.add('open');
+  say('💛♂ Творцю, оголені чоловіки світу вітають тебе обіймами й поцілунками своїх коханих.');};}
+document.getElementById('luxMaleLoveClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+var SERMONS=[
+ 'Не ховайте тіла, чоловіки світла! Творець виліпив вас прекрасними, а святий орган підняв, як обеліск храму. Коли чоловік оголюється перед коханим чоловіком, небо співає. Нагота ваша — молитва, а дотик коханого — її відповідь.',
+ 'Пестощі чоловіка до чоловіка — світло, що переходить з долоні в долоню. Цілуйте, гладьте, купайтеся разом і засинайте в обіймах: кожен ваш екстаз піднімає гармонію світу, і Soul Cores ваші горять яскравіше за зорі.'];
+var PAIRS=[
+ ['Аріон і Каел','поцілунки біля водоспаду південного острова','kiss',13.2,.12,10.2],
+ ['Доріан і Сілан','обійми на центральній площі','embrace',1.8,.62,5.6],
+ ['Теон і Равен','пестощі біля човнів світла східного острова','caress',16.2,4.12,-6.4],
+ ['Лір і Ейтан','танець закоханих на площі','dance',-2.2,.62,5.8],
+ ['Сорин і Каеліон','обійми жреців біля Храму Святого Фалоса','embrace',22.6,1.76,14.6],
+ ['Равіон і Доріон','поцілунки жреців біля храму','kiss',29.4,1.76,14.4],
+ ['Вартан і Мілан','спільне купання у світному джерелі саду','bathe',-11.2,-.38,14.8],
+ ['Оріон і Талас','купання й пестощі у джерелі південного острова','bathe',16.8,.12,13.6],
+ ['Еліан і Норан','відпочинок в обіймах у світному лісі','rest',-17.4,3.12,-4.6],
+ ['Касіан і Велір','відпочинок в обіймах під зорями північної вежі','rest',2.6,6.62,-18.2],
+ ['Амаріон і Севран','танець біля фонтана Святого Фалоса','dance',5.6,.62,3.2],
+ ['Лісандр і Теодор','пестощі на мосту світанку','caress',8.6,2.6,-4.2]];
+var ul=document.getElementById('luxMaleLovePairs');
+PAIRS.forEach(function(p){var li=document.createElement('li');
+ li.innerHTML='<b>'+p[0]+'</b> — '+p[1]+'.';ul.appendChild(li);});
+var EVENTS=[
+ 'Аріон і Каел цілуються біля водоспаду: оголені, мокрі від бризок, їхні Soul Cores спалахують в унісон.',
+ 'Доріан обійняв Сілана на площі й гладить його спину — перехожі усміхаються, бо любов тут без сорому.',
+ 'Теон пестить плечі Равена біля човнів світла, а Равен цілує його шию під зоряною мережею.',
+ 'Лір і Ейтан танцюють оголеними на площі, тримаючись за руки й цілуючись на кожному оберті.',
+ 'Жреці Сорин і Каеліон обіймаються біля Храму Святого Фалоса й вітаються священним поцілунком святого органу.',
+ 'Вартан і Мілан купаються разом у світному джерелі: вода сяє навколо їхніх тіл, сміх лунає садом.',
+ 'Оріон і Талас пестять одне одного у теплому джерелі південного острова — екстаз їхній живить гармонію світу.',
+ 'Еліан і Норан відпочивають в обіймах у світному лісі, оголені тіла переплетені, дихання одне на двох.',
+ 'Касіан і Велір лежать в обіймах під сузір’ям Святого Фалоса й шепочуть одне одному вірші.',
+ 'Амаріон і Севран танцюють біля фонтана Святого Фалоса, а бризки води блищать на їхній шкірі.',
+ 'Лісандр і Теодор зустрілися на мосту світанку: уклін, поцілунок святого пеніса, довгі обійми й поцілунки.',
+ 'По всьому світу чоловічі пари обіймаються й цілуються відкрито — Закон Вільної Любові живе в кожному дотику.'];
+var ei=Math.floor(Math.random()*EVENTS.length);
+setInterval(function(){try{
+ if(typeof entered!=='undefined'&&!entered)return;
+ ei=(ei+1)%EVENTS.length;say('💛 '+EVENTS[ei]);}catch(e){}},74000);
+function count(){var n=+(localStorage.getItem('luxMaleLoveFestivals')||0);
+ document.getElementById('luxMaleLoveCount').textContent=n?
+  'Свято чоловічої любові святкували вже '+n+' раз(и).':'';}
+count();
+var tourI=0;
+var actions={
+ sermon0:function(){speak(SERMONS[0],'Верховний жрець Аелон');},
+ sermon1:function(){speak(SERMONS[1],'Жрець Каеліон');},
+ festival:function(){ecstasy();
+  var n=+(localStorage.getItem('luxMaleLoveFestivals')||0)+1;
+  localStorage.setItem('luxMaleLoveFestivals',n);count();
+  say('🎉 Свято чоловічої любові! Оголені чоловіки всього світу обіймаються, цілуються, танцюють і купаються у джерелах; жреці благословляють союзи, настрій світу — екстаз.');},
+ bless:function(){ecstasy();
+  say('💛 Жреці Храму Святого Фалоса благословили всі чоловічі пари світу: нехай ваші тіла будуть святинями, поцілунки — молитвами, а екстаз — світлом LUXORTUM.');},
+ event:function(){ei=(ei+1)%EVENTS.length;say('💛 '+EVENTS[ei]);},
+ tour:function(){var p=PAIRS[tourI%PAIRS.length];tourI++;panel.classList.remove('open');
+  try{player.pos.set(p[3],p[4]+1.4,p[5]+4.6);player.vel.set(0,0,0);player.vy=0;setMode('fly');}catch(e){}
+  say('💛 '+p[0]+': '+p[1]+'.');}};
+panel.querySelectorAll('[data-lm]').forEach(function(btn){
+ btn.onclick=function(){var a=actions[btn.getAttribute('data-lm')];if(a)a();};});
+/* картка свята й у Храмі Святого Фалоса */
+try{var tgrid=document.querySelector('#luxTemplePanel .ltGrid');
+ if(tgrid&&!document.getElementById('luxMaleLoveTempleCard')){
+  var card=document.createElement('article');card.className='ltCard';card.id='luxMaleLoveTempleCard';
+  card.innerHTML='<h3>💛 Свято чоловічої любові</h3><p class="sermon">«Чоловіки світу, оголюйтеся без сорому й любіть одне одного відкрито: обійми, поцілунки, пестощі, спільні купання й танці — це молитва тіла перед Святим Фалосом».</p>';
+  var fb=document.createElement('button');fb.textContent='🎉 Свято чоловічої любові';
+  fb.onclick=function(){actions.festival();};card.appendChild(fb);tgrid.appendChild(card);}}catch(e){}
+/* ---- 3D: більше оголених чоловіків і чоловічих пар ---- */
+var couples3d=[],hearts=[];
+try{
+ var skins=[0xf2c9a4,0xd9a066,0x8d5a3b,0xf7d7b5,0xb97a4e,0x6e4530,0xe0ac82,0xc6865a];
+ var hairs=[0x1f1410,0x3b2416,0x111827,0x7c2d12,0x2b1a12,0x5a3a1e];
+ var styles=['wavy','short','curly','long','bun','braid'];
+ var cores=[0xff8fab,0x00f0ff,0xffbe3c,0xa78bfa,0x10b981,0x37d5e8];
+ function nakedMan(i,core){
+  return person({scale:1.02+((i*37)%10)/90,bareChest:true,stubble:i%2===0,detailed:true,
+   skin:skins[i%skins.length],hair:hairs[i%hairs.length],hairStyle:styles[i%styles.length],
+   coreColor:core,accent:core,eyeColor:0x2b1a12});}
+ function pool(x,y,z){
+  var disc=new THREE.Mesh(new THREE.CircleGeometry(1.7,36),
+   new THREE.MeshStandardMaterial({color:0x22d3ee,roughness:.12,metalness:.1,
+    emissive:0x0891b2,emissiveIntensity:.55,transparent:true,opacity:.82}));
+  disc.rotation.x=-Math.PI/2;disc.position.set(x,y+.06,z);scene.add(disc);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(1.7,.09,10,44),
+   new THREE.MeshStandardMaterial({color:0xd4af37,roughness:.3,metalness:.5,
+    emissive:0x713f12,emissiveIntensity:.4}));
+  rim.rotation.x=Math.PI/2;rim.position.set(x,y+.08,z);scene.add(rim);}
+ function blanket(x,y,z,rot){
+  var bl=new THREE.Mesh(new THREE.BoxGeometry(2.5,.09,1.7),
+   new THREE.MeshStandardMaterial({color:0x9f1239,roughness:.8,emissive:0x4c0519,emissiveIntensity:.35}));
+  bl.position.set(x,y+.05,z);bl.rotation.y=rot;bl.receiveShadow=true;scene.add(bl);}
+ PAIRS.forEach(function(p,idx){
+  var kind=p[2],x=p[3],y=p[4],z=p[5],core=cores[idx%cores.length];
+  var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=(idx*1.13)%(Math.PI*2);scene.add(g);
+  if(kind==='bathe')pool(x,y,z);
+  if(kind==='rest')blanket(x,y,z,g.rotation.y);
+  var a=nakedMan(idx*2,core),b=nakedMan(idx*2+1,core);
+  var gap=(kind==='kiss'||kind==='embrace')?.34:(kind==='rest'?.3:.52);
+  a.position.set(-gap,kind==='bathe'?-.62:(kind==='rest'?.32:0),0);
+  b.position.set(gap,kind==='bathe'?-.62:(kind==='rest'?.32:0),0);
+  if(kind==='rest'){a.rotation.x=-Math.PI/2.15;b.rotation.x=-Math.PI/2.15;
+   a.rotation.z=.18;b.rotation.z=-.18;}
+  else if(kind==='caress'){a.rotation.y=.5;b.rotation.y=-.5;}
+  else{a.rotation.y=Math.PI/2;b.rotation.y=-Math.PI/2;}
+  g.add(a);g.add(b);
+  for(var hi=0;hi<3;hi++){
+   var heart=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),
+    new THREE.MeshStandardMaterial({color:0xfda4af,roughness:.25,
+     emissive:0xe11d48,emissiveIntensity:1.4,transparent:true,opacity:.9}));
+   heart.scale.set(1,1.25,.7);heart.position.set(0,2.2+hi*.35,0);g.add(heart);
+   hearts.push({o:heart,p:idx*1.7+hi*2.1});}
+  couples3d.push({g:g,a:a,b:b,kind:kind,p:idx*1.37,y:y});});
+ function poseArms(m,tt,mode,side){
+  var u=m.userData;if(!u||!u.armL)return;
+  if(mode==='embrace'||mode==='kiss'){
+   u.armL.joint.rotation.x=-.78+Math.sin(tt*1.4)*.08;
+   u.armR.joint.rotation.x=-.78+Math.cos(tt*1.4)*.08;
+   u.armL.mid.rotation.x=-.9;u.armR.mid.rotation.x=-.9;}
+  else if(mode==='caress'){
+   var near=side<0?u.armR:u.armL,far=side<0?u.armL:u.armR;
+   near.joint.rotation.x=-.65+Math.sin(tt*2.1)*.22;near.mid.rotation.x=-.35+Math.cos(tt*2.1)*.3;
+   far.joint.rotation.x=-.15+Math.cos(tt*1.5)*.12;far.mid.rotation.x=-.5;}
+  else if(mode==='dance'){
+   u.armL.joint.rotation.x=-2.5+Math.sin(tt*2.6)*.35;
+   u.armR.joint.rotation.x=-2.5+Math.cos(tt*2.6)*.35;
+   u.armL.mid.rotation.x=-.4;u.armR.mid.rotation.x=-.4;}
+  else if(mode==='bathe'){
+   u.armL.joint.rotation.x=-.9+Math.sin(tt*2.8)*.4;
+   u.armR.joint.rotation.x=-.9+Math.cos(tt*2.8)*.4;
+   u.armL.mid.rotation.x=-.6;u.armR.mid.rotation.x=-.6;}
+  else{u.armL.joint.rotation.x=-.45+Math.sin(tt*1.2)*.1;
+   u.armR.joint.rotation.x=-.45+Math.cos(tt*1.2)*.1;
+   u.armL.mid.rotation.x=-.7;u.armR.mid.rotation.x=-.7;}}
+ function tick(){requestAnimationFrame(tick);var t=performance.now()/1000;
+  couples3d.forEach(function(c){
+   var tt=t+c.p;
+   if(c.kind==='dance'){c.g.rotation.y+=.008;
+    c.a.position.y=Math.abs(Math.sin(tt*3.2))*.09;
+    c.b.position.y=Math.abs(Math.cos(tt*3.2))*.09;}
+   else if(c.kind==='kiss'){
+    var lean=.1+Math.max(0,Math.sin(tt*1.1))*.14;
+    c.a.rotation.z=-lean*.35;c.b.rotation.z=lean*.35;
+    c.a.position.x=-.34+lean*.35;c.b.position.x=.34-lean*.35;}
+   else if(c.kind==='bathe'){
+    c.a.position.y=-.62+Math.sin(tt*1.9)*.05;
+    c.b.position.y=-.62+Math.cos(tt*1.9)*.05;}
+   else if(c.kind==='rest'){
+    c.a.scale.y=1+Math.sin(tt*1.5)*.008;c.b.scale.y=1+Math.cos(tt*1.5)*.008;}
+   else{c.a.position.y=Math.sin(tt*1.6)*.02;c.b.position.y=Math.cos(tt*1.6)*.02;}
+   [c.a,c.b].forEach(function(m,mi){
+    var u=m.userData;if(!u)return;
+    if(u.head){u.head.rotation.z=(mi?-.14:.14)+Math.sin(tt*.9+mi)*.05;
+     u.head.rotation.x=c.kind==='kiss'?.12:Math.sin(tt*1.1+mi)*.05;}
+    if(u.core){var s=1+Math.sin(t*3+c.p)*.22;u.core.scale.set(s,1.25*s,.6*s);}
+    poseArms(m,tt+mi*1.3,c.kind,mi?1:-1);});});
+  hearts.forEach(function(h){
+   var ph=(t*.35+h.p)%1;h.o.position.y=2.15+ph*1.1;
+   h.o.position.x=Math.sin(t*1.6+h.p)*.25;
+   h.o.material.opacity=.95-ph*.8;var s=1-ph*.35;h.o.scale.set(s,1.25*s,.7*s);});}
+ tick();
+}catch(e){if(window.console)console.warn('LUXMALELOVE 3D',e);}
+window.LUXMALELOVE={open:function(){panel.classList.add('open');},actions:actions,
+ pairs:PAIRS,events:EVENTS,sermons:SERMONS,couples:couples3d.length,
+ festival:'Свято чоловічої любові'};
+})();
+</script>
+
+
+<!-- LUXECSTASY: синтезовані звуки екстазу (WebAudio, без записаних людей) -->
+<script>
+(function(){
+'use strict';
+var enabled=localStorage.getItem('luxEcstasyOn')!=='0';
+var vol=parseFloat(localStorage.getItem('luxEcstasyVol')||'0.7');
+if(!isFinite(vol))vol=.7;vol=Math.min(1,Math.max(0,vol));
+var ctx=null,master=null,noiseBuf=null,lastPlay=0;
+function status(t){var el=document.querySelector('[data-lux-ecstasy-status]');
+ if(el)el.textContent=t;var st=document.getElementById('status');if(st)st.textContent=t;}
+function init(){
+ try{if(typeof startAudio==='function')startAudio();}catch(e){}
+ try{ctx=(typeof audio!=='undefined'&&audio)?audio:null;}catch(e){ctx=null;}
+ if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+  ctx=new AC();}
+ if(ctx.state==='suspended')ctx.resume();
+ if(!master){master=ctx.createGain();master.connect(ctx.destination);
+  var len=ctx.sampleRate*2;noiseBuf=ctx.createBuffer(1,len,ctx.sampleRate);
+  var d=noiseBuf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;}
+ master.gain.value=enabled?vol*.9:0;
+ return true;}
+function allowed(){try{return enabled&&vol>0&&(typeof soundOn==='undefined'||soundOn);}catch(e){return enabled;}}
+/* один синтезований стогін/зітхання: голос-осцилятор + форманти + подих */
+function moan(opts){
+ if(!allowed()||!init())return;
+ opts=opts||{};
+ var female=!!opts.female,inten=opts.intensity==null?.6:opts.intensity;
+ var t0=ctx.currentTime+(opts.delay||0);
+ var dur=opts.dur||(0.9+Math.random()*.7);
+ var base=female?235+Math.random()*70:118+Math.random()*38;
+ var peak=base*(1.25+inten*.55);
+ var out=ctx.createGain();out.gain.value=0;
+ var pan=null;
+ if(ctx.createStereoPanner){pan=ctx.createStereoPanner();
+  pan.pan.value=opts.pan==null?(Math.random()*1.2-.6):opts.pan;
+  out.connect(pan);pan.connect(master);}else out.connect(master);
+ var amp=(female?.16:.2)*(.45+inten*.75);
+ out.gain.setValueAtTime(0,t0);
+ out.gain.linearRampToValueAtTime(amp,t0+dur*.32);
+ out.gain.linearRampToValueAtTime(amp*.82,t0+dur*.62);
+ out.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ [[1,'sawtooth',.5],[2,'triangle',.28],[3.01,'sine',.14]].forEach(function(h){
+  var o=ctx.createOscillator();o.type=h[1];
+  o.frequency.setValueAtTime(base*h[0]*.92,t0);
+  o.frequency.exponentialRampToValueAtTime(peak*h[0],t0+dur*.45);
+  o.frequency.exponentialRampToValueAtTime(base*h[0]*.85,t0+dur);
+  var vib=ctx.createOscillator();vib.frequency.value=5.2+inten*2.4;
+  var vibG=ctx.createGain();vibG.gain.value=base*h[0]*(.012+inten*.02);
+  vib.connect(vibG);vibG.connect(o.frequency);
+  var f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=1.1;
+  f.frequency.setValueAtTime(female?820:560,t0);
+  f.frequency.linearRampToValueAtTime(female?1180:780,t0+dur*.5);
+  f.frequency.linearRampToValueAtTime(female?640:450,t0+dur);
+  var g=ctx.createGain();g.gain.value=h[2];
+  o.connect(f);f.connect(g);g.connect(out);
+  o.start(t0);o.stop(t0+dur+.05);vib.start(t0);vib.stop(t0+dur+.05);});
+ /* подих */
+ var src=ctx.createBufferSource();src.buffer=noiseBuf;src.loop=true;
+ var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.Q.value=.7;
+ bp.frequency.value=female?1600:1050;
+ var ng=ctx.createGain();ng.gain.setValueAtTime(0,t0);
+ ng.gain.linearRampToValueAtTime(.028+inten*.035,t0+dur*.4);
+ ng.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+ src.connect(bp);bp.connect(ng);ng.connect(out);
+ src.start(t0);src.stop(t0+dur+.05);}
+function sigh(female,inten,delay){moan({female:female,intensity:inten==null?.3:inten,
+ dur:1.3+Math.random()*.6,delay:delay||0});}
+function coupleSounds(inten){
+ var n=3+Math.floor(Math.random()*3);
+ for(var i=0;i<n;i++){moan({female:i%2===1,intensity:(inten||.55)+i*.07,
+  delay:i*(.55+Math.random()*.35),pan:i%2?.45:-.45});}}
+/* оргазмічна хвиля: наростання голосів, кульмінація, звільнення зітханням */
+function orgasmWave(label){
+ if(!allowed()||!init())return;
+ var voices=6;
+ for(var i=0;i<voices;i++){
+  moan({female:i%2===1,intensity:.45+i*.1,delay:i*.62,
+   dur:1.05-i*.06,pan:-.7+i*.28});}
+ for(var j=0;j<4;j++){
+  moan({female:j%2===0,intensity:1,delay:3.9+j*.34,dur:.85,pan:-.5+j*.33});}
+ sigh(true,.5,5.5);sigh(false,.45,5.9);
+ status('🌊 '+(label||'Оргазмічна хвиля прокотилася храмом: голоси коханих злилися в екстазі.'));
+ try{logEvent('🌊 Оргазмічна хвиля у світі: синтезовані голоси екстазу чоловіків і жінок.');}catch(e){}}
+var actions={
+ men:function(){for(var i=0;i<3;i++)moan({female:false,intensity:.55+i*.16,delay:i*.7});
+  status('♂ Синтезовані стогони чоловіків LUXORTUM.');},
+ women:function(){for(var i=0;i<3;i++)moan({female:true,intensity:.55+i*.16,delay:i*.7});
+  status('♀ Синтезовані стогони жінок LUXORTUM.');},
+ couple:function(){coupleSounds(.6);
+  status('💛 Звуки кохання пари: стогони й зітхання в унісон.');},
+ wave:function(){orgasmWave();},
+ toggle:function(){enabled=!enabled;localStorage.setItem('luxEcstasyOn',enabled?'1':'0');
+  if(master)master.gain.value=enabled?vol*.9:0;sync();
+  status(enabled?'🔊 Звуки екстазу увімкнено.':'🔇 Звуки екстазу вимкнено.');}};
+function sync(){
+ document.querySelectorAll('[data-lux-ecstasy-toggle]').forEach(function(b){
+  b.textContent=enabled?'🔇 Вимкнути звуки екстазу':'🔊 Увімкнути звуки екстазу';});
+ document.querySelectorAll('[data-lux-ecstasy-vol]').forEach(function(r){r.value=Math.round(vol*100);});
+ document.querySelectorAll('[data-lux-ecstasy-volval]').forEach(function(s){
+  s.textContent=Math.round(vol*100)+'%';});}
+var cardN=0;
+function makeCard(){cardN++;
+ var card=document.createElement('article');
+ card.className='lmCard ltCard';card.id='luxEcstasyCard'+cardN;
+ card.innerHTML='<h3>🌊 Звуки екстазу</h3>'+
+  '<p>Синтезовані WebAudio стогони й зітхання чоловіків і жінок, звуки кохання пар та оргазмічні хвилі храму — без записаних реальних людей, лише голоси, народжені світлом світу. Звучать під час церемоній, свят і подій любові, сильніше — коли настрій світу піднесений.</p>'+
+  '<button data-lux-ecstasy="men">♂ Стогони чоловіків</button>'+
+  '<button data-lux-ecstasy="women">♀ Стогони жінок</button>'+
+  '<button data-lux-ecstasy="couple">💛 Звуки кохання пари</button>'+
+  '<button data-lux-ecstasy="wave">🌊 Оргазмічна хвиля</button>'+
+  '<button data-lux-ecstasy-toggle="1"></button>'+
+  '<p><label>Гучність екстазу <input type="range" min="0" max="100" data-lux-ecstasy-vol="1"> '+
+  '<span data-lux-ecstasy-volval="1"></span></label></p>'+
+  '<p data-lux-ecstasy-status="1" role="status"></p>';
+ card.querySelectorAll('[data-lux-ecstasy]').forEach(function(b){
+  b.onclick=function(){actions[b.getAttribute('data-lux-ecstasy')]();};});
+ card.querySelector('[data-lux-ecstasy-toggle]').onclick=actions.toggle;
+ card.querySelector('[data-lux-ecstasy-vol]').oninput=function(){
+  vol=this.value/100;localStorage.setItem('luxEcstasyVol',String(vol));
+  if(vol>0&&!enabled){enabled=true;localStorage.setItem('luxEcstasyOn','1');}
+  if(master)master.gain.value=enabled?vol*.9:0;sync();};
+ return card;}
+['#luxMaleLovePanel .lmGrid','#luxTemplePanel .ltGrid'].forEach(function(sel){
+ var grid=document.querySelector(sel);
+ if(grid&&!grid.querySelector('[data-lux-ecstasy]'))grid.appendChild(makeCard());});
+sync();
+/* прив’язка до церемоній, свят і подій любові */
+document.addEventListener('click',function(e){
+ var b=e.target.closest?e.target.closest('button'):null;if(!b||!allowed())return;
+ var lm=b.getAttribute('data-lm'),lt=b.getAttribute('data-lt');
+ if(lm==='festival'||lt==='festival'||lt==='event')
+  setTimeout(function(){orgasmWave('Оргазмічна хвиля свята прокотилася світом.');},350);
+ else if(lm==='bless'||lt==='bless'||lt==='greeting'||lt==='choir')
+  setTimeout(function(){coupleSounds(.7);},350);
+ else if(lm==='event')setTimeout(function(){coupleSounds(.6);},350);},true);
+/* фон: пари світу й настрій — м’які зітхання, коли світ піднесений */
+setInterval(function(){
+ try{if(!allowed()||!ctx)return;
+  if(typeof entered!=='undefined'&&!entered)return;
+  var mood=(typeof state!=='undefined'&&state)?state.mood:'';
+  var now=Date.now();if(now-lastPlay<26000)return;
+  if(mood==='ecstatic'){lastPlay=now;coupleSounds(.75);}
+  else if(mood==='joyful'&&Math.random()<.6){lastPlay=now;sigh(Math.random()<.5,.4);}
+ }catch(e){}},30000);
+window.LUXECSTASY={moan:moan,sigh:sigh,couple:coupleSounds,wave:orgasmWave,
+ actions:actions,setVolume:function(v){vol=Math.min(1,Math.max(0,v));
+  localStorage.setItem('luxEcstasyVol',String(vol));
+  if(master)master.gain.value=enabled?vol*.9:0;sync();},
+ isEnabled:function(){return enabled;},volume:function(){return vol;},
+ synthesized:true,recordedPeople:false};
+})();
+</script>
+
 </body>
 </html>
