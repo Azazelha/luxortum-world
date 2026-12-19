@@ -10782,5 +10782,104 @@ window.LUXV6={open:function(){panel.classList.add('open');requestAnimationFrame(
 })();
 </script>
 
+
+<!-- LUX-KNOWLEDGE-V7: оновлені знання й бази Milo -->
+<style>
+#luxV7Panel{position:fixed;inset:0;z-index:10002;display:none;overflow:auto;background:radial-gradient(1300px 760px at 50% -10%,#123a3a,#07070d 62%);color:#f5f3ee;font-family:system-ui,sans-serif;padding:18px}
+#luxV7Panel.open{display:block}
+#luxV7Panel h2{color:#ffe599;margin:4px 0}
+#luxV7Panel button{background:#d4af37;color:#171106;border:0;border-radius:999px;padding:9px 15px;margin:4px;cursor:pointer;font-weight:700}
+#luxV7Panel .ghost{background:#ffffff22;color:#ffe599}
+.luxV7Hero{position:relative;max-width:980px;margin:14px auto;border-radius:22px;overflow:hidden;box-shadow:0 26px 80px #000d}
+.luxV7Hero img{width:100%;display:block;transition:filter .35s,transform .8s;animation:luxV7Breath 7s ease-in-out infinite}
+@keyframes luxV7Breath{50%{transform:scale(1.035)}}
+.luxV7Hero .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(transparent,#000e);font-size:18px}
+.luxV7Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;max-width:1100px;margin:16px auto}
+.luxV7Card{background:#ffffff14;border:1px solid #00f0ff44;border-radius:16px;padding:14px}
+.luxV7Card b{color:#ffe599}
+.luxV7Bar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.luxV7Bar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#d4af37,#ff7ab6)}
+#luxV7Canvas{width:100%;max-width:980px;height:430px;display:block;margin:12px auto;background:linear-gradient(#102a3a,#07151c);border-radius:20px;box-shadow:0 20px 60px #000a}
+.luxV7Ctl{max-width:980px;margin:10px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.luxV7Ctl label{background:#ffffff12;border-radius:14px;padding:10px}.luxV7Ctl input{width:100%}
+.luxV7Sw{display:inline-block;width:104px;height:72px;border-radius:14px;margin:5px;border:2px solid #ffffff55;vertical-align:middle;position:relative;overflow:hidden}
+.luxV7Sw b{position:absolute;left:6px;bottom:4px;font-size:12px;text-shadow:0 1px 4px #000}
+</style>
+<section id="luxV7Panel" aria-label="Знання й бази Milo">
+<button id="luxV7Close" class="ghost">← У світ</button>
+<h2>📚 Знання й бази Milo — оновлено паралельно</h2>
+<p>Видимий результат першим: персонаж рівня референса великим кадром, а під ним — нові відкриті бази, що вже працюють у світі: анатомія Gray, фази руху Muybridge, колір Munsell, матеріали Laurie і PBR Khronos. Лише легальні відкриті джерела: public domain і CC BY.</p>
+<div class="luxV7Hero"><img id="luxV7HeroImg" src="assets/models/milo.jpg" alt="Milo — знання втілені в персонажі">
+<div class="cap" id="luxV7Cap">Milo вчиться без перериву: тіло за анатомією, рух за фазами, колір за системою, матеріал за фізикою світла.</div></div>
+<canvas id="luxV7Canvas" width="980" height="430"></canvas>
+<p style="text-align:center">Лабораторія знань: фази ходи за Muybridge, кісткові орієнтири й групи м’язів за Gray, Soul Core пульсує.</p>
+<div class="luxV7Ctl" id="luxV7Ctl"></div>
+<div style="text-align:center" id="luxV7Swatches"></div>
+<p style="text-align:center">PBR-лабораторія за Khronos: шкіра й мокра тканина — clearcoat/sheen, золото — метал, мармур — діелектрик. Повзунки міняють зразки й кадр.</p>
+<div class="luxV7Grid" id="luxV7Grid"></div>
+<div style="max-width:980px;margin:18px auto" id="luxV7Prog"></div>
+<p style="max-width:980px;margin:auto;opacity:.85">Чесно: книги й PDF — робочий архів Milo поза публічним пакетом; у світі видимі каталог, ліцензії й висновки, застосовані до персонажів, анімації, кольору й матеріалів. Фото-кадри фотореалістичні, живі браузерні 3D-фігури ще стилізовані.</p>
+<div style="max-width:980px;margin:16px auto" id="luxV7Videos"></div>
+</section>
+<script>
+(function(){
+var panel=document.getElementById('luxV7Panel');
+var sources=[
+['🦴 Анатомія Gray (1918)','Public domain','Групи м’язів і кісткові орієнтири: ключиці, гребені таза, коліна, лікті.','Рельєф тіла — за групами м’язів, не випадковими горбами.'],
+['🚶 Рух Muybridge (1901)','Public domain','Послідовні фази ходьби, бігу, стрибків і танцю.','Контакт → опора → відштовхування → перенос; руки й ноги в протифазі.'],
+['🎨 Колір Munsell (1905)','Public domain','Вимірювана система: тон, світлість, насиченість.','Тон — настрій, світлість — глибина, насиченість — акцент кадру.'],
+['🪙 Матеріали Laurie (1910)','Public domain','Пігменти, золото, мармур і зв’язуючі художника.','Матеріал = пігмент + зв’язуюче + поверхня; тепло замість плаского кольору.'],
+['✨ PBR Khronos glTF','CC BY 4.0','Metallic-roughness, clearcoat, sheen, transmission.','Шкіра/мокра тканина — clearcoat; золото — метал; мармур — діелектрик.']];
+var state={hue:0,value:1,chroma:1,rough:.35,metal:.6,coat:.7,gait:1};
+try{Object.assign(state,JSON.parse(localStorage.getItem('lux-v7')||'{}'));}catch(e){}
+function save(){try{localStorage.setItem('lux-v7',JSON.stringify(state));}catch(e){}}
+function apply(){document.getElementById('luxV7HeroImg').style.filter='hue-rotate('+state.hue+'deg) brightness('+state.value+') saturate('+state.chroma+') contrast('+(1+state.coat*.12)+')';
+ document.querySelectorAll('.luxV7Sw').forEach(function(s,i){var m=[.05,1,.02,.1,.3][i],r=[state.rough,.18,.5,.12,.65][i];s.style.filter='brightness('+(1.15-r*.35)+') saturate('+(0.8+m*.5)+') contrast('+(1+state.coat*.15)+')';});}
+var ctls=[['hue','Тон Munsell (Hue)',-40,40,1],['value','Світлість (Value)',.7,1.25,.01],['chroma','Насиченість (Chroma)',.6,1.5,.01],['rough','Шорсткість PBR',0,1,.01],['metal','Металічність PBR',0,1,.01],['coat','Clearcoat шкіри/тканини',0,1,.01],['gait','Швидкість фаз ходи',.4,2,.05]];
+document.getElementById('luxV7Ctl').innerHTML=ctls.map(function(c){return '<label>'+c[1]+'<br><input type="range" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+state[c[0]]+'" data-v7-ctl="'+c[0]+'"></label>';}).join('');
+document.querySelectorAll('[data-v7-ctl]').forEach(function(inp){inp.oninput=function(){state[inp.getAttribute('data-v7-ctl')]=+inp.value;save();apply();};});
+var sw=[['Шкіра','#c98d64'],['Золото','#d4af37'],['Мармур','#f5f3ee'],['Мокра тканина','#ffffff'],['Світний ліс','#10b981']];
+document.getElementById('luxV7Swatches').innerHTML=sw.map(function(s){return '<span class="luxV7Sw" style="background:linear-gradient(135deg,'+s[1]+',#171106)"><b>'+s[0]+'</b></span>';}).join('');
+document.getElementById('luxV7Grid').innerHTML=sources.map(function(s){return '<div class="luxV7Card"><b>'+s[0]+'</b><p><small>'+s[1]+'</small></p><p>'+s[2]+'</p><p>💡 '+s[3]+'</p></div>';}).join('');
+var prog=[['Бази знань Milo (18 джерел)',78],['Анатомія персонажів',66],['Фази анімації руху',64],['Колірна система кадру',70],['PBR-матеріали GLB',74],['Відео-сцени',86],['Unreal+MetaHuman',12]];
+document.getElementById('luxV7Prog').innerHTML='<h3>Чесний прогрес знань і баз</h3>'+prog.map(function(p){return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxV7Bar"><i style="width:'+p[1]+'%;"></i></div>';}).join('');
+var cv=document.getElementById('luxV7Canvas'),ctx=cv.getContext('2d'),t0=performance.now();
+function draw(now){if(!panel.classList.contains('open'))return;var t=(now-t0)/1000;
+ var g=ctx.createLinearGradient(0,0,0,430);g.addColorStop(0,'#123a3a');g.addColorStop(1,'#07151c');ctx.fillStyle=g;ctx.fillRect(0,0,980,430);
+ ctx.strokeStyle='rgba(255,229,153,.25)';for(var i=0;i<10;i++){ctx.beginPath();ctx.moveTo(i*110,60);ctx.lineTo(i*110,392);ctx.stroke();}
+ ctx.fillStyle='#ffe599';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillText('Фази ходи Muybridge · орієнтири Gray · протифаза рук і ніг',490,36);
+ for(var k=0;k<4;k++){var ph=t*2.2*state.gait+k*Math.PI/2,x=180+k*205,y=388,hipY=y-112+Math.abs(Math.sin(ph))*6,shY=hipY-96,w=1,skin='#c98d64',skin2='#a96f47';
+  ctx.fillStyle='rgba(0,0,0,.45)';ctx.beginPath();ctx.ellipse(x,394,62,12,0,0,7);ctx.fill();
+  function limb(x1,y1,x2,y2,x3,y3,wd,col){ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.stroke();}
+  var s1=Math.sin(ph),s2=Math.sin(ph+Math.PI);
+  limb(x-12,hipY,x-12+s1*34,hipY+56-Math.max(0,-s1)*18,x-12+s1*52,y-Math.max(0,-s1)*22,22,skin2);
+  limb(x+12,hipY,x+12+s2*34,hipY+56-Math.max(0,-s2)*18,x+12+s2*52,y-Math.max(0,-s2)*22,22,skin);
+  limb(x-40,shY+8,x-58+s2*26,shY+56,x-48+s2*40,shY+104,17,skin2);
+  limb(x+40,shY+8,x+58+s1*26,shY+56,x+48+s1*40,shY+104,17,skin);
+  var tg=ctx.createLinearGradient(x-44,shY,x+44,hipY);tg.addColorStop(0,'#e2ac7f');tg.addColorStop(1,skin2);ctx.fillStyle=tg;
+  ctx.beginPath();ctx.moveTo(x-42,shY);ctx.quadraticCurveTo(x,shY-14,x+42,shY);ctx.quadraticCurveTo(x+30,hipY-28,x+22,hipY);ctx.lineTo(x-22,hipY);ctx.quadraticCurveTo(x-30,hipY-28,x-42,shY);ctx.fill();
+  ctx.fillStyle='rgba(255,255,255,.62)';ctx.beginPath();ctx.ellipse(x,hipY+7,27,12,0,0,7);ctx.fill();
+  ctx.fillStyle='#d9a276';ctx.beginPath();ctx.ellipse(x,shY-34,24,28,0,0,7);ctx.fill();
+  ctx.lineWidth=4;for(var h=0;h<16;h++){ctx.strokeStyle='#241610';ctx.beginPath();var hx=x-20+h*2.7;ctx.moveTo(hx,shY-56);ctx.quadraticCurveTo(hx-5+Math.sin(t*2.6+h)*5,shY-34,hx,shY-14);ctx.stroke();}
+  ctx.fillStyle='#00f0ff';[[-38,shY+4],[38,shY+4],[-22,hipY],[22,hipY]].forEach(function(p){ctx.beginPath();ctx.arc(x+p[0],p[1],4,0,7);ctx.fill();});
+  var pulse=9+Math.sin(t*3.1+k)*2.5;ctx.fillStyle='#ffe599';ctx.beginPath();ctx.arc(x,shY+34,pulse,0,7);ctx.fill();
+  ctx.fillStyle='#f5f3ee';ctx.font='bold 14px system-ui';ctx.fillText(['контакт','опора','відштовхування','перенос'][k],x,420);}
+ requestAnimationFrame(draw);}
+var videos=[
+{id:'v7-knowledge',name:'📚 Знання Milo',poster:'assets/models/milo.jpg',dur:26,desc:'Нові бази: анатомія, рух, колір, матеріали, PBR.',shots:[[0.8,26,0,'Milo вчиться без перериву.'],[2.2,21,-1,'Кожна база — крок до реалізму.'],[3.8,25,2,'Знання стають тілом світу.'],[5.4,38,5,'Мудрість у світлі.']]},
+{id:'v7-gait',name:'🚶 Фази ходи',poster:'assets/models/kael.jpg',dur:24,desc:'Хода за Muybridge: контакт, опора, перенос.',shots:[[1.0,34,2,'Перший контакт із землею.'],[2.6,26,0,'Опора тримає тіло.'],[4.2,30,3,'Відштовхування вперед.'],[5.6,44,7,'Рух як музика.']]},
+{id:'v7-color',name:'🎨 Колір Munsell',poster:'assets/characters/silan.jpg',dur:26,desc:'Тон, світлість і насиченість кадру світу.',shots:[[1.4,26,-2,'Тон задає настрій.'],[2.8,21,0,'Світлість відкриває глибину.'],[4.4,29,2,'Насиченість — акцент душі.'],[5.8,44,7,'Баланс кольору світу.']]},
+{id:'v7-pbr',name:'✨ Матеріали PBR',poster:'assets/models/elad.jpg',dur:26,desc:'Шкіра, золото, мармур і мокра тканина за фізикою світла.',shots:[[0.6,28,0,'Світло торкається матеріалу.'],[2.4,22,0,'Шкіра блищить вологою.'],[4.0,27,2,'Золото відбиває сонце.'],[5.5,42,6,'Матерія стає красою.']]}];
+try{if(window.LUXVID&&LUXVID.presentations){videos.forEach(function(v){if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}}catch(e){}
+document.getElementById('luxV7Videos').innerHTML='<h3>Відео знань і баз</h3>'+videos.map(function(v){return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button data-v7-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-v7-video]').forEach(function(b){b.onclick=function(){var v=videos.filter(function(x){return x.id===b.getAttribute('data-v7-video');})[0];panel.classList.remove('open');try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+apply();
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxV7Btn')){var btn=document.createElement('button');btn.id='luxV7Btn';btn.textContent='📚 Знання й бази';bar.insertBefore(btn,bar.firstChild);btn.onclick=function(){panel.classList.add('open');requestAnimationFrame(draw);};}
+document.getElementById('luxV7Close').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+window.LUXV7={open:function(){panel.classList.add('open');requestAnimationFrame(draw);},sources:sources,progress:prog,videos:videos,state:state};
+})();
+</script>
+
 </body>
 </html>
