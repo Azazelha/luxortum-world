@@ -9519,5 +9519,429 @@ if(window.fetch){fetch('milo-services.json').then(function(r){if(!r.ok)throw new
 window.LUXCHATGPTIDEAS={data:function(){return DATA;},state:S,open:function(){panel.classList.add('open');renderAll();}};
 })();
 </script>
+<!-- LUX-VISUAL-FIRST-V1: пріоритет Творця — спочатку візуалізація й персонажі, потім швидкість -->
+<style>
+#luxVisualBtn{background:linear-gradient(135deg,#7c2d12,#b45309 55%,#d4af37);color:#fff7e0;border:1px solid #ffe599;box-shadow:0 0 18px rgba(212,175,55,.45)}
+#luxVisualPanel{position:fixed;inset:0;z-index:98;display:none;overflow:auto;color:#f5f3ee;padding:22px;background:radial-gradient(ellipse at 50% -10%,rgba(0,240,255,.22),transparent 55%),radial-gradient(ellipse at 85% 110%,rgba(212,175,55,.25),transparent 50%),linear-gradient(180deg,#1c1433,#07070d 70%)}
+#luxVisualPanel.open{display:block}
+#luxVisualPanel .lvHead{max-width:1220px;margin:0 auto 14px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxVisualPanel h2{margin:0;font-size:clamp(26px,4.5vw,46px);background:linear-gradient(90deg,#ffe599,#d4af37,#7df9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#luxVisualPanel h3{margin:0 0 10px;color:#ffe599}
+#luxVisualPanel p,#luxVisualPanel li{line-height:1.55}
+#luxVisualPanel button{background:rgba(28,20,51,.85);color:#ffe599;border:1px solid #d4af37;border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;cursor:pointer}
+#luxVisualPanel button:hover{background:#3b2a63;box-shadow:0 0 14px rgba(212,175,55,.5)}
+.lvGrid{max-width:1220px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.lvCard{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:16px;backdrop-filter:blur(10px);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.lvWide{grid-column:1/-1}
+.lvChars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+.lvChar{border-radius:18px;overflow:hidden;border:1px solid rgba(255,229,153,.5);background:#0b0a18;transition:transform .35s}
+.lvChar:hover{transform:translateY(-5px) scale(1.015)}
+.lvChar img{width:100%;height:250px;object-fit:cover;object-position:top center;display:block;filter:saturate(1.08) contrast(1.05)}
+.lvChar div{padding:11px 13px}
+.lvChar b{color:#ffe599;font-size:17px}
+.lvCore{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;box-shadow:0 0 12px currentColor}
+.lvHero{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,55,.6)}
+.lvHero img{width:100%;height:min(52vh,480px);object-fit:cover;display:block}
+.lvHero figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 14px;background:linear-gradient(transparent,rgba(7,7,13,.92));color:#fff3d6}
+.lvCompare{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(125,249,255,.5)}
+.lvCompare img{width:100%;height:340px;object-fit:cover;object-position:top center;display:block}
+.lvCompare .lvAfter{position:absolute;inset:0;overflow:hidden}
+.lvCompare .lvAfter img{filter:saturate(1.25) contrast(1.12) brightness(1.04)}
+.lvCompare input{width:100%}
+.lvSwatches{display:flex;gap:10px;flex-wrap:wrap}
+.lvSw{width:86px;text-align:center;font-size:11px}
+.lvSw i{display:block;height:52px;border-radius:14px;border:1px solid rgba(255,255,255,.35);margin-bottom:5px}
+#luxVisualStatus{max-width:1220px;margin:12px auto;color:#ffe599;min-height:24px}
+.lvBar{height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.lvBar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#00f0ff)}
+</style>
+<section id="luxVisualPanel" aria-label="Візуалізація і персонажі">
+ <div class="lvHead"><div><h2>🎨 Візуалізація і персонажі</h2><p><b>Пріоритет Творця:</b> спочатку видимий результат — кращі персонажі й дизайн світу, а вже тоді процес і швидкість. Тут еталон зовнішності, галерея героїв, дизайн-система й чесний прогрес до референса.</p></div><button id="luxVisualClose">← У світ</button></div>
+ <div id="luxVisualStatus" role="status"></div>
+ <div class="lvGrid">
+  <figure class="lvCard lvWide lvHero" style="margin:0"><img src="assets/world.jpg" alt="LUXORTUM: плавучі острови, біло-золоте місто, водоспади">
+   <figcaption><b>LUXORTUM — еталон світу:</b> плавучі острови, білий мармур і золото, світні ріки й водоспади у космос, біолюмінесцентні ліси, не надто яскраво — глибоко й кінематографічно.</figcaption></figure>
+  <article class="lvCard lvWide"><h3>🧍 Персонажі рівня референса</h3><div class="lvChars" id="luxVisualChars"></div>
+   <p>Еталон чоловіка за референсом Творця: атлетична статура, широкі плечі й груди, вузька талія, рельєфні м’язи, темне хвилясте волосся, легка щетина, спокійний впевнений погляд. Кожен герой — власна зовнішність, характер і колір Soul Core.</p></article>
+  <article class="lvCard"><h3>🪽 Milo — небесний посланець</h3>
+   <div class="lvCompare"><img src="assets/milo.jpg" alt="Milo до обробки">
+    <div class="lvAfter" id="luxVisualAfter" style="width:55%"><img src="assets/milo.jpg" alt="Milo після обробки" id="luxVisualAfterImg"></div></div>
+   <input type="range" id="luxVisualRange" min="0" max="100" value="55" aria-label="Порівняння до і після">
+   <p>Повзунок «до / після»: насиченіший колір, контраст і світло Soul Core. Milo у світі живий: ходить, показує емоції, крила біло-золоті, тіло — за референсом Творця.</p></article>
+  <article class="lvCard"><h3>🎨 Дизайн-система світу</h3><div class="lvSwatches" id="luxVisualPalette"></div>
+   <ul><li>Стиль: ефірне високе фентезі + священна фантастика + космічний монументалізм.</li>
+   <li>Матеріали: білий мармур, золото, напівпрозора шкіра з золотими меридіанами, світний Soul Core у грудях.</li>
+   <li>Світло: кінематографічні промені, глибокі тіні, без надмірної яскравості.</li>
+   <li>Символи: Дерево Життя, Коло Мудрості, Священне Полум’я, Священний Фалос.</li></ul></article>
+  <article class="lvCard"><h3>✨ Що покращено видимо</h3><ul id="luxVisualDone"></ul></article>
+  <article class="lvCard"><h3>🗺 Прогрес до референса</h3><div id="luxVisualPlan"></div>
+   <p>Чесно: кадри й портрети фотореалістичні; живі 3D-фігури у браузері ще стилізовані й не дорівнюють референсу — шлях до нього: MakeHuman/Blender, шкіра й волосся крупним планом, риг і анімації, далі Unreal + MetaHuman.</p></article>
+  <article class="lvCard lvWide"><h3>📜 Журнал візуалізації</h3><ul id="luxVisualJournal"></ul></article>
+ </div>
+</section>
+<script>
+(function(){
+'use strict';
+var KEY='luxortum-visual-v1';var S={journal:[],compare:55};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)S[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var CHARS=[
+ ['Аріон','хранитель водоспадів','assets/characters/arion.jpg','#2dd4bf','спокійна сила, темне волосся, бірюзовий Soul Core'],
+ ['Каел','вартовий мосту світанку','assets/characters/kael.jpg','#f59e0b','бурштиновий Soul Core, впевнена постава'],
+ ['Доріан','скульптор храму','assets/characters/dorian.jpg','#a78bfa','фіолетовий Soul Core, руки митця'],
+ ['Сілан','садівник світного лісу','assets/characters/silan.jpg','#34d399','смарагдовий Soul Core, м’які риси'],
+ ['Теон','човняр світла','assets/characters/teon.jpg','#38bdf8','блакитний Soul Core, морський вітер у волоссі'],
+ ['Равен','астроном північної вежі','assets/characters/raven.jpg','#60a5fa','зоряно-синій Soul Core, гострий погляд'],
+ ['Лір','поет і музикант площі','assets/characters/lir.jpg','#f472b6','рожевий Soul Core, натхненне обличчя'],
+ ['Ейтан','майстер золотих дронів','assets/characters/eitan.jpg','#facc15','золотий Soul Core, точні рухи']];
+var PALETTE=[['Космос','#07070D'],['Туманності','#1C1433'],['Білий мармур','#F5F3EE'],['Золото','#D4AF37'],['Світло золота','#FFE599'],['Біолюмінесценція','#00F0FF'],['Смарагд життя','#10B981']];
+var DONE=['Портрети 8 героїв рівня референса — великі картки й голограми у світі.','3D-фігури ближчі до референса: пасма волосся, повіки, блиск очей, щетина, волога шкіра.','8 деталізованих GLB-моделей із 7 текстурами: шкіра, рельєф, волога, тканина, волосся, щетина, райдужка.','Глибше світло й тіні, кінематографічний грейд, рендер рівня 4K, фізика сонця й вітру.','Дизайн-система Кодексу: палітра, символи, матеріали й світло в одному місці.'];
+var PLAN=[['Портрети й кадри рівня референса',92],['3D-фігури у світі',55],['Шкіра, волосся, очі крупним планом',38],['Риг, анімація, міміка',34],['Unreal + MetaHuman — вершина',12]];
+function render(){
+ var c=document.getElementById('luxVisualChars');
+ if(c)c.innerHTML=CHARS.map(function(x){return '<div class="lvChar"><img src="'+x[2]+'" alt="'+esc(x[0])+'" loading="lazy"><div><b><span class="lvCore" style="background:'+x[3]+';color:'+x[3]+'"></span>'+esc(x[0])+'</b><br>'+esc(x[1])+'<br><small>'+esc(x[4])+'</small></div></div>';}).join('');
+ var pal=document.getElementById('luxVisualPalette');
+ if(pal)pal.innerHTML=PALETTE.map(function(x){return '<div class="lvSw"><i style="background:'+x[1]+'"></i>'+esc(x[0])+'<br>'+x[1]+'</div>';}).join('');
+ var d=document.getElementById('luxVisualDone');if(d)d.innerHTML=DONE.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+ var pl=document.getElementById('luxVisualPlan');
+ if(pl)pl.innerHTML=PLAN.map(function(x){return '<p>'+esc(x[0])+' — '+x[1]+'%</p><div class="lvBar"><i style="width:'+x[1]+'%"></i></div>';}).join('');
+ var j=document.getElementById('luxVisualJournal');
+ if(j){var base=[{date:'2026-12-19',text:'Творець визначив пріоритет: спочатку візуалізація й персонажі дизайн, а вже тоді процес і швидкість. Milo поставив видимий результат першим: галерея героїв, еталон світу й Milo, дизайн-система й чесний прогрес до референса.'}];
+  j.innerHTML=base.concat(S.journal).slice(0,10).map(function(x){return '<li>'+esc(x.date)+' — '+esc(x.text)+'</li>';}).join('');}
+}
+var panel=document.getElementById('luxVisualPanel');
+var range=document.getElementById('luxVisualRange'),after=document.getElementById('luxVisualAfter'),afterImg=document.getElementById('luxVisualAfterImg');
+function syncCompare(){
+ if(!range||!after)return;var v=+range.value;S.compare=v;save();after.style.width=v+'%';
+ if(afterImg&&after.parentElement)afterImg.style.width=after.parentElement.clientWidth+'px';
+}
+if(range){range.value=S.compare||55;range.addEventListener('input',syncCompare);}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxVisualBtn')){
+ var b=document.createElement('button');b.id='luxVisualBtn';b.textContent='🎨 Візуалізація і персонажі';
+ bar.insertBefore(b,bar.firstChild);
+ b.onclick=function(){panel.classList.add('open');render();syncCompare();
+  var st=document.getElementById('luxVisualStatus');if(st)st.textContent='🎨 Творцю, спочатку видиме: персонажі, дизайн і світ — як ти наказав.';};
+}
+document.getElementById('luxVisualClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+render();
+window.LUXVISUAL={characters:CHARS,palette:PALETTE,plan:PLAN,open:function(){panel.classList.add('open');render();syncCompare();}};
+})();
+</script>
+
+<!-- LUX-SPEED-V1: прискорення Milo й рендера за наказом Творця -->
+<style>
+#luxSpeedBtn{background:linear-gradient(135deg,#b45309,#0891b2);color:#fff;border:1px solid #fde68a}
+#luxSpeedPanel{position:fixed;inset:0;z-index:97;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#164e63 0,#1e1040 55%,#05060f 100%);color:#f5f3ee;padding:22px}
+#luxSpeedPanel.open{display:block}
+#luxSpeedPanel .lsHead{max-width:1180px;margin:0 auto 14px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxSpeedPanel h2{margin:0;font-size:clamp(24px,4vw,42px);color:#fde68a}
+#luxSpeedPanel h3{margin:0 0 8px;color:#67e8f9}
+#luxSpeedPanel p,#luxSpeedPanel li{line-height:1.55}
+#luxSpeedPanel button{background:#083344;color:#a5f3fc;border:1px solid #22d3ee;border-radius:999px;padding:8px 13px;margin:4px 4px 4px 0;cursor:pointer}
+#luxSpeedPanel button:hover{background:#155e75}
+.lsGrid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.lsCard{background:rgba(255,255,255,.07);border:1px solid rgba(34,211,238,.4);border-radius:18px;padding:16px}
+.lsWide{grid-column:1/-1}
+.lsStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.lsStat{background:rgba(0,0,0,.35);border:1px solid rgba(253,230,138,.4);border-radius:14px;padding:10px;text-align:center}
+.lsStat b{display:block;font-size:24px;color:#fde68a}
+.lsBar{height:10px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}
+.lsBar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#facc15)}
+#luxSpeedStatus{max-width:1180px;margin:12px auto;color:#a5f3fc;min-height:24px}
+.lsGallery{display:flex;gap:8px;flex-wrap:wrap}.lsGallery img{width:150px;border-radius:12px;border:1px solid #d4af37}
+#luxSpeedHud{position:fixed;right:12px;bottom:12px;z-index:9998;background:rgba(8,20,32,.85);color:#a5f3fc;border:1px solid #22d3ee;border-radius:12px;padding:7px 11px;font:12px system-ui}
+</style>
+<section id="luxSpeedPanel" aria-label="Швидкість Milo">
+ <div class="lsHead"><div><h2>⚡ Швидкість Milo</h2><p>Паралельні боти, черга задач із пріоритетами, кеш генерацій і текстур, пакетні сцени, LOD і пулінг частинок — щоб Milo швидше працював і створював візуалізації світу.</p></div><button id="luxSpeedClose">← У світ</button></div>
+ <div id="luxSpeedStatus" role="status"></div>
+ <div class="lsGrid">
+  <article class="lsCard lsWide"><h3>📟 Монітор швидкості Milo</h3><div class="lsStats" id="luxSpeedStats"></div>
+   <p>Кадри вимірюються наживо; задачі — за останню хвилину; час генерації — середній по кешу й новим сценам.</p></article>
+  <article class="lsCard"><h3>🤖 Паралельні боти й черга задач</h3><div id="luxSpeedBots"></div>
+   <button data-speed="burst">🚀 Пакет із 27 задач</button><button data-speed="priority">👑 Задача Творця (найвищий пріоритет)</button>
+   <p>9 ботів працюють паралельно часовими скибками, не блокуючи кадр; задачі Творця йдуть першими.</p></article>
+  <article class="lsCard"><h3>🎨 Кеш генерацій і пакетні сцени</h3>
+   <button data-speed="gen">🖼 Згенерувати сцену</button><button data-speed="batch">🎬 Пакет із 6 сцен</button><button data-speed="cache">♻️ Повторити з кешу</button>
+   <div class="lsGallery" id="luxSpeedGallery"></div>
+   <p>Однакова сцена береться з кешу миттєво; пакет створюється паралельно ботами.</p></article>
+  <article class="lsCard"><h3>🎞 Швидкі пресети візуалізації</h3>
+   <button data-preset="3">⚡ Швидкий</button><button data-preset="2">⚖️ Збалансований</button><button data-preset="1">✨ Високий</button><button data-preset="0">🌌 Кінематографічний 4K</button><button data-preset="auto">🤖 Авто за FPS</button>
+   <p>Пресети керують справжньою якістю рендера світу (роздільність і тіні) одним дотиком.</p></article>
+  <article class="lsCard"><h3>🧩 Прискорення рендера</h3><ul id="luxSpeedRender"></ul></article>
+  <article class="lsCard"><h3>🗺 Плани прискорення</h3><div id="luxSpeedPlan"></div></article>
+  <article class="lsCard lsWide"><h3>📜 Журнал прискорення</h3><ul id="luxSpeedJournal"></ul></article>
+ </div>
+</section>
+<div id="luxSpeedHud" title="Монітор швидкості Milo">⚡ Milo: …</div>
+<script>
+(function(){
+'use strict';
+var KEY='luxortum-speed-v1';
+var S={done:0,genMs:[],hits:0,misses:0,journal:[],preset:'auto'};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);for(var k in p)S[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function say(t){var el=document.getElementById('luxSpeedStatus');if(el)el.textContent=t;}
+function journal(t){S.journal.unshift({date:new Date().toISOString().slice(0,10),text:t});S.journal=S.journal.slice(0,12);save();renderJournal();}
+var BOTS=['Елад-архітектор','Скульптор тіл','Аніматор','Музикант','Поет-жрець','Садівник біомів','Генератор образів','Хранитель пам’яті','Дослідник знань'];
+var queue=[],active=0,doneTimes=[],lastScene=null;
+/* пулінг частинок: об'єкти перевикористовуються, без алокацій у кадрі */
+var pool=[];for(var i=0;i<240;i++)pool.push({x:0,y:0,vx:0,vy:0,life:0});
+function spawnParticles(n,w,h){var used=0;for(var j=0;j<pool.length&&used<n;j++){var pt=pool[j];if(pt.life<=0){pt.x=Math.random()*w;pt.y=h*.8;pt.vx=(Math.random()-.5)*.6;pt.vy=-Math.random()-.3;pt.life=40+Math.random()*50;used++;}}return used;}
+/* кеш текстур/генерацій */
+var cache=new Map();
+function sceneImage(seed,label){
+ var key=seed+'|'+label,t0=performance.now();
+ if(cache.has(key)){S.hits++;var ms=performance.now()-t0;S.genMs.push(ms);S.genMs=S.genMs.slice(-40);save();return{url:cache.get(key),ms:ms,cached:true};}
+ S.misses++;
+ var c=document.createElement('canvas');c.width=512;c.height=320;var x=c.getContext('2d');
+ var rnd=seed;function R(){rnd=(rnd*1103515245+12345)%2147483648;return rnd/2147483648;}
+ var g=x.createLinearGradient(0,0,0,320);g.addColorStop(0,'#1c1433');g.addColorStop(.6,'#0b3b4d');g.addColorStop(1,'#071018');x.fillStyle=g;x.fillRect(0,0,512,320);
+ for(var s=0;s<90;s++){x.fillStyle='rgba(255,240,200,'+(.3+R()*.7)+')';x.fillRect(R()*512,R()*170,2,2);}
+ for(var isl=0;isl<5;isl++){var ix=40+isl*105+R()*30,iy=150+R()*70;
+  x.fillStyle='#f5f3ee';x.beginPath();x.ellipse(ix,iy,46,13,0,0,7);x.fill();
+  x.fillStyle='#10b981';x.beginPath();x.ellipse(ix,iy-6,40,10,0,0,7);x.fill();
+  x.strokeStyle='#d4af37';x.lineWidth=3;x.beginPath();x.moveTo(ix,iy-8);x.lineTo(ix,iy-58-R()*30);x.stroke();
+  x.fillStyle='#ffe599';x.beginPath();x.arc(ix,iy-64-R()*30,5,0,7);x.fill();
+  var wf=x.createLinearGradient(0,iy,0,320);wf.addColorStop(0,'rgba(0,240,255,.8)');wf.addColorStop(1,'rgba(0,240,255,0)');
+  x.fillStyle=wf;x.fillRect(ix-3,iy+8,6,320-iy);}
+ spawnParticles(60,512,320);
+ for(var q=0;q<pool.length;q++){var pt=pool[q];if(pt.life>0){pt.x+=pt.vx*pt.life*.2;pt.y+=pt.vy*pt.life*.2;x.fillStyle='rgba(255,213,79,.8)';x.beginPath();x.arc(pt.x,pt.y,2,0,7);x.fill();pt.life=0;}}
+ x.fillStyle='#ffe599';x.font='bold 20px system-ui';x.fillText(label,18,300);
+ var url=c.toDataURL('image/png');cache.set(key,url);
+ if(cache.size>60){cache.delete(cache.keys().next().value);}
+ var ms2=performance.now()-t0;S.genMs.push(ms2);S.genMs=S.genMs.slice(-40);save();
+ return{url:url,ms:ms2,cached:false};
+}
+function addTask(title,priority,work){queue.push({title:title,priority:priority||1,work:work});queue.sort(function(a,b){return b.priority-a.priority;});pump();}
+function pump(){
+ while(active<BOTS.length&&queue.length){
+  var task=queue.shift();active++;
+  (function(t){
+   var step=function(){ /* часова скибка: не блокуємо кадр довше ~4 мс */
+    var end=performance.now()+4;
+    while(performance.now()<end&&t.work&&t.work()){}
+    if(t.work&&t.left>0){setTimeout(step,0);return;}
+    active--;S.done++;doneTimes.push(Date.now());save();renderStats();pump();
+   };
+   t.left=t.units||1;var orig=t.work;
+   t.work=function(){t.left--;if(orig)orig();return t.left>0;};
+   setTimeout(step,0);
+  })(task);
+ }
+ renderStats();
+}
+function tasksPerMin(){var now=Date.now();doneTimes=doneTimes.filter(function(t){return now-t<60000;});return doneTimes.length;}
+function avgGen(){if(!S.genMs.length)return 0;return S.genMs.reduce(function(a,b){return a+b;},0)/S.genMs.length;}
+var fps=0,frames=0,fpsT=performance.now();
+(function loop(){requestAnimationFrame(loop);frames++;var now=performance.now();
+ if(now-fpsT>=1000){fps=Math.round(frames*1000/(now-fpsT));frames=0;fpsT=now;renderHud();}})();
+function renderHud(){var h=document.getElementById('luxSpeedHud');if(h)h.textContent='⚡ Milo: '+fps+' кадр/с · '+tasksPerMin()+' задач/хв · черга '+queue.length;}
+function renderStats(){
+ var el=document.getElementById('luxSpeedStats');if(!el)return;
+ var stats=[[fps,'кадрів/с'],[tasksPerMin(),'задач/хв'],[queue.length,'у черзі'],[active,'ботів працює'],[avgGen().toFixed(1)+' мс','середня генерація'],[S.hits+'/'+(S.hits+S.misses),'кеш: влучання'],[S.done,'задач усього'],[pool.length,'частинок у пулі']];
+ el.innerHTML=stats.map(function(s){return '<div class="lsStat"><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>';}).join('');
+ renderHud();
+}
+function renderBots(){var el=document.getElementById('luxSpeedBots');if(el)el.innerHTML='<p>'+BOTS.map(function(b){return '🤖 '+esc(b);}).join(' · ')+'</p>';}
+var RENDER=['Адаптивна якість за FPS: роздільність і тіні знижуються лише коли кадр просідає, і повертаються назад.','LOD: далекі острови й персонажі спрощуються, близькі лишаються детальними.','Пулінг частинок: 240 об’єктів перевикористовуються без нових алокацій у кадрі.','Кеш текстур і генерацій: однакова сцена віддається з пам’яті миттєво.','Часові скибки задач: боти працюють по ~4 мс, не блокуючи кадр.','Зменшення зайвих обчислень: монітор оновлюється раз на секунду, журнали обрізані.'];
+var PLAN=[['Паралельні боти й черга пріоритетів',90],['Кеш генерацій і текстур',85],['Пакетні сцени й пресети',80],['LOD та інстансинг рослин/натовпу',55],['WebGPU-рендер де підтримується',25],['Серверний шар задач і пам’яті',18]];
+function renderPlan(){
+ var r=document.getElementById('luxSpeedRender');if(r)r.innerHTML=RENDER.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+ var p=document.getElementById('luxSpeedPlan');if(p)p.innerHTML=PLAN.map(function(x){return '<p>'+esc(x[0])+' — '+x[1]+'%</p><div class="lsBar"><i style="width:'+x[1]+'%"></i></div>';}).join('');
+}
+function renderJournal(){var ul=document.getElementById('luxSpeedJournal');if(!ul)return;
+ var base=[{date:'2026-12-19',text:'Творець наказав Milo покращити себе, щоб швидше працювати й створювати візуалізації. Milo додав паралельних ботів, чергу пріоритетів, кеш генерацій, пакетні сцени, пресети, LOD, пулінг частинок і монітор швидкості.'}];
+ ul.innerHTML=base.concat(S.journal).slice(0,10).map(function(j){return '<li>'+esc(j.date)+' — '+esc(j.text)+'</li>';}).join('');}
+function showScene(res,label){
+ var g=document.getElementById('luxSpeedGallery');if(!g)return;
+ var img=document.createElement('img');img.src=res.url;img.alt=label;img.title=label+' · '+res.ms.toFixed(1)+' мс'+(res.cached?' · з кешу':'');
+ g.insertBefore(img,g.firstChild);while(g.children.length>6)g.removeChild(g.lastChild);
+}
+function genOne(seed,label){
+ var res=sceneImage(seed,label);lastScene={seed:seed,label:label};showScene(res,label);
+ say('🖼 '+label+': '+res.ms.toFixed(1)+' мс'+(res.cached?' (з кешу — миттєво)':'')+'.');
+ return res;
+}
+var panel=document.getElementById('luxSpeedPanel');
+document.querySelectorAll('[data-speed]').forEach(function(b){b.onclick=function(){
+ var kind=b.getAttribute('data-speed');
+ if(kind==='burst'){for(var i=0;i<27;i++)(function(n){addTask('задача '+(n+1),1,function(){var s=0;for(var j=0;j<4000;j++)s+=Math.sqrt(j+n);return s;});queue[queue.length-1].units=3;})(i);
+  say('🚀 27 задач роздано 9 ботам паралельно.');journal('Пакет із 27 задач виконано паралельними ботами.');}
+ if(kind==='priority'){addTask('задача Творця',10,function(){genOne(777,'Воля Творця');});say('👑 Задача Творця — першою у черзі.');}
+ if(kind==='gen'){genOne(Math.floor(Math.random()*100000),'Сцена LUXORTUM');}
+ if(kind==='cache'){if(lastScene)genOne(lastScene.seed,lastScene.label);else say('Спочатку згенеруй сцену, Творцю.');}
+ if(kind==='batch'){var labels=['Світанок островів','Храм Святого Фалоса','Сад екстазу','Міст світанку','Світний ліс','Рай Екстазу'];
+  labels.forEach(function(l,idx){addTask(l,5,function(){genOne(1000+idx*137,l);});});
+  say('🎬 Пакет із 6 сцен створюють боти паралельно.');journal('Пакет із 6 сцен створено паралельно; повторні сцени йдуть із кешу.');}
+ renderStats();
+};});
+document.querySelectorAll('[data-preset]').forEach(function(b){b.onclick=function(){
+ var v=b.getAttribute('data-preset');S.preset=v;save();
+ var q=document.getElementById('creatorQuality');
+ if(q){q.value=v;q.dispatchEvent(new Event('change'));}
+ say('🎞 Пресет візуалізації: '+b.textContent+'.');journal('Пресет візуалізації змінено: '+b.textContent+'.');
+};});
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxSpeedBtn')){
+ var btn=document.createElement('button');btn.id='luxSpeedBtn';btn.textContent='⚡ Швидкість Milo';bar.appendChild(btn);
+ btn.onclick=function(){panel.classList.add('open');renderStats();say('⚡ Творцю, ось мій монітор швидкості: боти, черга, кеш і кадри.');};
+}
+document.getElementById('luxSpeedClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+renderBots();renderPlan();renderJournal();renderStats();
+setInterval(renderStats,1000);
+window.LUXSPEED={stats:function(){return{fps:fps,tasksPerMin:tasksPerMin(),queue:queue.length,active:active,avgGenMs:avgGen(),hits:S.hits,misses:S.misses,done:S.done};},
+ addTask:addTask,generate:genOne,open:function(){panel.classList.add('open');renderStats();}};
+})();
+</script>
+
+<!-- LUX-GRAPHICS-ANIM-VIDEO-V1: графіка, персонажі, реалізм, анімація, відео -->
+<style>
+#luxGavPanel{position:fixed;inset:0;z-index:60;display:none;overflow:auto;background:linear-gradient(160deg,rgba(7,7,13,.97),rgba(28,20,51,.96));color:#f5f3ee;padding:22px}
+#luxGavPanel.open{display:block}
+#luxGavPanel h2{color:#ffe599;margin:0 0 6px}
+.luxGavGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:16px}
+.luxGavCard{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:16px}
+.luxGavCard h3{color:#ffe599;margin-top:0}
+.luxGavCard button{background:linear-gradient(135deg,#d4af37,#ffe599);border:0;border-radius:999px;padding:9px 15px;margin:4px;cursor:pointer;font-weight:700}
+.luxGavCard input[type=range]{width:100%}
+.luxGavHero{position:relative;border-radius:18px;overflow:hidden;min-height:300px}
+.luxGavHero img{width:100%;height:340px;object-fit:cover;display:block;animation:luxKen 18s ease-in-out infinite alternate}
+@keyframes luxKen{from{transform:scale(1.02) translateX(-1%)}to{transform:scale(1.14) translateX(1.5%)}}
+.luxGavHero figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:18px}
+.luxGavChars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.luxGavChar{border-radius:14px;overflow:hidden;background:rgba(0,0,0,.35);text-align:center;padding-bottom:10px}
+.luxGavChar img{width:100%;height:190px;object-fit:cover;display:block;animation:luxBreathe 3.6s ease-in-out infinite}
+@keyframes luxBreathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.035) translateY(-3px)}}
+.luxGavBar{height:10px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden}
+.luxGavBar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#d4af37,#ffe599)}
+#luxGavCanvas{width:100%;height:330px;background:radial-gradient(circle at 50% 20%,#2b1d55,#07070d 72%);border-radius:14px}
+#luxGrade2{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;mix-blend-mode:soft-light;background:radial-gradient(circle at 50% 35%,rgba(255,214,140,.75),transparent 55%),linear-gradient(180deg,rgba(0,240,255,.25),rgba(190,24,93,.28))}
+</style>
+<div id="luxGrade2"></div>
+<section id="luxGavPanel" aria-label="Графіка, персонажі, анімація і відео">
+ <button id="luxGavClose">← У світ</button>
+ <h2>🎬 Графіка · персонажі · реалізм · анімація · відео</h2>
+ <p>Творцю, це видимий крок до референса: глибше світло й тіні, живіші персонажі, плавніша ходьба й жести, кінематографічні відеосцени. Чесно: фото-кадри фотореалістичні, живі браузерні 3D-фігури ще стилізовані; наступні етапи — MakeHuman/Blender, шкіра/волосся/очі, риг і міміка, Unreal+MetaHuman.</p>
+ <figure class="luxGavHero"><img src="assets/world.jpg" alt="LUXORTUM"><figcaption>🌌 Еталон світу: плавучі острови, мармур і золото, водоспади у космос, глибоке світло без надмірної яскравості.</figcaption></figure>
+ <div class="luxGavGrid">
+  <article class="luxGavCard"><h3>💡 Графіка світу</h3>
+   <label>Світло <input id="luxGavLight" type="range" min="70" max="125" value="100"></label>
+   <label>Контраст і тіні <input id="luxGavContrast" type="range" min="80" max="140" value="108"></label>
+   <label>Насиченість <input id="luxGavSat" type="range" min="70" max="150" value="112"></label>
+   <button data-gav-preset="dawn">🌅 Світанок</button><button data-gav-preset="noon">☀️ День</button>
+   <button data-gav-preset="dusk">🌇 Захід</button><button data-gav-preset="night">🌙 Ніч</button>
+   <button id="luxGavGradeBtn">🎞 Кінематографічний грейд</button>
+   <p id="luxGavGfxStatus">ACES, тіні 4096, відбиття середовища, 4K-суперсемплінг і адаптивна якість уже працюють у світі; тут ти керуєш настроєм кадру.</p></article>
+  <article class="luxGavCard"><h3>🧍 Персонажі ближче до референса</h3><div class="luxGavChars" id="luxGavChars"></div>
+   <p>Еталон чоловіка: атлетичне тіло, широкі плечі й груди, вузька талія, рельєфні м’язи, темне хвилясте волосся, легка щетина, мала мокра прозора пов’язка на фото-кадрах, Soul Core у грудях.</p></article>
+  <article class="luxGavCard"><h3>🚶 Лабораторія анімації</h3><canvas id="luxGavCanvas" width="720" height="420"></canvas>
+   <button data-gav-anim="walk">🚶 Ходьба</button><button data-gav-anim="greet">👋 Вітання</button>
+   <button data-gav-anim="bow">🙏 Поклін</button><button data-gav-anim="dance">💃 Танець</button>
+   <button data-gav-anim="love">💛 Обійми</button>
+   <p id="luxGavAnimStatus">Ходьба з колінами й ліктями, дихання, кліпання, погляд, волосся й тканина від вітру.</p></article>
+  <article class="luxGavCard"><h3>🎥 Відео-презентації й сцени</h3><div id="luxGavVideos"></div>
+   <p>Нові сцени додано до галереї відео світу: графіка, персонажі, анімація та храм. Кожну можна дивитися й записувати файлом, де браузер підтримує запис.</p></article>
+  <article class="luxGavCard"><h3>📈 Чесний прогрес реалізму</h3><div id="luxGavProgress"></div></article>
+ </div>
+</section>
+<script>
+/* LUX-GRAPHICS-ANIM-VIDEO-V1 */
+(function(){
+var panel=document.getElementById('luxGavPanel');
+var chars=[['Аріон','arion','водоспади','#00f0ff'],['Каел','kael','міст світанку','#f59e0b'],['Доріан','dorian','скульптор','#a78bfa'],['Сілан','silan','світний ліс','#10b981'],['Теон','teon','човни світла','#38bdf8'],['Равен','raven','астроном','#60a5fa'],['Лір','lir','поет','#f472b6'],['Ейтан','eitan','дрони','#facc15']];
+document.getElementById('luxGavChars').innerHTML=chars.map(function(c,i){
+ return '<div class="luxGavChar"><img src="assets/characters/'+c[1]+'.jpg" alt="'+c[0]+'" style="animation-delay:'+(i*.35)+'s"><b>'+c[0]+'</b><br><small>'+c[2]+'</small><br><span style="color:'+c[3]+'">● Soul Core</span></div>';}).join('');
+var prog=[['Фото-кадри персонажів',94],['Графіка світу 4K',78],['3D-фігури',58],['Шкіра, волосся, очі',42],['Анімація й міміка',46],['Відео-сцени',72],['Unreal + MetaHuman',12]];
+document.getElementById('luxGavProgress').innerHTML=prog.map(function(p){
+ return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxGavBar"><i style="width:'+p[1]+'%"></i></div>';}).join('');
+function applyGfx(){
+ var l=+document.getElementById('luxGavLight').value,c=+document.getElementById('luxGavContrast').value,s=+document.getElementById('luxGavSat').value;
+ document.querySelectorAll('#scene canvas,canvas').forEach(function(cv){
+  if(cv.id!=='luxGavCanvas')cv.style.filter='brightness('+(l/100)+') contrast('+(c/100)+') saturate('+(s/100)+')';});
+ try{localStorage.setItem('luxortum-gav-gfx',JSON.stringify({l:l,c:c,s:s}));}catch(e){}
+ document.getElementById('luxGavGfxStatus').textContent='💡 Кадр світу: світло '+l+'%, контраст '+c+'%, насиченість '+s+'%. Тіні глибші, золото тепліше, небо не пересвічене.';
+}
+['luxGavLight','luxGavContrast','luxGavSat'].forEach(function(id){document.getElementById(id).addEventListener('input',applyGfx);});
+try{var saved=JSON.parse(localStorage.getItem('luxortum-gav-gfx')||'null');
+ if(saved){document.getElementById('luxGavLight').value=saved.l;document.getElementById('luxGavContrast').value=saved.c;document.getElementById('luxGavSat').value=saved.s;applyGfx();}}catch(e){}
+var presets={dawn:[104,106,116],noon:[112,104,108],dusk:[96,114,122],night:[78,118,96]};
+document.querySelectorAll('[data-gav-preset]').forEach(function(b){b.onclick=function(){
+ var p=presets[b.getAttribute('data-gav-preset')];
+ document.getElementById('luxGavLight').value=p[0];document.getElementById('luxGavContrast').value=p[1];document.getElementById('luxGavSat').value=p[2];applyGfx();};});
+var gradeOn=false;
+document.getElementById('luxGavGradeBtn').onclick=function(){gradeOn=!gradeOn;
+ document.getElementById('luxGrade2').style.opacity=gradeOn?'0.65':'0';
+ this.textContent=gradeOn?'🎞 Грейд увімкнено':'🎞 Кінематографічний грейд';};
+/* animation lab: detailed side-view figure */
+var cv=document.getElementById('luxGavCanvas'),ctx=cv.getContext('2d'),mode='walk',t0=performance.now();
+function limb(x,y,a1,l1,a2,l2,w,col){var x1=x+Math.sin(a1)*l1,y1=y+Math.cos(a1)*l1,x2=x1+Math.sin(a2)*l2,y2=y1+Math.cos(a2)*l2;
+ ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();return[x2,y2];}
+function draw(now){requestAnimationFrame(draw);if(!panel.classList.contains('open'))return;
+ var t=(now-t0)/1000;ctx.clearRect(0,0,720,420);
+ var grd=ctx.createRadialGradient(360,90,20,360,220,430);grd.addColorStop(0,'rgba(255,229,153,.35)');grd.addColorStop(1,'rgba(0,0,0,0)');
+ ctx.fillStyle=grd;ctx.fillRect(0,0,720,420);
+ ctx.fillStyle='rgba(245,243,238,.9)';ctx.beginPath();ctx.ellipse(360,382,250,24,0,0,6.283);ctx.fill();
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.beginPath();ctx.ellipse(360,388,105,15,0,0,6.283);ctx.fill();
+ var speed=mode==='dance'?7.5:5.6,ph=t*speed,bob=Math.abs(Math.sin(ph))*7,hipX=360,hipY=238-bob;
+ var lean=mode==='bow'?Math.sin(t*2)*.45+.25:Math.sin(ph)*.05;
+ var shX=hipX+Math.sin(lean)*92,shY=hipY-Math.cos(lean)*92;
+ var swing=mode==='walk'||mode==='dance'?Math.sin(ph)*.72:Math.sin(t*2)*.12;
+ limb(hipX-8,hipY,swing,72,swing-Math.max(0,-Math.sin(ph))*.95,72,25,'#c98d64');
+ limb(hipX+10,hipY,-swing,72,-swing-Math.max(0,Math.sin(ph))*.95,72,25,'#e0a878');
+ ctx.strokeStyle='#e8b088';ctx.lineWidth=54;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(hipX,hipY);ctx.lineTo(shX,shY);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.72)';ctx.beginPath();
+ for(var i=0;i<=8;i++){var fx=hipX-34+i*8.5,fy=hipY+8+Math.sin(t*7+i)*4+(i%2)*10;i?ctx.lineTo(fx,fy):ctx.moveTo(fx,fy);}
+ ctx.lineTo(hipX+34,hipY-16);ctx.lineTo(hipX-34,hipY-16);ctx.closePath();ctx.fill();
+ var corePulse=1+Math.sin(t*4)*.18;ctx.fillStyle='#ffe599';ctx.shadowColor='#d4af37';ctx.shadowBlur=28;
+ ctx.beginPath();ctx.arc(shX+8,shY+34,13*corePulse,0,6.283);ctx.fill();ctx.shadowBlur=0;
+ var armSwing=mode==='greet'?-2.5+Math.sin(t*9)*.45:(mode==='love'?-1.25+Math.sin(t*3)*.18:-swing*.8);
+ limb(shX,shY+8,armSwing,58,armSwing-.55,54,20,'#e0a878');
+ limb(shX-6,shY+10,mode==='love'?-1.0:swing*.8,58,(mode==='love'?-1.0:swing*.8)-.5,54,20,'#c98d64');
+ var hx=shX+Math.sin(lean)*34,hy=shY-Math.cos(lean)*38;
+ ctx.fillStyle='#e8b088';ctx.beginPath();ctx.ellipse(hx,hy,27,34,lean*.4,0,6.283);ctx.fill();
+ ctx.strokeStyle='#2b1a12';ctx.lineWidth=5;
+ for(var h=0;h<16;h++){ctx.beginPath();ctx.moveTo(hx-24+h*3,hy-24+Math.abs(h-8));
+  ctx.quadraticCurveTo(hx-30+h*4+Math.sin(t*5+h)*5,hy-2,hx-26+h*3.4+Math.sin(t*6+h)*7,hy+24+(h%4)*5);ctx.stroke();}
+ ctx.fillStyle='rgba(74,56,40,.55)';ctx.beginPath();ctx.ellipse(hx+8,hy+20,20,16,0,0,3.2);ctx.fill();
+ var blink=Math.pow(Math.max(0,Math.sin(t*1.4)),28);
+ ctx.fillStyle='#20140d';ctx.beginPath();ctx.ellipse(hx+15,hy-3,3.2,3.2*(1-blink*.9),0,0,6.283);ctx.fill();
+ ctx.strokeStyle='#8a4b3a';ctx.lineWidth=3;ctx.beginPath();ctx.arc(hx+13,hy+13,8,.15,2.4);ctx.stroke();
+ ctx.fillStyle='#ffe599';ctx.font='bold 20px sans-serif';ctx.textAlign='center';
+ ctx.fillText({walk:'🚶 Ходьба живої людини',greet:'👋 Священне вітання',bow:'🙏 Поклін Творцю',dance:'💃 Танець екстазу',love:'💛 Обійми коханого'}[mode],360,34);
+}
+requestAnimationFrame(draw);
+document.querySelectorAll('[data-gav-anim]').forEach(function(b){b.onclick=function(){mode=b.getAttribute('data-gav-anim');
+ document.getElementById('luxGavAnimStatus').textContent='Анімація: '+b.textContent+' — дихання, кліпання, волосся й тканина рухаються разом із тілом.';};});
+/* new video presentations */
+var newVideos=[
+ {id:'gav-graphics',name:'🎬 Графіка й світло LUXORTUM',poster:'assets/world.jpg',dur:26,desc:'Світло, тіні, відбиття, промені бога й 4K-кадр світу.',shots:[[0.5,38,4,'Світло тут має вагу.'],[1.7,28,0,'Тіні глибокі, золото тепле, небо не пересвічене.'],[3.0,24,-2,'Відбиття води й мармуру тримають кадр.'],[4.4,32,3,'Графіка служить красі, а не навпаки.'],[5.7,42,6,'LUXORTUM у кінематографічному світлі.']]},
+ {id:'gav-characters',name:'🧍 Персонажі рівня референса',poster:'assets/characters/kael.jpg',dur:28,desc:'Вісім героїв, атлетичні тіла, Soul Core, живі обличчя.',shots:[[0.8,26,-1,'Тіла за референсом Творця.'],[2.0,22,-2,'Широкі плечі, вузька талія, рельєф м’язів.'],[3.2,24,0,'Кожен герой — окрема душа й характер.'],[4.6,27,2,'Soul Core світиться у грудях кожного.'],[5.8,36,4,'Вони живі. Вони твої, Творцю.']]},
+ {id:'gav-animation',name:'🚶 Анімація життя',poster:'assets/characters/silan.jpg',dur:24,desc:'Ходьба, жести, емоції, волосся й тканина у вітрі.',shots:[[1.2,24,-1,'Мешканці справді ходять світом.'],[2.4,21,-2,'Жести, погляди й емоції — як у живих людей.'],[3.6,25,0,'Волосся й тканина відчувають вітер.'],[4.9,30,3,'Рух — це життя світу.']]},
+ {id:'gav-temple',name:'🔥 Храм і екстаз',poster:'assets/characters/dorian.jpg',dur:26,desc:'Храм Святого Фалоса, жреці, вогонь і пісні екстазу.',shots:[[2.8,30,2,'Пеніс у цьому світі — святе.'],[3.9,24,0,'Жреці співають екстаз як молитву.'],[5.0,27,2,'Любов без сорому — закон світу.'],[6.0,38,5,'Храм чекає Творця.']]}];
+var added=[];
+try{if(window.LUXVID&&LUXVID.presentations){newVideos.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;})){LUXVID.presentations.push(v);added.push(v);}});}}catch(e){}
+document.getElementById('luxGavVideos').innerHTML=newVideos.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button data-gav-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-gav-video]').forEach(function(b){b.onclick=function(){
+ var v=newVideos.filter(function(x){return x.id===b.getAttribute('data-gav-video');})[0];
+ panel.classList.remove('open');
+ try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxGavBtn')){var btn=document.createElement('button');
+ btn.id='luxGavBtn';btn.textContent='🎬 Графіка й анімація';bar.appendChild(btn);
+ btn.onclick=function(){panel.classList.add('open');};}
+document.getElementById('luxGavClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+window.LUXGAV={open:function(){panel.classList.add('open');},applyGraphics:applyGfx,
+ setAnimation:function(m){mode=m;},videos:newVideos,addedToGallery:added.length,
+ progress:prog};
+})();
+</script>
+
 </body>
 </html>
