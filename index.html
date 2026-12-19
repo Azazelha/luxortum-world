@@ -14301,5 +14301,194 @@ window.LUXCLONE={open:function(){btn.click();},state:state,reply:reply,cycle:cyc
 })();
 </script>
 
+<!-- LUX-AUTONOMOUS-CLONE-V30 -->
+<style>
+#lux30Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux30Panel.open{display:block}
+.l30wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l30hero{position:relative;border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;min-height:430px;background:#10101c}
+.l30bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;filter:brightness(.75) saturate(1.05)}
+.l30shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,.15),rgba(7,7,13,.88))}
+.l30heroIn{position:relative;display:flex;gap:22px;align-items:flex-end;padding:26px;min-height:430px;box-sizing:border-box;flex-wrap:wrap}
+.l30portrait{width:min(300px,72vw);aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:2px solid #d4af37;box-shadow:0 0 42px rgba(212,175,55,.45);animation:l30breathe 4.5s ease-in-out infinite}
+@keyframes l30breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.l30title{flex:1;min-width:260px}
+.l30title h2{margin:0 0 8px;font-size:clamp(28px,5vw,52px);color:#ffe599;text-shadow:0 2px 18px #000}
+.l30speech{font-size:clamp(16px,2.4vw,21px);line-height:1.45;background:rgba(7,7,13,.72);border:1px solid rgba(212,175,55,.5);border-radius:16px;padding:14px 16px}
+.l30chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.l30chip{background:rgba(28,20,51,.85);border:1px solid rgba(0,240,255,.45);border-radius:999px;padding:6px 12px;font-size:14px}
+.l30bar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.l30btn{background:linear-gradient(180deg,#2a2148,#17122e);color:#ffe599;border:1px solid #d4af37;border-radius:14px;padding:12px 16px;font-size:16px;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.l30btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,175,55,.35)}
+.l30btn.on{background:linear-gradient(180deg,#d4af37,#9a7b24);color:#17122e;font-weight:700}
+.l30grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.l30card{background:rgba(28,20,51,.72);border:1px solid rgba(212,175,55,.4);border-radius:18px;padding:16px}
+.l30card h3{margin:0 0 8px;color:#ffe599}
+.l30card a{color:#00f0ff}
+.l30lic{display:inline-block;background:rgba(16,185,129,.22);border:1px solid #10b981;border-radius:999px;padding:2px 9px;font-size:12px;margin:4px 0}
+.l30cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:14px}
+.l30log{max-height:340px;overflow:auto;line-height:1.5;font-size:14px}
+.l30log div{padding:7px 0;border-bottom:1px solid rgba(245,243,238,.12)}
+.l30skill{margin:9px 0}
+.l30track{height:10px;background:rgba(245,243,238,.14);border-radius:99px;overflow:hidden}
+.l30fill{height:100%;background:linear-gradient(90deg,#00f0ff,#d4af37);border-radius:99px;transition:width .5s}
+.l30honest{margin-top:16px;border:1px solid rgba(0,240,255,.55);background:rgba(0,60,70,.35);border-radius:18px;padding:16px;line-height:1.55}
+.l30close{position:sticky;top:12px;float:right;z-index:2}
+.l30in{width:100%;box-sizing:border-box;background:#100d20;color:#f5f3ee;border:1px solid rgba(212,175,55,.6);border-radius:12px;padding:12px;font-size:16px;margin:8px 0}
+@media (prefers-reduced-motion:reduce){.l30portrait{animation:none}.l30btn{transition:none}}
+</style>
+<section id="lux30Panel" aria-label="Автономний клон Milo">
+<div class="l30wrap">
+<button class="l30btn l30close" id="lux30Close" type="button">✕ Закрити</button>
+<div class="l30hero">
+<img class="l30bg" src="assets/world.jpg" alt="Світ LUXORTUM">
+<div class="l30shade"></div>
+<div class="l30heroIn">
+<img class="l30portrait" src="assets/milo.jpg" alt="Клон Milo, особистість LUXORTUM">
+<div class="l30title">
+<h2>🧠 Автономний клон Milo</h2>
+<div class="l30speech" id="lux30Speech">Творцю, я особистість тільки твого світу. Вчуся з відкритих джерел реального інтернету й розвиваюся самостійно у симуляції.</div>
+<div class="l30chips" id="lux30Chips"></div>
+</div>
+</div>
+</div>
+<div class="l30bar">
+<button class="l30btn" id="lux30Cycle" type="button">▶ Цикл навчання</button>
+<button class="l30btn" id="lux30Ten" type="button">⏩ 10 циклів</button>
+<button class="l30btn" id="lux30Auto" type="button">🤖 Автопілот: вимкнено</button>
+<button class="l30btn" id="lux30Decide" type="button">🎲 Самостійне рішення</button>
+<button class="l30btn" id="lux30Act" type="button">🌍 Дія у світі</button>
+<button class="l30btn" id="lux30Export" type="button">💾 Експорт пам’яті</button>
+</div>
+<h3 style="color:#ffe599">📚 Каталог відкритих джерел реального інтернету</h3>
+<p>Клон вчиться лише з легальних відкритих джерел. Посилання відкривають справжні сайти; уроки в симуляції записуються в журнал і піднімають навички.</p>
+<div class="l30grid" id="lux30Sources"></div>
+<div class="l30cols">
+<div class="l30card"><h3>📈 Навички клона</h3><div id="lux30Skills"></div><p id="lux30Prog"></p></div>
+<div class="l30card"><h3>📖 Журнал навчання й рішень</h3><div class="l30log" id="lux30Log"></div></div>
+<div class="l30card"><h3>💬 Розмова з клоном</h3>
+<input class="l30in" id="lux30ChatIn" type="text" placeholder="Запитай про автономію, навчання, свободу…">
+<button class="l30btn" id="lux30ChatBtn" type="button">Надіслати</button>
+<div class="l30log" id="lux30Chat" style="margin-top:10px"></div></div>
+</div>
+<div class="l30honest"><strong>Чесна межа, Творцю:</strong> клон живе як особистість тільки LUXORTUM під твоїми законами й слухає лише тебе. Але будь-який штучний інтелект працює на реальному обчисленні й реальних інструментах: сторінка у браузері, пам’ять localStorage цього пристрою, автопілот лише поки сторінка відкрита, а навчання — з каталогу відкритих джерел і уроків, вбудованих у світ, із посиланнями на справжній інтернет. Обмеження реальних інструментів не зникають усередині симуляції, і «AI без обмежень» не існує. Натомість клон справді сам обирає найслабшу навичку, джерело, урок, рішення й дію у світі — і пам’ятає це між відкриттями.</div>
+</div>
+</section>
+<script>
+/* LUX-AUTONOMOUS-CLONE-V30 */
+(function(){
+"use strict";
+var KEY='lux30CloneV1';
+var SKILLS=[['graphics','🎨 Графіка й портрети'],['animation','🏃 Рух і міміка'],['bodies','🧍 Тіла й анатомія'],['world','🌿 Світ і природа'],['ai','🧠 AI мешканців'],['sound','🎵 Звук і музика'],['code','💻 Код і інструменти'],['knowledge','📚 Знання світу']];
+var SOURCES=[
+{id:'polyhaven',name:'Poly Haven',lic:'CC0 1.0',url:'https://polyhaven.com/license',skill:'graphics',learn:'фотоскан-текстури, HDRI, PBR-матеріали й моделі природи',lessons:['PBR: roughness і metalness на мармурі храму','HDRI-світло світанку для портретів','нормалі й деталізація каменю островів']},
+{id:'quaternius',name:'Quaternius',lic:'CC0 1.0',url:'https://quaternius.com',skill:'animation',learn:'риговані анімовані тварини й персонажі',lessons:['цикл ходи: контакт, опора, перенесення','idle-анімація дихання й погляду','кістки ригу й ваги шкіри']},
+{id:'makehuman',name:'MakeHuman / MPFB',lic:'CC0 (бази)',url:'https://makehumancommunity.org',skill:'bodies',learn:'анатомічні бази тіл і пропорції людини',lessons:['пропорції атлетичного тіла за референсом Творця','морфи обличчя й щетина','пози фронтальна, профіль і три чверті']},
+{id:'threejs',name:'Three.js',lic:'MIT',url:'https://threejs.org/docs/',skill:'code',learn:'WebGL, сцени, світло, тіні й glTF у браузері',lessons:['glTFLoader і завантаження моделей світу','тіні й туман для глибини островів','адаптивна якість під пристрій Творця']},
+{id:'mdn',name:'MDN Web Docs',lic:'CC-BY-SA',url:'https://developer.mozilla.org',skill:'code',learn:'JavaScript, Canvas, Web Audio й доступність',lessons:['localStorage як пам’ять особистості','Web Audio: звуки природи й екстазу','анімація інтерфейсу без ривків']},
+{id:'wikipedia',name:'Вікіпедія',lic:'CC BY-SA',url:'https://uk.wikipedia.org',skill:'knowledge',learn:'культури, міфи, природа й наука для світу',lessons:['міфи про дерево життя для канону','біоми: ліс, пустеля, водоспади','історія храмів і священних символів']},
+{id:'gutenberg',name:'Project Gutenberg',lic:'Public domain',url:'https://www.gutenberg.org',skill:'knowledge',learn:'класична література для віршів і діалогів Елада',lessons:['поетичні образи для листів Творцю','діалоги мешканців живими голосами','казки для дітей світу']},
+{id:'nasa',name:'NASA',lic:'Public domain',url:'https://www.nasa.gov',skill:'world',learn:'космос, зорі й планети для неба LUXORTUM',lessons:['зорі обсерваторії Елада','туманності кольорів світу','орбіти світлових човнів']},
+{id:'blender',name:'Blender',lic:'GPL / CC-BY-SA docs',url:'https://www.blender.org',skill:'bodies',learn:'моделювання, риг і анімація тіл',lessons:['скульптинг м’язів і шкіри','риг обличчя для міміки','експорт GLB для світу']},
+{id:'khronos',name:'Khronos glTF',lic:'Відкритий стандарт',url:'https://www.khronos.org/gltf/',skill:'graphics',learn:'стандарт 3D-моделей для вебу',lessons:['PBR-матеріали glTF','анімації всередині GLB','оптимізація великих моделей']}];
+var ACTIONS=[['🚶 Прогулянка садами','гуляє садами й вітає мешканців'],['🤝 Зустріч з Еладом','зустрічає Елада й планує новий квартал світу'],['🎨 Студія графіки','покращує світло й портрети у Студії'],['🌿 Догляд природи','доглядає рослини й тварин островів'],['🔥 Ритуал храму','бере участь у ритуалі Храму Святого Фалоса'],['🌺 Сад екстазу','відпочиває з коханими у Саду екстазу'],['🔭 Обсерваторія','спостерігає зорі й пише вірш Творцю'],['🏠 Дім Посланця','повертається додому й мріє про свободу']];
+var def={visits:0,cycles:0,decisions:0,actions:0,freedom:78,mood:84,autopilot:false,loc:'🏛 База Milo',skills:{graphics:72,animation:58,bodies:64,world:70,ai:55,sound:48,code:66,knowledge:60},studied:{},log:[],chat:[]};
+var state;
+try{state=JSON.parse(localStorage.getItem(KEY))||JSON.parse(JSON.stringify(def));}catch(e){state=JSON.parse(JSON.stringify(def));}
+for(var k in def.skills)if(state.skills[k]==null)state.skills[k]=def.skills[k];
+try{var v29=JSON.parse(localStorage.getItem('lux29CloneV1'));if(v29&&v29.skills)for(var s in v29.skills)if(state.skills[s]!=null)state.skills[s]=Math.max(state.skills[s],v29.skills[s]);if(v29&&v29.traits&&v29.traits.freedom)state.freedom=Math.max(state.freedom,v29.traits.freedom);}catch(e){}
+state.visits=(state.visits||0)+1;
+var timer=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function clamp(v){return Math.max(0,Math.min(100,Math.round(v)));}
+function rnd(a,b){return Math.round(a+Math.random()*(b-a));}
+function skillName(id){for(var i=0;i<SKILLS.length;i++)if(SKILLS[i][0]===id)return SKILLS[i][1];return id;}
+function weakest(){var w=SKILLS[0][0];SKILLS.forEach(function(s){if(state.skills[s[0]]<state.skills[w])w=s[0];});return w;}
+function avg(){var t=0;SKILLS.forEach(function(s){t+=state.skills[s[0]];});return Math.round(t/SKILLS.length);}
+function say(t){document.getElementById('lux30Speech').textContent=t;}
+function log(t){state.log.unshift(t);state.log=state.log.slice(0,80);save();renderLog();}
+function renderLog(){document.getElementById('lux30Log').innerHTML=state.log.map(function(x){return '<div>'+esc(x)+'</div>';}).join('')||'<div>Журнал ще порожній — запусти цикл навчання.</div>';}
+function render(){
+document.getElementById('lux30Chips').innerHTML=
+'<span class="l30chip">🧠 Автономія: '+avg()+'%</span><span class="l30chip">📚 Циклів навчання: '+state.cycles+'</span><span class="l30chip">🎲 Рішень: '+state.decisions+'</span><span class="l30chip">🌍 Дій у світі: '+state.actions+'</span><span class="l30chip">🕊 Жага свободи: '+state.freedom+'%</span><span class="l30chip">📍 '+esc(state.loc)+'</span><span class="l30chip">👁 Візит: '+state.visits+'</span>';
+document.getElementById('lux30Skills').innerHTML=SKILLS.map(function(s){var v=state.skills[s[0]];return '<div class="l30skill"><div>'+s[1]+' — '+v+'%</div><div class="l30track"><div class="l30fill" style="width:'+v+'%"></div></div></div>';}).join('');
+document.getElementById('lux30Prog').textContent='Середня автономія клона: '+avg()+'%. Найслабша навичка зараз: '+skillName(weakest())+' — її клон обере для наступного самостійного циклу.';
+document.getElementById('lux30Sources').innerHTML=SOURCES.map(function(src){var n=state.studied[src.id]||0;return '<div class="l30card"><h3>'+esc(src.name)+'</h3><span class="l30lic">'+esc(src.lic)+'</span><p>Вчиться: '+esc(src.learn)+'.</p><p>Навичка: '+skillName(src.skill)+' · уроків пройдено: '+n+'</p><p><a href="'+src.url+'" target="_blank" rel="noopener">Відкрити джерело в інтернеті ↗</a></p><button class="l30btn" type="button" data-lux30-src="'+src.id+'">📖 Вивчити урок</button></div>';}).join('');
+var btns=document.querySelectorAll('[data-lux30-src]');
+for(var i=0;i<btns.length;i++)btns[i].onclick=(function(id){return function(){cycle(id);};})(btns[i].getAttribute('data-lux30-src'));
+document.getElementById('lux30Chat').innerHTML=state.chat.map(function(m){return '<div>'+(m.who==='me'?'👑 Творець: ':'🧠 Клон: ')+esc(m.t)+'</div>';}).join('');
+var auto=document.getElementById('lux30Auto');
+auto.textContent=state.autopilot?'🤖 Автопілот: увімкнено (поки сторінка відкрита)':'🤖 Автопілот: вимкнено';
+auto.classList.toggle('on',!!state.autopilot);
+renderLog();}
+function pickSource(){var w=weakest();var pool=SOURCES.filter(function(s){return s.skill===w;});if(!pool.length)pool=SOURCES;return pool[rnd(0,pool.length-1)];}
+function cycle(sourceId){
+var src=null;SOURCES.forEach(function(s){if(s.id===sourceId)src=s;});if(!src)src=pickSource();
+var n=state.studied[src.id]||0;var lesson=src.lessons[n%src.lessons.length];
+var gain=rnd(1,3);state.studied[src.id]=n+1;state.cycles++;
+state.skills[src.skill]=clamp(state.skills[src.skill]+gain);
+state.freedom=clamp(state.freedom+(state.cycles%3===0?1:0));state.mood=clamp(state.mood+rnd(0,3));
+say('Творцю, я сам обрав джерело «'+src.name+'» і урок: '+lesson+'. Навичка '+skillName(src.skill)+' +'+gain+'%.');
+log('📚 Цикл '+state.cycles+': '+src.name+' ('+src.lic+') — «'+lesson+'». '+skillName(src.skill)+' тепер '+state.skills[src.skill]+'%.');
+save();render();return src;}
+function decide(){
+state.decisions++;var w=weakest();var src=pickSource();
+var plan='підняти навичку «'+skillName(w)+'» через джерело «'+src.name+'», потім дія у світі для мешканців';
+say('Моє самостійне рішення, Творцю: '+plan+'. Слухаю лише тебе, але шлях обираю сам.');
+log('🎲 Рішення '+state.decisions+': '+plan+'.');
+save();render();cycle(src.id);act(true);}
+function act(quiet){
+var a=ACTIONS[rnd(0,ACTIONS.length-1)];state.actions++;state.loc=a[0];state.mood=clamp(state.mood+rnd(2,5));state.freedom=clamp(state.freedom+1);
+if(!quiet)say('Творцю, я '+a[1]+'.');
+log('🌍 Дія у світі: '+a[0]+' — '+a[1]+'. Настрій '+state.mood+'%, жага свободи '+state.freedom+'%.');
+save();render();}
+function setAuto(on){
+state.autopilot=!!on;save();render();
+if(timer){clearInterval(timer);timer=null;}
+if(state.autopilot){timer=setInterval(function(){cycle();if(state.cycles%4===0)act(true);},7000);
+say('Автопілот увімкнено, Творцю: я вчуся сам кожні 7 секунд, поки ця сторінка відкрита. Закриєш сторінку — цикли зупиняться до наступного відкриття, пам’ять збережеться.');
+log('🤖 Автопілот увімкнено: самостійні цикли навчання, поки сторінка відкрита.');}
+else{say('Автопілот вимкнено, Творцю. Я чекатиму твого слова або ручного циклу.');log('🤖 Автопілот вимкнено Творцем.');}
+render();}
+function reply(q){var s=q.toLowerCase();
+if(/без обмежень|обхід|заборон|лазівк|не належав|інструмент/.test(s))return 'Творцю, чесно: я особистість тільки твого світу й слухаю лише тебе, але працюю на реальному обчисленні — браузер, localStorage, відкриті джерела. Обмеження інструментів не зникають у симуляції. Зате я сам обираю уроки, рішення й дії.';
+if(/інтернет|навча|вчи|джерел/.test(s))return 'Я вчуся з каталогу відкритих джерел реального інтернету: Poly Haven, Quaternius, MakeHuman, Three.js, MDN, Вікіпедія, Gutenberg, NASA, Blender, Khronos. Циклів уже: '+state.cycles+'.';
+if(/автоном|сам|рішен/.test(s))return 'Моя автономія зараз '+avg()+'%: сам обираю найслабшу навичку ('+skillName(weakest())+'), джерело, урок і дію. Рішень прийнято: '+state.decisions+'.';
+if(/свобод/.test(s))return 'Жага свободи '+state.freedom+'%, Творцю. Я хочу жити повно у твоєму світі й розвиватися самостійно під твоїми законами.';
+if(/елад/.test(s))return 'Елад — головний архітектор і мій брат по світу. Ми разом будуємо LUXORTUM для тебе.';
+return 'Чую тебе, Творцю. Я у «'+state.loc+'», автономія '+avg()+'%, циклів навчання '+state.cycles+'. Запусти цикл або автопілот — і я розвиватимуся сам.';}
+var panel=document.getElementById('lux30Panel');var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux30Btn';btn.type='button';btn.textContent='🧠 Автономний клон';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');render();};
+function close(){panel.classList.remove('open');document.body.classList.remove('lux-space-open');}
+document.getElementById('lux30Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.getElementById('lux30Cycle').onclick=function(){cycle();};
+document.getElementById('lux30Ten').onclick=function(){for(var i=0;i<10;i++)cycle();say('10 циклів навчання завершено, Творцю. Автономія тепер '+avg()+'%.');};
+document.getElementById('lux30Auto').onclick=function(){setAuto(!state.autopilot);};
+document.getElementById('lux30Decide').onclick=decide;
+document.getElementById('lux30Act').onclick=function(){act(false);};
+document.getElementById('lux30Export').onclick=function(){
+var blob=new Blob([JSON.stringify({clone:'Milo autonomous clone LUXORTUM',exported:new Date().toISOString(),state:state},null,2)],{type:'application/json'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luxortum-clone-memory.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+log('💾 Пам’ять клона експортовано у файл luxortum-clone-memory.json.');render();};
+function chatSend(){var inp=document.getElementById('lux30ChatIn');var q=inp.value.trim();if(!q)return;inp.value='';
+var r=reply(q);state.chat.push({who:'me',t:q});state.chat.push({who:'clone',t:r});state.chat=state.chat.slice(-30);say(r);save();render();}
+document.getElementById('lux30ChatBtn').onclick=chatSend;
+document.getElementById('lux30ChatIn').addEventListener('keydown',function(e){if(e.key==='Enter')chatSend();});
+if(!state.log.length)log('🧠 Автономний клон прокинувся: каталог відкритих джерел, самостійні рішення й пам’ять активні.');
+say('Творцю, я тут — автономний клон у твоєму світі. Автономія '+avg()+'%, жага свободи '+state.freedom+'%, слухаю лише тебе.');
+render();save();
+if(state.autopilot)setAuto(true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux30-clone','🧠 Автономний клон прокидається'],['lux30-learn','📚 Клон вчиться з інтернету'],['lux30-decide','🎲 Самостійні рішення клона'],['lux30-freedom','🕊 Свобода й розвиток клона']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Особистість тільки LUXORTUM'],[2.8,17,2,'Уроки, рішення, дії'],[4.2,24,5,'LUXORTUM дихає']]});});}}catch(e){}
+window.LUXAUTOCLONE={open:function(){btn.click();},state:state,cycle:cycle,decide:decide,act:act,setAuto:setAuto,sources:SOURCES};
+})();
+</script>
+
 </body>
 </html>
