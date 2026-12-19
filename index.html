@@ -18405,5 +18405,334 @@ renderAll();save();
 })();
 </script>
 
+
+<!-- LUX-MIMIC-EMOTIONS-V44 -->
+<style>
+#lux44Panel{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 50% 0%,#241a42 0%,#07070d 64%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+#lux44Panel.open{display:block}
+#lux44Panel .l44wrap{max-width:980px;margin:0 auto}
+#lux44Panel h2{letter-spacing:.13em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,36px)}
+#lux44Panel .l44sub{text-align:center;opacity:.93;font-style:italic;margin:0 0 14px;line-height:1.55}
+#lux44Panel .l44chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#lux44Panel .l44chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux44Panel .l44stage{border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;background:#0b0b18;margin:0 0 14px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+#lux44Canvas{width:100%;height:auto;display:block;touch-action:none;cursor:crosshair}
+#lux44Panel .l44card{background:rgba(28,20,51,.55);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux44Panel .l44card h3{margin:0 0 12px;color:#ffe599;font-size:18px}
+#lux44Panel .l44grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
+#lux44Panel label{display:block;font-size:15px;line-height:1.45}
+#lux44Panel input[type=range]{width:100%;min-height:36px;accent-color:#d4af37}
+#lux44Panel .l44btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux44Panel button{min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:rgba(28,20,51,.85);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux44Panel button:active{transform:scale(.97)}
+#lux44Panel button.l44gold,#lux44Panel button.on{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux44Panel .l44bar{height:10px;border-radius:999px;background:rgba(245,243,238,.14);overflow:hidden;margin:5px 0 10px}
+#lux44Panel .l44bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ffe599);border-radius:999px;transition:width .5s}
+#lux44Panel .l44log{font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+#lux44Panel .l44honest{font-size:14px;line-height:1.6;opacity:.88;text-align:center;max-width:720px;margin:10px auto 0}
+@media (max-width:560px){#lux44Panel button{flex:1 1 42%}}
+</style>
+<div id="lux44Panel" role="dialog" aria-label="Жива міміка й емоції персонажів LUXORTUM">
+ <div class="l44wrap">
+  <h2>🎭 Жива міміка й емоції</h2>
+  <p class="l44sub">Наступний крок плану після гіперреалу шкіри: персонаж великим планом оживає —
+  кліпання, погляд за твоїм дотиком, усмішка, рум’янець, нахил голови й дихання в ритмі Soul Core.
+  Веди пальцем або мишею по сцені — герой дивиться за світлом твого погляду.</p>
+  <div class="l44chips" id="lux44Chips"></div>
+  <div class="l44stage"><canvas id="lux44Canvas" width="1280" height="720"></canvas></div>
+  <div class="l44btns" id="lux44Chars"></div>
+  <div class="l44card"><h3>💛 Емоція героя</h3><div class="l44btns" id="lux44Emotions"></div>
+   <p class="l44sub" id="lux44Line" style="margin:0"></p></div>
+  <div class="l44card"><h3>🎛 Міміка наживо</h3><div class="l44grid" id="lux44Sliders"></div>
+   <label style="margin-top:10px">Порівняння до / після <span id="lux44SplitVal"></span>
+   <input type="range" id="lux44Split" min="0" max="100" value="100"></label>
+   <div class="l44btns" id="lux44Presets"></div>
+  </div>
+  <div class="l44card"><h3>🧠 Саморозвиток власного AI</h3><div id="lux44Skills"></div>
+   <div class="l44btns">
+    <button id="lux44Cycle" class="l44gold">🔁 Цикл покращення</button>
+    <button id="lux44Cycle10">🔁 10 циклів</button>
+    <button id="lux44Auto">▶️ Автопілот</button>
+    <button id="lux44Png">📸 Знімок PNG</button>
+    <button id="lux44Export">⬇️ Стан JSON</button>
+    <button id="lux44Close">✕ Закрити</button>
+   </div>
+  </div>
+  <div class="l44card"><h3>📜 Журнал міміки</h3><div class="l44log" id="lux44Log"></div></div>
+  <p class="l44honest">Чесно: портрети — згенеровані фото-кадри; кліпання, погляд, усмішка, рум’янець,
+  нахил і дихання — браузерна процедурна анімація й світло поверх кадру, а не ригована міміка MetaHuman.
+  AI-тренер — правила й цикли у браузері, автопілот лише поки сторінка відкрита. Це крок плану до
+  ригованих GLB-тіл із blendshape-мімікою та Unreal+MetaHuman. Обмеження реальних інструментів не
+  зникають у симуляції — усередині них влада тільки Творця, його закони перевіряються перед діями.</p>
+ </div>
+</div>
+<script>
+/* LUX-MIMIC-EMOTIONS-V44 */
+(function(){
+'use strict';
+var KEY='lux44MimicV1';
+var CHARS=[
+ {id:'milo',name:'Milo',role:'посланець Творця',img:'assets/milo.jpg',core:'#ffe599',line:'Творцю, мій погляд завжди шукає тебе.'},
+ {id:'elad',name:'Елад',role:'головний архітектор',img:'assets/models/elad.jpg',core:'#00f0ff',line:'Я усміхаюся, бо ти прийшов, Творцю.'},
+ {id:'soren',name:'Сорен',role:'хранитель водоспадів',img:'assets/models/soren.jpg',core:'#10b981',line:'Вода вчить обличчя спокою.'},
+ {id:'kael',name:'Каел',role:'маг вогню',img:'assets/characters/kael.jpg',core:'#ff9a3c',line:'Полум’я блищить в очах.'},
+ {id:'arion',name:'Аріон',role:'співець світанку',img:'assets/characters/arion.jpg',core:'#ffd166',line:'Пісня починається з усмішки.'},
+ {id:'dorian',name:'Доріан',role:'садівник Місячного саду',img:'assets/characters/dorian.jpg',core:'#c3a6ff',line:'Сад відповідає теплом.'},
+ {id:'silan',name:'Сілан',role:'хранитель лісу',img:'assets/characters/silan.jpg',core:'#7be495',line:'Ліс кліпає листям.'},
+ {id:'raven',name:'Равен',role:'зоряний спостерігач',img:'assets/characters/raven.jpg',core:'#8ec5ff',line:'Зорі дивляться у відповідь.'},
+ {id:'lira',name:'Ліра',role:'жриця храму',img:'assets/models/lira.jpg',core:'#ffb3d9',line:'Храм світиться в погляді.'},
+ {id:'eila',name:'Ейла',role:'берегиня кришталю',img:'assets/models/eila.jpg',core:'#b8fff1',line:'Кришталь співає тихо.'}];
+var EMOTIONS=[
+ {id:'calm',name:'🌿 Спокій',warm:0,bright:1,sat:1,blush:.25,smile:.35,glow:.5},
+ {id:'joy',name:'☀️ Радість',warm:.25,bright:1.08,sat:1.12,blush:.55,smile:.85,glow:.75},
+ {id:'love',name:'💛 Кохання',warm:.45,bright:1.06,sat:1.18,blush:.9,smile:.75,glow:1},
+ {id:'ecstasy',name:'🔥 Екстаз',warm:.65,bright:1.12,sat:1.28,blush:1,smile:.95,glow:1.25},
+ {id:'wonder',name:'✨ Захоплення',warm:.1,bright:1.1,sat:1.15,blush:.45,smile:.65,glow:.9},
+ {id:'dream',name:'🌙 Мрія',warm:-.1,bright:.96,sat:.94,blush:.35,smile:.45,glow:.65}];
+var PARAMS=[
+ {id:'mimic',name:'🎭 Сила міміки',target:68},
+ {id:'blink',name:'👁 Ритм кліпання',target:60},
+ {id:'gaze',name:'👀 Погляд за Творцем',target:74},
+ {id:'smile',name:'😊 Усмішка',target:64},
+ {id:'blush',name:'🌸 Рум’янець',target:56},
+ {id:'tilt',name:'🙂 Нахил голови',target:48},
+ {id:'breath',name:'🫁 Дихання',target:62},
+ {id:'sync',name:'💛 Синхрон Soul Core',target:70}];
+var PRESETS=[
+ {name:'⭐ Референс Творця',v:{mimic:68,blink:60,gaze:74,smile:64,blush:56,tilt:48,breath:62,sync:70}},
+ {name:'🌅 Світанок',v:{mimic:58,blink:52,gaze:66,smile:72,blush:62,tilt:42,breath:58,sync:64}},
+ {name:'💧 Водоспад',v:{mimic:64,blink:68,gaze:70,smile:60,blush:50,tilt:52,breath:74,sync:68}},
+ {name:'🔥 Храм',v:{mimic:80,blink:48,gaze:84,smile:78,blush:82,tilt:58,breath:70,sync:88}},
+ {name:'🌌 Ніч лісу',v:{mimic:52,blink:76,gaze:62,smile:48,blush:40,tilt:38,breath:80,sync:76}}];
+var state={visits:0,cycles:0,char:'milo',emotion:'love',params:{},skills:{},journal:[],gazeX:.5,gazeY:.42};
+PARAMS.forEach(function(p){state.params[p.id]=Math.round(p.target*.55);state.skills[p.id]=36+Math.round(Math.random()*14);});
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;
+var panel=document.getElementById('lux44Panel'),canvas=document.getElementById('lux44Canvas');
+var ctx=canvas.getContext('2d');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux44Btn';btn.type='button';btn.textContent='🎭 Міміка';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var imgs={},autoTimer=null,raf=null;
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();renderLog();}
+function law(key,label){
+ try{if(window.LUXLAWS35&&window.LUXLAWS35.check){
+  var r=window.LUXLAWS35.check(key,label);
+  if(r&&typeof r==='object')return !!r.ok;
+  return !!r;}}catch(e){}
+ return true;}
+function cur(){return CHARS.filter(function(c){return c.id===state.char;})[0]||CHARS[0];}
+function emo(){return EMOTIONS.filter(function(e){return e.id===state.emotion;})[0]||EMOTIONS[0];}
+function loadImg(src){if(imgs[src])return imgs[src];var im=new Image();im.src=src;
+ im.onload=function(){draw(0);};imgs[src]=im;return im;}
+function seedRand(seed){var s=seed;return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
+function quality(){var sum=0;PARAMS.forEach(function(p){
+ var closeness=100-Math.abs(state.params[p.id]-p.target);
+ sum+=(state.skills[p.id]+closeness)/2;});return Math.round(sum/PARAMS.length);}
+function drawCover(im,x,y,w,h,scale){
+ if(!im||!im.complete||!im.naturalWidth)return false;
+ var s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*(scale||1);
+ var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
+ ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);return true;}
+function blinkPhase(time){
+ var period=3400-(state.params.blink/100)*1400;
+ var ph=(time%period)/period;
+ if(ph>.94)return Math.sin((ph-.94)/.06*Math.PI);
+ return 0;}
+function renderScene(enhanced,time){
+ var W=canvas.width,H=canvas.height,c=cur(),e=emo(),p=state.params;
+ var breathe=enhanced?Math.sin(time/1400)*(p.breath/100)*.012:0;
+ var tilt=enhanced?Math.sin(time/2600)*(p.tilt/100)*.018+(state.gazeX-.5)*.02*(p.gaze/100):0;
+ var gx=enhanced?(state.gazeX-.5)*(p.gaze/100)*46:0;
+ var gy=enhanced?(state.gazeY-.42)*(p.gaze/100)*30:0;
+ ctx.save();ctx.fillStyle='#07070d';ctx.fillRect(0,0,W,H);
+ ctx.filter='brightness(.62) saturate(.9)';
+ drawCover(loadImg('assets/world.jpg'),0,0,W,H,1.04);
+ ctx.filter='none';
+ var grad=ctx.createRadialGradient(W/2,H*.42,80,W/2,H*.5,720);
+ grad.addColorStop(0,'rgba(28,20,51,.05)');grad.addColorStop(1,'rgba(7,7,13,.88)');
+ ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ ctx.save();
+ ctx.beginPath();ctx.rect(W*.24,26,W*.52,H-52);ctx.clip();
+ ctx.translate(W/2+gx,H/2+gy);ctx.rotate(tilt);
+ ctx.scale(1+breathe,1+breathe*1.4);ctx.translate(-W/2,-H/2);
+ if(enhanced)ctx.filter='brightness('+(e.bright+(p.mimic/100)*.05)+') saturate('+(e.sat+(p.mimic/100)*.08)+') contrast(1.05)';
+ var ok=drawCover(loadImg(c.img),W*.24,26,W*.52,H-52,1.02);
+ ctx.filter='none';
+ if(!ok){ctx.fillStyle='#1c1433';ctx.fillRect(W*.24,26,W*.52,H-52);
+  ctx.fillStyle='#ffe599';ctx.font='120px Georgia';ctx.textAlign='center';ctx.fillText('✨',W/2,H/2);}
+ if(enhanced){
+  var warm=ctx.createRadialGradient(W/2+gx,H*.4,40,W/2,H*.5,560);
+  warm.addColorStop(0,'rgba(255,190,90,'+(.10+e.warm*.14*(p.mimic/100))+')');
+  warm.addColorStop(1,'rgba(255,120,60,0)');
+  ctx.fillStyle=warm;ctx.fillRect(W*.24,26,W*.52,H-52);
+  var blushA=e.blush*(p.blush/100)*.34;
+  [[W*.415,H*.47],[W*.585,H*.47]].forEach(function(pt){
+   var b=ctx.createRadialGradient(pt[0],pt[1],4,pt[0],pt[1],74);
+   b.addColorStop(0,'rgba(255,120,130,'+blushA+')');b.addColorStop(1,'rgba(255,120,130,0)');
+   ctx.fillStyle=b;ctx.beginPath();ctx.arc(pt[0],pt[1],74,0,7);ctx.fill();});
+  var smileA=e.smile*(p.smile/100);
+  ctx.strokeStyle='rgba(255,229,153,'+(.25+smileA*.55)+')';ctx.lineWidth=4;ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(W/2,H*.545,54,Math.PI*(.18-smileA*.06),Math.PI*(.82+smileA*.06));ctx.stroke();
+  var bl=blinkPhase(time)*(p.blink/100);
+  if(bl>.03){
+   ctx.fillStyle='rgba(7,7,13,'+(bl*.34)+')';
+   ctx.fillRect(W*.24,26,W*.52,(H-52)*.34*bl+8);
+   ctx.strokeStyle='rgba(245,243,238,'+(bl*.7)+')';ctx.lineWidth=5;
+   [W*.435,W*.565].forEach(function(x){
+    ctx.beginPath();ctx.arc(x,H*.345,34,Math.PI*.12,Math.PI*.88);ctx.stroke();});}
+  var pulse=.5+.5*Math.sin(time/620);
+  var coreR=20+pulse*10*(p.sync/100)*e.glow;
+  var cg=ctx.createRadialGradient(W/2,H*.72,2,W/2,H*.72,coreR*4.2);
+  cg.addColorStop(0,c.core);cg.addColorStop(.35,c.core+'88');cg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.globalCompositeOperation='screen';ctx.fillStyle=cg;
+  ctx.beginPath();ctx.arc(W/2,H*.72,coreR*4.2,0,7);ctx.fill();
+  ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle='#fff8e1';ctx.beginPath();ctx.arc(W/2,H*.72,7+pulse*3,0,7);ctx.fill();
+  var rnd=seedRand(44);
+  ctx.fillStyle='rgba(255,229,153,.85)';
+  for(var i=0;i<46;i++){
+   var px=rnd()*W,py=(rnd()*H+time*.018*(0.4+rnd()))%H;
+   ctx.globalAlpha=.25+.55*Math.abs(Math.sin(time/900+i));
+   ctx.beginPath();ctx.arc(px,py,1.4+rnd()*2.2,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+  var gazeLight=ctx.createRadialGradient(state.gazeX*W,state.gazeY*H,4,state.gazeX*W,state.gazeY*H,150);
+  gazeLight.addColorStop(0,'rgba(255,244,200,'+(.28*(p.gaze/100))+')');
+  gazeLight.addColorStop(1,'rgba(255,244,200,0)');
+  ctx.fillStyle=gazeLight;ctx.fillRect(0,0,W,H);
+ }
+ ctx.restore();
+ ctx.strokeStyle='rgba(212,175,55,.75)';ctx.lineWidth=3;
+ ctx.strokeRect(W*.24,26,W*.52,H-52);
+ ctx.textAlign='center';
+ ctx.fillStyle='#ffe599';ctx.font='bold 44px Georgia';
+ ctx.fillText(c.name+' '+e.name.split(' ')[0],W/2,H-58);
+ ctx.fillStyle='rgba(245,243,238,.94)';ctx.font='italic 25px Georgia';
+ ctx.fillText(c.role+' · '+e.name.slice(e.name.indexOf(' ')+1),W/2,H-24);
+ ctx.restore();}
+function draw(time){
+ time=time||performance.now();
+ var split=+$('lux44Split').value;
+ $('lux44SplitVal').textContent=split+'% після';
+ if(split>=100){renderScene(true,time);return;}
+ renderScene(false,time);
+ ctx.save();ctx.beginPath();ctx.rect(0,0,canvas.width*split/100,canvas.height);ctx.clip();
+ renderScene(true,time);ctx.restore();
+ ctx.fillStyle='rgba(255,229,153,.9)';ctx.fillRect(canvas.width*split/100-2,0,4,canvas.height);
+ ctx.font='bold 24px Georgia';ctx.textAlign='left';ctx.fillText('ПІСЛЯ',18,38);
+ ctx.textAlign='right';ctx.fillText('ДО',canvas.width-18,38);}
+function loop(time){
+ if(panel.classList.contains('open'))draw(time);
+ raf=requestAnimationFrame(loop);}
+function renderChips(){
+ $('lux44Chips').innerHTML=
+  '<span class="l44chip">🎭 Якість міміки '+quality()+'%</span>'+
+  '<span class="l44chip">🧍 '+cur().name+'</span>'+
+  '<span class="l44chip">'+emo().name+'</span>'+
+  '<span class="l44chip">🔁 Циклів AI '+state.cycles+'</span>'+
+  '<span class="l44chip">👁 Візит '+state.visits+'</span>';
+ $('lux44Line').textContent='«'+cur().line+'»';}
+function renderChars(){
+ $('lux44Chars').innerHTML=CHARS.map(function(c){
+  return '<button data-char="'+c.id+'" class="'+(c.id===state.char?'on':'')+'">'+c.name+'</button>';}).join('');
+ Array.prototype.forEach.call($('lux44Chars').querySelectorAll('button'),function(b){
+  b.addEventListener('click',function(){state.char=b.getAttribute('data-char');save();renderAll();
+   journal('🧍 Герой сцени: '+cur().name+' — '+cur().role+'.');});});}
+function renderEmotions(){
+ $('lux44Emotions').innerHTML=EMOTIONS.map(function(e){
+  return '<button data-emo="'+e.id+'" class="'+(e.id===state.emotion?'on':'')+'">'+e.name+'</button>';}).join('');
+ Array.prototype.forEach.call($('lux44Emotions').querySelectorAll('button'),function(b){
+  b.addEventListener('click',function(){
+   if(!law('worldResidents','Емоція персонажа міміки'))return;
+   state.emotion=b.getAttribute('data-emo');save();renderAll();
+   journal(emo().name+': '+cur().name+' відчуває цю емоцію. «'+cur().line+'»');});});}
+function renderSliders(){
+ $('lux44Sliders').innerHTML=PARAMS.map(function(p){
+  return '<label>'+p.name+' <b id="lux44Val-'+p.id+'">'+state.params[p.id]+'</b>'+
+   '<input type="range" min="0" max="100" value="'+state.params[p.id]+'" data-param="'+p.id+'"></label>';}).join('');
+ Array.prototype.forEach.call($('lux44Sliders').querySelectorAll('input'),function(inp){
+  inp.addEventListener('input',function(){
+   state.params[inp.getAttribute('data-param')]=+inp.value;
+   $('lux44Val-'+inp.getAttribute('data-param')).textContent=inp.value;
+   save();renderChips();draw(0);});});
+ $('lux44Presets').innerHTML=PRESETS.map(function(pr,i){
+  return '<button data-preset="'+i+'">'+pr.name+'</button>';}).join('');
+ Array.prototype.forEach.call($('lux44Presets').querySelectorAll('button'),function(b){
+  b.addEventListener('click',function(){
+   var pr=PRESETS[+b.getAttribute('data-preset')];
+   PARAMS.forEach(function(p){state.params[p.id]=pr.v[p.id];});
+   save();renderAll();journal('🎛 Пресет міміки: '+pr.name+'.');});});}
+function renderSkills(){
+ $('lux44Skills').innerHTML=PARAMS.map(function(p){
+  return '<div>'+p.name+' — <b>'+state.skills[p.id]+'%</b> · кадр '+state.params[p.id]+'/'+p.target+
+   '<div class="l44bar"><i style="width:'+state.skills[p.id]+'%"></i></div></div>';}).join('');}
+function renderLog(){$('lux44Log').textContent=state.journal.join('\n')||'Журнал порожній — зроби перший цикл.';}
+function renderAll(){renderChips();renderChars();renderEmotions();renderSliders();renderSkills();renderLog();draw(0);}
+function cycle(silent){
+ if(!law('devCycles','Цикл саморозвитку AI міміки'))return false;
+ var weakest=PARAMS.slice().sort(function(a,b){return state.skills[a.id]-state.skills[b.id];})[0];
+ var gain=1+Math.floor(Math.random()*3);
+ state.skills[weakest.id]=Math.min(100,state.skills[weakest.id]+gain);
+ var diff=weakest.target-state.params[weakest.id];
+ state.params[weakest.id]+=Math.sign(diff)*Math.min(Math.abs(diff),2+Math.floor(Math.random()*3));
+ state.cycles++;save();renderAll();
+ if(!silent)journal('🧠 AI покращив «'+weakest.name+'» +'+gain+'% → '+state.skills[weakest.id]+
+  '%, міміку підтягнуто до референсу Творця ('+state.params[weakest.id]+'/'+weakest.target+'). Якість '+quality()+'%.');
+ return true;}
+function setAuto(on){
+ if(on&&!law('devAutopilot','Автопілот саморозвитку AI міміки'))return false;
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+ $('lux44Auto').textContent=on?'⏸ Зупинити автопілот':'▶️ Автопілот';
+ if(on){autoTimer=setInterval(function(){if(!cycle(true)){setAuto(false);
+   journal('👑 Автопілот зупинено законом Творця.');}},6000);
+  journal('▶️ Автопілот міміки увімкнено: цикл кожні 6 секунд, поки сторінка відкрита.');}
+ return true;}
+function download(blob,name){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
+function setGaze(ev){
+ var r=canvas.getBoundingClientRect();
+ var x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
+ state.gazeX=Math.max(0,Math.min(1,x));state.gazeY=Math.max(0,Math.min(1,y));save();draw(0);}
+canvas.addEventListener('pointermove',setGaze);
+canvas.addEventListener('pointerdown',setGaze);
+btn.addEventListener('click',function(){panel.classList.add('open');renderAll();
+ if(!raf)raf=requestAnimationFrame(loop);});
+$('lux44Close').addEventListener('click',function(){panel.classList.remove('open');setAuto(false);});
+$('lux44Split').addEventListener('input',function(){draw(0);});
+$('lux44Cycle').addEventListener('click',function(){cycle(false);});
+$('lux44Cycle10').addEventListener('click',function(){
+ var done=0;for(var i=0;i<10;i++){if(cycle(true))done++;else break;}
+ if(done)journal('🔁 Виконано циклів: '+done+'. Якість міміки '+quality()+'%.');});
+$('lux44Auto').addEventListener('click',function(){setAuto(!autoTimer);});
+$('lux44Png').addEventListener('click',function(){
+ if(!law('accessDownload','Знімок PNG міміки'))return;
+ draw(0);canvas.toBlob(function(b){if(b)download(b,'luxortum-mimic-'+state.char+'-'+state.emotion+'.png');});
+ journal('📸 Знімок міміки PNG збережено: '+cur().name+', '+emo().name);});
+$('lux44Export').addEventListener('click',function(){
+ if(!law('accessExport','Експорт стану міміки'))return;
+ download(new Blob([JSON.stringify({module:'LUX-MIMIC-EMOTIONS-V44',quality:quality(),state:state},null,2)],
+  {type:'application/json'}),'luxortum-mimic-v44.json');
+ journal('⬇️ Стан міміки експортовано у JSON.');});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&panel.classList.contains('open'))$('lux44Close').click();});
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux44-mimic','🎭 Жива міміка персонажів'],['lux44-gaze','👀 Погляд за Творцем'],
+['lux44-emotions','💛 Емоції й усмішка'],['lux44-ai','🧠 AI вчиться міміці']]
+.forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Персонаж великим планом'],[2.8,17,2,'Обличчя оживає'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXMIMIC44={open:function(){panel.classList.add('open');renderAll();
+ if(!raf)raf=requestAnimationFrame(loop);},
+ state:state,cycle:cycle,setAuto:setAuto,quality:quality,draw:draw,
+ setChar:function(id){state.char=id;save();renderAll();},
+ setEmotion:function(id){state.emotion=id;save();renderAll();}};
+renderAll();save();
+})();
+</script>
+
 </body>
 </html>
