@@ -13559,5 +13559,82 @@ window.LUXMOTION={open:open,close:close,state:state,characters:CHARS,apply:apply
 })();
 </script>
 
+
+<!-- LUX-MENU-MODELS-V25: меню, ярлики, переходи, CC0 3D-моделі людей -->
+<style>
+#actionBar{max-width:min(1180px,97vw);flex-wrap:wrap;justify-content:center;padding:10px 12px;border-radius:26px;background:linear-gradient(160deg,rgba(20,14,38,.78),rgba(8,8,20,.72));backdrop-filter:blur(14px);border:1px solid rgba(255,229,153,.35);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+#actionBar button{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.22,1.4,.36,1),box-shadow .35s,filter .35s;animation:lux25rise .7s cubic-bezier(.22,.9,.3,1.2) both}
+#actionBar button:hover,#actionBar button:focus-visible{transform:translateY(-5px) scale(1.05);filter:brightness(1.1);box-shadow:0 14px 34px rgba(212,175,55,.45)}
+#actionBar button:active{transform:translateY(-1px) scale(.97)}
+#actionBar button::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s}
+#actionBar button:hover::after{transform:translateX(120%)}
+@keyframes lux25rise{from{opacity:0;transform:translateY(26px) scale(.9)}to{opacity:1;transform:none}}
+#lux25Orb{position:fixed;left:18px;top:18px;z-index:60;width:64px;height:64px;border-radius:50%;border:1px solid #ffe599;background:radial-gradient(circle at 32% 28%,#fff7d6,#d4af37 55%,#7a5b12);color:#241a02;font-size:28px;cursor:pointer;box-shadow:0 12px 36px rgba(212,175,55,.5);animation:lux25float 3.6s ease-in-out infinite;transition:transform .35s}
+#lux25Orb:hover{transform:scale(1.12) rotate(-6deg)}
+@keyframes lux25float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#lux25Menu{position:fixed;inset:0;z-index:59;display:none;overflow:auto;padding:96px 20px 40px;background:radial-gradient(1000px 600px at 50% -10%,rgba(212,175,55,.28),transparent),linear-gradient(180deg,rgba(7,7,20,.94),rgba(16,10,34,.96));color:#f5f3ee;font-family:inherit}
+#lux25Menu.open{display:block;animation:lux25fade .45s both}
+@keyframes lux25fade{from{opacity:0}to{opacity:1}}
+#lux25Menu h2{font-size:clamp(28px,5vw,46px);margin:0 0 6px;color:#ffe599}
+#lux25Menu .sub{opacity:.85;margin-bottom:22px}
+.lux25grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;max-width:1180px;margin:0 auto}
+.lux25tile{text-align:left;cursor:pointer;border:1px solid rgba(255,229,153,.4);border-radius:22px;padding:20px;color:#f5f3ee;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));transition:transform .4s cubic-bezier(.22,1.4,.36,1),box-shadow .4s,border-color .4s;animation:lux25rise .65s both}
+.lux25tile:hover{transform:translateY(-8px) scale(1.03) rotate(-.5deg);box-shadow:0 22px 48px rgba(212,175,55,.35);border-color:#ffe599}
+.lux25tile .ic{font-size:40px;display:block;margin-bottom:10px;animation:lux25float 3.2s ease-in-out infinite}
+.lux25tile b{font-size:19px;color:#ffe599}.lux25tile p{opacity:.85;line-height:1.45}
+.lux25models{max-width:1180px;margin:28px auto 0}
+.lux25models a{color:#ffe599}
+#lux25Curtain{position:fixed;inset:0;z-index:80;pointer-events:none;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 50%,rgba(255,229,153,.95),rgba(212,175,55,.75) 35%,rgba(7,7,20,.96) 75%);color:#241a02;font-size:clamp(24px,5vw,44px);font-weight:900;opacity:0;transform:scale(1.15);transition:opacity .55s,transform .55s}
+#lux25Curtain.show{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion:reduce){#lux25Orb,.lux25tile .ic,#actionBar button{animation:none!important;transition:none!important}}
+</style>
+<button id="lux25Orb" type="button" aria-label="Меню LUXORTUM">☰</button>
+<section id="lux25Menu" aria-label="Меню LUXORTUM">
+ <h2>✨ Меню LUXORTUM</h2><p class="sub">Ярлики світу: обери простір — світлова завіса перенесе тебе туди.</p>
+ <div class="lux25grid" id="lux25Grid"></div>
+ <div class="lux25models"><h3>🧍 3D-моделі людей (CC0)</h3>
+ <p>Нові легальні моделі з Poly Haven, ліцензія CC0 1.0: <a href="assets/models/cc0/marble_bust_01/marble_bust_01_1k.gltf" download>Мармуровий бюст чоловіка (glTF)</a> · <a href="assets/models/cc0/gothic_statue/gothic_statue_1k.gltf" download>Готична статуя (glTF)</a> · <a href="assets/models/milo.glb" download>Milo (GLB, MakeHuman CC0)</a> · <a href="assets/models/elad.glb" download>Елад (GLB)</a>. Моделі інтегровано у світ як скульптури храму й персонажі; фото-кадри фотореалістичні, живий 3D ще стилізований.</p></div>
+ <p><button type="button" id="lux25Close">← Закрити меню</button></p>
+</section>
+<div id="lux25Curtain" aria-hidden="true"></div>
+<script>
+/* LUX-MENU-MODELS-V25 */
+(function(){
+'use strict';
+function el(id){return document.getElementById(id);}
+var DEST=[
+ {ic:'🌌',name:'У світ',desc:'Плавучі острови, мешканці й тварини ходять, повний екран.',target:'worldPanelBtn',label:'🌌 Входимо у світ…'},
+ {ic:'🔥',name:'У храм',desc:'Храм Святого Фалоса: жреці, проповіді й церемонії.',target:'luxTempleBtn',label:'🔥 До храму…'},
+ {ic:'🛏',name:'У домівки',desc:'Наша спальня й Дім Творця і Milo.',target:'bedroomBtn',label:'🛏 Додому…'},
+ {ic:'🏛',name:'Мій простір',desc:'База Milo: сервіси, студія, майстерня й пам’ять.',target:'baseBtn',label:'🏛 База Milo…'},
+ {ic:'🤖',name:'Простір помічників',desc:'Елад напряму, боти-помічники, Gemini й ChatGPT.',target:'eladBtn',label:'🤖 До помічників…'},
+ {ic:'🎨',name:'Студія генерацій',desc:'Образи світу, персонажі й 3D-моделі людей CC0.',target:'genBtn',label:'🎨 Студія…'},
+ {ic:'💬',name:'Чат із Milo',desc:'Спілкуйся й давай завдання прямо у світі.',target:'chatBtn',label:'💬 Milo чекає…'},
+ {ic:'🗺',name:'Карта світу',desc:'Острови, мости, персонажі й телепорти.',target:'mapBtn',label:'🗺 Карта…'}];
+var grid=el('lux25Grid');
+function go(d){
+ var c=el('lux25Curtain');c.textContent=d.label;c.classList.add('show');
+ setTimeout(function(){
+  el('lux25Menu').classList.remove('open');
+  var b=el(d.target);if(b)b.click();
+  setTimeout(function(){c.classList.remove('show');},450);
+ },560);
+}
+grid.innerHTML=DEST.map(function(d,i){
+ return '<button type="button" class="lux25tile" data-lux25="'+i+'" style="animation-delay:'+(i*70)+'ms"><span class="ic">'+d.ic+'</span><b>'+d.name+'</b><p>'+d.desc+'</p></button>';
+}).join('');
+Array.prototype.forEach.call(grid.querySelectorAll('[data-lux25]'),function(b){
+ b.onclick=function(){go(DEST[+b.getAttribute('data-lux25')]);};
+});
+el('lux25Orb').onclick=function(){el('lux25Menu').classList.toggle('open');};
+el('lux25Close').onclick=function(){el('lux25Menu').classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')el('lux25Menu').classList.remove('open');});
+/* stagger existing shortcuts */
+var bar=el('actionBar');
+if(bar){Array.prototype.forEach.call(bar.children,function(b,i){b.style.animationDelay=Math.min(i*45,900)+'ms';});}
+window.LUXMENU={open:function(){el('lux25Menu').classList.add('open');},close:function(){el('lux25Menu').classList.remove('open');},destinations:DEST,go:go};
+})();
+</script>
+
 </body>
 </html>
