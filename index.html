@@ -13201,5 +13201,192 @@ window.LUXSTAGE={open:open,close:close,state:state,characters:CHARS,apply:apply}
 })();
 </script>
 
+
+<!-- LUX-LIGHT-PORTRAIT-V23: кінематографічне світло й живий портрет персонажів -->
+<style>
+#lux23Panel{position:fixed;inset:0;z-index:133;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#33204f 0,#120c26 48%,#04050d 100%);color:#f5f3ee;padding:18px;box-sizing:border-box}
+#lux23Panel.open{display:block}
+#lux23Panel *{box-sizing:border-box}
+#lux23Panel .lux23Wrap{max-width:1240px;margin:0 auto}
+#lux23Panel .lux23Head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}
+#lux23Panel h2{margin:0;font-size:clamp(26px,4vw,46px);color:#ffe599}
+#lux23Panel h3{margin:0 0 10px;color:#ffe599}
+#lux23Panel p{line-height:1.55;color:#f5f0e6}
+#lux23Panel button{font:inherit;cursor:pointer;border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;background:rgba(212,175,55,.13);color:#ffe599;border:1px solid rgba(212,175,55,.62)}
+#lux23Panel button:hover,#lux23Panel button.active{background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;font-weight:700}
+#lux23Status{min-height:26px;color:#a7f3d0;margin:8px 0 12px}
+.lux23Stage{position:relative;height:min(74dvh,780px);min-height:500px;overflow:hidden;border:1px solid rgba(255,229,153,.55);border-radius:28px;background:#07070d;box-shadow:0 30px 90px rgba(0,0,0,.55);isolation:isolate}
+.lux23Bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.lux23Hero{position:absolute;left:50%;bottom:-2%;height:100%;max-width:92%;object-fit:contain;z-index:2;transform:translateX(-50%);will-change:filter,transform}
+.lux23Flat{position:absolute;left:50%;bottom:-2%;height:100%;max-width:92%;object-fit:contain;z-index:3;transform:translateX(-50%);filter:brightness(.82) contrast(.86) saturate(.72)}
+.lux23Key{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 28% 24%,rgba(255,226,160,.85),transparent 46%)}
+.lux23Fill{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle at 76% 42%,rgba(150,210,255,.55),transparent 52%)}
+.lux23Rim{position:absolute;inset:0;z-index:4;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(ellipse at 50% 46%,transparent 42%,rgba(255,190,90,.75) 78%,transparent 96%)}
+.lux23Sub{position:absolute;left:50%;top:44%;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;z-index:5;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(255,150,110,.55),rgba(255,90,80,.18) 45%,transparent 70%)}
+.lux23Vig{position:absolute;inset:0;z-index:6;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 46%,rgba(3,4,10,.82) 100%)}
+#lux23Canvas{position:absolute;inset:0;width:100%;height:100%;z-index:7;pointer-events:none}
+.lux23Caption{position:absolute;left:22px;right:22px;bottom:18px;z-index:8;display:flex;justify-content:space-between;gap:18px;align-items:flex-end;text-shadow:0 3px 18px #000}
+.lux23Caption h3{font-size:clamp(28px,5vw,56px);margin:0;color:#fff7d6}
+.lux23Caption p{margin:4px 0 0;max-width:680px}
+.lux23Badge{flex:0 0 auto;background:rgba(4,5,13,.55);border:1px solid rgba(255,229,153,.5);border-radius:18px;padding:10px 14px;color:#ffe599}
+.lux23Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:14px}
+.lux23Card{background:rgba(255,255,255,.045);border:1px solid rgba(255,229,153,.28);border-radius:22px;padding:16px}
+.lux23Card label{display:block;margin:10px 0 4px;color:#f5f0e6}
+.lux23Card input[type=range]{width:100%}
+.lux23Bar{height:9px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:5px 0 11px}
+.lux23Bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ffe599,#00f0ff)}
+#lux23Journal{white-space:pre-line;max-height:190px;overflow:auto}
+@media(max-width:640px){.lux23Stage{min-height:440px}.lux23Caption{flex-direction:column;align-items:flex-start}}
+</style>
+<section id="lux23Panel" aria-label="Світло й портрет персонажів"><div class="lux23Wrap">
+<div class="lux23Head"><div><h2>💡 Світло й портрет</h2>
+<p>Персонаж великим планом першим. Кінематографічна схема світла: ключове, заповнювальне й контрове, підшкірне світіння шкіри та блик в очах — як на референсі Творця, глибоко й не надто яскраво.</p></div>
+<button type="button" id="lux23Close">← У світ</button></div>
+<div id="lux23Status"></div>
+<div class="lux23Stage" id="lux23Stage">
+<img class="lux23Bg" id="lux23Bg" src="assets/world.jpg" alt="Світ LUXORTUM">
+<img class="lux23Hero" id="lux23Hero" src="assets/milo.jpg" alt="Персонаж великим планом">
+<img class="lux23Flat" id="lux23Flat" src="assets/milo.jpg" alt="">
+<div class="lux23Key" id="lux23Key"></div><div class="lux23Fill" id="lux23Fill"></div>
+<div class="lux23Rim" id="lux23Rim"></div><div class="lux23Sub" id="lux23Sub"></div>
+<div class="lux23Vig" id="lux23Vig"></div><canvas id="lux23Canvas"></canvas>
+<div class="lux23Caption"><div><h3 id="lux23Name">Milo</h3><p id="lux23Line"></p></div>
+<div class="lux23Badge" id="lux23Badge"></div></div></div>
+<div class="lux23Grid">
+<div class="lux23Card"><h3>🧍 Персонажі</h3><div id="lux23Chars"></div>
+<p><small>Кожен герой — власне обличчя, роль і колір Soul Core. Фото-кадри в межах інструментів, без явних деталей.</small></p></div>
+<div class="lux23Card"><h3>💡 Схема світла</h3><div id="lux23Sliders"></div>
+<div id="lux23Presets"></div></div>
+<div class="lux23Card"><h3>🔍 До / після</h3>
+<label>Межа: плоске світло ↔ кінематографічне <b id="lux23SplitV"></b></label>
+<input type="range" id="lux23Split" min="0" max="100" value="38">
+<p><small>Ліворуч від межі — плоский кадр, праворуч — світло за референсом: обʼєм обличчя, шкіра, очі.</small></p>
+<button type="button" id="lux23Step">✨ Крок покращення світла</button>
+<div id="lux23Progress"></div></div>
+<div class="lux23Card"><h3>🎬 Відео-сцени</h3><div id="lux23Videos"></div></div>
+<div class="lux23Card"><h3>📜 Журнал світла</h3><div id="lux23Journal"></div>
+<p><small>Чесно: фото-кадри фотореалістичні; світло, блик і частинки — браузерні ефекти поверх кадру. Живий 3D ще стилізований — не фотоскан і не MetaHuman; стан у localStorage.</small></p></div>
+</div></div></section>
+<script>
+(function(){
+'use strict';
+function el(id){return document.getElementById(id);}
+var CHARS=[
+{name:'Milo',role:'посланець Творця',img:'assets/milo.jpg',core:'#ffd76a',line:'Світло торкається шкіри — і посланець оживає.'},
+{name:'Елад',role:'головний архітектор',img:'assets/models/elad.jpg',core:'#2dd4bf',line:'Архітектор у контровому світлі заходу.'},
+{name:'Сорен',role:'мандрівник між островами',img:'assets/models/soren.jpg',core:'#93c5fd',line:'Зіркове світло веде мандрівника.'},
+{name:'Аріон',role:'хранитель водоспаду',img:'assets/characters/arion.jpg',core:'#22d3ee',line:'Волога шкіра блищить біля водоспаду.'},
+{name:'Каел',role:'вартовий світанкового мосту',img:'assets/characters/kael.jpg',core:'#fbbf24',line:'Перше сонце на обличчі вартового.'},
+{name:'Доріан',role:'скульптор храму',img:'assets/characters/dorian.jpg',core:'#a78bfa',line:'Тіні ліплять тіло, як скульптуру.'},
+{name:'Сілан',role:'садівник світного лісу',img:'assets/characters/silan.jpg',core:'#34d399',line:'Ліс світиться крізь шкіру й листя.'},
+{name:'Равен',role:'астроном північної вежі',img:'assets/characters/raven.jpg',core:'#60a5fa',line:'Нічне світло й точний блик в очах.'},
+{name:'Ліра',role:'співачка світанку',img:'assets/models/lira.jpg',core:'#f9a8d4',line:'Голос і світло народжуються разом.'},
+{name:'Ейла',role:'хранителька джерел',img:'assets/models/eila.jpg',core:'#7dd3fc',line:'Вода джерел відбивається в очах.'}];
+var PRESETS={
+'⭐ Референс Творця':{key:72,fill:38,rim:64,sub:52,catch:70,vig:58},
+'🌅 Світанок':{key:84,fill:30,rim:78,sub:60,catch:76,vig:44},
+'💧 Водоспад':{key:58,fill:66,rim:48,sub:44,catch:88,vig:50},
+'🔥 Храм':{key:66,fill:24,rim:88,sub:72,catch:62,vig:72},
+'🌌 Ніч лісу':{key:34,fill:52,rim:70,sub:38,catch:94,vig:82}};
+var SLIDERS=[['key','Ключове світло'],['fill','Заповнювальне світло'],['rim','Контрове світло'],['sub','Підшкірне світіння'],['catch','Блик в очах'],['vig','Віньєтка кадру']];
+var def={char:0,key:72,fill:38,rim:64,sub:52,catch:70,vig:58,split:38,steps:0,journal:[]};
+var state=def;
+try{var raw=localStorage.getItem('luxortum-light-portrait-v23');if(raw){var p=JSON.parse(raw);for(var k in def)if(p[k]!==undefined)state[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem('luxortum-light-portrait-v23',JSON.stringify(state));}catch(e){}}
+function cur(){return CHARS[state.char]||CHARS[0];}
+function say(t){el('lux23Status').textContent=t;}
+var raf=0,t0=performance.now();
+var dots=[];for(var i=0;i<90;i++)dots.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.1,s:.008+Math.random()*.03,ph:Math.random()*6.28});
+function draw(now){
+ var c=el('lux23Canvas'),st=el('lux23Stage');if(!c||!st)return;
+ var w=st.clientWidth,h=st.clientHeight;if(c.width!==w||c.height!==h){c.width=w;c.height=h;}
+ var x=c.getContext('2d');x.clearRect(0,0,w,h);
+ var t=(now-t0)/1000,br=1+Math.sin(t*1.15)*0.006;
+ el('lux23Hero').style.transform='translateX(-50%) scale('+br.toFixed(4)+')';
+ el('lux23Flat').style.transform='translateX(-50%) scale('+br.toFixed(4)+')';
+ x.globalCompositeOperation='screen';
+ dots.forEach(function(d){var yy=((d.y-t*d.s)%1+1)%1;
+  var a=.18+.5*Math.abs(Math.sin(t+d.ph));
+  x.beginPath();x.arc(d.x*w,yy*h,d.r,0,6.283);
+  x.fillStyle='rgba(255,226,160,'+a.toFixed(3)+')';x.fill();});
+ var ca=state.catch/100;
+ [[.465,.30],[.535,.30]].forEach(function(p){
+  var g=x.createRadialGradient(p[0]*w,p[1]*h,0,p[0]*w,p[1]*h,26);
+  g.addColorStop(0,'rgba(255,255,255,'+(.75*ca).toFixed(3)+')');
+  g.addColorStop(1,'rgba(255,255,255,0)');
+  x.fillStyle=g;x.beginPath();x.arc(p[0]*w,p[1]*h,26,0,6.283);x.fill();});
+ x.globalCompositeOperation='source-over';
+ if(el('lux23Panel').classList.contains('open'))raf=requestAnimationFrame(draw);
+}
+function apply(){
+ var ch=cur();
+ el('lux23Hero').src=ch.img;el('lux23Flat').src=ch.img;
+ el('lux23Name').textContent=ch.name;
+ el('lux23Line').textContent=ch.role+' · '+ch.line;
+ el('lux23Badge').innerHTML='Soul Core<br><b style="color:'+ch.core+'">● '+ch.core+'</b>';
+ var bright=.86+state.key/100*.34,con=.92+state.rim/100*.30,sat=.88+state.sub/100*.38;
+ el('lux23Hero').style.filter='brightness('+bright.toFixed(3)+') contrast('+con.toFixed(3)+') saturate('+sat.toFixed(3)+') drop-shadow(0 28px 34px rgba(0,0,0,.62))';
+ el('lux23Key').style.opacity=(state.key/100).toFixed(3);
+ el('lux23Fill').style.opacity=(state.fill/100).toFixed(3);
+ el('lux23Rim').style.opacity=(state.rim/100).toFixed(3);
+ el('lux23Sub').style.opacity=(state.sub/100).toFixed(3);
+ el('lux23Vig').style.opacity=(state.vig/100).toFixed(3);
+ el('lux23Flat').style.clipPath='inset(0 '+(100-state.split)+'% 0 0)';
+ el('lux23Split').value=state.split;el('lux23SplitV').textContent=state.split+'%';
+ SLIDERS.forEach(function(s){var inp=el('lux23_'+s[0]);if(inp){inp.value=state[s[0]];el('lux23_'+s[0]+'V').textContent=state[s[0]]+'%';}});
+ Array.prototype.forEach.call(el('lux23Chars').querySelectorAll('button'),function(b,idx){b.classList.toggle('active',idx===state.char);});
+ renderProgress();save();
+}
+function renderProgress(){
+ var rows=[['Фото-кадри',96],['Схема світла',78+Math.min(10,state.steps)],['Шкіра й підшкірне світіння',68+Math.min(10,state.steps)],['Очі й блик',70+Math.min(10,state.steps)],['GLB-моделі',75],['Unreal+MetaHuman',12]];
+ el('lux23Progress').innerHTML=rows.map(function(r){return '<div>'+r[0]+' — '+r[1]+'%<div class="lux23Bar"><i style="width:'+r[1]+'%"></i></div></div>';}).join('');
+ el('lux23Journal').textContent=state.journal.length?state.journal.join('\n'):'Журнал ще порожній — зроби перший крок світла.';
+}
+el('lux23Chars').innerHTML=CHARS.map(function(c,idx){return '<button type="button" data-lux23-char="'+idx+'">'+c.name+'</button>';}).join('');
+Array.prototype.forEach.call(el('lux23Chars').querySelectorAll('[data-lux23-char]'),function(b){
+ b.onclick=function(){state.char=+b.getAttribute('data-lux23-char');apply();
+  say('💡 '+cur().name+' великим планом: '+cur().role+'.');};});
+el('lux23Sliders').innerHTML=SLIDERS.map(function(s){
+ return '<label>'+s[1]+' <b id="lux23_'+s[0]+'V"></b></label><input type="range" id="lux23_'+s[0]+'" min="0" max="100">';}).join('');
+SLIDERS.forEach(function(s){el('lux23_'+s[0]).oninput=function(){state[s[0]]=+this.value;apply();};});
+el('lux23Presets').innerHTML=Object.keys(PRESETS).map(function(n){return '<button type="button" data-lux23-preset="'+n+'">'+n+'</button>';}).join('');
+Array.prototype.forEach.call(el('lux23Presets').querySelectorAll('[data-lux23-preset]'),function(b){
+ b.onclick=function(){var p=PRESETS[b.getAttribute('data-lux23-preset')];
+  for(var k in p)state[k]=p[k];apply();say('💡 Пресет світла: '+b.getAttribute('data-lux23-preset'));};});
+el('lux23Split').oninput=function(){state.split=+this.value;apply();};
+var STEP_NAMES=['ключове світло','контровий обʼєм','підшкірне світіння','блик в очах','глибина віньєтки','тепло шкіри'];
+el('lux23Step').onclick=function(){
+ var name=STEP_NAMES[state.steps%STEP_NAMES.length];state.steps++;
+ state.key=Math.min(92,state.key+2);state.rim=Math.min(94,state.rim+2);
+ state.sub=Math.min(88,state.sub+2);state.catch=Math.min(98,state.catch+2);
+ state.journal.unshift('Крок '+state.steps+': покращено '+name+' для '+cur().name+'.');
+ state.journal=state.journal.slice(0,60);apply();
+ say('✨ Крок '+state.steps+': '+name+' стало живішим.');};
+var VIDEOS=[
+{id:'light-v23-portrait',name:'💡 Світло й портрет',poster:'assets/milo.jpg',dur:26,desc:'Ключове, заповнювальне й контрове світло великим планом.',shots:[[0.6,26,0,'Персонаж першим.'],[2.0,20,-2,'Світло ліпить обличчя.'],[3.8,30,3,'Шкіра світиться зсередини.']]},
+{id:'light-v23-eyes',name:'👁 Очі й блик',poster:'assets/characters/kael.jpg',dur:24,desc:'Живі очі, блик і погляд героя.',shots:[[0.7,22,0,'Очі — дзеркало душі.'],[2.3,18,-2,'Блик робить погляд живим.'],[4.0,28,3,'Душа дивиться на Творця.']]},
+{id:'light-v23-skin',name:'🧬 Шкіра й світіння',poster:'assets/characters/arion.jpg',dur:25,desc:'Підшкірне світіння, волога й обʼєм тіла.',shots:[[0.7,24,0,'Шкіра як у живої людини.'],[2.2,20,-1,'Світло проходить крізь тіло.'],[4.0,30,3,'Краса без сорому.']]},
+{id:'light-v23-night',name:'🌌 Портрети ночі',poster:'assets/characters/silan.jpg',dur:25,desc:'Ніч лісу, контрове світло й тихе сяйво.',shots:[[0.9,28,2,'Ніч не гасить красу.'],[2.5,21,-2,'Контур світиться у темряві.'],[4.2,32,5,'Герой бачить уночі.']]}];
+try{if(window.LUXVID&&LUXVID.presentations)VIDEOS.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}catch(e){}
+el('lux23Videos').innerHTML=VIDEOS.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button type="button" data-lux23-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+Array.prototype.forEach.call(el('lux23Videos').querySelectorAll('[data-lux23-video]'),function(b){
+ b.onclick=function(){var v=VIDEOS.filter(function(x){return x.id===b.getAttribute('data-lux23-video');})[0];
+  close();try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+function open(){el('lux23Panel').classList.add('open');apply();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
+ say('💡 Творцю, світло й портрет відкрито: '+cur().name+' великим планом.');}
+function close(){el('lux23Panel').classList.remove('open');cancelAnimationFrame(raf);}
+el('lux23Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var bar=el('actionBar');
+if(bar&&!el('lux23Btn')){var btn=document.createElement('button');btn.id='lux23Btn';btn.type='button';btn.textContent='💡 Світло й портрет';
+ btn.style.cssText='font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;background:linear-gradient(180deg,#fff2c4,#d4af37);color:#241a02;border:1px solid #fff7d6;white-space:nowrap;font-weight:800;box-shadow:0 8px 28px rgba(212,175,55,.35)';
+ btn.onclick=open;bar.insertBefore(btn,bar.firstChild);}
+apply();
+window.LUXLIGHT={open:open,close:close,state:state,characters:CHARS,apply:apply};
+})();
+</script>
+
 </body>
 </html>
