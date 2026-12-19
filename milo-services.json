@@ -438,6 +438,11 @@
       "date": "2026-12-19",
       "title": "Сайт = програма: паритет канону",
       "text": "Додано Закон Спільного Подиху й Місячний сад срібних верб у сайт; перевірка всіх опцій Творця."
+    },
+    {
+      "date": "2026-12-19",
+      "title": "Техніка світу: продуктивність і стабільність",
+      "text": "Додано живий FPS/frame-time монітор, режими Авто/Якість/Баланс/Швидкість із реальним керуванням pixel ratio і частотою тіней, idle-кеш легких assets, lazy/decoding зображень, паузу анімацій у фоні, журнал помилок, WebGL recovery та діагностику."
     }
   ],
   "laws": [
@@ -5138,5 +5143,40 @@
     ],
     "moonGarden": "Місячний сад срібних верб",
     "honest": "програма серверна Creator-only; сайт статичний localStorage, клієнтський чат; опції/канон однакові"
+  },
+  "technicalWorldV18": {
+    "title": "Техніка світу: продуктивність і стабільність",
+    "visible": "Кнопка «⚙️ Техніка світу» першою в панелі дій, живий FPS/frame-time бейдж і повноекранний монітор.",
+    "renderModes": {
+      "auto": "вбудована адаптація за FPS",
+      "quality": "ціль до 3840 px, тіні щокадру",
+      "balanced": "ціль до 2560 px, тіні через кадр",
+      "speed": "pixel ratio ≤1.15, тіні кожні 4 кадри"
+    },
+    "loading": [
+      "preconnect/dns-prefetch Three.js CDN",
+      "preload кадру порталу",
+      "lazy-loading і async decoding зображень, включно з динамічними"
+    ],
+    "cache": "Idle Cache API лише для легких assets (JSON, кадри, прев’ю, текстури), без важких GLB; поважає Save-Data; ручне прогрівання/очищення.",
+    "stability": [
+      "журнал помилок і unhandledrejection",
+      "WebGL context lost/restored",
+      "діагностика Three.js/LUXCORE/renderer/WebGL/id/зображень/localStorage/Cache API",
+      "пауза CSS-анімацій у фоні",
+      "prefers-reduced-motion"
+    ],
+    "metrics": [
+      "FPS",
+      "frame ms і p95",
+      "роздільність рендеру й pixel ratio",
+      "draw calls і трикутники",
+      "геометрії/текстури",
+      "long tasks",
+      "час завантаження й transfer size",
+      "кеш і сховище",
+      "JS heap і мережа"
+    ],
+    "honest": "Браузерна оптимізація статичного світу; не замінює сервер, LOD/стиснення GLB чи Unreal+MetaHuman."
   }
 }

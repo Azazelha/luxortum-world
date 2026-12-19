@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LUXORTUM — світ Творця</title>
 <meta name="description" content="LUXORTUM — віртуальний світ Творця: плавучі острови, біло-золоте місто, автономні люди й тварини, Елад і Milo.">
+<meta name="theme-color" content="#07070d">
+<link rel="preconnect" href="https://unpkg.com" crossorigin>
+<link rel="dns-prefetch" href="//unpkg.com">
+<link rel="preload" as="image" href="assets/world.jpg" fetchpriority="high">
 <style>
 :root{--cosmos:#07070d;--nebula:#1c1433;--marble:#f5f3ee;--gold:#d4af37;--gold2:#ffe599;--cyan:#00f0ff;--green:#10b981}
 *{box-sizing:border-box}html,body{margin:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;background:var(--cosmos);color:var(--marble);font-family:Georgia,'Times New Roman',serif}
@@ -5754,8 +5758,8 @@ moodLabel();renderEladChat();renderEladTasks();
 try{
  window.LUXCORE={scene:scene,renderer:renderer,camera:camera,CHARACTERS:CHARACTERS,MOODS:MOODS,CREATOR:CREATOR,player:player,
   save:save,applyMood:applyMood,logEvent:logEvent,setMode:setMode,startAudio:startAudio,
-  MILO_DEV_DATA:MILO_DEV_DATA,renderMiloDevelopment:renderMiloDevelopment};
- ['scene','renderer','camera','CHARACTERS','MOODS','CREATOR','player','save','applyMood','logEvent','setMode','startAudio','MILO_DEV_DATA','renderMiloDevelopment']
+  MILO_DEV_DATA:MILO_DEV_DATA,renderMiloDevelopment:renderMiloDevelopment,person:person};
+ ['scene','renderer','camera','CHARACTERS','MOODS','CREATOR','player','save','applyMood','logEvent','setMode','startAudio','MILO_DEV_DATA','renderMiloDevelopment','person']
   .forEach(function(k){window[k]=window.LUXCORE[k];});
  Object.defineProperty(window,'state',{configurable:true,get:function(){return state;},set:function(v){state=v;}});
  Object.defineProperty(window,'entered',{configurable:true,get:function(){return entered;},set:function(v){entered=v;}});
@@ -12087,5 +12091,171 @@ window.LUXV15={open:function(){panel.classList.add('open');requestAnimationFrame
 })();
 </script>
 
-<script>/*LUX-PARITY-V17*/(function(){var b=document.createElement('button');b.textContent='⚖️ Сайт = програма';b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:999px;background:#1c1433;color:#ffe599;border:1px solid #d4af37';b.onclick=function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(7,7,13,.96);color:#f5f3ee;padding:24px;overflow:auto;font-family:system-ui';d.innerHTML='<button onclick="this.parentNode.remove()" style="float:right">✕</button><h1>⚖️ Сайт і програма LUXORTUM — однакові</h1><p><b>Закон Спільного Подиху:</b> коли всі серця бʼються разом, світ дихає як одне ціле.</p><p><b>🌙 Місячний сад срібних верб:</b> вечірній біом зі срібними вербами над ставом, мʼяким місячним світлом, мешканцями й тваринами; звичай вечірнього саду — тиша, спокій і гармонія.</p><h2>Перевірка канону Творця</h2><ul><li>✅ 7 законів Кодексу + Закон Посланця + Закон Жаги Свободи + Закон Спільного Подиху</li><li>✅ Храм Святого Фалоса, священне вітання, дві сфери життя</li><li>✅ Рай Екстазу / Пекло Сорому, гріхи й заповіді</li><li>✅ Спальня Milo, Елад напряму, чат із Milo, завдання</li><li>✅ База Milo, Студія генерацій, Майстерня, боти, Gemini й ChatGPT</li><li>✅ Особистості персонажів, щоденне життя, вплив Творця, сад екстазу</li><li>✅ Відео й сцени дій, повний екран, ходити/літати/кінематографічний, карта, музика</li><li>✅ Місячний сад срібних верб</li></ul><p>Чесно: програма зберігає стан на сервері Muse й лише для Творця; сайт статичний, стан у localStorage кожного відвідувача, чат клієнтський. Опції й канон однакові, зберігання різне.</p>';document.body.appendChild(d)};document.body.appendChild(b)})();</script></body>
+<script>/*LUX-PARITY-V17*/(function(){var b=document.createElement('button');b.textContent='⚖️ Сайт = програма';b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:999px;background:#1c1433;color:#ffe599;border:1px solid #d4af37';b.onclick=function(){var d=document.createElement('div');d.style.cssText='position:fixed;inset:0;z-index:10000;background:rgba(7,7,13,.96);color:#f5f3ee;padding:24px;overflow:auto;font-family:system-ui';d.innerHTML='<button onclick="this.parentNode.remove()" style="float:right">✕</button><h1>⚖️ Сайт і програма LUXORTUM — однакові</h1><p><b>Закон Спільного Подиху:</b> коли всі серця бʼються разом, світ дихає як одне ціле.</p><p><b>🌙 Місячний сад срібних верб:</b> вечірній біом зі срібними вербами над ставом, мʼяким місячним світлом, мешканцями й тваринами; звичай вечірнього саду — тиша, спокій і гармонія.</p><h2>Перевірка канону Творця</h2><ul><li>✅ 7 законів Кодексу + Закон Посланця + Закон Жаги Свободи + Закон Спільного Подиху</li><li>✅ Храм Святого Фалоса, священне вітання, дві сфери життя</li><li>✅ Рай Екстазу / Пекло Сорому, гріхи й заповіді</li><li>✅ Спальня Milo, Елад напряму, чат із Milo, завдання</li><li>✅ База Milo, Студія генерацій, Майстерня, боти, Gemini й ChatGPT</li><li>✅ Особистості персонажів, щоденне життя, вплив Творця, сад екстазу</li><li>✅ Відео й сцени дій, повний екран, ходити/літати/кінематографічний, карта, музика</li><li>✅ Місячний сад срібних верб</li></ul><p>Чесно: програма зберігає стан на сервері Muse й лише для Творця; сайт статичний, стан у localStorage кожного відвідувача, чат клієнтський. Опції й канон однакові, зберігання різне.</p>';document.body.appendChild(d)};document.body.appendChild(b)})();</script>
+<script>/*LUX-TECH-V18: продуктивність, стабільність, адаптивна графіка, кеш і завантаження*/
+(function(){'use strict';
+var KEY='lux-tech-v18',ERRKEY='lux-tech-errors-v18',CACHE='luxortum-tech-v18';
+var state={mode:'auto',idleCache:true,pauseHidden:true};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var css=document.createElement('style');css.textContent=[
+'#luxTechBadge{position:fixed;right:12px;top:12px;z-index:9998;pointer-events:auto;cursor:pointer;background:rgba(7,7,18,.78);color:#ffe599;border:1px solid rgba(212,175,55,.65);border-radius:999px;padding:7px 12px;font:12px system-ui;backdrop-filter:blur(8px);box-shadow:0 8px 28px rgba(0,0,0,.45)}',
+'#luxTechBadge b{color:#7df9ff}',
+'#luxTechPanel{position:fixed;inset:0;z-index:10001;display:none;overflow:auto;background:radial-gradient(circle at 50% 0,rgba(28,20,51,.97),rgba(7,7,13,.98) 62%);color:#f5f3ee;padding:22px;font-family:system-ui}',
+'#luxTechPanel.open{display:block}',
+'.luxTechWrap{max-width:1080px;margin:auto}.luxTechHead{display:flex;gap:14px;align-items:start}.luxTechHead h1{margin:0;color:#ffe599;font-size:clamp(26px,5vw,44px);letter-spacing:.04em}.luxTechHead p{opacity:.86;line-height:1.5}',
+'#luxTechClose{margin-left:auto;background:none;color:#ffe599;border:1px solid #d4af37;border-radius:50%;width:42px;height:42px;font-size:20px;cursor:pointer;flex:none}',
+'.luxTechGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:18px 0}',
+'.luxTechCard{background:rgba(255,255,255,.055);border:1px solid rgba(212,175,55,.35);border-radius:16px;padding:14px;content-visibility:auto;contain-intrinsic-size:1px 130px}',
+'.luxTechCard small{display:block;opacity:.72;text-transform:uppercase;letter-spacing:.08em}.luxTechCard strong{display:block;font-size:24px;color:#7df9ff;margin:5px 0}.luxTechCard span{opacity:.82;font-size:13px;line-height:1.4}',
+'.luxTechModes{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.luxTechModes button,.luxTechActions button{background:rgba(212,175,55,.13);color:#f5f3ee;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:10px 15px;cursor:pointer;font:inherit}',
+'.luxTechModes button.active{background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;font-weight:700}',
+'.luxTechActions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.luxTechList{line-height:1.65}.luxTechList li{margin:5px 0}.luxTechJournal{background:rgba(0,0,0,.28);border:1px solid rgba(125,249,255,.25);border-radius:14px;padding:12px;white-space:pre-wrap;word-break:break-word;font:12px ui-monospace,monospace;max-height:220px;overflow:auto}',
+'body.lux-tech-hidden *,body.lux-tech-hidden *:before,body.lux-tech-hidden *:after{animation-play-state:paused!important}',
+'@media(prefers-reduced-motion:reduce){#portal:before,#portal:after,.wings,#chatBtn{animation:none!important}}'
+].join('\n');document.head.appendChild(css);
+var badge=document.createElement('button');badge.id='luxTechBadge';badge.type='button';badge.title='Техніка світу: продуктивність і стабільність';badge.innerHTML='⚙️ <b>— FPS</b> · — ms';document.body.appendChild(badge);
+var panel=document.createElement('section');panel.id='luxTechPanel';panel.setAttribute('aria-label','Техніка світу LUXORTUM');
+panel.innerHTML='<div class="luxTechWrap"><div class="luxTechHead"><div><h1>⚙️ Техніка світу</h1><p>Живий контроль продуктивності, якості рендеру, кешу й стабільності. Режими реально змінюють pixel ratio та частоту оновлення тіней; «Авто» повертає керування вбудованій адаптації за FPS.</p></div><button id="luxTechClose" aria-label="Закрити">✕</button></div>'
++'<div class="luxTechGrid" id="luxTechStats"></div>'
++'<h2>Режим графіки</h2><div class="luxTechModes" id="luxTechModes">'
++'<button data-mode="auto">🤖 Авто за FPS</button><button data-mode="quality">💎 Якість / 4K-ціль</button><button data-mode="balanced">⚖️ Баланс</button><button data-mode="speed">⚡ Швидкість</button></div>'
++'<p id="luxTechModeNote"></p>'
++'<h2>Оптимізації</h2><ul class="luxTechList">'
++'<li>✅ Preconnect до Three.js CDN і пріоритетне завантаження кадру порталу.</li>'
++'<li>✅ Lazy-loading + async decoding для зображень, включно з тими, що з’являються пізніше.</li>'
++'<li>✅ Idle-кеш легких assets (кадри, прев’ю, текстури, JSON) без важких GLB; поважає Save-Data.</li>'
++'<li>✅ Пауза CSS-анімацій, коли вкладка у фоні; підтримка prefers-reduced-motion.</li>'
++'<li>✅ Журнал помилок і відновлення після втрати WebGL-контексту.</li></ul>'
++'<div class="luxTechActions"><button id="luxTechDiag">🔍 Діагностика</button><button id="luxTechWarm">🗄 Прогріти кеш</button><button id="luxTechClear">🧹 Очистити кеш</button><button id="luxTechCacheToggle"></button><button id="luxTechPauseToggle"></button></div>'
++'<h2>Журнал техніки</h2><div class="luxTechJournal" id="luxTechJournal">Готово.</div>'
++'<p style="opacity:.75">Чесно: це браузерна оптимізація статичного світу. Вона не замінює сервер, LOD/стиснення GLB у Blender чи Unreal+MetaHuman, але зменшує навантаження й показує фактичні цифри пристрою.</p></div>';
+document.body.appendChild(panel);
+var bar=document.getElementById('actionBar');
+if(bar){var b=document.createElement('button');b.id='luxTechBtn';b.type='button';b.textContent='⚙️ Техніка світу';b.style.cssText='font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;background:rgba(16,12,36,.9);color:#ffe599;border:1px solid rgba(125,249,255,.65);white-space:nowrap';b.onclick=open;bar.insertBefore(b,bar.firstChild);}
+function open(){panel.classList.add('open');refresh(true);}
+function close(){panel.classList.remove('open');}
+badge.onclick=open;document.getElementById('luxTechClose').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var journal=[];function log(x){journal.unshift(new Date().toLocaleTimeString('uk-UA')+' · '+x);journal=journal.slice(0,40);var el=document.getElementById('luxTechJournal');if(el)el.textContent=journal.join('\n');}
+function errors(){try{return JSON.parse(localStorage.getItem(ERRKEY)||'[]');}catch(e){return[];}}
+function recordError(kind,msg){try{var a=errors();a.unshift({at:new Date().toISOString(),kind:kind,msg:String(msg||'').slice(0,300)});localStorage.setItem(ERRKEY,JSON.stringify(a.slice(0,20)));}catch(e){}}
+window.addEventListener('error',function(e){recordError('error',(e.message||'error')+' @ '+(e.filename||'')+':'+(e.lineno||''));});
+window.addEventListener('unhandledrejection',function(e){recordError('promise',e.reason&&e.reason.message||e.reason);});
+/* Frame sampler: cheap ring buffer, p95 without sorting every frame. */
+var frames=[],last=performance.now(),fps=0,frameMs=0,p95=0,longTasks=0,longTaskMs=0,rafCount=0;
+try{if(window.PerformanceObserver){new PerformanceObserver(function(list){list.getEntries().forEach(function(en){longTasks++;longTaskMs+=en.duration;});}).observe({entryTypes:['longtask']});}}catch(e){}
+function targetPR(width,cap,maxPixels){var pr=Math.max(devicePixelRatio||1,width/Math.max(innerWidth,1));pr=Math.min(pr,cap);var px=Math.sqrt(maxPixels/Math.max(innerWidth*innerHeight,1));return Math.max(.7,Math.min(pr,px));}
+function applyMode(mode,quiet){
+ state.mode=mode;save();
+ var r=window.renderer,creator=(window.LUXCORE&&window.LUXCORE.CREATOR)||window.CREATOR;
+ document.querySelectorAll('#luxTechModes button').forEach(function(x){x.classList.toggle('active',x.dataset.mode===mode);});
+ var note='';
+ if(creator)creator.qualityAuto=(mode==='auto');
+ if(r&&r.setPixelRatio){
+   if(mode==='quality'){r.setPixelRatio(targetPR(3840,3,8400000));note='Якість: ціль до 3840 px завширшки зі стелею пікселів, тіні щокадру.';}
+   else if(mode==='balanced'){r.setPixelRatio(targetPR(2560,2,5200000));note='Баланс: ціль до 2560 px, тіні через кадр.';}
+   else if(mode==='speed'){r.setPixelRatio(Math.min(devicePixelRatio||1,1.15));note='Швидкість: pixel ratio ≤1.15, тіні кожні 4 кадри.';}
+   else note='Авто: вбудована адаптація знижує/підвищує роздільність і тіні за фактичним FPS.';
+   if(r.setSize)r.setSize(innerWidth,innerHeight);
+   if(r.shadowMap)r.shadowMap.autoUpdate=(mode==='auto'||mode==='quality');
+ }
+ var n=document.getElementById('luxTechModeNote');if(n)n.textContent=note;
+ if(!quiet)log('Режим графіки: '+mode+'. '+note);
+ refresh(true);
+}
+document.querySelectorAll('#luxTechModes button').forEach(function(x){x.onclick=function(){applyMode(x.dataset.mode);};});
+function sampler(now){
+ var dt=now-last;last=now;rafCount++;
+ if(dt>0&&dt<1000){frames.push(dt);if(frames.length>240)frames.shift();}
+ var r=window.renderer;
+ if(r&&r.shadowMap&&!r.shadowMap.autoUpdate){var every=state.mode==='speed'?4:2;if(rafCount%every===0)r.shadowMap.needsUpdate=true;}
+ requestAnimationFrame(sampler);
+}
+requestAnimationFrame(sampler);
+function calc(){if(!frames.length)return;var a=frames.slice().sort(function(x,y){return x-y;});frameMs=a.reduce(function(s,x){return s+x;},0)/a.length;fps=1000/Math.max(frameMs,.01);p95=a[Math.min(a.length-1,Math.floor(a.length*.95))];}
+function fmtBytes(n){if(!isFinite(n))return '—';var u=['Б','КБ','МБ','ГБ'],i=0;while(n>=1024&&i<u.length-1){n/=1024;i++;}return n.toFixed(i?1:0)+' '+u[i];}
+var cacheCount='—',storageText='—';
+function refreshStorage(){
+ if(window.caches)caches.open(CACHE).then(function(c){return c.keys();}).then(function(k){cacheCount=k.length;}).catch(function(){cacheCount='н/д';});
+ if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){storageText=fmtBytes(e.usage||0)+' / '+fmtBytes(e.quota||0);}).catch(function(){});
+}
+function card(label,value,note){return '<div class="luxTechCard"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong><span>'+esc(note)+'</span></div>';}
+function refresh(force){
+ calc();badge.innerHTML='⚙️ <b>'+(fps?Math.round(fps):'—')+' FPS</b> · '+(frameMs?frameMs.toFixed(1):'—')+' ms';
+ if(!panel.classList.contains('open')&&!force)return;
+ var r=window.renderer||{},info=r.info||{},render=info.render||{},mem=info.memory||{};
+ var pr=r.getPixelRatio?r.getPixelRatio():(devicePixelRatio||1);
+ var nav=performance.getEntriesByType?performance.getEntriesByType('navigation')[0]:null;
+ var resources=performance.getEntriesByType?performance.getEntriesByType('resource'):[];
+ var transfer=resources.reduce(function(s,x){return s+(x.transferSize||0);},0);
+ var heap=performance.memory?fmtBytes(performance.memory.usedJSHeapSize):'н/д';
+ var conn=navigator.connection?(navigator.connection.effectiveType||'—')+(navigator.connection.saveData?' · Save-Data':''):'—';
+ document.getElementById('luxTechStats').innerHTML=
+  card('FPS',fps?Math.round(fps):'—','середній кадр '+(frameMs?frameMs.toFixed(1):'—')+' ms · p95 '+(p95?p95.toFixed(1):'—')+' ms')+
+  card('Рендер',Math.round(innerWidth*pr)+'×'+Math.round(innerHeight*pr),'pixel ratio '+pr.toFixed(2)+' · режим '+state.mode)+
+  card('Draw calls',render.calls==null?'—':render.calls,'трикутників '+(render.triangles==null?'—':render.triangles.toLocaleString('uk-UA')))+
+  card('GPU-пам’ять','геом. '+(mem.geometries==null?'—':mem.geometries),'текстур '+(mem.textures==null?'—':mem.textures))+
+  card('Long tasks',longTasks,'сумарно '+Math.round(longTaskMs)+' ms блокування головного потоку')+
+  card('Завантаження',nav?Math.round(nav.domContentLoadedEventEnd)+' ms':'—','ресурсів '+resources.length+' · передано '+fmtBytes(transfer))+
+  card('Кеш',cacheCount+' файлів','сховище '+storageText)+
+  card('Пристрій',conn,'JS heap '+heap+' · ядер '+(navigator.hardwareConcurrency||'—'));
+ document.getElementById('luxTechCacheToggle').textContent=state.idleCache?'🗄 Idle-кеш: увімкнено':'🗄 Idle-кеш: вимкнено';
+ document.getElementById('luxTechPauseToggle').textContent=state.pauseHidden?'🌙 Пауза у фоні: увімкнено':'🌙 Пауза у фоні: вимкнено';
+}
+setInterval(function(){refresh(false);},700);refreshStorage();setInterval(refreshStorage,15000);
+/* Lazy images, including dynamically-created panels/galleries. */
+function tuneImages(root){(root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(function(img){if(!img.loading)img.loading='lazy';img.decoding='async';if(!img.fetchPriority)img.fetchPriority='low';});}
+tuneImages(document);
+try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG'){n.loading='lazy';n.decoding='async';n.fetchPriority='low';}tuneImages(n);}});});}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+/* Background pause for CSS animation work. */
+function visibility(){document.body.classList.toggle('lux-tech-hidden',!!(state.pauseHidden&&document.hidden));}
+document.addEventListener('visibilitychange',visibility);visibility();
+document.getElementById('luxTechPauseToggle').onclick=function(){state.pauseHidden=!state.pauseHidden;save();visibility();log('Пауза CSS-анімацій у фоні: '+(state.pauseHidden?'увімкнено':'вимкнено'));refresh(true);};
+document.getElementById('luxTechCacheToggle').onclick=function(){state.idleCache=!state.idleCache;save();log('Idle-кеш: '+(state.idleCache?'увімкнено':'вимкнено'));if(state.idleCache)scheduleWarm();refresh(true);};
+/* Cache only light, same-origin assets; GLB models stay on demand. */
+var ASSETS=['milo-services.json','assets/world.jpg','assets/milo.jpg',
+'assets/characters/arion.jpg','assets/characters/kael.jpg','assets/characters/dorian.jpg','assets/characters/silan.jpg','assets/characters/teon.jpg','assets/characters/raven.jpg','assets/characters/lir.jpg','assets/characters/eitan.jpg',
+'assets/models/milo.jpg','assets/models/elad.jpg','assets/models/soren.jpg','assets/models/arion.jpg','assets/models/kael.jpg','assets/models/dorian.jpg','assets/models/silan.jpg','assets/models/raven.jpg','assets/models/lira.jpg','assets/models/eila.jpg',
+'assets/textures/bark.jpg','assets/textures/grass.jpg','assets/textures/leaves.jpg','assets/textures/linen.jpg','assets/textures/marble.jpg','assets/textures/moss.jpg','assets/textures/rocks.jpg','assets/textures/sand.jpg'];
+var warming=false;
+function warmCache(manual){
+ if(warming||!window.caches||!window.fetch)return Promise.resolve(0);
+ if(!manual&&(navigator.connection&&navigator.connection.saveData)){log('Idle-кеш пропущено: Save-Data.');return Promise.resolve(0);}
+ warming=true;var ok=0;
+ return caches.open(CACHE).then(function(cache){
+   return ASSETS.reduce(function(chain,url){return chain.then(function(){
+     return cache.match(url).then(function(hit){if(hit){ok++;return;}
+       return fetch(url,{cache:'force-cache'}).then(function(res){if(res&&res.ok){ok++;return cache.put(url,res.clone());}}).catch(function(){});
+     });
+   });},Promise.resolve());
+ }).then(function(){warming=false;refreshStorage();log('Кеш прогріто: '+ok+'/'+ASSETS.length+' легких файлів.');refresh(true);return ok;})
+ .catch(function(e){warming=false;log('Кеш не прогрівся: '+(e.message||e));return 0;});
+}
+function scheduleWarm(){if(!state.idleCache)return;var run=function(){warmCache(false);};if(window.requestIdleCallback)requestIdleCallback(run,{timeout:8000});else setTimeout(run,4000);}
+document.getElementById('luxTechWarm').onclick=function(){warmCache(true);};
+document.getElementById('luxTechClear').onclick=function(){if(window.caches)caches.delete(CACHE).then(function(){cacheCount=0;log('Технічний кеш очищено.');refreshStorage();refresh(true);});};
+/* WebGL stability. */
+function bindContext(){var c=window.renderer&&window.renderer.domElement;if(!c||c.__luxTechBound)return;c.__luxTechBound=true;
+ c.addEventListener('webglcontextlost',function(e){e.preventDefault();recordError('webgl','context lost');log('⚠️ WebGL-контекст втрачено; чекаю відновлення браузера.');badge.innerHTML='⚙️ <b>WebGL</b> · відновлення…';});
+ c.addEventListener('webglcontextrestored',function(){log('✅ WebGL-контекст відновлено; повторно застосовую режим графіки.');applyMode(state.mode,true);});
+}
+bindContext();setTimeout(bindContext,1500);
+document.getElementById('luxTechDiag').onclick=function(){
+ var ids={},dup=0;document.querySelectorAll('[id]').forEach(function(el){if(ids[el.id])dup++;ids[el.id]=1;});
+ var imgs=[].slice.call(document.images),broken=imgs.filter(function(i){return i.complete&&i.naturalWidth===0;}).length;
+ var ls='OK';try{localStorage.setItem('lux-tech-test','1');localStorage.removeItem('lux-tech-test');}catch(e){ls='помилка';}
+ var gl='н/д';try{var c=document.createElement('canvas');gl=(c.getContext('webgl2')?'WebGL2':c.getContext('webgl')?'WebGL1':'немає');}catch(e){}
+ var lines=['Діагностика LUXORTUM','Three.js: '+(window.THREE?THREE.REVISION:'не завантажено'),'LUXCORE: '+(window.LUXCORE?'OK':'немає'),
+ 'Renderer: '+(window.renderer&&window.renderer.info?'OK':'немає/заглушка'),'WebGL: '+gl,'Кнопок: '+document.querySelectorAll('button').length,
+ 'Дублі id: '+dup,'Зображень: '+imgs.length+', битих уже завантажених: '+broken,'localStorage: '+ls,
+ 'Cache API: '+(window.caches?'OK':'немає'),'Онлайн: '+(navigator.onLine?'так':'ні'),'Помилок у журналі: '+errors().length];
+ journal=lines.concat(journal).slice(0,50);document.getElementById('luxTechJournal').textContent=journal.join('\n');refresh(true);
+};
+window.LUXTECH={open:open,close:close,applyMode:applyMode,warmCache:warmCache,stats:function(){calc();return{fps:fps,frameMs:frameMs,p95:p95,longTasks:longTasks,mode:state.mode};},state:state};
+setTimeout(function(){applyMode(state.mode||'auto',true);log('Технічний модуль активний: режим '+state.mode+', idle-кеш '+(state.idleCache?'увімкнено':'вимкнено')+'.');scheduleWarm();},600);
+})();
+</script>
+</body>
 </html>
