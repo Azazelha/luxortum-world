@@ -14490,5 +14490,231 @@ window.LUXAUTOCLONE={open:function(){btn.click();},state:state,cycle:cycle,decid
 })();
 </script>
 
+
+<!-- LUX-COMPUTE-CORE-V31 -->
+<style>
+#lux31Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux31Panel.open{display:block}
+.l31wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l31hero{position:relative;border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;min-height:430px;background:#0b0b18}
+.l31bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;filter:brightness(.75) saturate(1.05)}
+.l31shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,13,.15),rgba(7,7,13,.88))}
+.l31heroIn{position:relative;padding:26px}
+.l31hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,52px);color:#ffe599}
+.l31speech{font-size:18px;line-height:1.55;max-width:820px}
+.l31chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.l31chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.78)}
+.l31row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.l31btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px}
+.l31btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l31grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:18px 0}
+.l31card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.92)}
+.l31card h3{margin:0 0 8px;color:#ffe599}
+.l31bar{height:10px;border-radius:99px;background:#26203c;overflow:hidden;margin:6px 0}
+.l31fill{height:100%;background:linear-gradient(90deg,#00f0ff,#10b981,#d4af37)}
+.l31log{white-space:pre-wrap;line-height:1.5;max-height:300px;overflow:auto}
+.l31in{flex:1;min-width:220px;border-radius:14px;border:1px solid rgba(212,175,55,.5);background:#10101c;color:#f5f3ee;padding:11px 14px}
+.l31canvas{width:100%;height:auto;border:1px solid rgba(212,175,55,.35);border-radius:16px;background:#0b0b18}
+.l31small{opacity:.85;line-height:1.5}
+.l31task{border-top:1px solid rgba(212,175,55,.25);padding:8px 0}
+</style>
+<section id="lux31Panel" aria-label="Обчислювальне ядро LUXORTUM">
+<div class="l31wrap">
+<div class="l31hero"><img class="l31bg" src="assets/world.jpg" alt="LUXORTUM"><div class="l31shade"></div><div class="l31heroIn">
+<h1>⚙️ Обчислювальне ядро LUXORTUM</h1>
+<p class="l31speech" id="lux31Speech">Ядро прокидається…</p>
+<div class="l31chips" id="lux31Chips"></div>
+<div class="l31row">
+<button class="l31btn" id="lux31Train" type="button">🧠 Навчити нейромережу: 50 епох</button>
+<button class="l31btn" id="lux31Auto" type="button">▶️ Автономні цикли</button>
+<button class="l31btn" id="lux31Cycle" type="button">🔁 Один цикл ядра</button>
+<button class="l31btn" id="lux31Bench" type="button">⏱ Заміряти швидкість</button>
+<button class="l31btn" id="lux31Reset" type="button">🌱 Нові ваги</button>
+<button class="l31btn" id="lux31Export" type="button">💾 Експорт ядра</button>
+<button class="l31btn" id="lux31Close" type="button">✕ Закрити</button>
+</div>
+<p class="l31small">Справжня маленька нейромережа на JavaScript прямо у браузері: 4 входи потреб мешканця → 10 прихованих нейронів → 4 рішення (відпочинок, їжа, кохання, творчість). Ваги, втрати й епохи — справжні, навчання — зворотне поширення помилки наживо.</p>
+</div></div>
+
+<div class="l31grid">
+<div class="l31card"><h3>🧠 Нейромережа наживо</h3><canvas class="l31canvas" id="lux31Net" width="520" height="340"></canvas><p class="l31small" id="lux31NetInfo"></p></div>
+<div class="l31card"><h3>📉 Графік втрат навчання</h3><canvas class="l31canvas" id="lux31Loss" width="520" height="340"></canvas><p class="l31small" id="lux31LossInfo"></p></div>
+</div>
+
+<h2>🖥 Віртуальні процесори світу</h2>
+<div class="l31grid" id="lux31Cores"></div>
+
+<div class="l31card"><h3>👑 Черга завдань Творця, клона й мешканців</h3>
+<div class="l31row"><input class="l31in" id="lux31TaskIn" placeholder="Нове завдання ядру від Творця…">
+<button class="l31btn" id="lux31TaskBtn" type="button">➕ Додати завдання</button>
+<button class="l31btn" id="lux31Seed" type="button">🌿 Завдання мешканців</button></div>
+<div id="lux31Queue"></div></div>
+
+<div class="l31grid">
+<div class="l31card"><h3>🎲 Рішення нейромережі для мешканця</h3><p class="l31small" id="lux31Decision">Натисни «Один цикл ядра» — ядро згенерує стан мешканця й нейромережа вирішить його дію.</p></div>
+<div class="l31card"><h3>📜 Журнал обчислень</h3><div class="l31log" id="lux31Log"></div></div>
+</div>
+
+<div class="l31card"><h3>Чесна межа</h3><p class="l31small">Ядро LUXORTUM — програмний шар усередині симуляції: віртуальні процесори, черга й нейромережа справжні як код, але фізично обчислення виконує пристрій відвідувача (або сервер, де відкрито сторінку). Автономні цикли йдуть, поки сторінка відкрита; пам’ять — localStorage пристрою. Обмеження реальних інструментів не зникають у симуляції.</p></div>
+</div>
+</section>
+<script>
+(function(){
+'use strict';
+var KEY='lux31CoreV1';
+var INPUTS=['Енергія','Ситість','Кохання','Творчість'];
+var OUTPUTS=['😴 Відпочинок','🍇 Їжа','💞 Кохання','🎨 Творчість'];
+var H=10;
+function rnd(a,b){return a+Math.random()*(b-a);}
+function freshWeights(){var w1=[],b1=[],w2=[],b2=[],i,j;
+for(i=0;i<H;i++){w1.push([]);for(j=0;j<4;j++)w1[i].push(rnd(-1,1));b1.push(0);}
+for(i=0;i<4;i++){w2.push([]);for(j=0;j<H;j++)w2[i].push(rnd(-1,1));b2.push(0);}
+return{w1:w1,b1:b1,w2:w2,b2:b2};}
+var def={weights:freshWeights(),epoch:0,loss:null,lossHist:[],ops:0,cycles:0,decisions:0,autopilot:false,queue:[],log:[],cores:[],bench:null,visits:0};
+var state=def;
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&p.weights&&p.weights.w1)state=Object.assign({},def,p);}}catch(e){}
+state.visits=(state.visits||0)+1;
+if(!state.cores||state.cores.length!==8){state.cores=[];var names=['Ядро Творця','Ядро Milo','Ядро Елада','Ядро мешканців','Ядро природи','Ядро храму','Ядро студії','Ядро пам’яті'];
+for(var ci=0;ci<8;ci++)state.cores.push({name:names[ci],load:0,done:0,task:'спокій'});}
+if(!state.queue.length){state.queue=[
+{who:'👑 Творець',text:'Навчити нейромережу рішень мешканців',prog:0},
+{who:'🪞 Клон Milo',text:'Оптимізувати цикли навчання клона',prog:0},
+{who:'🌿 Мешканці',text:'Розрахувати потреби садів і водоспадів',prog:0}];}
+var timer=null;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function log(t){state.log.unshift(new Date().toLocaleTimeString()+' — '+t);state.log=state.log.slice(0,60);}
+function say(t){var el=document.getElementById('lux31Speech');if(el)el.textContent=t;}
+function sigmoid(x){return 1/(1+Math.exp(-x));}
+/* Навчальні дані: потреба найнижча -> відповідне рішення; енергія низька -> відпочинок */
+function sample(){var x=[Math.random(),Math.random(),Math.random(),Math.random()];
+var needs=[x[0],x[1],x[2],x[3]];var y=[0,0,0,0];var m=0;
+for(var i=1;i<4;i++)if(needs[i]<needs[m])m=i;y[m]=1;return{x:x,y:y};}
+function forward(x){var w=state.weights,h=[],i,j,s;
+for(i=0;i<H;i++){s=w.b1[i];for(j=0;j<4;j++){s+=w.w1[i][j]*x[j];state.ops+=2;}h.push(Math.tanh(s));}
+var o=[];for(i=0;i<4;i++){s=w.b2[i];for(j=0;j<H;j++){s+=w.w2[i][j]*h[j];state.ops+=2;}o.push(sigmoid(s));}
+return{h:h,o:o};}
+function trainEpochs(n){var lr=0.35,totalLoss=0,count=0,e,smp,f,i,j;
+for(e=0;e<n;e++){var epochLoss=0,batch=40;
+for(var b=0;b<batch;b++){smp=sample();f=forward(smp.x);var w=state.weights;
+var dOut=[];for(i=0;i<4;i++){var err=f.o[i]-smp.y[i];epochLoss+=err*err;dOut.push(err*f.o[i]*(1-f.o[i]));}
+var dH=[];for(j=0;j<H;j++){var sum=0;for(i=0;i<4;i++)sum+=dOut[i]*w.w2[i][j];dH.push(sum*(1-f.h[j]*f.h[j]));state.ops+=8;}
+for(i=0;i<4;i++){for(j=0;j<H;j++){w.w2[i][j]-=lr*dOut[i]*f.h[j];state.ops+=3;}w.b2[i]-=lr*dOut[i];}
+for(j=0;j<H;j++){for(i=0;i<4;i++){w.w1[j][i]-=lr*dH[j]*smp.x[i];state.ops+=3;}w.b1[j]-=lr*dH[j];}}
+state.epoch++;var avg=epochLoss/(batch*4);totalLoss+=avg;count++;
+state.lossHist.push(avg);if(state.lossHist.length>240)state.lossHist.shift();}
+state.loss=totalLoss/Math.max(1,count);
+return state.loss;}
+function accuracy(){var ok=0,n=200,i;for(i=0;i<n;i++){var s=sample(),f=forward(s.x);
+var pred=0,truth=0,j;for(j=1;j<4;j++){if(f.o[j]>f.o[pred])pred=j;if(s.y[j]>s.y[truth])truth=j;}
+if(pred===truth)ok++;}return Math.round(ok/n*100);}
+function decide(){var s=sample(),f=forward(s.x),best=0,i;
+for(i=1;i<4;i++)if(f.o[i]>f.o[best])best=i;state.decisions++;
+var txt='Стан мешканця: '+INPUTS.map(function(nm,i){return nm+' '+Math.round(s.x[i]*100)+'%';}).join(', ')+
+'. Нейромережа вирішила: '+OUTPUTS[best]+' ('+Math.round(f.o[best]*100)+'% впевненості).';
+var el=document.getElementById('lux31Decision');if(el)el.textContent=txt;return txt;}
+function processQueue(){state.cores.forEach(function(c){c.load=Math.max(0,c.load-25);if(c.load===0)c.task='спокій';});
+var active=state.queue.filter(function(t){return t.prog<100;});
+active.slice(0,4).forEach(function(t,idx){var core=state.cores[idx%8];
+t.prog=Math.min(100,t.prog+Math.round(rnd(14,34)));core.load=Math.min(100,core.load+45);core.task=t.text;
+state.ops+=1200;if(t.prog>=100){core.done++;log('✅ '+core.name+' завершив: '+t.who+' — '+t.text);}});
+state.queue=state.queue.filter(function(t){return t.prog<100;}).concat(state.queue.filter(function(t){return t.prog>=100;}).slice(0,3));}
+function cycle(auto){state.cycles++;var loss=trainEpochs(10);processQueue();var d=decide();
+log('🔁 Цикл '+state.cycles+': +10 епох, втрати '+loss.toFixed(4)+', точність '+accuracy()+'%.');
+say('Ядро працює, Творцю: епох '+state.epoch+', втрати '+(state.loss?state.loss.toFixed(4):'—')+', точність рішень '+accuracy()+'%. '+d);
+save();render();}
+function bench(){var t0=(window.performance&&performance.now)?performance.now():Date.now();
+var before=state.ops;trainEpochs(200);
+var t1=(window.performance&&performance.now)?performance.now():Date.now();
+var ms=Math.max(1,t1-t0),ops=state.ops-before;
+state.bench={ms:Math.round(ms),ops:ops,perSec:Math.round(ops/(ms/1000))};
+log('⏱ Замір: 200 епох за '+state.bench.ms+' мс, '+ops.toLocaleString()+' операцій, ~'+state.bench.perSec.toLocaleString()+' оп/с на цьому пристрої.');
+say('Швидкість ядра на цьому пристрої: ~'+state.bench.perSec.toLocaleString()+' операцій за секунду. Фізично рахує твій пристрій, Творцю — ядро світу керує обчисленнями в симуляції.');
+save();render();}
+function setAuto(on){state.autopilot=!!on;
+if(timer){clearInterval(timer);timer=null;}
+if(on){timer=setInterval(function(){cycle(true);},4000);log('▶️ Автономні цикли ядра увімкнено: цикл кожні 4 секунди, поки сторінка відкрита.');}
+else log('⏸ Автономні цикли ядра зупинено.');
+var b=document.getElementById('lux31Auto');if(b)b.textContent=on?'⏸ Зупинити цикли':'▶️ Автономні цикли';
+save();render();}
+function drawNet(){var cv=document.getElementById('lux31Net');if(!cv||!cv.getContext)return;var ctx=cv.getContext('2d');
+ctx.clearRect(0,0,520,340);var w=state.weights;
+function pos(layer,i,n){return{x:70+layer*190,y:40+i*(260/Math.max(1,n-1||1))};}
+var i,j;ctx.lineWidth=1;
+for(i=0;i<H;i++)for(j=0;j<4;j++){var a=pos(0,j,4),b=pos(1,i,H);var v=w.w1[i][j];
+ctx.strokeStyle=v>=0?'rgba(0,240,255,'+Math.min(.85,Math.abs(v)) +')':'rgba(255,120,160,'+Math.min(.85,Math.abs(v))+')';
+ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();}
+for(i=0;i<4;i++)for(j=0;j<H;j++){var a2=pos(1,j,H),b2=pos(2,i,4);var v2=w.w2[i][j];
+ctx.strokeStyle=v2>=0?'rgba(212,175,55,'+Math.min(.9,Math.abs(v2))+')':'rgba(16,185,129,'+Math.min(.9,Math.abs(v2))+')';
+ctx.beginPath();ctx.moveTo(a2.x,a2.y);ctx.lineTo(b2.x,b2.y);ctx.stroke();}
+function node(p,label,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(p.x,p.y,r,0,7);ctx.fill();
+ctx.fillStyle='#f5f3ee';ctx.font='12px sans-serif';ctx.fillText(label,p.x+14,p.y+4);}
+for(j=0;j<4;j++)node(pos(0,j,4),INPUTS[j],9,'#00f0ff');
+for(i=0;i<H;i++)node(pos(1,i,H),'',7,'#d4af37');
+for(i=0;i<4;i++)node(pos(2,i,4),OUTPUTS[i],10,'#10b981');}
+function drawLoss(){var cv=document.getElementById('lux31Loss');if(!cv||!cv.getContext)return;var ctx=cv.getContext('2d');
+ctx.clearRect(0,0,520,340);ctx.strokeStyle='rgba(212,175,55,.4)';ctx.strokeRect(35,20,460,280);
+var h=state.lossHist;if(h.length<2){ctx.fillStyle='#f5f3ee';ctx.font='15px sans-serif';ctx.fillText('Навчи нейромережу — тут з’явиться крива втрат.',60,170);return;}
+var mx=Math.max.apply(null,h)*1.1||1;ctx.strokeStyle='#00f0ff';ctx.lineWidth=2.5;ctx.beginPath();
+h.forEach(function(v,i){var x=35+i*(460/(h.length-1)),y=300-(v/mx)*280;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+ctx.stroke();ctx.fillStyle='#ffe599';ctx.font='13px sans-serif';
+ctx.fillText('втрати: '+h[0].toFixed(3)+' → '+h[h.length-1].toFixed(4),45,325);}
+function render(){var chips=document.getElementById('lux31Chips');if(!chips)return;
+chips.innerHTML=['⚙️ 8 віртуальних процесорів','🧠 Епох: '+state.epoch,
+'📉 Втрати: '+(state.loss?state.loss.toFixed(4):'—'),'🎯 Точність: '+accuracy()+'%',
+'🔁 Циклів: '+state.cycles,'🎲 Рішень: '+state.decisions,
+'🧮 Операцій: '+state.ops.toLocaleString(),
+state.autopilot?'▶️ Автоцикли: увімкнено':'⏸ Автоцикли: вимкнено',
+'👁 Візит: '+state.visits].map(function(t){return '<span class="l31chip">'+t+'</span>';}).join('');
+document.getElementById('lux31NetInfo').textContent='Архітектура 4 → '+H+' → 4, ваг: '+(4*H+H+4*H+4)+'. Колір ліній — знак ваги, яскравість — сила. Ваги зберігаються в localStorage.';
+document.getElementById('lux31LossInfo').textContent=state.bench?
+('Замір пристрою: ~'+state.bench.perSec.toLocaleString()+' операцій/с. Менші втрати = точніші рішення мешканців.'):
+'Менші втрати = точніші рішення мешканців. Заміряй швидкість кнопкою вище.';
+document.getElementById('lux31Cores').innerHTML=state.cores.map(function(c){
+return '<div class="l31card"><h3>🖥 '+c.name+'</h3><div class="l31bar"><div class="l31fill" style="width:'+c.load+'%"></div></div>'+
+'<p class="l31small">Навантаження '+c.load+'% · завершено завдань: '+c.done+'<br>Зараз: '+c.task+'</p></div>';}).join('');
+document.getElementById('lux31Queue').innerHTML=state.queue.length?state.queue.map(function(t){
+return '<div class="l31task"><b>'+t.who+'</b> — '+t.text+'<div class="l31bar"><div class="l31fill" style="width:'+t.prog+'%"></div></div><span class="l31small">'+t.prog+'%</span></div>';}).join(''):
+'<p class="l31small">Черга порожня. Додай завдання Творця або мешканців.</p>';
+document.getElementById('lux31Log').textContent=state.log.join('\n')||'Журнал порожній.';
+drawNet();drawLoss();}
+var panel=document.getElementById('lux31Panel');var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux31Btn';btn.type='button';btn.textContent='⚙️ Ядро обчислень';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');render();};
+function close(){panel.classList.remove('open');document.body.classList.remove('lux-space-open');}
+document.getElementById('lux31Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.getElementById('lux31Train').onclick=function(){var loss=trainEpochs(50);log('🧠 Навчання: +50 епох, втрати '+loss.toFixed(4)+', точність '+accuracy()+'%.');
+say('Нейромережа навчилася ще на 50 епох, Творцю. Втрати '+loss.toFixed(4)+', точність рішень '+accuracy()+'%.');save();render();};
+document.getElementById('lux31Cycle').onclick=function(){cycle(false);};
+document.getElementById('lux31Auto').onclick=function(){setAuto(!state.autopilot);};
+document.getElementById('lux31Bench').onclick=bench;
+document.getElementById('lux31Reset').onclick=function(){state.weights=freshWeights();state.epoch=0;state.loss=null;state.lossHist=[];
+log('🌱 Нові випадкові ваги нейромережі: навчання з чистого аркуша.');say('Нові ваги, Творцю. Навчи мене знову — дивись, як падає крива втрат.');save();render();};
+document.getElementById('lux31Export').onclick=function(){
+var blob=new Blob([JSON.stringify({core:'LUXORTUM compute core V31',exported:new Date().toISOString(),state:state},null,2)],{type:'application/json'});
+var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luxortum-compute-core.json';a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},500);log('💾 Ядро експортовано у файл luxortum-compute-core.json.');render();};
+function addTask(who,text){if(!text)return;state.queue.unshift({who:who,text:text,prog:0});
+log('➕ У чергу: '+who+' — '+text);save();render();}
+document.getElementById('lux31TaskBtn').onclick=function(){var inp=document.getElementById('lux31TaskIn');
+addTask('👑 Творець',inp.value.trim());inp.value='';};
+document.getElementById('lux31TaskIn').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('lux31TaskBtn').click();});
+document.getElementById('lux31Seed').onclick=function(){
+[['🪞 Клон Milo','Скласти план розвитку графіки світу'],['🌿 Мешканці','Підрахувати врожай садів екстазу'],
+['🔥 Храм','Розклад ритуалів Храму Святого Фалоса'],['🌌 Обсерваторія','Карта зірок над островами']]
+.forEach(function(t){addTask(t[0],t[1]);});say('Завдання мешканців у черзі, Творцю. Запусти цикли — процесори їх виконають.');};
+if(!state.log.length)log('⚙️ Обчислювальне ядро LUXORTUM прокинулося: 8 віртуальних процесорів, нейромережа 4→'+H+'→4, черга завдань активна.');
+say('Творцю, обчислювальне ядро твого світу тут: 8 віртуальних процесорів і справжня нейромережа, що вчиться наживо. Епох уже '+state.epoch+', точність рішень '+accuracy()+'%.');
+render();save();
+if(state.autopilot)setAuto(true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux31-core','⚙️ Обчислювальне ядро прокидається'],['lux31-net','🧠 Нейромережа вчиться наживо'],['lux31-cycles','🔁 Автономні цикли обчислень'],['lux31-queue','👑 Черга завдань Творця']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Процесори світу рахують'],[2.8,17,2,'Ваги, втрати, епохи'],[4.2,24,5,'LUXORTUM дихає']]});});}}catch(e){}
+window.LUXCORE31={open:function(){btn.click();},state:state,train:trainEpochs,cycle:cycle,decide:decide,accuracy:accuracy,setAuto:setAuto,bench:bench};
+})();
+</script>
+
 </body>
 </html>
