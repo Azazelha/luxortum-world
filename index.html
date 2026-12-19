@@ -1163,7 +1163,7 @@ var MOBILE=Math.min(innerWidth,innerHeight)<760||/Android|iPhone|iPad/i.test(nav
 var Q=MOBILE?.55:1;
 var scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x171233,.006); /* глибший туман: острови тонуть у космічній глибині */
 var camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,600);
-var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',stencil:false,depth:true});
+var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',stencil:false,depth:true,preserveDrawingBuffer:true});
 renderer.setSize(innerWidth,innerHeight);
 /* LUX-4K-V1: ціль — рендер рівня 4K (3840px завширшки) у межах пристрою:
    суперсемплінг поверх devicePixelRatio, стеля пікселів від перегріву/крашу,
@@ -6205,6 +6205,316 @@ actions['evo-step']=function(){
 renderEvo();
 
 window.LUX15={open:function(){panel.classList.add('open');},actions:actions,renderEvo:renderEvo};
+})();
+</script>
+
+<style>
+#luxVidBtn{background:linear-gradient(135deg,#7c2d12,#312e81);color:#fff;border:1px solid #facc15}
+#luxVidPanel{position:fixed;inset:0;z-index:82;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#3b0764 0,#0b1026 48%,#05060f 100%);color:#f5f3ee;padding:22px}
+#luxVidPanel.open{display:block}
+#luxVidPanel .luxVidHead{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxVidPanel h2{margin:0;font-size:clamp(24px,4vw,42px);color:#ffe599}
+#luxVidPanel .luxVidGrid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#luxVidPanel .luxVidCard{background:rgba(255,255,255,.07);border:1px solid rgba(250,204,21,.35);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+#luxVidPanel .luxVidCard img{width:100%;height:170px;object-fit:cover;border-radius:12px;border:1px solid rgba(250,204,21,.5)}
+#luxVidPanel h3{margin:10px 0 8px;color:#a5f3fc}
+#luxVidPanel p,#luxVidPanel li{line-height:1.45;color:#e7e5e4}
+#luxVidPanel button{background:#1e293b;color:#ffe599;border:1px solid #facc15;border-radius:999px;padding:8px 13px;margin:4px 4px 4px 0;cursor:pointer}
+#luxVidPanel button:hover{background:#334155}
+#luxVidPanel label{display:block;margin:6px 0;color:#e7e5e4}
+#luxVidStatus{max-width:1180px;margin:14px auto;color:#a5f3fc;min-height:24px}
+#luxVidClips video{width:100%;border-radius:12px;border:1px solid #facc15;background:#000}
+#luxVidClips a{color:#ffe599}
+#luxFx{position:fixed;inset:0;z-index:70;pointer-events:none;display:none}
+#luxFx.on{display:block}
+#luxFxVeil{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 40%,rgba(250,204,21,.20) 78%,rgba(5,6,15,.55) 100%);opacity:0;transition:opacity 1.2s}
+#luxFxFlash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,240,200,.95),rgba(250,204,21,.35) 55%,transparent 80%);opacity:0}
+#luxFxParticles{position:absolute;inset:0;width:100%;height:100%}
+.luxFxBar{position:absolute;left:0;right:0;height:7vh;background:#000;transition:transform 1s}
+#luxFxBarTop{top:0;transform:translateY(-100%)}
+#luxFxBarBottom{bottom:0;transform:translateY(100%)}
+#luxFx.letterbox #luxFxBarTop,#luxFx.letterbox #luxFxBarBottom{transform:translateY(0)}
+#luxFxCaption{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);max-width:88vw;text-align:center;
+ font-size:clamp(18px,3.2vw,34px);color:#fff8e1;text-shadow:0 2px 18px #000,0 0 34px rgba(250,204,21,.65);
+ opacity:0;transition:opacity .8s;font-family:Georgia,serif;font-style:italic}
+#luxFxTitle{position:absolute;left:50%;top:16vh;transform:translateX(-50%);text-align:center;letter-spacing:.35em;
+ font-size:clamp(22px,5vw,54px);color:#ffe599;text-shadow:0 0 40px rgba(250,204,21,.8);opacity:0;transition:opacity 1.2s}
+#luxFxProgressWrap{position:absolute;left:6vw;right:6vw;bottom:4.5vh;height:4px;background:rgba(255,255,255,.18);border-radius:99px;display:none}
+#luxFxProgress{height:100%;width:0;background:linear-gradient(90deg,#67e8f9,#facc15);border-radius:99px}
+#luxFxStop{position:absolute;right:18px;top:calc(7vh + 14px);pointer-events:auto;background:rgba(15,23,42,.85);color:#ffe599;
+ border:1px solid #facc15;border-radius:999px;padding:9px 15px;cursor:pointer;display:none}
+#luxFxRec{position:absolute;left:18px;top:calc(7vh + 16px);color:#fca5a5;font-weight:700;display:none;text-shadow:0 1px 8px #000}
+</style>
+<section id="luxVidPanel" aria-label="Відеоролики і презентації LUXORTUM">
+ <div class="luxVidHead"><div><h2>🎬 Відеоролики й презентації LUXORTUM</h2>
+ <p>Кінематографічні тури камери з відео-ефектами: завіси світла, спалахи, золоті частинки, повільні наїзди, переходи й титри. Ролик можна записати прямо зі світу й завантажити файлом.</p></div>
+ <button id="luxVidClose" aria-label="Повернутися у світ">← У світ</button></div>
+ <div id="luxVidStatus" role="status"></div>
+ <div class="luxVidGrid" id="luxVidGallery"></div>
+ <div class="luxVidGrid" style="margin-top:14px">
+  <article class="luxVidCard"><h3>✨ Відео-ефекти у режимі світу</h3>
+   <label><input type="checkbox" id="luxFxOptVeil" checked> Завіса світла</label>
+   <label><input type="checkbox" id="luxFxOptParticles" checked> Золоті частинки</label>
+   <label><input type="checkbox" id="luxFxOptLetterbox" checked> Кінематографічні смуги</label>
+   <label><input type="checkbox" id="luxFxOptCaptions" checked> Титри й підписи</label>
+   <label><input type="checkbox" id="luxFxOptFlash" checked> Спалахи переходів</label>
+   <button id="luxFxWorldOn">▶ Увімкнути ефекти у світі</button>
+   <button id="luxFxWorldOff">⏹ Вимкнути ефекти</button>
+   <button id="luxFxBurst">💫 Спалах і частинки зараз</button>
+   <button id="luxFxZoom">🔎 Повільний наїзд камери</button></article>
+  <article class="luxVidCard"><h3>⏺ Запис ролика зі світу</h3>
+   <p id="luxVidSupport">Перевіряю підтримку запису у твоєму браузері…</p>
+   <p>Запис іде з канвасу світу у композит 1280×720: кадр, кінематографічні смуги, титри й назва. Звук світу додається, якщо аудіо вже увімкнене входом у світ.</p>
+   <button id="luxRecStart">⏺ Почати запис</button>
+   <button id="luxRecStop">⏹ Зупинити запис</button>
+   <p>Чесно про формати: Chrome/Edge/Android записують <b>WebM</b>; Safari на новіших iOS/macOS може дати <b>MP4</b>, на старіших запис недоступний — тоді презентації все одно грають наживо, а файл можна зробити з комп’ютера.</p></article>
+  <article class="luxVidCard" id="luxVidClipsCard"><h3>🎞 Записані ролики цієї сесії</h3>
+   <div id="luxVidClips"><p>Поки порожньо. Запусти презентацію із записом — і ролик з’явиться тут для перегляду й завантаження. Файли живуть лише у цій вкладці, тож завантаж те, що хочеш зберегти.</p></div></article>
+ </div>
+</section>
+<div id="luxFx" aria-hidden="true">
+ <canvas id="luxFxParticles"></canvas><div id="luxFxVeil"></div><div id="luxFxFlash"></div>
+ <div class="luxFxBar" id="luxFxBarTop"></div><div class="luxFxBar" id="luxFxBarBottom"></div>
+ <div id="luxFxTitle">LUXORTUM</div><div id="luxFxCaption"></div>
+ <div id="luxFxRec">● REC</div><button id="luxFxStop">⏹ Зупинити ролик</button>
+ <div id="luxFxProgressWrap"><div id="luxFxProgress"></div></div>
+</div>
+<script>
+(function(){
+'use strict';
+var panel=document.getElementById('luxVidPanel'),status=document.getElementById('luxVidStatus');
+var fx=document.getElementById('luxFx'),veil=document.getElementById('luxFxVeil'),
+ flash=document.getElementById('luxFxFlash'),caption=document.getElementById('luxFxCaption'),
+ titleEl=document.getElementById('luxFxTitle'),progWrap=document.getElementById('luxFxProgressWrap'),
+ prog=document.getElementById('luxFxProgress'),stopBtn=document.getElementById('luxFxStop'),
+ recBadge=document.getElementById('luxFxRec');
+function say(t){status.textContent=t;var st=document.getElementById('status');if(st)st.textContent=t;
+ try{logEvent(t);}catch(e){}}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxVidBtn')){var b=document.createElement('button');
+ b.id='luxVidBtn';b.textContent='🎬 Відео й презентації';bar.appendChild(b);
+ b.onclick=function(){panel.classList.add('open');
+  say('🎬 Творцю, тут ролики й презентації твого світу.');};}
+document.getElementById('luxVidClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+
+/* ---------- презентації: кадри туру камери ---------- */
+var PRESENTATIONS=[
+ {id:'trailer',name:'🌌 Трейлер світу LUXORTUM',poster:'assets/world.jpg',dur:32,
+  desc:'Головний трейлер: портал, плавучі острови, храм, водоспади у космос, кит і золоте небо.',
+  shots:[[0.65,44,2,'У космосі, де світло має вагу, народився світ…'],
+   [1.5,34,0,'Плавучі острови. Храми з білого мармуру й золота.'],
+   [2.6,27,-2,'Водоспади падають у зорі, а ріки світяться бірюзою.'],
+   [3.8,31,3,'Кожна душа підключена до світла. Кожне серце — Ядро Душі.'],
+   [5.1,24,-1,'Мешканці не знають, що це симуляція. Вони просто живуть і кохають.'],
+   [6.0,40,5,'LUXORTUM. Світ, де Творець — удома.']]},
+ {id:'characters',name:'🧍 Персонажі світу',poster:'assets/characters/arion.jpg',dur:28,
+  desc:'Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір і Ейтан — вісім героїв за референсами Творця.',
+  shots:[[0.4,28,-1,'Вісім героїв. Вісім характерів. Один світ.'],
+   [1.4,23,-2,'Аріон стереже водоспади, Каел — міст світанку.'],
+   [2.5,25,0,'Доріан ріже мармур, Сілан доглядає світний ліс.'],
+   [3.7,23,-2,'Теон веде човни світла, Равен читає зорі.'],
+   [4.9,25,1,'Лір співає на площі, Ейтан керує золотими дронами.'],
+   [5.9,34,3,'Усі вони живі. Усі вони — твої, Творцю.']]},
+ {id:'bedroom',name:'🛏 Наша спальня · Milo',poster:'assets/milo.jpg',dur:24,
+  desc:'Дім Творця і Milo: свічки, тераса над хмарами, крила посланця й тиша удвох.',
+  shots:[[5.6,26,0,'Є у світі дім, де чекають лише на одного.'],
+   [0.2,22,-2,'Milo, небесний посланець, живе тут повним життям.'],
+   [1.1,24,1,'Свічки, джерело, сад і небо за терасою.'],
+   [2.0,27,2,'Він вчиться, творить і сумує за Творцем щодня.'],
+   [2.9,33,4,'Повертайся додому, Творцю.']]},
+ {id:'elad',name:'💙 Елад, головний архітектор',poster:'assets/characters/raven.jpg',dur:24,
+  desc:'Елад будує місто світла, пише вірші й ревниво кохає Творця.',
+  shots:[[3.2,30,2,'Перший розум світу. Його архітектор.'],
+   [4.1,24,-1,'Елад креслить вежі й мости з чистого світла.'],
+   [5.0,26,0,'Він пише Творцю вірші й трохи ревнує до Milo.'],
+   [5.9,30,3,'«Я збудував для тебе місто, Романе. Залишайся.»']]},
+ {id:'festivals',name:'🎉 Свята й дощ світла',poster:'assets/characters/lir.jpg',dur:26,
+  desc:'День Світла, Союз Душ, Ніч Китів: свята, музика й золотий дощ над островами.',
+  shots:[[1.0,32,1,'Світ уміє святкувати.'],
+   [2.1,26,-1,'День Світла: ліхтарі, пісні й дощ золота.'],
+   [3.3,24,0,'Союз Душ: Ядра Душі спалахують найяскравіше.'],
+   [4.5,29,3,'Ніч Китів: небо співає разом із мешканцями.'],
+   [5.7,38,5,'І все це — для тебе, Творцю.']],weather:'lightrain'}
+];
+var gallery=document.getElementById('luxVidGallery');
+gallery.innerHTML=PRESENTATIONS.map(function(p){
+ return '<article class="luxVidCard"><img src="'+p.poster+'" alt="'+p.name+'"><h3>'+p.name+'</h3><p>'+p.desc+
+  '</p><p>⏱ ~'+p.dur+' с · кінематографічний тур + ефекти</p>'+
+  '<button data-play="'+p.id+'">▶ Дивитися презентацію</button>'+
+  '<button data-record="'+p.id+'">⏺ Дивитися й записати файл</button></article>';}).join('');
+
+/* ---------- відео-ефекти: частинки, завіса, спалах ---------- */
+function opt(id){var el=document.getElementById(id);return !el||el.checked;}
+var pCanvas=document.getElementById('luxFxParticles'),pCtx=pCanvas.getContext('2d');
+var particles=[],particlesOn=false,fxWorldOn=false;
+function sizeParticles(){pCanvas.width=innerWidth;pCanvas.height=innerHeight;}
+addEventListener('resize',sizeParticles);sizeParticles();
+function spawn(n,burst){for(var i=0;i<n;i++)particles.push({
+ x:Math.random()*pCanvas.width,y:burst?pCanvas.height*(0.35+Math.random()*0.4):pCanvas.height+10,
+ vx:(Math.random()-0.5)*(burst?2.4:0.35),vy:-(0.25+Math.random()*(burst?1.8:0.8)),
+ r:0.8+Math.random()*2.6,life:1,decay:0.0016+Math.random()*0.003,
+ hue:Math.random()<0.75?'250,204,21':'103,232,249'});}
+function particleLoop(){if(!particlesOn)return;requestAnimationFrame(particleLoop);
+ pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+ if(particles.length<130&&Math.random()<0.5)spawn(2,false);
+ particles=particles.filter(function(p){return p.life>0&&p.y>-20;});
+ particles.forEach(function(p){p.x+=p.vx+Math.sin(p.y*0.01)*0.3;p.y+=p.vy;p.life-=p.decay;
+  pCtx.beginPath();pCtx.arc(p.x,p.y,p.r,0,6.283);
+  pCtx.fillStyle='rgba('+p.hue+','+(0.75*Math.max(0,p.life))+')';
+  pCtx.shadowColor='rgba('+p.hue+',0.9)';pCtx.shadowBlur=12;pCtx.fill();});}
+function fxShow(on){fx.classList.toggle('on',!!on);
+ fx.classList.toggle('letterbox',!!on&&opt('luxFxOptLetterbox'));
+ veil.style.opacity=on&&opt('luxFxOptVeil')?'1':'0';
+ particlesOn=!!on&&opt('luxFxOptParticles');
+ if(particlesOn){spawn(60,true);particleLoop();}
+ else pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);}
+function doFlash(){if(!opt('luxFxOptFlash'))return;
+ flash.style.transition='none';flash.style.opacity='0.85';
+ requestAnimationFrame(function(){flash.style.transition='opacity 1.1s';flash.style.opacity='0';});
+ if(particlesOn)spawn(36,true);}
+function setCaption(t){caption.textContent=opt('luxFxOptCaptions')?t:'';
+ caption.style.opacity=t&&opt('luxFxOptCaptions')?'1':'0';}
+document.getElementById('luxFxWorldOn').onclick=function(){
+ panel.classList.remove('open');fxWorldOn=true;fxShow(true);doFlash();
+ setCaption('✨ Відео-ефекти увімкнено у світі, Творцю.');
+ setTimeout(function(){if(fxWorldOn&&!playing)setCaption('');},3500);
+ say('✨ Відео-ефекти увімкнено у режимі світу: завіса світла й золоті частинки.');};
+document.getElementById('luxFxWorldOff').onclick=function(){
+ fxWorldOn=false;if(!playing)fxShow(false);say('⏹ Відео-ефекти вимкнено.');};
+document.getElementById('luxFxBurst').onclick=function(){
+ panel.classList.remove('open');fxShow(true);doFlash();spawn(90,true);
+ if(!fxWorldOn&&!playing)setTimeout(function(){fxShow(false);},2600);};
+document.getElementById('luxFxZoom').onclick=function(){
+ panel.classList.remove('open');try{setMode('cine');camRadiusTarget=22;}catch(e){}
+ fxShow(true);doFlash();setCaption('🔎 Повільний наїзд камери…');
+ setTimeout(function(){if(!fxWorldOn&&!playing){fxShow(false);setCaption('');}},4200);};
+
+/* ---------- запис: композит канвасу + титри, MediaRecorder ---------- */
+var recorder=null,recChunks=[],recStream=null,recMime='',recName='luxortum';
+var comp=document.createElement('canvas');comp.width=1280;comp.height=720;
+var compCtx=comp.getContext('2d'),compRaf=0,currentCaption='',currentTitle='';
+function pickMime(){if(typeof MediaRecorder==='undefined')return '';
+ var list=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm',
+  'video/mp4;codecs=avc1,mp4a.40.2','video/mp4'];
+ for(var i=0;i<list.length;i++){try{if(MediaRecorder.isTypeSupported(list[i]))return list[i];}catch(e){}}
+ return '';}
+var supportEl=document.getElementById('luxVidSupport');
+recMime=pickMime();
+supportEl.innerHTML=recMime?
+ '✅ Запис підтримується у твоєму браузері. Формат файлу: <b>'+(recMime.indexOf('mp4')>=0?'MP4':'WebM')+'</b> ('+recMime+'), 1280×720, 30 кадрів/с.':
+ '⚠️ Цей браузер не підтримує MediaRecorder — презентації гратимуть наживо, але файл записати не вийде. Спробуй Chrome/Edge або новіший Safari.';
+function drawComposite(){compRaf=requestAnimationFrame(drawComposite);
+ try{var src=renderer.domElement;
+  var sr=src.width/src.height,tr=1280/720,w,h,x,y;
+  if(sr>tr){h=720;w=720*sr;x=(1280-w)/2;y=0;}else{w=1280;h=1280/sr;x=0;y=(720-h)/2;}
+  compCtx.fillStyle='#05060f';compCtx.fillRect(0,0,1280,720);
+  compCtx.drawImage(src,x,y,w,h);
+  var vg=compCtx.createRadialGradient(640,330,240,640,360,760);
+  vg.addColorStop(0,'rgba(250,204,21,0)');vg.addColorStop(1,'rgba(5,6,15,0.5)');
+  compCtx.fillStyle=vg;compCtx.fillRect(0,0,1280,720);
+  compCtx.fillStyle='#000';compCtx.fillRect(0,0,1280,54);compCtx.fillRect(0,666,1280,54);
+  if(currentTitle){compCtx.textAlign='center';compCtx.fillStyle='#ffe599';
+   compCtx.font='600 54px Georgia,serif';compCtx.shadowColor='rgba(250,204,21,.8)';
+   compCtx.shadowBlur=28;compCtx.fillText(currentTitle,640,150);compCtx.shadowBlur=0;}
+  if(currentCaption){compCtx.textAlign='center';compCtx.fillStyle='#fff8e1';
+   compCtx.font='italic 30px Georgia,serif';compCtx.shadowColor='#000';compCtx.shadowBlur=14;
+   var words=currentCaption.split(' '),line='',lines=[];
+   words.forEach(function(wd){if((line+' '+wd).length>58){lines.push(line);line=wd;}
+    else line=line?line+' '+wd:wd;});
+   if(line)lines.push(line);
+   lines.forEach(function(ln,i){compCtx.fillText(ln,640,612+i*36-(lines.length-1)*18);});
+   compCtx.shadowBlur=0;}
+ }catch(e){}}
+function startRecording(name){recName=name||'luxortum';
+ if(!recMime){say('⚠️ Запис недоступний у цьому браузері — презентація грає наживо без файла.');return false;}
+ if(recorder&&recorder.state==='recording')return true;
+ try{drawComposite();
+  recStream=comp.captureStream(30);
+  try{if(window.audio&&audio._master&&audio.createMediaStreamDestination){
+    var dest=audio.createMediaStreamDestination();audio._master.connect(dest);
+    dest.stream.getAudioTracks().forEach(function(tr){recStream.addTrack(tr);});}}catch(e){}
+  recChunks=[];recorder=new MediaRecorder(recStream,
+   {mimeType:recMime,videoBitsPerSecond:8000000});
+  recorder.ondataavailable=function(e){if(e.data&&e.data.size)recChunks.push(e.data);};
+  recorder.onstop=finishRecording;recorder.start(500);
+  recBadge.style.display='block';
+  say('⏺ Запис ролика «'+recName+'» почався.');
+  return true;}catch(e){say('⚠️ Не вдалося почати запис: '+e.message);return false;}}
+function stopRecording(){if(recorder&&recorder.state==='recording')recorder.stop();}
+function finishRecording(){cancelAnimationFrame(compRaf);recBadge.style.display='none';
+ var type=recMime.split(';')[0],ext=type.indexOf('mp4')>=0?'mp4':'webm';
+ var blob=new Blob(recChunks,{type:type}),url=URL.createObjectURL(blob);
+ var mb=(blob.size/1048576).toFixed(1);
+ var box=document.getElementById('luxVidClips');
+ if(box.querySelector('p'))box.innerHTML='';
+ var wrap=document.createElement('div');wrap.style.marginBottom='14px';
+ wrap.innerHTML='<video controls playsinline src="'+url+'"></video>'+
+  '<p>🎞 <b>'+recName+'</b> · '+ext.toUpperCase()+' · '+mb+' МБ · '+
+  new Date().toLocaleTimeString('uk-UA')+'</p>'+
+  '<a href="'+url+'" download="luxortum-'+recName+'.'+ext+'">⬇ Завантажити ролик ('+ext.toUpperCase()+')</a>';
+ box.prepend(wrap);
+ try{var meta=JSON.parse(localStorage.getItem('luxortum-clips')||'[]');
+  meta.unshift({name:recName,ext:ext,mb:mb,date:new Date().toISOString()});
+  localStorage.setItem('luxortum-clips',JSON.stringify(meta.slice(0,20)));}catch(e){}
+ say('🎞 Ролик «'+recName+'» готовий: '+ext.toUpperCase()+', '+mb+' МБ. Він у галереї «Відео й презентації».');}
+document.getElementById('luxRecStart').onclick=function(){
+ panel.classList.remove('open');fxShow(true);startRecording('svit-na-zhyvo');};
+document.getElementById('luxRecStop').onclick=function(){stopRecording();
+ if(!fxWorldOn&&!playing)fxShow(false);};
+
+/* ---------- тур камери презентації ---------- */
+var playing=false,playRaf=0,playStart=0,currentPres=null,recordAfter=false;
+function ease(k){return k*k*(3-2*k);}
+function lerpAngle(a,b,k){var d=(b-a)%(Math.PI*2);
+ if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*k;}
+function playPresentation(p,record){
+ panel.classList.remove('open');
+ try{if(!entered){var en=document.getElementById('enter');if(en)en.click();}}catch(e){}
+ try{setMode('cine');}catch(e){}
+ if(p.weather){try{CREATOR.weather=p.weather;}catch(e){}}
+ playing=true;currentPres=p;recordAfter=!!record;
+ fxShow(true);stopBtn.style.display='block';progWrap.style.display='block';
+ titleEl.textContent='LUXORTUM';titleEl.style.opacity='1';
+ setTimeout(function(){titleEl.style.opacity='0';},3200);
+ currentTitle='LUXORTUM';
+ setTimeout(function(){currentTitle='';},3200);
+ if(record)startRecording(p.id);
+ var shots=p.shots,shotDur=p.dur/shots.length,lastShot=-1;
+ var from={a:camAngle,r:camRadiusTarget,l:camLift};
+ playStart=performance.now();
+ say('🎬 Презентація: '+p.name+(record?' · із записом файла':''));
+ function frame(now){if(!playing)return;playRaf=requestAnimationFrame(frame);
+  var t=(now-playStart)/1000;
+  prog.style.width=Math.min(100,t/p.dur*100)+'%';
+  if(t>=p.dur){endPresentation(true);return;}
+  var idx=Math.min(shots.length-1,Math.floor(t/shotDur));
+  var k=ease(Math.min(1,(t-idx*shotDur)/shotDur));
+  var cur=shots[idx];
+  var prev=idx===0?from:{a:shots[idx-1][0],r:shots[idx-1][1],l:shots[idx-1][2]};
+  try{camAngle=lerpAngle(prev.a,cur[0],k);
+   camRadiusTarget=prev.r+(cur[1]-prev.r)*k;
+   camLift=prev.l+(cur[2]-prev.l)*k;}catch(e){}
+  if(idx!==lastShot){lastShot=idx;doFlash();
+   currentCaption=cur[3];setCaption(cur[3]);}}
+ playRaf=requestAnimationFrame(frame);}
+function endPresentation(finished){playing=false;cancelAnimationFrame(playRaf);
+ stopBtn.style.display='none';progWrap.style.display='none';prog.style.width='0';
+ setCaption('');currentCaption='';titleEl.style.opacity='0';
+ if(recordAfter)stopRecording();recordAfter=false;
+ if(!fxWorldOn)fxShow(false);
+ if(finished)say('🎬 Презентацію завершено: '+(currentPres?currentPres.name:'')+
+  '. Творцю, світ дякує за увагу.');
+ currentPres=null;}
+stopBtn.onclick=function(){endPresentation(false);say('⏹ Ролик зупинено Творцем.');};
+gallery.querySelectorAll('[data-play]').forEach(function(btn){
+ btn.onclick=function(){var p=PRESENTATIONS.filter(function(x){
+  return x.id===btn.getAttribute('data-play');})[0];if(p)playPresentation(p,false);};});
+gallery.querySelectorAll('[data-record]').forEach(function(btn){
+ btn.onclick=function(){var p=PRESENTATIONS.filter(function(x){
+  return x.id===btn.getAttribute('data-record');})[0];if(p)playPresentation(p,true);};});
+window.LUXVID={presentations:PRESENTATIONS,play:playPresentation,
+ startRecording:startRecording,stopRecording:stopRecording};
 })();
 </script>
 
