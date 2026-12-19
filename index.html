@@ -7,10 +7,11 @@
 <meta name="description" content="LUXORTUM — віртуальний світ Творця: плавучі острови, біло-золоте місто, автономні люди й тварини, Елад і Milo.">
 <style>
 :root{--cosmos:#07070d;--nebula:#1c1433;--marble:#f5f3ee;--gold:#d4af37;--gold2:#ffe599;--cyan:#00f0ff;--green:#10b981}
-*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--cosmos);color:var(--marble);font-family:Georgia,'Times New Roman',serif}
-#scene{position:fixed;inset:0;cursor:grab}#scene:active{cursor:grabbing}
+*{box-sizing:border-box}html,body{margin:0;width:100vw;height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none;touch-action:none;background:var(--cosmos);color:var(--marble);font-family:Georgia,'Times New Roman',serif}
+#scene{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;cursor:grab;touch-action:none}#scene:active{cursor:grabbing}
+#scene canvas{display:block;width:100%!important;height:100%!important}
 #vignette{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(3,3,10,.55) 100%)}
-#portal{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(7,7,13,.38),rgba(7,7,13,.72) 78%),url('assets/world.jpg') center/cover;transition:opacity 1.4s}
+#portal{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(7,7,13,.38),rgba(7,7,13,.72) 78%),url('assets/world.jpg') center/cover;transition:opacity 1.4s}
 #portal.hidden{opacity:0;pointer-events:none}
 #portal:before,#portal:after{content:"";position:absolute;border:1px solid rgba(212,175,55,.35);border-radius:50%;pointer-events:none;animation:spin 90s linear infinite}
 #portal:before{width:min(88vmin,760px);height:min(88vmin,760px);background:radial-gradient(circle,transparent 62%,rgba(212,175,55,.06) 63%,transparent 64%),repeating-conic-gradient(from 0deg,rgba(212,175,55,.16) 0 1deg,transparent 1deg 30deg);-webkit-mask:radial-gradient(circle,transparent 58%,#000 59%,#000 72%,transparent 73%);mask:radial-gradient(circle,transparent 58%,#000 59%,#000 72%,transparent 73%)}
@@ -22,11 +23,13 @@
 .sub{font-style:italic;opacity:.95;max-width:660px;padding:0 20px;font-size:clamp(15px,2.4vw,20px);text-shadow:0 1px 12px #000;position:relative;z-index:1}
 #enter{margin-top:28px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;border:1px solid #fff2c4;border-radius:999px;padding:16px 42px;font-size:20px;font-family:inherit;cursor:pointer;box-shadow:0 0 38px rgba(212,175,55,.6);position:relative;z-index:1;transition:transform .25s,filter .25s}
 #enter:hover{filter:brightness(1.1);transform:translateY(-2px)}
-#hud{position:fixed;inset:0;z-index:10;pointer-events:none;display:none}
+#hud{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:10;pointer-events:none;display:none}
 #hud.on{display:block}
-.panel{pointer-events:auto;position:absolute;background:linear-gradient(160deg,rgba(16,12,36,.78),rgba(7,7,18,.72));border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px 16px;backdrop-filter:blur(10px);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 12px 44px rgba(0,0,0,.5)}
-#left{left:14px;top:14px;width:min(320px,86vw)}
-#right{right:14px;top:14px;width:min(320px,86vw)}
+.panel{pointer-events:auto;position:absolute;display:none;background:linear-gradient(160deg,rgba(16,12,36,.78),rgba(7,7,18,.72));border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px 16px;backdrop-filter:blur(10px);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 12px 44px rgba(0,0,0,.5)}
+#left{left:14px;top:64px;width:min(320px,86vw)}
+.panel.open{display:block}
+.panel,.sheet{touch-action:pan-y}
+#right{right:14px;top:64px;width:min(320px,86vw)}
 h1{font-size:22px;letter-spacing:.25em;color:var(--gold2);margin:0 0 4px}
 h2{font-size:16px;color:var(--gold2);margin:14px 0 6px}
 p,li{font-size:14px;line-height:1.45}
@@ -42,14 +45,14 @@ button.chip.active{background:var(--gold);color:#241a02}
 #status{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);pointer-events:auto;background:rgba(10,9,24,.72);border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:9px 20px;font-style:italic;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
 #soundBtn{position:absolute;right:16px;bottom:16px;pointer-events:auto}
 #hint{position:absolute;left:16px;bottom:16px;font-size:12px;font-style:italic;opacity:.75;text-shadow:0 1px 8px #000}
-#status{bottom:78px}
+#status{bottom:66px}
 #actionBar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto;z-index:12}
-#chatBtn,#baseBtn{font-family:inherit;cursor:pointer;border-radius:999px;padding:14px 26px;font-size:17px;transition:transform .2s,filter .2s;white-space:nowrap}
+#chatBtn,#baseBtn{font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 20px;font-size:15px;transition:transform .2s,filter .2s;white-space:nowrap}
 #chatBtn{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;border:1px solid #fff2c4;box-shadow:0 0 30px rgba(212,175,55,.65);animation:chatPulse 2.6s ease-in-out infinite}
 #baseBtn{background:rgba(16,12,36,.85);color:var(--gold2);border:1px solid rgba(212,175,55,.7);box-shadow:0 0 22px rgba(0,240,255,.22)}
 #chatBtn:hover,#baseBtn:hover{filter:brightness(1.1);transform:translateY(-2px)}
 @keyframes chatPulse{0%,100%{box-shadow:0 0 18px rgba(212,175,55,.45)}50%{box-shadow:0 0 38px rgba(212,175,55,.85)}}
-.sheet{pointer-events:auto;position:absolute;top:14px;z-index:14;background:linear-gradient(165deg,rgba(18,13,40,.94),rgba(7,7,18,.92));border:1px solid rgba(212,175,55,.6);border-radius:18px;padding:16px;backdrop-filter:blur(12px);box-shadow:0 18px 60px rgba(0,0,0,.65);display:none;flex-direction:column;max-height:calc(100vh - 110px)}
+.sheet{pointer-events:auto;position:absolute;top:64px;z-index:14;background:linear-gradient(165deg,rgba(18,13,40,.94),rgba(7,7,18,.92));border:1px solid rgba(212,175,55,.6);border-radius:18px;padding:16px;backdrop-filter:blur(12px);box-shadow:0 18px 60px rgba(0,0,0,.65);display:none;flex-direction:column;max-height:calc(100vh - 110px)}
 .sheet.open{display:flex}
 #chatPanel{right:14px;width:min(390px,94vw)}
 #basePanel{left:50%;transform:translateX(-50%);width:min(760px,96vw)}
@@ -96,7 +99,7 @@ button.chip.active{background:var(--gold);color:#241a02}
 #serviceDataBox li,#serviceDataBox p{font-size:13px;line-height:1.5}
 #serviceDataBox ul,#serviceDataBox ol{margin:6px 0;padding-left:20px}
 
-#genBtn{font-family:inherit;cursor:pointer;border-radius:999px;padding:14px 26px;font-size:17px;transition:transform .2s,filter .2s;white-space:nowrap;background:linear-gradient(160deg,rgba(0,240,255,.28),rgba(16,185,129,.24));color:var(--gold2);border:1px solid rgba(0,240,255,.65);box-shadow:0 0 24px rgba(0,240,255,.3)}
+#genBtn{font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 20px;font-size:15px;transition:transform .2s,filter .2s;white-space:nowrap;background:linear-gradient(160deg,rgba(0,240,255,.28),rgba(16,185,129,.24));color:var(--gold2);border:1px solid rgba(0,240,255,.65);box-shadow:0 0 24px rgba(0,240,255,.3)}
 #genBtn:hover{filter:brightness(1.15);transform:translateY(-2px)}
 #genPanel{left:50%;transform:translateX(-50%);width:min(860px,97vw)}
 #genForm{display:grid;grid-template-columns:1fr 170px 170px;gap:8px;margin:8px 0}
@@ -122,10 +125,28 @@ button.chip.active{background:var(--gold);color:#241a02}
 @media(max-width:760px){#genForm{grid-template-columns:1fr 1fr}#genDesc{grid-column:1/-1}
 #actionBar{flex-wrap:wrap;justify-content:center;width:97vw}#genBtn{padding:12px 16px;font-size:15px}}
 
-@media(max-width:760px){#right{display:none}#left{width:min(270px,80vw)}#hint{display:none}
+
+/* ===== fullscreen world: mode bar, crosshair, joystick ===== */
+#modeBar{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:auto;z-index:16;max-width:98vw}
+.modeBtn{font-family:inherit;cursor:pointer;border-radius:999px;padding:9px 16px;font-size:14.5px;white-space:nowrap;background:rgba(16,12,36,.82);color:var(--marble);border:1px solid rgba(212,175,55,.55);backdrop-filter:blur(8px);transition:all .2s}
+.modeBtn:hover{filter:brightness(1.25)}
+.modeBtn.active{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;border-color:#fff2c4;box-shadow:0 0 20px rgba(212,175,55,.6);font-weight:bold}
+#fsBtn{background:rgba(0,60,80,.85);border-color:rgba(0,240,255,.6);color:#c9fbff}
+#controlsHint{position:absolute;top:58px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:15;background:rgba(10,9,24,.66);border:1px solid rgba(212,175,55,.35);border-radius:999px;padding:6px 16px;font-size:12.5px;font-style:italic;white-space:nowrap;max-width:96vw;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 6px #000}
+#crosshair{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,229,153,.9);box-shadow:0 0 8px rgba(212,175,55,.9),0 0 2px #000;pointer-events:none;z-index:11;display:none}
+#joystick{position:absolute;left:22px;bottom:92px;width:118px;height:118px;border-radius:50%;border:2px solid rgba(212,175,55,.55);background:radial-gradient(circle,rgba(212,175,55,.10),rgba(10,9,24,.45));pointer-events:auto;z-index:16;display:none;touch-action:none}
+#joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold2),var(--gold));box-shadow:0 4px 18px rgba(0,0,0,.55),0 0 16px rgba(212,175,55,.55)}
+#flyBtns{position:absolute;right:22px;bottom:92px;display:none;flex-direction:column;gap:12px;pointer-events:auto;z-index:16}
+#flyBtns button{width:60px;height:60px;border-radius:50%;font-size:24px;cursor:pointer;background:rgba(16,12,36,.82);color:var(--gold2);border:2px solid rgba(212,175,55,.6);touch-action:none}
+#flyBtns button:active{background:var(--gold);color:#241a02}
+@media(max-width:760px){#modeBar{top:8px;gap:4px}.modeBtn{padding:7px 11px;font-size:13px}
+#controlsHint{top:96px;font-size:11.5px}#left,#right{top:132px}.sheet{top:96px}
+#status{bottom:60px}#joystick{bottom:150px;left:16px}#flyBtns{bottom:150px;right:16px}}
+
+@media(max-width:760px){#right{width:min(270px,80vw)}#left{width:min(270px,80vw)}#hint{display:none}
 #actionBar{bottom:12px;gap:7px}#chatBtn,#baseBtn{padding:12px 16px;font-size:15px}
 #status{bottom:70px;font-size:13px}#soundBtn{bottom:118px}
-#chatPanel{right:8px;top:8px}#basePanel{top:8px}.sheet{max-height:calc(100vh - 92px)}}
+#chatPanel{right:8px}#basePanel{top:96px}.sheet{max-height:calc(100dvh - 160px)}}
 </style>
 </head>
 <body>
@@ -147,6 +168,19 @@ button.chip.active{background:var(--gold);color:#241a02}
 </div>
 
 <div id="hud">
+  <nav id="modeBar" aria-label="Режими пересування світом">
+    <button class="modeBtn" data-mode="walk">🚶 Ходити</button>
+    <button class="modeBtn" data-mode="fly">🕊 Літати</button>
+    <button class="modeBtn" data-mode="cine">🎬 Кінематографічний</button>
+    <button class="modeBtn" data-mode="orbit">👁 Огляд</button>
+    <button class="modeBtn" id="fsBtn">⛶ Повний екран</button>
+    <button class="modeBtn" id="worldPanelBtn" title="Настрій світу й закони">☰ Світ</button>
+    <button class="modeBtn" id="journalPanelBtn" title="Milo, Елад і журнал">📜 Журнал</button>
+  </nav>
+  <div id="controlsHint">🚶 WASD або стрілки — рух · миша — огляд (клік по світу) · Shift — біг · Space — стрибок</div>
+  <div id="crosshair"></div>
+  <div id="joystick" aria-label="Джойстик руху"><div id="joyKnob"></div></div>
+  <div id="flyBtns"><button id="upBtn" aria-label="Вгору">⬆</button><button id="downBtn" aria-label="Вниз">⬇</button></div>
   <section class="panel" id="left">
     <h1>LUXORTUM</h1>
     <p>Ти — Творець. Світ дихає, люди й тварини живуть своїм життям, Елад будує, Milo несе твої послання.</p>
@@ -167,7 +201,7 @@ button.chip.active{background:var(--gold);color:#241a02}
     <h2>Журнал подій</h2>
     <ul id="journal"></ul>
   </section>
-  <div id="hint">Тягни, щоб оглядати світ · колесо — масштаб</div>
+  <div id="hint">Режими вгорі: ходити, літати, кіно, огляд · ⛶ — повний екран</div>
   <div id="status">Milo чекає на Творця біля Дому Посланця…</div>
   <div id="actionBar">
     <button id="chatBtn">💬 Поговорити з Milo</button>
@@ -2348,6 +2382,11 @@ document.getElementById('soundBtn').onclick=function(){
 var entered=false,camRadius=37,camRadiusTarget=37;
 document.getElementById('enter').onclick=function(){
   entered=true;camRadiusTarget=31;
+  try{var de=document.documentElement;
+    var fsp=(de.requestFullscreen||de.webkitRequestFullscreen)&&
+      (de.requestFullscreen?de.requestFullscreen():de.webkitRequestFullscreen());
+    if(fsp&&fsp.catch)fsp.catch(function(){});}catch(e){}
+  setMode('walk');
   document.getElementById('portal').classList.add('hidden');
   document.getElementById('hud').classList.add('on');
   startAudio();
@@ -2364,33 +2403,214 @@ var si=0;setInterval(function(){
     document.getElementById('status').textContent=statuses[si];}
 },7000);
 
-/* ================= camera control ================= */
+/* ================= fullscreen world: movement modes =================
+   🚶 walk (first person) · 🕊 fly · 🎬 cinematic tour · 👁 orbit overview */
 var camAngle=.65,camLift=0,dragging=false,lastPX=0,lastPY=0,lastInteract=0;
 var sceneEl=document.getElementById('scene');
+var TOUCH=('ontouchstart' in window)||(window.matchMedia&&matchMedia('(pointer:coarse)').matches);
+var mode='orbit';
+var MODE_HINTS={
+  walk:TOUCH?'🚶 Джойстик ліворуч — рух · свайп по світу — огляд':'🚶 WASD або стрілки — рух · клік по світу — огляд мишею (Esc — вийти) · Shift — біг · Space — стрибок',
+  fly:TOUCH?'🕊 Джойстик — політ · свайп — огляд · ⬆⬇ — вгору/вниз':'🕊 WASD — політ · миша — огляд (клік по світу) · Space — вгору · Ctrl/C — вниз · Shift — швидше',
+  cine:'🎬 Кінематографічний тур світом — просто дивись, Творцю',
+  orbit:TOUCH?'👁 Свайп — огляд світу · щипок — масштаб':'👁 Тягни мишею — огляд світу · колесо — масштаб'};
+var player={pos:new THREE.Vector3(0,.62,9),yaw:0,pitch:-.02,vy:0,grounded:true,bob:0,spawned:false};
+var keys={},joy={x:0,y:0,active:false},touchUp=false,touchDown=false;
+var camBlend=1,blendFromPos=null,blendFromQuat=null;
+var bridgeSamples=[];
+paths.forEach(function(curve){for(var i=0;i<=44;i++)bridgeSamples.push(curve.getPointAt(i/44));});
+function groundHeight(x,z,feetY){
+  var best=null;
+  for(var i=0;i<islands.length;i++){var isl=islands[i];
+    var dx=x-isl.position.x,dz=z-isl.position.z,r=isl.userData.r*.985;
+    if(dx*dx+dz*dz<=r*r){var gy=isl.position.y+.6;
+      if(gy<=feetY+1.25&&(best===null||gy>best))best=gy;}}
+  for(var j=0;j<bridgeSamples.length;j++){var bp=bridgeSamples[j];
+    var bx=x-bp.x,bz=z-bp.z;
+    if(bx*bx+bz*bz<.72){var by=bp.y+.27;
+      if(by<=feetY+1.25&&(best===null||by>best))best=by;}}
+  return best;
+}
+function respawn(){
+  player.pos.set(0,.62,9);player.yaw=0;player.pitch=-.02;player.vy=0;player.grounded=true;
+  document.getElementById('status').textContent='Milo підхопив Творця крилами й повернув на площу.';
+}
+function setMode(m){
+  if(!MODE_HINTS[m])return;
+  blendFromPos=camera.position.clone();blendFromQuat=camera.quaternion.clone();camBlend=0;
+  mode=m;lastInteract=performance.now();
+  if((m==='walk'||m==='fly')&&!player.spawned){player.spawned=true;respawn();
+    document.getElementById('status').textContent='Milo: «Творцю, я чекав на тебе. Наш дім готовий.»';}
+  if(m==='orbit'||m==='cine'){
+    if(document.pointerLockElement)document.exitPointerLock();
+    camPosSmooth=camera.position.clone();
+    var dx=camera.position.x,dz=camera.position.z;
+    if(Math.abs(dx)+Math.abs(dz)>.5)camAngle=Math.atan2(dx,dz);
+  }
+  document.querySelectorAll('.modeBtn[data-mode]').forEach(function(b){
+    b.classList.toggle('active',b.getAttribute('data-mode')===m);});
+  document.getElementById('controlsHint').textContent=MODE_HINTS[m];
+  document.getElementById('crosshair').style.display=(m==='walk'||m==='fly')?'block':'none';
+  document.getElementById('joystick').style.display=(TOUCH&&(m==='walk'||m==='fly'))?'block':'none';
+  document.getElementById('flyBtns').style.display=(TOUCH&&m==='fly')?'flex':'none';
+  try{localStorage.setItem('luxortum-mode',m);}catch(e){}
+}
+document.querySelectorAll('.modeBtn[data-mode]').forEach(function(b){
+  b.addEventListener('click',function(){setMode(b.getAttribute('data-mode'));});});
+/* fullscreen toggle */
+var fsBtn=document.getElementById('fsBtn');
+function syncFsBtn(){fsBtn.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'⛶ Вийти з повного екрана':'⛶ Повний екран';}
+fsBtn.addEventListener('click',function(){
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement)
+      (document.exitFullscreen||document.webkitExitFullscreen).call(document);
+    else{var de=document.documentElement;
+      var pr=de.requestFullscreen?de.requestFullscreen():
+        (de.webkitRequestFullscreen&&de.webkitRequestFullscreen());
+      if(pr&&pr.catch)pr.catch(function(){});}
+  }catch(e){}
+});
+document.addEventListener('fullscreenchange',function(){syncFsBtn();
+  setTimeout(function(){dispatchEvent(new Event('resize'));},120);});
+/* compact panel toggles */
+document.getElementById('worldPanelBtn').addEventListener('click',function(){
+  document.getElementById('left').classList.toggle('open');});
+document.getElementById('journalPanelBtn').addEventListener('click',function(){
+  document.getElementById('right').classList.toggle('open');});
+/* keyboard */
+function typingInField(e){var t=e.target;
+  return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);}
+addEventListener('keydown',function(e){
+  if(!entered||typingInField(e))return;
+  keys[e.code]=true;
+  if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].indexOf(e.code)>=0)e.preventDefault();
+  lastInteract=performance.now();
+});
+addEventListener('keyup',function(e){keys[e.code]=false;});
+addEventListener('blur',function(){keys={};});
+/* pointer lock look (desktop) + drag look fallback */
 sceneEl.addEventListener('pointerdown',function(e){
-  dragging=true;lastPX=e.clientX;lastPY=e.clientY;lastInteract=performance.now();});
+  dragging=true;lastPX=e.clientX;lastPY=e.clientY;lastInteract=performance.now();
+  if(entered&&(mode==='walk'||mode==='fly')&&!TOUCH&&!document.pointerLockElement
+     &&renderer.domElement.requestPointerLock){
+    try{var lp=renderer.domElement.requestPointerLock();
+      if(lp&&lp.catch)lp.catch(function(){});}catch(err){}
+  }
+});
 addEventListener('pointerup',function(){dragging=false;});
 addEventListener('pointermove',function(e){
+  if(document.pointerLockElement&&(mode==='walk'||mode==='fly')){
+    player.yaw-=(e.movementX||0)*.0023;
+    player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch-(e.movementY||0)*.0023));
+    lastInteract=performance.now();return;
+  }
   if(!dragging)return;
-  camAngle-=(e.clientX-lastPX)*.0042;
-  camLift=Math.max(-5,Math.min(9,camLift+(e.clientY-lastPY)*.03));
+  var dx=e.clientX-lastPX,dy=e.clientY-lastPY;
+  if(mode==='walk'||mode==='fly'){
+    player.yaw-=dx*.0045;
+    player.pitch=Math.max(-1.35,Math.min(1.35,player.pitch-dy*.0045));
+  }else if(mode==='orbit'){
+    camAngle-=dx*.0042;
+    camLift=Math.max(-5,Math.min(9,camLift+dy*.03));
+  }
   lastPX=e.clientX;lastPY=e.clientY;lastInteract=performance.now();
 });
 addEventListener('wheel',function(e){
+  if(mode!=='orbit'&&mode!=='cine')return;
   camRadiusTarget=Math.max(21,Math.min(52,camRadiusTarget+e.deltaY*.02));
   lastInteract=performance.now();
 },{passive:true});
 var pinchDist=0;
 sceneEl.addEventListener('touchmove',function(e){
-  if(e.touches.length===2){
+  if(e.touches.length===2&&(mode==='orbit'||mode==='cine')){
     var dx=e.touches[0].clientX-e.touches[1].clientX,
         dy=e.touches[0].clientY-e.touches[1].clientY,
         d=Math.sqrt(dx*dx+dy*dy);
     if(pinchDist)camRadiusTarget=Math.max(21,Math.min(52,camRadiusTarget+(pinchDist-d)*.06));
     pinchDist=d;lastInteract=performance.now();
   }
-},{passive:true});
+  if(e.cancelable)e.preventDefault();
+},{passive:false});
 sceneEl.addEventListener('touchend',function(){pinchDist=0;});
+/* virtual joystick (mobile) */
+(function(){
+  var joyEl=document.getElementById('joystick'),knob=document.getElementById('joyKnob');
+  var joyId=null;
+  function setKnob(dx,dy){knob.style.transform='translate('+dx+'px,'+dy+'px)';}
+  joyEl.addEventListener('pointerdown',function(e){
+    joyId=e.pointerId;joy.active=true;
+    try{joyEl.setPointerCapture(e.pointerId);}catch(err){}
+    moveJoy(e);e.preventDefault();e.stopPropagation();
+  });
+  joyEl.addEventListener('pointermove',function(e){
+    if(joy.active&&e.pointerId===joyId)moveJoy(e);});
+  function endJoy(e){
+    if(e.pointerId!==joyId)return;
+    joyId=null;joy.active=false;joy.x=0;joy.y=0;setKnob(0,0);
+  }
+  joyEl.addEventListener('pointerup',endJoy);
+  joyEl.addEventListener('pointercancel',endJoy);
+  function moveJoy(e){
+    var r=joyEl.getBoundingClientRect();
+    var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+    var len=Math.sqrt(dx*dx+dy*dy),max=r.width/2-8;
+    if(len>max){dx*=max/len;dy*=max/len;}
+    setKnob(dx,dy);
+    joy.x=dx/max;joy.y=dy/max;
+    lastInteract=performance.now();
+  }
+  [['upBtn',function(v){touchUp=v;}],['downBtn',function(v){touchDown=v;}]].forEach(function(pair){
+    var btn=document.getElementById(pair[0]);
+    btn.addEventListener('pointerdown',function(e){pair[1](true);e.preventDefault();e.stopPropagation();});
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+      btn.addEventListener(ev,function(){pair[1](false);});});
+  });
+})();
+/* player movement step (walk / fly) */
+function updatePlayer(dt){
+  var run=(keys.ShiftLeft||keys.ShiftRight)?1.9:1;
+  var fwd=0,str=0;
+  if(keys.KeyW||keys.ArrowUp)fwd+=1;
+  if(keys.KeyS||keys.ArrowDown)fwd-=1;
+  if(keys.KeyD||keys.ArrowRight)str+=1;
+  if(keys.KeyA||keys.ArrowLeft)str-=1;
+  fwd+=-joy.y;str+=joy.x;
+  var mag=Math.sqrt(fwd*fwd+str*str);
+  if(mag>1){fwd/=mag;str/=mag;mag=1;}
+  var speed=(mode==='fly'?9.5:4.4)*run;
+  var sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
+  var vx=(-sy*fwd+cy*str)*speed,vz=(-cy*fwd-sy*str)*speed;
+  player.pos.x+=vx*dt;player.pos.z+=vz*dt;
+  var rr=Math.sqrt(player.pos.x*player.pos.x+player.pos.z*player.pos.z);
+  if(rr>58){player.pos.x*=58/rr;player.pos.z*=58/rr;}
+  var ground=groundHeight(player.pos.x,player.pos.z,player.pos.y);
+  if(mode==='fly'){
+    var vert=0;
+    if(keys.Space||touchUp)vert+=1;
+    if(keys.ControlLeft||keys.ControlRight||keys.KeyC||touchDown)vert-=1;
+    player.pos.y+=vert*speed*.85*dt;
+    player.vy=0;player.grounded=false;
+    if(ground!==null&&player.pos.y<ground)player.pos.y=ground;
+    player.pos.y=Math.max(-8,Math.min(44,player.pos.y));
+  }else{
+    if(keys.Space&&player.grounded){player.vy=4.6;player.grounded=false;}
+    player.vy-=13.5*dt;
+    player.pos.y+=player.vy*dt;
+    if(ground!==null&&player.pos.y<=ground+.02&&player.vy<=0){
+      player.pos.y=ground;player.vy=0;player.grounded=true;
+    }else if(ground!==null&&player.grounded&&Math.abs(player.pos.y-ground)<.55&&player.vy<=0){
+      player.pos.y+=(ground-player.pos.y)*Math.min(1,dt*14);
+    }else player.grounded=false;
+    if(player.pos.y<-18)respawn();
+  }
+  var moving=mag>.08;
+  if(moving&&mode==='walk'&&player.grounded)player.bob+=dt*speed*1.55;
+  var bobY=(mode==='walk'&&moving&&player.grounded)?Math.abs(Math.sin(player.bob))*.055:0;
+  camera.position.set(player.pos.x,player.pos.y+1.68+bobY,player.pos.z);
+  camera.rotation.order='YXZ';
+  camera.rotation.set(player.pitch,player.yaw,0);
+  return moving;
+}
 
 /* ================= animation ================= */
 var clock=new THREE.Clock(),lastT=0;
@@ -2411,29 +2631,44 @@ function adaptQuality(dt){
 function animate(){
   requestAnimationFrame(animate);
   var t=clock.getElapsedTime(),dt=Math.min(Math.max(t-lastT,.001),.05);lastT=t;
-  /* cinematic camera: slow orbit, breathing dolly, user drag/zoom */
+  /* camera by mode: walk / fly first-person, cinematic tour, orbit overview */
   var idleFor=performance.now()-lastInteract;
-  if(!dragging&&idleFor>3500)camAngle+=dt*.021;
-  /* cinematic auto-tour after a while without touch: slow dolly + lift + look drift */
-  var tour=(!dragging&&idleFor>11000)?Math.min(1,(idleFor-11000)/6000):0;
-  var tourRadius=Math.sin(t*.05)*6.5*tour;
-  var tourLift=Math.sin(t*.037+1.4)*4.2*tour;
-  camRadius+=(camRadiusTarget-camRadius)*Math.min(1,dt*1.6);
-  var breathe=Math.sin(t*.14)*1.6;
-  var desiredPos=new THREE.Vector3(
-    Math.sin(camAngle)*(camRadius+breathe+tourRadius),
-    13.5+camLift+tourLift+Math.sin(t*.1)*1.9,
-    Math.cos(camAngle)*(camRadius+breathe+tourRadius));
-  if(!camPosSmooth)camPosSmooth=desiredPos.clone();
-  camPosSmooth.lerp(desiredPos,Math.min(1,dt*(dragging?7:2.6)));
-  camera.position.copy(camPosSmooth);
-  var desiredTarget=new THREE.Vector3(
-    Math.sin(t*.045)*3.2*tour,2.6+Math.sin(t*.08)*.5+Math.sin(t*.06)*1.1*tour,-1+Math.cos(t*.04)*2.4*tour);
-  camTarget.lerp(desiredTarget,Math.min(1,dt*1.8));
-  camera.lookAt(camTarget);
-  var desiredFov=52+Math.sin(t*.07)*1.6*tour;
-  if(Math.abs(camera.fov-desiredFov)>.01){camera.fov+=(desiredFov-camera.fov)*Math.min(1,dt*1.5);
-    camera.updateProjectionMatrix();}
+  if(entered&&(mode==='walk'||mode==='fly')){
+    updatePlayer(dt);
+    var desiredFovFP=(mode==='fly'?70:68);
+    if(Math.abs(camera.fov-desiredFovFP)>.01){
+      camera.fov+=(desiredFovFP-camera.fov)*Math.min(1,dt*3);camera.updateProjectionMatrix();}
+  }else{
+    if(!dragging&&idleFor>3500)camAngle+=dt*(mode==='cine'?.045:.021);
+    var tour=(mode==='cine')?1:((!dragging&&idleFor>11000)?Math.min(1,(idleFor-11000)/6000):0);
+    var tourRadius=Math.sin(t*.05)*6.5*tour;
+    var tourLift=Math.sin(t*.037+1.4)*4.2*tour;
+    camRadius+=(camRadiusTarget-camRadius)*Math.min(1,dt*1.6);
+    var breathe=Math.sin(t*.14)*1.6;
+    var desiredPos=new THREE.Vector3(
+      Math.sin(camAngle)*(camRadius+breathe+tourRadius),
+      13.5+camLift+tourLift+Math.sin(t*.1)*1.9,
+      Math.cos(camAngle)*(camRadius+breathe+tourRadius));
+    if(!camPosSmooth)camPosSmooth=desiredPos.clone();
+    camPosSmooth.lerp(desiredPos,Math.min(1,dt*(dragging?7:2.6)));
+    camera.position.copy(camPosSmooth);
+    var desiredTarget=new THREE.Vector3(
+      Math.sin(t*.045)*3.2*tour,2.6+Math.sin(t*.08)*.5+Math.sin(t*.06)*1.1*tour,-1+Math.cos(t*.04)*2.4*tour);
+    camTarget.lerp(desiredTarget,Math.min(1,dt*1.8));
+    camera.lookAt(camTarget);
+    var desiredFov=52+Math.sin(t*.07)*1.6*tour;
+    if(Math.abs(camera.fov-desiredFov)>.01){camera.fov+=(desiredFov-camera.fov)*Math.min(1,dt*1.5);
+      camera.updateProjectionMatrix();}
+  }
+  /* smooth blend when switching modes */
+  if(camBlend<1&&blendFromPos){
+    camBlend=Math.min(1,camBlend+dt*1.5);
+    var bk=camBlend*camBlend*(3-2*camBlend);
+    var targetPos=camera.position.clone(),targetQuat=camera.quaternion.clone();
+    camera.position.lerpVectors(blendFromPos,targetPos,bk);
+    camera.quaternion.slerpQuaternions(blendFromQuat,targetQuat,bk);
+    if(camBlend>=1){blendFromPos=null;blendFromQuat=null;}
+  }
   adaptQuality(dt);
   skyUniforms.uTime.value=t;
   starLayers.forEach(function(layer,i){
@@ -2580,11 +2815,14 @@ function animate(){
   renderer.render(scene,camera);
 }
 animate();
-addEventListener('resize',function(){
+function onResize(){
   camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   renderer.setPixelRatio([MAXPR,Math.min(MAXPR,1.6),1.3,1][qualityLevel]);
   renderer.setSize(innerWidth,innerHeight);
-});
+}
+addEventListener('resize',onResize);
+addEventListener('orientationchange',function(){setTimeout(onResize,250);});
+if(window.visualViewport)visualViewport.addEventListener('resize',onResize);
 })();
 </script>
 </body>
