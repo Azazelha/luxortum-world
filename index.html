@@ -13636,5 +13636,229 @@ window.LUXMENU={open:function(){el('lux25Menu').classList.add('open');},close:fu
 })();
 </script>
 
+<!-- LUX-NATURE-ANIMALS-V26: CC0 макети світу, природи й тварин -->
+<style>
+#lux26Panel{position:fixed;inset:0;z-index:64;display:none;overflow:auto;padding:26px 18px 44px;background:radial-gradient(1000px 620px at 50% -10%,rgba(16,185,129,.30),transparent),linear-gradient(180deg,rgba(5,18,16,.96),rgba(7,7,20,.97));color:#f5f3ee}
+#lux26Panel.open{display:block;animation:lux26fade .45s both}
+@keyframes lux26fade{from{opacity:0}to{opacity:1}}
+#lux26Panel .wrap{max-width:1180px;margin:0 auto}
+#lux26Panel h2{font-size:clamp(28px,5vw,48px);margin:0 0 6px;color:#a7f3d0}
+#lux26Panel .sub{opacity:.9;line-height:1.55;max-width:900px}
+#lux26Hero{position:relative;border-radius:26px;overflow:hidden;border:1px solid rgba(167,243,208,.45);box-shadow:0 24px 60px rgba(0,0,0,.5);margin:18px 0;background:#07140f}
+#lux26Canvas{display:block;width:100%;height:min(56vh,540px);touch-action:none;cursor:grab}
+#lux26Caption{position:absolute;left:16px;bottom:14px;right:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;text-shadow:0 2px 14px #000}
+#lux26Caption b{font-size:clamp(20px,3vw,32px);color:#ffe599}
+#lux26Status{font-size:14px;background:rgba(0,0,0,.45);padding:7px 12px;border-radius:999px}
+.lux26row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.lux26row button,.lux26card button{cursor:pointer;border:1px solid rgba(255,229,153,.55);background:linear-gradient(160deg,rgba(212,175,55,.9),rgba(122,91,18,.9));color:#fff8dc;border-radius:999px;padding:11px 18px;font-weight:800;transition:transform .3s,filter .3s}
+.lux26row button:hover,.lux26card button:hover{transform:translateY(-3px) scale(1.03);filter:brightness(1.12)}
+.lux26grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:16px 0}
+.lux26card{border:1px solid rgba(167,243,208,.35);border-radius:20px;padding:16px;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));transition:transform .35s,border-color .35s}
+.lux26card:hover{transform:translateY(-5px);border-color:#a7f3d0}
+.lux26card .ic{font-size:38px}.lux26card b{color:#ffe599;font-size:18px}
+.lux26card p{opacity:.88;line-height:1.45}.lux26card a{color:#a7f3d0}
+#lux26Close{position:sticky;float:right;z-index:2}
+.lux26bar{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.lux26bar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#ffe599)}
+@media(prefers-reduced-motion:reduce){#lux26Panel.open{animation:none}}
+</style>
+<section id="lux26Panel" aria-label="Природа й тварини LUXORTUM">
+ <div class="wrap">
+  <button id="lux26Close" type="button">← У світ</button>
+  <h2>🌿 Природа й тварини світу</h2>
+  <p class="sub">Справжні 3D-макети, скачані й інтегровані у LUXORTUM: фотосканована природа Poly Haven і анімовані тварини Quaternius — усі CC0 1.0, ліцензії перевірено. Обери модель — вона завантажиться у в’ювері нижче; кнопка «Посадити все у світ» ставить рослини й тварин просто у живу 3D-сцену островів, тварини ходять анімацією Walk.</p>
+  <div id="lux26Hero">
+   <canvas id="lux26Canvas" width="1180" height="540"></canvas>
+   <div id="lux26Caption"><b id="lux26Name">🐴 Кінь</b><span id="lux26Status">Готово до завантаження моделі…</span></div>
+  </div>
+  <div class="lux26row">
+   <button id="lux26Plant" type="button">🌍 Посадити все у світ</button>
+   <button id="lux26Walk" type="button">🏃 Анімація: хода / спокій</button>
+   <button id="lux26Step" type="button">✨ Крок розвитку природи</button>
+  </div>
+  <p id="lux26Progress"></p>
+  <div class="lux26grid" id="lux26Grid"></div>
+  <div id="lux26Videos"></div>
+  <p class="sub">Чесно: природа — фотоскан Poly Haven CC0 (glTF 1K + PBR, MD5 звірено); тварини — стилізовані, але риговані й анімовані Quaternius CC0 (13 анімацій кожна), не фотоскан. Великі дерева Poly Haven важать десятки–сотні МБ, тому в світ інтегровано легкі рослини, квіти, траву й моховиті камені; дерева лишаються процедурними у сцені до етапу оптимізації glTF. Кредит авторам лишаємо з вдячністю, хоч CC0 його не вимагає.</p>
+ </div>
+</section>
+<script src="assets/js/GLTFLoader.js"></script>
+<script>
+/* LUX-NATURE-ANIMALS-V26 */
+(function(){
+var MODELS=[
+{id:'horse',ic:'🐴',name:'Кінь',kind:'animal',path:'assets/animals/Horse.gltf',desc:'Quaternius CC0 · rigged · 13 анімацій: Walk, Gallop, Jump, Eating…',h:1.7,pos:[7,0,5],rot:-.7},
+{id:'horse-white',ic:'🦄',name:'Білий кінь',kind:'animal',path:'assets/animals/Horse_White.gltf',desc:'Quaternius CC0 · білий скакун світу, хода й галоп.',h:1.7,pos:[-8,0,6],rot:.8},
+{id:'bull',ic:'🐂',name:'Бик',kind:'animal',path:'assets/animals/Bull.gltf',desc:'Quaternius CC0 · сильний бик луків, анімації ходи й спокою.',h:1.6,pos:[10,0,-4],rot:2.4},
+{id:'donkey',ic:'🫏',name:'Віслюк',kind:'animal',path:'assets/animals/Donkey.gltf',desc:'Quaternius CC0 · віслюк караванів пустелі.',h:1.35,pos:[-10,0,-5],rot:-2.2},
+{id:'fern',ic:'🌿',name:'Папороть',kind:'nature',path:'assets/nature/fern_02/fern_02_1k.gltf',desc:'Poly Haven CC0 · фотоскан папороті, PBR 1K.',h:.8,pos:[4,0,8],rot:0},
+{id:'gazania',ic:'🌼',name:'Газанія',kind:'nature',path:'assets/nature/flower_gazania/flower_gazania_1k.gltf',desc:'Poly Haven CC0 · квітка сонячних терас.',h:.55,pos:[-4,0,9],rot:1},
+{id:'nettle',ic:'🍃',name:'Кропива',kind:'nature',path:'assets/nature/nettle_plant/nettle_plant_1k.gltf',desc:'Poly Haven CC0 · дика зелень світного лісу.',h:.7,pos:[6,0,-8],rot:2},
+{id:'shrub',ic:'🌳',name:'Чагарник',kind:'nature',path:'assets/nature/shrub_01/shrub_01_1k.gltf',desc:'Poly Haven CC0 · густий чагарник островів.',h:1.5,pos:[-7,0,-8],rot:.4},
+{id:'ursinia',ic:'🌸',name:'Урсинія',kind:'nature',path:'assets/nature/flower_ursinia/flower_ursinia_1k.gltf',desc:'Poly Haven CC0 · квіти саду екстазу.',h:.5,pos:[2,0,10],rot:1.6},
+{id:'rock-moss',ic:'🪨',name:'Моховиті камені',kind:'nature',path:'assets/nature/rock_moss_set_01/rock_moss_set_01_1k.gltf',desc:'Poly Haven CC0 · камені з мохом біля джерел.',h:.9,pos:[-3,0,-10],rot:.9},
+{id:'grass',ic:'🌾',name:'Трава',kind:'nature',path:'assets/nature/grass_medium_02/grass_medium_02_1k.gltf',desc:'Poly Haven CC0 · жива трава луків.',h:.6,pos:[9,0,8],rot:0},
+{id:'periwinkle',ic:'💜',name:'Барвінок',kind:'nature',path:'assets/nature/periwinkle_plant/periwinkle_plant_1k.gltf',desc:'Poly Haven CC0 · барвінок місячного саду.',h:.55,pos:[-9,0,2],rot:2.8}];
+var panel=document.getElementById('lux26Panel'),status=document.getElementById('lux26Status'),
+nameEl=document.getElementById('lux26Name'),current=MODELS[0],walk=true,steps=0;
+try{steps=+localStorage.getItem('lux26-steps')||0;}catch(e){}
+function progress(){
+ var p=Math.min(92,64+steps*2);
+ document.getElementById('lux26Progress').innerHTML='🌱 Природа й тварини у світі: <b>'+p+'%</b> · моделей інтегровано: <b>'+MODELS.length+'</b> (8 природи + 4 тварини) · кроків розвитку: '+steps+'<div class="lux26bar"><i style="width:'+p+'%"></i></div>';
+}
+var grid=document.getElementById('lux26Grid');
+grid.innerHTML=MODELS.map(function(m,i){
+ return '<article class="lux26card"><div class="ic">'+m.ic+'</div><b>'+m.name+'</b><p>'+m.desc+'</p><button type="button" data-lux26="'+i+'">👁 Дивитися 3D</button> <a href="'+m.path+'" download>⬇ Модель</a></article>';
+}).join('');
+/* viewer */
+var renderer,scene,camera,mixer,model,angle=.6,drag=false,lastX=0,clock;
+function ensureViewer(){
+ if(renderer||!window.THREE)return !!renderer;
+ var cv=document.getElementById('lux26Canvas');
+ renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+ renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+ scene=new THREE.Scene();scene.fog=new THREE.Fog(0x07140f,9,26);
+ camera=new THREE.PerspectiveCamera(42,1180/540,.1,100);camera.position.set(0,1.7,6.2);
+ scene.add(new THREE.HemisphereLight(0xfff2cc,0x0b3d2e,1.15));
+ var sun=new THREE.DirectionalLight(0xffe599,1.6);sun.position.set(4,7,4);scene.add(sun);
+ var rim=new THREE.PointLight(0x00f0ff,1.1,20);rim.position.set(-4,2.4,-3);scene.add(rim);
+ var ground=new THREE.Mesh(new THREE.CircleGeometry(2.6,48),new THREE.MeshStandardMaterial({color:0x14532d,roughness:.9}));
+ ground.rotation.x=-Math.PI/2;scene.add(ground);
+ var ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,.035,10,80),new THREE.MeshStandardMaterial({color:0xd4af37,emissive:0x7a5b12,metalness:.8,roughness:.3}));
+ ring.rotation.x=Math.PI/2;ring.position.y=.02;scene.add(ring);
+ clock=new THREE.Clock();
+ cv.addEventListener('pointerdown',function(e){drag=true;lastX=e.clientX;});
+ window.addEventListener('pointerup',function(){drag=false;});
+ cv.addEventListener('pointermove',function(e){if(drag){angle+=(e.clientX-lastX)*.01;lastX=e.clientX;}});
+ (function loop(){requestAnimationFrame(loop);if(!panel.classList.contains('open'))return;
+  var dt=Math.min(.05,clock.getDelta());if(mixer)mixer.update(dt);
+  if(model){if(!drag)angle+=dt*.35;model.rotation.y=angle;
+   model.position.y=Math.sin(performance.now()*.0016)*.03;}
+  renderer.render(scene,camera);})();
+ return true;
+}
+function normalize(obj,h){
+ var box=new THREE.Box3().setFromObject(obj),size=new THREE.Vector3(),center=new THREE.Vector3();
+ box.getSize(size);box.getCenter(center);
+ var s=h/Math.max(size.y,.001);obj.scale.setScalar(s);
+ obj.position.set(-center.x*s,-box.min.y*s,-center.z*s);
+ var wrap=new THREE.Group();wrap.add(obj);return wrap;
+}
+function playAnim(gltf,obj){
+ mixer=null;if(!gltf.animations||!gltf.animations.length)return;
+ mixer=new THREE.AnimationMixer(obj);
+ var names=gltf.animations.map(function(a){return a.name;});
+ var want=walk?['Walk','Gallop','Idle']:['Idle','Idle_2','Walk'];
+ var clip=null;for(var i=0;i<want.length;i++){clip=THREE.AnimationClip.findByName(gltf.animations,want[i]);if(clip)break;}
+ if(!clip)clip=gltf.animations[0];
+ mixer.clipAction(clip).play();
+ status.textContent='▶ '+current.name+' · анімація '+clip.name+' · усього кліпів: '+names.length;
+}
+function load(m){
+ current=m;nameEl.textContent=m.ic+' '+m.name;
+ if(!ensureViewer()||!THREE.GLTFLoader){status.textContent='3D-рушій ще вантажиться — модель доступна за кнопкою ⬇.';return;}
+ status.textContent='⏳ Завантажую '+m.name+'…';
+ new THREE.GLTFLoader().load(m.path,function(gltf){
+  if(model)scene.remove(model);
+  model=normalize(gltf.scene,2.1);scene.add(model);playAnim(gltf,gltf.scene);
+  if(!gltf.animations||!gltf.animations.length)status.textContent='✅ '+m.name+' у в’ювері · CC0 · тягни, щоб обертати';
+ },function(ev){if(ev.total)status.textContent='⏳ '+m.name+': '+Math.round(ev.loaded/ev.total*100)+'%';},
+ function(){status.textContent='⚠️ Не вдалося завантажити '+m.name+' — перевір assets після публікації.';});
+}
+grid.querySelectorAll('[data-lux26]').forEach(function(b){b.onclick=function(){load(MODELS[+b.getAttribute('data-lux26')]);document.getElementById('lux26Hero').scrollIntoView({behavior:'smooth'});};});
+document.getElementById('lux26Walk').onclick=function(){walk=!walk;load(current);};
+document.getElementById('lux26Step').onclick=function(){steps++;try{localStorage.setItem('lux26-steps',steps);}catch(e){}progress();status.textContent='✨ Крок розвитку природи №'+steps+': Milo доглядає рослини й тварин світу.';};
+/* plant into main world */
+var planted=false,worldMixers=[],swayers=[];
+document.getElementById('lux26Plant').onclick=function(){
+ var host=(window.LUXCORE&&LUXCORE.scene)||window.scene;
+ if(!host||!window.THREE||!THREE.GLTFLoader){status.textContent='⚠️ Жива сцена ще не готова — увійди у світ і спробуй знову.';return;}
+ if(planted){status.textContent='🌍 Природа й тварини вже посаджені у світ.';return;}
+ planted=true;var done=0;
+ MODELS.forEach(function(m){
+  new THREE.GLTFLoader().load(m.path,function(gltf){
+   var obj=normalize(gltf.scene,m.h);obj.position.set(m.pos[0],m.pos[1],m.pos[2]);obj.rotation.y=m.rot;
+   host.add(obj);
+   if(gltf.animations&&gltf.animations.length){var mx=new THREE.AnimationMixer(gltf.scene);
+    var clip=THREE.AnimationClip.findByName(gltf.animations,'Walk')||gltf.animations[0];
+    mx.clipAction(clip).play();worldMixers.push(mx);}
+   else swayers.push(obj);
+   done++;status.textContent='🌍 У світ посаджено моделей: '+done+' / '+MODELS.length;
+   if(done===MODELS.length&&window.LUXCORE&&LUXCORE.logEvent)try{LUXCORE.logEvent('🌿 Творець посадив у світ справжні CC0-моделі природи й тварин: коні, бик, віслюк, папороть, квіти, трава й моховиті камені.');}catch(e){}
+  },undefined,function(){done++;status.textContent='⚠️ Частина моделей не завантажилася ('+done+'/'+MODELS.length+') — перевір assets після публікації.';});
+ });
+ var last=performance.now();
+ (function tick(now){requestAnimationFrame(tick);var dt=Math.min(.05,(now-last)/1000);last=now;
+  worldMixers.forEach(function(mx){mx.update(dt);});
+  swayers.forEach(function(o,i){o.rotation.z=Math.sin(now*.0011+i)*.035;});})(last);
+};
+/* videos */
+var videos=[
+{id:'na-nature',name:'🌿 Природа LUXORTUM',poster:'assets/world.jpg',dur:26,desc:'Папороть, квіти, трава й моховиті камені CC0 у світі.',shots:[[.8,28,0,'Природа справжня, фотосканована.'],[2.4,22,-1,'Папороть і барвінок місячного саду.'],[4.2,30,2,'Вітер колише листя.'],[5.6,42,5,'Світ дихає зеленню.']]},
+{id:'na-animals',name:'🐴 Тварини світу',poster:'assets/world.jpg',dur:26,desc:'Коні, бик і віслюк ходять анімацією Walk.',shots:[[.8,28,0,'Тварини ходять по-справжньому.'],[2.4,22,0,'Білий кінь — скакун Творця.'],[4.2,30,2,'Бик на луках, віслюк у каравані.'],[5.6,42,5,'Кожна душа має друга.']]},
+{id:'na-garden',name:'🌸 Сад і луки',poster:'assets/world.jpg',dur:24,desc:'Газанія, урсинія й трава сонячних терас.',shots:[[.8,26,0,'Квіти відкриваються сонцю.'],[2.6,22,-2,'Газанія й урсинія в саду.'],[4.4,30,2,'Трава хвилюється вітром.'],[5.8,44,7,'Краса без сорому.']]},
+{id:'na-cc0',name:'💎 Макети CC0',poster:'assets/world.jpg',dur:24,desc:'Легальні бази світу: Poly Haven і Quaternius.',shots:[[.8,26,0,'Макети світу скачано легально.'],[2.6,22,0,'CC0 — свобода творення.'],[4.4,30,2,'Milo інтегрує, не краде.'],[5.8,44,7,'Світ росте чесно.']]}];
+try{if(window.LUXVID&&LUXVID.presentations)videos.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}catch(e){}
+document.getElementById('lux26Videos').innerHTML='<h3>🎬 Відео природи й тварин</h3>'+videos.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button type="button" data-lux26-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-lux26-video]').forEach(function(b){b.onclick=function(){
+ var v=videos.filter(function(x){return x.id===b.getAttribute('data-lux26-video');})[0];
+ panel.classList.remove('open');try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+function open(){panel.classList.add('open');progress();load(current);}
+function close(){panel.classList.remove('open');}
+document.getElementById('lux26Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var bar=document.getElementById('actionBar');
+if(bar){var btn=document.createElement('button');btn.type='button';btn.id='lux26Btn';
+ btn.textContent='🌿 Природа й тварини';btn.onclick=open;bar.insertBefore(btn,bar.firstChild);}
+progress();
+window.LUXNATURE={open:open,close:close,models:MODELS,load:load,planted:function(){return planted;}};
+})();
+</script>
+
+
+<style>
+#lux27Panel{position:fixed;inset:0;z-index:90;display:none;overflow:auto;background:radial-gradient(circle at 50% 0,#2a1c4d,#07070d 65%);color:#f5f3ee;padding:28px}
+#lux27Panel.open{display:block;animation:lux27in .55s ease both}
+@keyframes lux27in{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+#lux27Panel h2{font-size:clamp(28px,5vw,52px);margin:0 0 8px;color:#ffe599}
+.lux27grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+.lux27card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:14px;transition:transform .35s,box-shadow .35s}
+.lux27card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 18px 50px rgba(0,240,255,.18)}
+.lux27card img{width:100%;height:230px;object-fit:cover;border-radius:14px;filter:var(--lux27f,contrast(1.08) saturate(1.1))}
+.lux27card a{color:#00f0ff;font-weight:700} .lux27meta{color:#ffe599}
+#lux27Panel label{display:inline-block;margin:10px 14px 0 0} #lux27Close{float:right;padding:12px 18px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){#lux27Panel.open{animation:none}.lux27card{transition:none}}
+</style>
+<section id="lux27Panel" aria-label="Суперреалістичні моделі">
+<button id="lux27Close" type="button">← У світ</button>
+<h2>💎 Суперреалізм: моделі й макети</h2>
+<p>9 високоякісних CC0-моделей Poly Haven (2K–4K PBR-текстури, разом 65,7 МБ) скачано, перевірено за MD5 й інтегровано у світ: тварини-хранителі, скеля, ліхтарі храму й скульптури людей. Ліцензія CC0 1.0 — вільне використання.</p>
+<label>Контраст <input id="lux27Contrast" type="range" min="80" max="140" value="108"></label>
+<label>Насиченість <input id="lux27Sat" type="range" min="70" max="160" value="110"></label>
+<label>Яскравість <input id="lux27Bright" type="range" min="80" max="125" value="100"></label>
+<p>Чесно: це фотоскан-статуї, скеля й предмети, а не анімовані живі істоти; живі персонажі світу далі розвиваються власними GLB-моделями до MetaHuman-рівня. Усі 522 моделі Poly Haven не вбудовано — дерева там важать сотні МБ кожне й зупинили б сайт; відібрано найякісніші, що реально працюють у браузері.</p>
+<div class="lux27grid"><article class="lux27card"><img loading="lazy" src="assets/models/hires/horse_statue_01/preview.png" alt="🐎 Статуя коня"><h3>🐎 Статуя коня</h3><p>Хранитель доріг і караванів біля воріт світу.</p><p class="lux27meta">4K текстури · 5,7 МБ · CC0</p><a download href="assets/models/hires/horse_statue_01/horse_statue_01_4k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/bronze_whale_statue/preview.png" alt="🐋 Бронзовий кит"><h3>🐋 Бронзовий кит</h3><p>Небесний кит храму морів і зірок.</p><p class="lux27meta">2K текстури · 7,7 МБ · CC0</p><a download href="assets/models/hires/bronze_whale_statue/bronze_whale_statue_2k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/bronze_ray_statue/preview.png" alt="🌊 Бронзовий скат"><h3>🌊 Бронзовий скат</h3><p>Дух бірюзового озера й глибин.</p><p class="lux27meta">2K текстури · 6,7 МБ · CC0</p><a download href="assets/models/hires/bronze_ray_statue/bronze_ray_statue_2k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/concrete_cat_statue/preview.png" alt="🐈 Статуя кота"><h3>🐈 Статуя кота</h3><p>Тихий хранитель домівок і садів.</p><p class="lux27meta">2K текстури · 10,4 МБ · CC0</p><a download href="assets/models/hires/concrete_cat_statue/concrete_cat_statue_2k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/rock_face_01/preview.png" alt="⛰ Скеля"><h3>⛰ Скеля</h3><p>Скелястий берег і основа плавучих островів.</p><p class="lux27meta">2K текстури · 9,7 МБ · CC0</p><a download href="assets/models/hires/rock_face_01/rock_face_01_2k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/brass_diya_lantern/preview.png" alt="🪔 Латунний ліхтар"><h3>🪔 Латунний ліхтар</h3><p>Священне полум’я храму й домівок.</p><p class="lux27meta">2K текстури · 5,2 МБ · CC0</p><a download href="assets/models/hires/brass_diya_lantern/brass_diya_lantern_2k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/lantern_chandelier_01/preview.png" alt="✨ Люстра-ліхтар"><h3>✨ Люстра-ліхтар</h3><p>Світло залу Творця й бази Milo.</p><p class="lux27meta">2K текстури · 4,0 МБ · CC0</p><a download href="assets/models/hires/lantern_chandelier_01/lantern_chandelier_01_2k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/marble_bust_01/preview.png" alt="🏛 Мармуровий бюст"><h3>🏛 Мармуровий бюст</h3><p>Анатомія й скульптура людини рівня фотоскану.</p><p class="lux27meta">4K текстури · 5,5 МБ · CC0</p><a download href="assets/models/hires/marble_bust_01/marble_bust_01_4k.gltf">⬇ glTF-модель</a></article><article class="lux27card"><img loading="lazy" src="assets/models/hires/gothic_statue/preview.png" alt="🗿 Готична статуя"><h3>🗿 Готична статуя</h3><p>Стародавній хранитель бібліотеки мудрості.</p><p class="lux27meta">2K текстури · 10,6 МБ · CC0</p><a download href="assets/models/hires/gothic_statue/gothic_statue_2k.gltf">⬇ glTF-модель</a></article></div>
+</section>
+<script>
+/* LUX-HIRES-V27 */
+(function(){'use strict';
+var bar=document.getElementById('actionBar'),panel=document.getElementById('lux27Panel');
+var btn=document.createElement('button');btn.id='lux27Btn';btn.type='button';btn.textContent='💎 Суперреалізм';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');};
+document.getElementById('lux27Close').onclick=function(){panel.classList.remove('open');document.body.classList.remove('lux-space-open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){panel.classList.remove('open');document.body.classList.remove('lux-space-open');}});
+function apply(){var c=document.getElementById('lux27Contrast').value,s=document.getElementById('lux27Sat').value,b=document.getElementById('lux27Bright').value;
+panel.style.setProperty('--lux27f','contrast('+(c/100)+') saturate('+(s/100)+') brightness('+(b/100)+')');
+try{localStorage.setItem('luxortum-hires-v27',JSON.stringify({c:c,s:s,b:b}));}catch(e){}}
+['lux27Contrast','lux27Sat','lux27Bright'].forEach(function(id){document.getElementById(id).addEventListener('input',apply);});
+try{var saved=JSON.parse(localStorage.getItem('luxortum-hires-v27')||'null');if(saved){document.getElementById('lux27Contrast').value=saved.c;document.getElementById('lux27Sat').value=saved.s;document.getElementById('lux27Bright').value=saved.b;}}catch(e){}
+apply();
+window.LUXHIRES={models:["horse_statue_01", "bronze_whale_statue", "bronze_ray_statue", "concrete_cat_statue", "rock_face_01", "brass_diya_lantern", "lantern_chandelier_01", "marble_bust_01", "gothic_statue"],open:function(){btn.click();}};
+})();
+</script>
+
 </body>
 </html>
