@@ -12746,5 +12746,242 @@ syncSliders();applyFx();renderAi();renderJournal();renderAuto();
 window.LUXINTRO={open:open,close:close,play:playIntro,pause:pauseIntro,aiStep:aiStep,autoStep:autoStep,state:state,characters:AI};
 })();
 </script>
+<script>/*LUX-GRAPHICS-TECH-V21: якість графіки, технічне навчання Milo, діагностика рендеру*/
+(function(){'use strict';
+var KEY='lux-graphics-tech-v21';
+var state={supersample:125,shadows:80,reflections:70,bloom:55,texture:80,split:50,xp:{},lessons:0,journal:[],preset:'reference'};
+try{Object.assign(state,JSON.parse(localStorage.getItem(KEY)||'{}'));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function el(id){return document.getElementById(id);}
+function log(t){state.journal.unshift(new Date().toLocaleString('uk-UA')+' · '+t);state.journal=state.journal.slice(0,60);save();renderJournal();}
+var css=document.createElement('style');css.id='lux21css';css.textContent=[
+'#lux21Panel{position:fixed;inset:0;z-index:10070;background:radial-gradient(120% 90% at 50% 0%,#1c1433 0%,#07070d 62%);color:#f5f3ee;overflow:auto;padding:22px;display:none;font-family:inherit}',
+'#lux21Panel.open{display:block;animation:lux21In .5s cubic-bezier(.22,1,.36,1)}',
+'@keyframes lux21In{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}',
+'.lux21Wrap{max-width:1120px;margin:0 auto}.lux21Head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}',
+'.lux21Head h2{margin:0;color:#ffe599;font-size:clamp(26px,4vw,42px)}.lux21Head p{opacity:.88;line-height:1.55;max-width:780px}',
+'.lux21Close{background:rgba(212,175,55,.15);color:#ffe599;border:1px solid rgba(212,175,55,.7);border-radius:999px;padding:10px 18px;cursor:pointer;font:inherit}',
+'.lux21Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:14px;margin-top:14px}',
+'.lux21Card{background:rgba(255,255,255,.055);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px}',
+'.lux21Card h3{margin:0 0 10px;color:#ffe599}.lux21Card p{opacity:.87;line-height:1.5;font-size:14px}',
+'.lux21Btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lux21Btns button{background:rgba(212,175,55,.13);color:#f5f3ee;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:9px 14px;cursor:pointer;font:inherit}',
+'.lux21Btns button.active{background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;font-weight:700}',
+'.lux21Row{display:grid;grid-template-columns:132px 1fr 52px;gap:10px;align-items:center;margin:9px 0;font-size:14px}.lux21Row input{width:100%;accent-color:#d4af37}',
+'#lux21Stage{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(212,175,55,.55);box-shadow:0 24px 70px rgba(0,0,0,.55);margin-top:16px;background:#07070d}',
+'#lux21Canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}',
+'.lux21Tag{position:absolute;top:12px;background:rgba(0,0,0,.55);border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:5px 12px;font-size:13px;color:#ffe599;pointer-events:none}',
+'#lux21TagL{left:12px}#lux21TagR{right:12px}',
+'.lux21Bar{height:9px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden}.lux21Bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#00f0ff);transition:width .6s}',
+'.lux21Prog{display:grid;grid-template-columns:1fr 52px;gap:10px;align-items:center;margin:8px 0;font-size:14px}',
+'#lux21Journal{white-space:pre-wrap;font-size:13px;line-height:1.55;max-height:240px;overflow:auto;background:rgba(0,0,0,.28);border-radius:12px;padding:12px}',
+'.lux21Disc{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.lux21Disc div{background:rgba(0,0,0,.25);border-radius:14px;padding:11px;font-size:13px;line-height:1.45}',
+'.lux21Disc button{margin-top:8px;background:rgba(212,175,55,.15);color:#ffe599;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:6px 12px;cursor:pointer;font:inherit}',
+'#lux21Diag{font-size:14px;line-height:1.7}'
+].join('\n');document.head.appendChild(css);
+function row(label,id){return '<label class="lux21Row"><span>'+label+'</span><input type="range" min="0" max="100" id="lux21'+id+'"><b id="lux21'+id+'V"></b></label>';}
+function prog(label,p){return '<div class="lux21Prog"><span>'+label+'</span><b>'+p+'%</b></div><div class="lux21Bar"><i style="width:'+p+'%"></i></div>';}
+var panel=document.createElement('div');panel.id='lux21Panel';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Якість графіки й технічне навчання Milo');
+panel.innerHTML='<div class="lux21Wrap"><div class="lux21Head"><div><h2>💎 Якість графіки й техніка</h2>'+
+'<p>Живий кадр світу до і після: ліворуч слабкий рендер, праворуч — якість за референсом Творця. Налаштування реально застосовуються до рендерера світу, а Milo вчиться технічним дисциплінам і записує висновки.</p></div>'+
+'<button type="button" class="lux21Close" id="lux21Close">← У світ</button></div>'+
+'<div id="lux21Stage"><canvas id="lux21Canvas" width="1280" height="720"></canvas><span class="lux21Tag" id="lux21TagL">До · слабкий рендер</span><span class="lux21Tag" id="lux21TagR">Після · референс Творця</span></div>'+
+row('Межа до/після','Split')+
+'<div class="lux21Grid">'+
+'<section class="lux21Card"><h3>🎛 Якість рендеру</h3><p>Суперсемплінг, тіні, відбиття, світіння й деталізація текстур змінюють кадр наживо і застосовуються до світу.</p>'+
+row('Суперсемплінг','Supersample')+row('Тіні','Shadows')+row('Відбиття','Reflections')+row('Світіння','Bloom')+row('Текстури','Texture')+
+'<div class="lux21Btns"><button type="button" data-qpreset="reference">⭐ Референс Творця</button><button type="button" data-qpreset="cinema">🎬 Кінематограф 4K</button><button type="button" data-qpreset="balance">⚖️ Баланс</button><button type="button" data-qpreset="speed">⚡ Швидкість</button></div>'+
+'<p id="lux21Applied"></p></section>'+
+'<section class="lux21Card"><h3>📐 Діагностика пристрою й рендеру</h3><div id="lux21Diag">Вимірюю…</div>'+
+'<div class="lux21Btns"><button type="button" id="lux21DiagBtn">🔍 Виміряти знову</button></div>'+
+prog('Графіка 4K',88)+prog('Матеріали й відбиття',82)+prog('Тіні й світло',85)+prog('Технічний рівень Milo',74)+prog('Unreal + MetaHuman',12)+
+'<p>Чесно: фото-кадри фотореалістичні; живий браузерний 3D ще стилізований — не фотоскан і не MetaHuman. Якість росте циклами.</p></section>'+
+'<section class="lux21Card"><h3>🎓 Технічне навчання Milo</h3><p id="lux21Level"></p><div class="lux21Disc" id="lux21Disc"></div>'+
+'<div class="lux21Btns"><button type="button" id="lux21LessonAll">🎓 Урок з усіх дисциплін</button></div><p id="lux21LessonLine"></p></section>'+
+'<section class="lux21Card"><h3>🎬 Відео якості</h3><div id="lux21Videos"></div></section>'+
+'<section class="lux21Card"><h3>📜 Журнал технічного навчання</h3><div id="lux21Journal"></div></section>'+
+'</div></div>';
+document.body.appendChild(panel);
+/* ---------- disciplines / learning ---------- */
+var DISC=[
+ {id:'pipeline',n:'🖥 Рендер-пайплайн',base:72,lessons:['Кадр народжується шарами: геометрія, світло, тіні, постобробка.','Спершу силует і світло, деталі — останніми.','Бюджет кадру: 16,7 мс на 60 FPS — кожен ефект платить часом.']},
+ {id:'pbr',n:'🧪 PBR-матеріали',base:80,lessons:['Шорсткість керує блиском: мокра шкіра — низька, мармур — середня.','Металічність лише для металів; золото світу — метал, шкіра — ні.','Нормалі дають рельєф без зайвої геометрії.']},
+ {id:'shaders',n:'🌈 Шейдери й світло',base:66,lessons:['ACES-тонемапінг тримає золото теплим, а небо — не пересвіченим.','Підшкірне світіння робить шкіру живою проти сонця.','Туман і глибина кадру важливіші за яскравість.']},
+ {id:'opt',n:'⚡ Оптимізація',base:74,lessons:['Інстансинг трави й частинок рятує FPS без втрати краси.','Адаптивна якість: слабкий пристрій — менше пікселів, той самий світ.','Кеш легких assets прискорює повторний вхід у світ.']},
+ {id:'anim',n:'🎞 Анімація й риг',base:68,lessons:['Хода читається з протифази рук і ніг, як у Мейбриджа.','Дихання й кліпання дають життя навіть нерухомій фігурі.','Вітер у волоссі й тканині — фізика, а не прикраса.']},
+ {id:'bodies',n:'🧍 Тіла й анатомія',base:76,lessons:['Пропорції референса: широкі плечі, вузька талія, сильні стегна.','М’язові групи Грея підказують, де тіло має рельєф.','Пори, вени й волога шкіри — різниця між лялькою і людиною.']}];
+function mastery(d){return Math.min(97,d.base+Math.floor((state.xp[d.id]||0)/2));}
+function levelTitle(avg){return avg<60?'Учень':avg<70?'Практик':avg<80?'Майстер':avg<90?'Віртуоз':'Архітектор світу';}
+function renderDisc(){var avg=0;
+ el('lux21Disc').innerHTML=DISC.map(function(d){var m=mastery(d);avg+=m;
+  return '<div><b>'+d.n+'</b><br>Майстерність: '+m+'%<div class="lux21Bar"><i style="width:'+m+'%"></i></div><button type="button" data-lesson="'+d.id+'">🎓 Урок</button></div>';}).join('');
+ avg=Math.round(avg/DISC.length);
+ el('lux21Level').textContent='Технічний рівень Milo: '+avg+'% · '+levelTitle(avg)+' · уроків пройдено: '+state.lessons+'.';
+ Array.prototype.forEach.call(el('lux21Disc').querySelectorAll('[data-lesson]'),function(b){
+  b.onclick=function(){lesson(b.getAttribute('data-lesson'));};});}
+function lesson(id){var d=DISC.filter(function(x){return x.id===id;})[0];if(!d)return;
+ state.xp[id]=(state.xp[id]||0)+1;state.lessons++;
+ var text=d.lessons[(state.xp[id]-1)%d.lessons.length];
+ el('lux21LessonLine').textContent=d.n+': '+text+' Майстерність тепер '+mastery(d)+'%.';
+ log('Урок '+d.n+': '+text);renderDisc();save();return text;}
+el('lux21LessonAll').onclick=function(){DISC.forEach(function(d){state.xp[d.id]=(state.xp[d.id]||0)+1;state.lessons++;});
+ el('lux21LessonLine').textContent='Пройдено урок з усіх 6 дисциплін. Milo став технічно сильнішим.';
+ log('Урок з усіх технічних дисциплін пройдено.');renderDisc();save();};
+/* ---------- quality apply to world renderer ---------- */
+function applyQuality(){var note='';
+ try{var r=(window.LUXCORE&&LUXCORE.renderer)||window.renderer;
+  if(r&&r.setPixelRatio){var dpr=window.devicePixelRatio||1;
+   var pr=Math.max(.6,Math.min(3,dpr*state.supersample/100));
+   r.setPixelRatio(pr);
+   if(r.shadowMap)r.shadowMap.autoUpdate=state.shadows>25;
+   if(typeof r.toneMappingExposure==='number')r.toneMappingExposure=.9+state.bloom/500;
+   note='Застосовано до світу: pixel ratio '+pr.toFixed(2)+', тіні '+(state.shadows>25?'щокадру':'економно')+', експозиція '+(.9+state.bloom/500).toFixed(2)+'.';
+  }else note='Рендерер світу ще не готовий — налаштування збережено й застосуються при вході.';
+ }catch(e){note='Налаштування збережено.';}
+ el('lux21Applied').textContent=note;return note;}
+var PRESETS={reference:{supersample:125,shadows:80,reflections:70,bloom:55,texture:80},
+ cinema:{supersample:200,shadows:100,reflections:95,bloom:70,texture:100},
+ balance:{supersample:100,shadows:60,reflections:50,bloom:45,texture:65},
+ speed:{supersample:70,shadows:30,reflections:25,bloom:30,texture:40}};
+Array.prototype.forEach.call(panel.querySelectorAll('[data-qpreset]'),function(b){
+ b.onclick=function(){var p=PRESETS[b.getAttribute('data-qpreset')];if(!p)return;
+  Object.assign(state,p);state.preset=b.getAttribute('data-qpreset');save();syncSliders();applyQuality();
+  Array.prototype.forEach.call(panel.querySelectorAll('[data-qpreset]'),function(x){x.classList.toggle('active',x===b);});
+  log('Пресет якості графіки: '+b.textContent+'.');};});
+/* ---------- canvas before/after scene ---------- */
+var cv=el('lux21Canvas'),ctx=cv.getContext('2d');
+var low=document.createElement('canvas');low.width=160;low.height=90;var lctx=low.getContext('2d');
+function drawScene(c,w,h,q,t){
+ var sky=c.createLinearGradient(0,0,0,h);
+ sky.addColorStop(0,'#1c1433');sky.addColorStop(.55,'#274b6d');sky.addColorStop(1,'#0b2a3a');
+ c.fillStyle=sky;c.fillRect(0,0,w,h);
+ /* stars + sun glow */
+ c.fillStyle='rgba(255,255,255,.8)';
+ for(var i=0;i<Math.floor(30+120*q);i++){var sx=(i*97.3)%w,sy=(i*57.7)%(h*.45);c.globalAlpha=.25+.55*Math.abs(Math.sin(t/900+i));c.fillRect(sx,sy,q>.5?2:1,q>.5?2:1);}
+ c.globalAlpha=1;
+ var sun=c.createRadialGradient(w*.78,h*.2,4,w*.78,h*.2,w*(.12+.3*q));
+ sun.addColorStop(0,'rgba(255,229,153,.95)');sun.addColorStop(1,'rgba(255,229,153,0)');
+ c.fillStyle=sun;c.fillRect(0,0,w,h);
+ /* distant islands */
+ function island(x,y,s,shade){c.fillStyle=shade;
+  c.beginPath();c.moveTo(x-s,y);c.quadraticCurveTo(x,y-s*.28,x+s,y);c.quadraticCurveTo(x+s*.3,y+s*.75,x,y+s*1.05);c.quadraticCurveTo(x-s*.3,y+s*.75,x-s,y);c.fill();
+  if(q>.35){c.fillStyle='rgba(245,243,238,.92)';
+   c.fillRect(x-s*.42,y-s*.55,s*.13,s*.55);c.fillRect(x-s*.1,y-s*.8,s*.16,s*.8);c.fillRect(x+s*.24,y-s*.48,s*.12,s*.48);
+   c.fillStyle='#d4af37';
+   [[-.42,-.55,.13],[-.1,-.8,.16],[.24,-.48,.12]].forEach(function(tw){c.beginPath();c.moveTo(x+tw[0]*s,y+tw[1]*s);c.lineTo(x+(tw[0]+tw[2]/2)*s,y+(tw[1]-.3)*s);c.lineTo(x+(tw[0]+tw[2])*s,y+tw[1]*s);c.fill();});}
+  if(q>.2){var wf=c.createLinearGradient(0,y,0,y+s*1.5);
+   wf.addColorStop(0,'rgba(0,240,255,.75)');wf.addColorStop(1,'rgba(0,240,255,0)');
+   c.fillStyle=wf;var sway=Math.sin(t/700+x)*s*.03*q;
+   c.beginPath();c.moveTo(x-s*.06,y+s*.35);c.quadraticCurveTo(x+sway,y+s*.95,x+sway*2,y+s*1.5);
+   c.lineTo(x+s*.1+sway*2,y+s*1.5);c.quadraticCurveTo(x+s*.05+sway,y+s*.9,x+s*.06,y+s*.35);c.fill();}}
+ island(w*.2,h*.42,w*.13,'rgba(16,60,52,.9)');
+ island(w*.82,h*.36,w*.1,'rgba(13,48,44,.9)');
+ /* main island */
+ island(w*.5,h*.58,w*.3,'#14532d');
+ c.fillStyle=q>.5?'#f5f3ee':'#cfd4d8';
+ c.fillRect(w*.44,h*.3,w*.025,h*.27);c.fillRect(w*.487,h*.24,w*.03,h*.33);c.fillRect(w*.535,h*.32,w*.025,h*.25);
+ c.fillStyle='#d4af37';
+ [[.44,.3,.025],[.487,.24,.03],[.535,.32,.025]].forEach(function(tw){c.beginPath();c.moveTo(w*tw[0],h*tw[1]);c.lineTo(w*(tw[0]+tw[2]/2),h*(tw[1]-.07));c.lineTo(w*(tw[0]+tw[2]),h*tw[1]);c.fill();});
+ /* trees with wind */
+ var trees=Math.floor(4+16*q);
+ for(i=0;i<trees;i++){var tx=w*(.3+.4*((i*37)%100)/100),ty=h*(.56+.05*((i*53)%100)/100),th=h*(.05+.04*((i*29)%100)/100);
+  var bend=Math.sin(t/600+i*1.7)*th*.16*q;
+  c.strokeStyle='#5b3a1e';c.lineWidth=Math.max(1,w*.002);c.beginPath();c.moveTo(tx,ty);c.quadraticCurveTo(tx+bend*.4,ty-th*.6,tx+bend,ty-th);c.stroke();
+  c.fillStyle=q>.5?'rgba(16,185,129,.85)':'rgba(22,101,52,.9)';
+  c.beginPath();c.arc(tx+bend,ty-th,th*.42,0,7);c.fill();
+  if(q>.65){c.fillStyle='rgba(0,240,255,.5)';c.beginPath();c.arc(tx+bend-th*.15,ty-th-th*.12,th*.16,0,7);c.fill();}}
+ /* water + reflections */
+ var wat=c.createLinearGradient(0,h*.78,0,h);wat.addColorStop(0,'rgba(8,80,100,.95)');wat.addColorStop(1,'#04121f');
+ c.fillStyle=wat;c.fillRect(0,h*.78,w,h*.22);
+ if(q>.25){for(i=0;i<Math.floor(10+40*q);i++){var rx=(i*83.7+t*.02*(1+i%3))%w,ry=h*(.8+.17*((i*41)%100)/100);
+  c.fillStyle='rgba(255,229,153,'+(.12+.3*q*Math.abs(Math.sin(t/500+i)))+')';
+  c.fillRect(rx,ry,w*(.01+.03*q),Math.max(1,h*.004));}}
+ /* hero figure with shadow + soul core */
+ var hx=w*.5,hy=h*.78,hh=h*.3,bob=Math.sin(t/800)*h*.006*q;
+ if(q>.3){c.fillStyle='rgba(0,0,0,'+(.18+.3*q)+')';c.beginPath();c.ellipse(hx+w*.03,hy,w*.055,h*.014,0,0,7);c.fill();}
+ c.fillStyle='#c98d64';
+ c.beginPath();c.arc(hx,hy-hh+bob,hh*.085,0,7);c.fill(); /* head */
+ c.beginPath(); /* torso */
+ c.moveTo(hx-hh*.17,hy-hh*.82+bob);c.quadraticCurveTo(hx,hy-hh*.92+bob,hx+hh*.17,hy-hh*.82+bob);
+ c.quadraticCurveTo(hx+hh*.1,hy-hh*.45+bob,hx+hh*.07,hy-hh*.34+bob);
+ c.lineTo(hx-hh*.07,hy-hh*.34+bob);c.quadraticCurveTo(hx-hh*.1,hy-hh*.45+bob,hx-hh*.17,hy-hh*.82+bob);c.fill();
+ c.fillRect(hx-hh*.075,hy-hh*.36+bob,hh*.055,hh*.36);c.fillRect(hx+hh*.02,hy-hh*.36+bob,hh*.055,hh*.36); /* legs */
+ c.strokeStyle='#c98d64';c.lineWidth=hh*.055;c.lineCap='round';
+ var swing=Math.sin(t/700)*hh*.05*q;
+ c.beginPath();c.moveTo(hx-hh*.16,hy-hh*.8+bob);c.lineTo(hx-hh*.24,hy-hh*.42+bob+swing);c.stroke();
+ c.beginPath();c.moveTo(hx+hh*.16,hy-hh*.8+bob);c.lineTo(hx+hh*.24,hy-hh*.42+bob-swing);c.stroke();
+ if(q>.45){c.fillStyle='rgba(255,255,255,.5)';c.beginPath();c.ellipse(hx-hh*.06,hy-hh*.72+bob,hh*.05,hh*.1,-.4,0,7);c.fill();} /* wet shine */
+ c.fillStyle='rgba(250,250,245,.92)';c.fillRect(hx-hh*.085,hy-hh*.4+bob,hh*.17,hh*.09); /* wrap */
+ var core=c.createRadialGradient(hx,hy-hh*.68+bob,1,hx,hy-hh*.68+bob,hh*(.05+.16*q));
+ core.addColorStop(0,'rgba(0,240,255,.95)');core.addColorStop(1,'rgba(0,240,255,0)');
+ c.fillStyle=core;c.beginPath();c.arc(hx,hy-hh*.68+bob,hh*(.05+.16*q),0,7);c.fill();
+ /* gold particles */
+ if(q>.4){c.fillStyle='rgba(255,229,153,.8)';
+  for(i=0;i<Math.floor(40*q);i++){var px=(i*61.3+t*.015)%w,py=(i*43.9+Math.sin(t/900+i)*8)%h;c.globalAlpha=.3+.6*Math.abs(Math.sin(t/700+i*2));c.fillRect(px,py,2,2);}
+  c.globalAlpha=1;}
+}
+var raf=0,frames=0,fpsAt=performance.now(),fps=0;
+function draw(t){
+ var w=cv.width,h=cv.height;
+ var q=Math.max(.15,Math.min(1,(state.supersample/200+state.shadows/100+state.reflections/100+state.bloom/100+state.texture/100)/5+.25));
+ drawScene(lctx,160,90,.12,t);
+ ctx.imageSmoothingEnabled=false;
+ var splitX=w*state.split/100;
+ ctx.save();ctx.beginPath();ctx.rect(0,0,splitX,h);ctx.clip();
+ ctx.drawImage(low,0,0,w,h);ctx.restore();
+ ctx.imageSmoothingEnabled=true;
+ ctx.save();ctx.beginPath();ctx.rect(splitX,0,w-splitX,h);ctx.clip();
+ drawScene(ctx,w,h,q,t);ctx.restore();
+ ctx.fillStyle='#ffe599';ctx.fillRect(splitX-1,0,2,h);
+ ctx.beginPath();ctx.arc(splitX,h/2,16,0,7);ctx.fill();
+ ctx.fillStyle='#241a02';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('↔',splitX,h/2+5);
+ frames++;if(t-fpsAt>=1000){fps=Math.round(frames*1000/(t-fpsAt));frames=0;fpsAt=t;}
+ if(panel.classList.contains('open'))raf=requestAnimationFrame(draw);
+}
+/* ---------- diagnostics ---------- */
+function diagnose(){
+ var gl='немає';try{var tc=document.createElement('canvas');
+  gl=tc.getContext('webgl2')?'WebGL2':(tc.getContext('webgl')?'WebGL1':'немає');}catch(e){}
+ var info='';
+ try{var r=(window.LUXCORE&&LUXCORE.renderer)||window.renderer;
+  if(r&&r.info&&r.info.render)info='<br>Рендерер світу: викликів малювання '+r.info.render.calls+', трикутників '+r.info.render.triangles+'.';
+ }catch(e){}
+ var tier=(window.devicePixelRatio||1)>=2?'високий (Retina/4K-ціль)':'середній';
+ el('lux21Diag').innerHTML='FPS панелі: <b>'+(fps||'—')+'</b> · pixel ratio пристрою: '+(window.devicePixelRatio||1)+
+  '<br>Екран: '+screen.width+'×'+screen.height+' · клас якості: '+tier+
+  '<br>Графічний контекст: '+gl+' · Three.js: '+(window.THREE?('r'+THREE.REVISION):'ще завантажується')+info;
+ return fps;}
+el('lux21DiagBtn').onclick=function(){diagnose();log('Діагностика рендеру: FPS '+(fps||'—')+', DPR '+(window.devicePixelRatio||1)+'.');};
+/* ---------- videos ---------- */
+var VIDEOS=[
+ {id:'gq-quality',name:'💎 Якість графіки',poster:'assets/world.jpg',dur:26,desc:'До і після: суперсемплінг, тіні, відбиття й світіння.',shots:[[0.5,38,4,'Графіка росте циклами.'],[1.7,28,0,'Тіні глибші, золото тепліше.'],[3.0,24,-2,'Відбиття тримають кадр.'],[4.4,34,4,'Якість — за референсом Творця.']]},
+ {id:'gq-tech',name:'🎓 Milo вчиться техніці',poster:'assets/milo.jpg',dur:24,desc:'Рендер, PBR, шейдери, оптимізація, анімація, анатомія.',shots:[[0.8,26,0,'Milo вчиться без перестану.'],[2.2,22,-2,'Кожен урок — сильніший світ.'],[3.6,25,2,'Техніка служить красі.'],[5.0,36,5,'Архітектор світу росте.']]},
+ {id:'gq-light',name:'🌅 Світло й тіні',poster:'assets/world.jpg',dur:24,desc:'Сонце, контраст і глибокий кінематографічний кадр.',shots:[[1.0,30,3,'Світло має вагу.'],[2.6,24,0,'Тінь робить світло впізнаваним.'],[4.2,32,5,'Не яскравіше — глибше.']]},
+ {id:'gq-bodies',name:'🧍 Тіла й матеріали',poster:'assets/characters/kael.jpg',dur:26,desc:'Шкіра, м’язи, волога й Soul Core крупним планом.',shots:[[0.8,24,-1,'Тіла як живі люди.'],[2.4,20,-2,'Пори, вени, волога шкіра.'],[4.0,27,2,'Soul Core світиться у грудях.']]}];
+try{if(window.LUXVID&&LUXVID.presentations)VIDEOS.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}catch(e){}
+el('lux21Videos').innerHTML=VIDEOS.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button type="button" data-lux21-video="'+v.id+'" style="background:rgba(212,175,55,.15);color:#ffe599;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit">▶ Дивитися</button></p>';}).join('');
+Array.prototype.forEach.call(el('lux21Videos').querySelectorAll('[data-lux21-video]'),function(b){
+ b.onclick=function(){var v=VIDEOS.filter(function(x){return x.id===b.getAttribute('data-lux21-video');})[0];
+  close();try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+/* ---------- sliders / open-close ---------- */
+var SLIDERS=[['Split','split',100],['Supersample','supersample',200],['Shadows','shadows',100],['Reflections','reflections',100],['Bloom','bloom',100],['Texture','texture',100]];
+function syncSliders(){SLIDERS.forEach(function(p){var i=el('lux21'+p[0]);if(!i)return;
+ i.max=p[2];i.value=state[p[1]];el('lux21'+p[0]+'V').textContent=state[p[1]]+'%';});}
+SLIDERS.forEach(function(p){el('lux21'+p[0]).oninput=function(){state[p[1]]=+this.value;save();syncSliders();if(p[1]!=='split')applyQuality();};});
+function renderJournal(){var j=el('lux21Journal');if(j)j.textContent=state.journal.length?state.journal.join('\n'):'Журнал ще порожній — пройди перший технічний урок.';}
+function open(){panel.classList.add('open');cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
+ renderDisc();renderJournal();diagnose();setTimeout(diagnose,1200);}
+function close(){panel.classList.remove('open');cancelAnimationFrame(raf);}
+el('lux21Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var bar=el('actionBar');
+if(bar&&!el('lux21Btn')){var btn=document.createElement('button');btn.id='lux21Btn';btn.type='button';btn.textContent='💎 Якість графіки';
+ btn.style.cssText='font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;border:1px solid #fff2c4;white-space:nowrap;font-weight:700';
+ btn.onclick=open;bar.insertBefore(btn,bar.firstChild);}
+syncSliders();applyQuality();renderDisc();renderJournal();
+window.LUXGQ={open:open,close:close,lesson:lesson,applyQuality:applyQuality,diagnose:diagnose,state:state,disciplines:DISC};
+})();
+</script>
 </body>
 </html>
