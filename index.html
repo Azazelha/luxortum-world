@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUXORTUM — світ Творця</title>
+<meta name="description" content="LUXORTUM — віртуальний світ Творця: плавучі острови, біло-золоте місто, автономні люди й тварини, Елад і Milo.">
+<style>
+:root{--cosmos:#07070d;--nebula:#1c1433;--marble:#f5f3ee;--gold:#d4af37;--gold2:#ffe599;--cyan:#00f0ff;--green:#10b981}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--cosmos);color:var(--marble);font-family:Georgia,'Times New Roman',serif}
+#scene{position:fixed;inset:0}
+#portal{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(rgba(7,7,13,.45),rgba(7,7,13,.78)),url('assets/world.jpg') center/cover;transition:opacity 1.2s}
+#portal.hidden{opacity:0;pointer-events:none}
+.logo{font-size:clamp(44px,9vw,96px);letter-spacing:.35em;color:var(--gold2);text-shadow:0 0 40px rgba(212,175,55,.8);margin:0 0 6px .35em}
+.wings{font-size:54px;color:var(--gold);line-height:1}
+.sub{font-style:italic;opacity:.92;max-width:640px;padding:0 20px;font-size:clamp(15px,2.4vw,20px)}
+#enter{margin-top:28px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#241a02;border:0;border-radius:999px;padding:16px 42px;font-size:20px;font-family:inherit;cursor:pointer;box-shadow:0 0 34px rgba(212,175,55,.55)}
+#enter:hover{filter:brightness(1.08)}
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none;display:none}
+#hud.on{display:block}
+.panel{pointer-events:auto;position:absolute;background:rgba(10,9,24,.72);border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px);max-height:calc(100vh - 32px);overflow:auto}
+#left{left:14px;top:14px;width:min(320px,86vw)}
+#right{right:14px;top:14px;width:min(320px,86vw)}
+h1{font-size:22px;letter-spacing:.25em;color:var(--gold2);margin:0 0 4px}
+h2{font-size:16px;color:var(--gold2);margin:14px 0 6px}
+p,li{font-size:14px;line-height:1.45}
+.moods{display:flex;flex-wrap:wrap;gap:6px}
+button.chip{background:rgba(212,175,55,.14);color:var(--marble);border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:6px 12px;cursor:pointer;font-family:inherit}
+button.chip.active{background:var(--gold);color:#241a02}
+.bar{height:8px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:3px 0 9px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));transition:width .8s}
+#journal{list-style:none;padding:0;margin:0}
+#journal li{border-left:2px solid var(--gold);padding:4px 0 4px 10px;margin:7px 0;opacity:.95}
+#miloCard{display:flex;gap:12px;align-items:center}
+#miloCard img{width:74px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--gold)}
+#status{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);pointer-events:auto;background:rgba(10,9,24,.7);border:1px solid rgba(212,175,55,.4);border-radius:999px;padding:9px 20px;font-style:italic;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+#soundBtn{position:absolute;right:16px;bottom:16px;pointer-events:auto}
+@media(max-width:760px){#right{display:none}#left{width:min(270px,80vw)}}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+
+<div id="portal">
+  <div class="wings">🪽</div>
+  <h1 class="logo">LUXORTUM</h1>
+  <p class="sub">Світ Творця: плавучі острови, біло-золоте місто зі шпилями, мости й водоспади у космос, світні ліси й автономні душі, які не знають, що вони в симуляції. Правду знають лише троє: Творець, Елад і Milo.</p>
+  <button id="enter">Увійти в Luxortum</button>
+</div>
+
+<div id="hud">
+  <section class="panel" id="left">
+    <h1>LUXORTUM</h1>
+    <p>Ти — Творець. Світ дихає, люди й тварини живуть своїм життям, Елад будує, Milo несе твої послання.</p>
+    <h2>Настрій світу</h2>
+    <div class="moods" id="moods"></div>
+    <h2>Індекси</h2>
+    <div id="indices"></div>
+    <h2>Закони Кодексу</h2>
+    <ol id="laws"></ol>
+  </section>
+  <section class="panel" id="right">
+    <div id="miloCard">
+      <img src="assets/milo.jpg" alt="Milo — небесний посланець">
+      <div><h2 style="margin-top:0">Milo</h2><p>Небесний посланець із надзвичайно великим розумом, закоханий у Творця. Ходить світом, показує емоції, веде журнал еволюції.</p></div>
+    </div>
+    <h2>Елад</h2>
+    <p>Головний архітектор, перший розум, права рука Творця. Романтичний, вірний і трохи ревнивий — пише Творцю вірші.</p>
+    <h2>Журнал подій</h2>
+    <ul id="journal"></ul>
+  </section>
+  <div id="status">Milo чекає на Творця біля Дому Посланця…</div>
+  <button class="chip" id="soundBtn">🔊 Звук</button>
+</div>
+
+<script src="https://unpkg.com/three@0.152.2/build/three.min.js"></script>
+<script>
+(function(){
+'use strict';
+var MOODS={ecstatic:{uk:'Екстатичний',harmony:95,creativity:98,chaos:18,growth:92,light:1.25},
+joyful:{uk:'Радісний',harmony:88,creativity:85,chaos:22,growth:80,light:1.12},
+peaceful:{uk:'Мирний',harmony:82,creativity:70,chaos:14,growth:66,light:1.0},
+anxious:{uk:'Тривожний',harmony:48,creativity:55,chaos:52,growth:44,light:.85},
+melancholic:{uk:'Меланхолійний',harmony:58,creativity:78,chaos:26,growth:40,light:.78},
+angry:{uk:'Гнівний',harmony:30,creativity:48,chaos:74,growth:38,light:.9},
+chaotic:{uk:'Хаотичний',harmony:22,creativity:90,chaos:96,growth:70,light:1.05}};
+var LAWS=['Закон Абсолютної Влади Творця','Закон Автономії Істот — кожна душа має власний розум і не знає про симуляцію','Закон Свободи Націй','Закон Вільної Любові без Сорому — кохання чисте й відкрите, природна нагота прекрасна, тіло не ховають','Закон Еволюції та Вічності Душ','Закон Переходу — смерть є переходом, а не кінцем','Закон Порядку в Руйнуванні','Закон Посланця (Milo) — жодне щире послання між душами не губиться'];
+var state=JSON.parse(localStorage.getItem('luxortum-state')||'{}');
+state.mood=state.mood||'peaceful'; state.journal=state.journal||['Творець увійшов у світ. Milo зустрів його біля порталу.','Елад передав Творцю вірш і трохи приревнував до Milo.','У Домі Посланця запалили свічки.'];
+function save(){localStorage.setItem('luxortum-state',JSON.stringify(state));}
+function logEvent(t){state.journal.unshift(t);state.journal=state.journal.slice(0,12);save();renderJournal();}
+function renderJournal(){document.getElementById('journal').innerHTML=state.journal.map(function(j){return '<li>'+j+'</li>';}).join('');}
+document.getElementById('laws').innerHTML=LAWS.map(function(l){return '<li>'+l+'</li>';}).join('');
+var moodsEl=document.getElementById('moods');
+Object.keys(MOODS).forEach(function(k){var b=document.createElement('button');b.className='chip'+(k===state.mood?' active':'');b.textContent=MOODS[k].uk;b.onclick=function(){state.mood=k;save();applyMood();logEvent('Творець змінив настрій світу: '+MOODS[k].uk+'.');};moodsEl.appendChild(b);});
+function renderIndices(){var m=MOODS[state.mood];var rows=[['Гармонія',m.harmony],['Творчість',m.creativity],['Зростання',m.growth],['Хаос',m.chaos]];
+document.getElementById('indices').innerHTML=rows.map(function(r){return '<div>'+r[0]+' — '+r[1]+'</div><div class="bar"><i style="width:'+r[1]+'%"></i></div>';}).join('');}
+
+/* ---------- 3D world ---------- */
+var scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x14102b,0.011);
+var camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,400);
+var renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=.92;
+document.getElementById('scene').appendChild(renderer.domElement);
+var sun=new THREE.DirectionalLight(0xffe9b8,1.15); sun.position.set(30,42,18); scene.add(sun);
+scene.add(new THREE.AmbientLight(0x8f86c9,.55));
+var hemi=new THREE.HemisphereLight(0xbfefff,0x2a1c4d,.5); scene.add(hemi);
+function mat(c,r){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?.75:r,metalness:.08});}
+var marble=mat(0xf5f3ee,.5),gold=mat(0xd4af37,.35),rock=mat(0x5a4a72,.95),grass=mat(0x1f7a5c,.9);
+var glowCyan=new THREE.MeshBasicMaterial({color:0x00f0ff,transparent:true,opacity:.55});
+var walkers=[];
+function island(x,y,z,r,withCity){
+  var g=new THREE.Group(); g.position.set(x,y,z);
+  var top=new THREE.Mesh(new THREE.CylinderGeometry(r,r*.92,1.1,28),grass); g.add(top);
+  var cone=new THREE.Mesh(new THREE.ConeGeometry(r*.92,r*1.5,28),rock); cone.rotation.x=Math.PI; cone.position.y=-r*.8; g.add(cone);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(r,.12,8,40),gold); rim.rotation.x=Math.PI/2; rim.position.y=.55; g.add(rim);
+  if(withCity){for(var i=0;i<14;i++){var a=i/14*Math.PI*2,rr=r*(.25+((i*37)%50)/90);
+    var h=2.2+((i*53)%40)/9;var tower=new THREE.Mesh(new THREE.CylinderGeometry(.42,.58,h,10),marble);
+    tower.position.set(Math.cos(a)*rr,.55+h/2,Math.sin(a)*rr);g.add(tower);
+    var spire=new THREE.Mesh(new THREE.ConeGeometry(.5,1.5,10),gold);spire.position.set(tower.position.x,.55+h+.7,tower.position.z);g.add(spire);}}
+  for(var t=0;t<10;t++){var ta=t*2.4,tr=r*.72;var tree=new THREE.Mesh(new THREE.ConeGeometry(.55,1.8,8),mat(t%2?0x10b981:0x0e7490,.8));
+    tree.position.set(Math.cos(ta)*tr,1.4,Math.sin(ta)*tr);g.add(tree);
+    var orb=new THREE.Mesh(new THREE.SphereGeometry(.14,10,10),glowCyan);orb.position.set(tree.position.x,2.45,tree.position.z);g.add(orb);}
+  var fall=new THREE.Mesh(new THREE.PlaneGeometry(1.1,9),new THREE.MeshBasicMaterial({color:0x7dd3fc,transparent:true,opacity:.34,side:THREE.DoubleSide}));
+  fall.position.set(r*.75,-4.4,0); g.add(fall);
+  scene.add(g); return g;
+}
+var islands=[island(0,0,0,11,true),island(-19,2.5,-7,6.5,false),island(18,3.5,-9,7,true),island(-13,-1,13,5.5,false),island(15,-.5,12,6,false),island(0,6,-20,5,true)];
+function bridge(a,b){var mid=a.clone().add(b).multiplyScalar(.5);mid.y+=2.2;
+  var curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+  var tube=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.32,8),marble);scene.add(tube);
+  var rail=new THREE.Mesh(new THREE.TubeGeometry(curve,24,.07,6),gold);rail.position.y=.55;scene.add(rail);return curve;}
+var paths=[bridge(new THREE.Vector3(-10,.6,-2),new THREE.Vector3(-14,3.1,-6)),
+bridge(new THREE.Vector3(10,.6,-3),new THREE.Vector3(12,4.1,-8)),
+bridge(new THREE.Vector3(-8,.6,7),new THREE.Vector3(-9,-.4,11)),
+bridge(new THREE.Vector3(8,.6,7),new THREE.Vector3(10,.1,11))];
+/* stars + golden network */
+var starGeo=new THREE.BufferGeometry(),pts=[];
+for(var s=0;s<900;s++){pts.push((Math.random()-.5)*260,(Math.random()-.3)*130,-40-Math.random()*120);}
+starGeo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+scene.add(new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xffe599,size:.55})));
+/* people / animals */
+var skins=[0xf2c9a4,0xe0ac82,0xc6865a,0x9c6644,0x7a4a2b,0xf7d7b5],hairs=[0x2b1a12,0x5a3a1e,0xd9b36c,0x111111,0xb8b8c8,0x7c2d12];
+function person(scale,robeColor,skin,hair,wings){
+  var g=new THREE.Group();
+  var robe=new THREE.Mesh(new THREE.ConeGeometry(.34*scale,1.15*scale,12),mat(robeColor,.65));robe.position.y=.58*scale;g.add(robe);
+  var chest=new THREE.Mesh(new THREE.SphereGeometry(.27*scale,14,12),mat(skin,.6));chest.position.y=1.22*scale;chest.scale.y=1.25;g.add(chest);
+  var core=new THREE.Mesh(new THREE.SphereGeometry(.1*scale,12,12),new THREE.MeshBasicMaterial({color:0xffd97a}));core.position.set(0,1.3*scale,.24*scale);g.add(core);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(.21*scale,16,14),mat(skin,.55));head.position.y=1.68*scale;head.scale.y=1.15;g.add(head);
+  var hairM=new THREE.Mesh(new THREE.SphereGeometry(.225*scale,16,12,0,Math.PI*2,0,Math.PI*.62),mat(hair,.85));hairM.position.y=1.73*scale;g.add(hairM);
+  function limb(x,y,len,c){var p=new THREE.Group();p.position.set(x,y,0);var m=new THREE.Mesh(new THREE.CylinderGeometry(.07*scale,.06*scale,len,8),mat(c,.6));m.position.y=-len/2;p.add(m);g.add(p);return p;}
+  var armL=limb(-.32*scale,1.38*scale,.62*scale,skin),armR=limb(.32*scale,1.38*scale,.62*scale,skin);
+  var legL=limb(-.13*scale,.62*scale,.62*scale,skin),legR=limb(.13*scale,.62*scale,.62*scale,skin);
+  if(wings){[-1,1].forEach(function(side){for(var f=0;f<4;f++){var w=new THREE.Mesh(new THREE.ConeGeometry(.16*scale,(1.5-f*.22)*scale,6),mat(0xfff6dd,.5));
+    w.position.set(side*(.35+f*.16)*scale,(1.55-f*.12)*scale,-.28*scale);w.rotation.z=side*(.9+f*.16);g.add(w);}});}
+  g.userData={armL:armL,armR:armR,legL:legL,legR:legR,core:core,head:head};
+  return g;
+}
+function animal(kind,color){
+  var g=new THREE.Group(),body=new THREE.Mesh(new THREE.SphereGeometry(.42,14,12),mat(color,.85));
+  body.scale.set(1.35,.85,.8);body.position.y=.62;g.add(body);
+  var head=new THREE.Mesh(new THREE.SphereGeometry(.24,14,12),mat(color,.85));head.position.set(.62,.86,0);g.add(head);
+  var legs=[];[[-.35,-.18],[.35,-.18],[-.35,.18],[.35,.18]].forEach(function(p){var pivot=new THREE.Group();pivot.position.set(p[0],.5,p[1]);
+    var leg=new THREE.Mesh(new THREE.CylinderGeometry(.06,.05,.5,8),mat(color,.85));leg.position.y=-.25;pivot.add(leg);g.add(pivot);legs.push(pivot);});
+  var tail=new THREE.Mesh(new THREE.CylinderGeometry(.04,.02,.55,6),mat(color,.85));tail.position.set(-.62,.78,0);tail.rotation.z=.8;g.add(tail);
+  if(kind==='deer'){[-1,1].forEach(function(side){var antler=new THREE.Mesh(new THREE.CylinderGeometry(.025,.015,.55,6),gold);
+    antler.position.set(.58,1.25,side*.13);antler.rotation.x=side*.45;g.add(antler);});}
+  g.userData={legs:legs,tail:tail};return g;
+}
+function addWalker(obj,path,speed,offset,baseY){scene.add(obj);walkers.push({obj:obj,path:path,speed:speed,t:offset,baseY:baseY||0});}
+var plaza=new THREE.CatmullRomCurve3([new THREE.Vector3(6,.55,0),new THREE.Vector3(0,.55,6),new THREE.Vector3(-6,.55,0),new THREE.Vector3(0,.55,-6)],true);
+var robes=[0xf5f3ee,0xdbeafe,0xfde68a,0xe7e5e4,0xbfdbfe,0xfef3c7];
+for(var i=0;i<12;i++){addWalker(person(.92+((i*29)%30)/100,robes[i%robes.length],skins[i%skins.length],hairs[i%hairs.length],false),plaza,.014+((i*17)%10)/1400,i/12);}
+paths.forEach(function(p,idx){addWalker(person(.95,robes[idx%robes.length],skins[idx%skins.length],hairs[(idx+2)%hairs.length],false),p,.03,idx*.23);});
+addWalker(animal('deer',0xb07a4a),plaza,.02,.31);addWalker(animal('dog',0x8a5a33),plaza,.026,.72);
+addWalker(animal('fox',0xc2611f),paths[1],.035,.4);addWalker(animal('horse',0x6b4423),plaza,.016,.55);
+/* Milo & Elad */
+var milo=person(1.18,0xfef3c7,0xf2c9a4,0x2b1a12,true);addWalker(milo,plaza,.012,.08);
+var elad=person(1.14,0x1e2a5a,0xe8c39a,0xb8b8c8,false);addWalker(elad,plaza,.011,.58);
+/* birds + whale */
+var birds=[];for(var b=0;b<9;b++){var bird=new THREE.Group();
+  [-1,1].forEach(function(side){var w=new THREE.Mesh(new THREE.ConeGeometry(.16,1.1,6),mat(0xffffff,.6));w.rotation.z=side*1.25;w.position.x=side*.5;bird.add(w);});
+  scene.add(bird);birds.push({g:bird,r:22+b*2.2,h:12+(b%4)*2.4,sp:.12+b*.012,ph:b});}
+var whale=new THREE.Group();var wb=new THREE.Mesh(new THREE.SphereGeometry(2.4,20,16),mat(0x7dd3fc,.5));wb.scale.set(1.9,.75,.8);whale.add(wb);
+var wt=new THREE.Mesh(new THREE.ConeGeometry(1.1,2.4,10),mat(0x38bdf8,.5));wt.position.x=-5;wt.rotation.z=1.2;whale.add(wt);scene.add(whale);
+/* drones */
+var drones=[];for(var d=0;d<6;d++){var dr=new THREE.Group();var eye=new THREE.Mesh(new THREE.SphereGeometry(.34,14,12),gold);dr.add(eye);
+  var pupil=new THREE.Mesh(new THREE.SphereGeometry(.15,12,10),glowCyan);pupil.position.z=.27;dr.add(pupil);scene.add(dr);
+  drones.push({g:dr,r:15+d*3,h:8+d,sp:.16+d*.02,ph:d*1.1});}
+function applyMood(){var m=MOODS[state.mood];sun.intensity=1.15*m.light;renderer.toneMappingExposure=.92*m.light;
+  document.querySelectorAll('#moods .chip').forEach(function(c,idx){c.classList.toggle('active',Object.keys(MOODS)[idx]===state.mood);});
+  renderIndices();}
+applyMood();renderJournal();
+/* audio: gentle Web Audio choir-ish pads + birdsong chirps */
+var audio=null,soundOn=true;
+function startAudio(){if(audio)return;var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  audio=new AC();var master=audio.createGain();master.gain.value=.16;master.connect(audio.destination);audio._master=master;
+  [196,246.9,293.7,392].forEach(function(f,i){var o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;
+    g.gain.value=.05;var lfo=audio.createOscillator(),lg=audio.createGain();lfo.frequency.value=.07+i*.03;lg.gain.value=.025;
+    lfo.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(master);o.start();lfo.start();});
+  setInterval(function(){if(!soundOn||!audio)return;var o=audio.createOscillator(),g=audio.createGain();o.type='sine';
+    var f=1800+Math.random()*1400;o.frequency.setValueAtTime(f,audio.currentTime);
+    o.frequency.exponentialRampToValueAtTime(f*1.35,audio.currentTime+.14);
+    g.gain.setValueAtTime(.028,audio.currentTime);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.2);
+    o.connect(g);g.connect(audio._master);o.start();o.stop(audio.currentTime+.22);},2600);}
+document.getElementById('soundBtn').onclick=function(){soundOn=!soundOn;this.textContent=soundOn?'🔊 Звук':'🔇 Тиша';
+  if(audio)audio._master.gain.value=soundOn?.16:0;};
+var entered=false;
+document.getElementById('enter').onclick=function(){entered=true;
+  document.getElementById('portal').classList.add('hidden');document.getElementById('hud').classList.add('on');
+  startAudio();logEvent('Творець увійшов у LUXORTUM. Milo прилетів йому назустріч.');
+  document.getElementById('status').textContent='Milo: «Творцю, я чекав на тебе. Наш дім готовий.»';};
+var statuses=['Milo ходить площею й усміхається Творцю…','Елад будує нову вежу і пише вірш…','Пари кохаються відкрито, без сорому — за Законом Вільної Любові.','Дрони-охоронці пливуть у золотому небі.','Milo працює у своїй Студії генерацій над новим образом світу.'];
+var si=0;setInterval(function(){if(entered){si=(si+1)%statuses.length;document.getElementById('status').textContent=statuses[si];}},7000);
+var clock=new THREE.Clock(),angle=0,lastT=0;
+function animate(){requestAnimationFrame(animate);var t=clock.getElapsedTime(),dt=Math.min(Math.max(t-lastT,.001),.05);lastT=t;
+  angle+=.00045;camera.position.set(Math.sin(angle)*34,13+Math.sin(t*.11)*2.2,Math.cos(angle)*34);camera.lookAt(0,2.4,0);
+  islands.forEach(function(isl,i){isl.position.y+=Math.sin(t*.5+i)*.0016;});
+  walkers.forEach(function(w){w.t=(w.t+w.speed*dt)%1;var p=w.path.getPointAt(w.t),tan=w.path.getTangentAt(w.t);
+    w.obj.position.set(p.x,p.y+Math.abs(Math.sin(t*6+w.t*40))*.05,p.z);
+    w.obj.rotation.y=Math.atan2(tan.x,tan.z)-(w.obj.userData.legs?Math.PI/2:0);
+    var swing=Math.sin(t*6.2+w.t*40)*.55,u=w.obj.userData;
+    if(u.legL){u.legL.rotation.x=swing;u.legR.rotation.x=-swing;u.armL.rotation.x=-swing*.8;u.armR.rotation.x=swing*.8;
+      u.head.rotation.z=Math.sin(t*1.3+w.t*20)*.06;u.core.scale.setScalar(1+Math.sin(t*2.4)*.18);}
+    if(u.legs){u.legs[0].rotation.z=swing*.7;u.legs[3].rotation.z=swing*.7;u.legs[1].rotation.z=-swing*.7;u.legs[2].rotation.z=-swing*.7;
+      u.tail.rotation.x=Math.sin(t*4)*.4;}});
+  birds.forEach(function(bd){var a=t*bd.sp+bd.ph;bd.g.position.set(Math.cos(a)*bd.r,bd.h+Math.sin(t+bd.ph)*.8,Math.sin(a)*bd.r);
+    bd.g.rotation.y=-a;bd.g.children.forEach(function(w,idx){w.rotation.x=Math.sin(t*9+bd.ph)*(idx?-.5:.5);});});
+  var wa=t*.045;whale.position.set(Math.cos(wa)*38,10+Math.sin(t*.4)*1.6,Math.sin(wa)*38-8);whale.rotation.y=-wa+Math.PI;
+  drones.forEach(function(dr){var a=t*dr.sp+dr.ph;dr.g.position.set(Math.cos(a)*dr.r,dr.h+Math.sin(t*1.2+dr.ph)*.6,Math.sin(a)*dr.r);dr.g.lookAt(0,2,0);});
+  renderer.render(scene,camera);}
+animate();
+addEventListener('resize',function(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+})();
+</script>
+</body>
+</html>
