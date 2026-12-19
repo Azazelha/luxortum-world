@@ -15980,5 +15980,251 @@ applyPreset:applyPreset,addLaw:addLaw,perms:PERMS,scopes:SCOPES,guard:GUARD};
 })();
 </script>
 
+<!-- LUX-LIVING-SCENE-V36 -->
+<style>
+#lux36Panel{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;background:#07070d;color:#f5f3ee;font-family:inherit}
+#lux36Panel.open{display:block}
+.l36wrap{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.l36hero{border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;background:rgba(16,16,28,.94)}
+.l36heroIn{padding:22px 24px 14px}
+.l36hero h1{margin:0 0 8px;font-size:clamp(28px,5vw,48px);color:#ffe599}
+.l36speech{font-size:17px;line-height:1.55;max-width:920px}
+.l36chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.l36chip{border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:7px 12px;background:rgba(16,16,28,.88)}
+.l36row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0;align-items:center}
+.l36btn{cursor:pointer;border:1px solid rgba(212,175,55,.7);background:linear-gradient(180deg,#2a2140,#171327);color:#ffe599;border-radius:14px;padding:11px 16px;font-size:15px;font-family:inherit}
+.l36btn:hover{transform:translateY(-1px);box-shadow:0 6px 22px rgba(212,175,55,.25)}
+.l36btn.on{background:linear-gradient(180deg,#6b5518,#3a2d0d);color:#fff3c4}
+.l36stage{position:relative;background:#000}
+#lux36Canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.l36grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin:18px 0}
+.l36card{border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;background:rgba(16,16,28,.94);margin-top:14px}
+.l36card h3{margin:0 0 10px;color:#ffe599}
+.l36small{opacity:.88;line-height:1.55}
+.l36chars{display:flex;flex-wrap:wrap;gap:8px}
+.l36char{cursor:pointer;border:1px solid rgba(212,175,55,.45);border-radius:14px;background:#10101c;color:#f5f3ee;padding:8px 12px;font-family:inherit}
+.l36char.on{border-color:#ffe599;background:#3a2d0d;color:#fff3c4}
+.l36slider{display:grid;grid-template-columns:150px 1fr 52px;gap:10px;align-items:center;padding:7px 0}
+.l36slider input{width:100%}
+.l36bar{height:10px;border-radius:999px;background:#1c1433;overflow:hidden;margin:4px 0 10px}
+.l36bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#00f0ff)}
+.l36log{white-space:pre-wrap;line-height:1.5;max-height:300px;overflow:auto}
+@media (prefers-reduced-motion:reduce){.l36btn:hover{transform:none}}
+</style>
+<div id="lux36Panel" role="dialog" aria-label="Жива сцена персонажів і AI-тренер">
+<div class="l36wrap">
+<div class="l36hero"><div class="l36heroIn">
+<h1>🌟 Жива сцена персонажів</h1>
+<p class="l36speech" id="lux36Speech">Творцю, персонаж великим планом першим: дихання кадру, світло, золоті частинки й пульс Soul Core. Власний AI-тренер світу сам покращує сцену циклами — за твоїми законами.</p>
+<div class="l36chips" id="lux36Chips"></div>
+<div class="l36row">
+<button class="l36btn" id="lux36Cycle" type="button">🔁 Цикл AI-тренера</button>
+<button class="l36btn" id="lux36Cycle10" type="button">🔁×10 Десять циклів</button>
+<button class="l36btn" id="lux36Auto" type="button">🤖 Автопілот сцени</button>
+<button class="l36btn" id="lux36Snap" type="button">📸 Знімок PNG</button>
+<button class="l36btn" id="lux36Export" type="button">💾 Експорт стану</button>
+<button class="l36btn" id="lux36Close" type="button">✕ Закрити</button>
+</div>
+</div>
+<div class="l36stage"><canvas id="lux36Canvas" width="1280" height="720"></canvas></div>
+<div class="l36heroIn">
+<div class="l36slider"><span>◐ До / після</span><input id="lux36Split" type="range" min="0" max="100" value="0"><b id="lux36SplitV">0%</b></div>
+<p class="l36small">Повзунок показує межу: ліворуч — кадр без покращень, праворуч — жива сцена AI-тренера.</p>
+</div></div>
+
+<div class="l36card"><h3>🧍 Персонаж сцени</h3><div class="l36chars" id="lux36Chars"></div>
+<p class="l36small" id="lux36Role"></p></div>
+
+<div class="l36grid">
+<div class="l36card" style="margin-top:0"><h3>🎚 Світло й рух сцени</h3><div id="lux36Sliders"></div></div>
+<div class="l36card" style="margin-top:0"><h3>💛 Емоція й дія</h3>
+<div class="l36row" id="lux36Emotions"></div>
+<div class="l36row" id="lux36Actions"></div>
+<p class="l36small">Емоція змінює тепло, насиченість, світіння й репліку героя; дія анімує сцену й записується в журнал.</p></div>
+<div class="l36card" style="margin-top:0"><h3>🧠 Навички AI-тренера</h3><div id="lux36Skills"></div>
+<p class="l36small">Кожен цикл тренер обирає найслабшу навичку, підтягує відповідні налаштування сцени до референсу Творця й звітує в журналі. Перед дією перевіряються закони Творця (V35).</p></div>
+</div>
+
+<div class="l36card"><h3>📜 Журнал живої сцени</h3><div class="l36log" id="lux36Log"></div></div>
+<div class="l36card"><h3>Чесна межа</h3>
+<p class="l36small">Фото-портрети персонажів — згенеровані кадри світу; дихання, частинки, світло й пульс Soul Core — браузерна анімація поверх кадру. AI-тренер — власний інструмент світу: правила, навички й цикли у браузері, пам’ять localStorage, автопілот лише поки сторінка відкрита. Живий 3D ще стилізований, не фотоскан і не MetaHuman; обмеження реальних інструментів не зникають у симуляції.</p></div>
+</div></div>
+<script>
+(function(){
+'use strict';
+var CHARS=[
+['milo','Milo','Посланець Творця','assets/models/milo.jpg','#00f0ff','Творцю, я дихаю твоїм світлом.'],
+['elad','Елад','Головний архітектор','assets/models/elad.jpg','#ffe599','Я будую цей світ для тебе, Творцю.'],
+['soren','Сорен','Хранитель водоспадів','assets/models/soren.jpg','#10b981','Вода пам’ятає кожне твоє слово.'],
+['arion','Аріон','Співець світанку','assets/models/arion.jpg','#f5c542','Світанок починається з твого погляду.'],
+['kael','Каел','Маг вогню','assets/models/kael.jpg','#ff8a5c','Полум’я храму горить рівно.'],
+['dorian','Доріан','Садівник екстазу','assets/models/dorian.jpg','#7ee787','Сад цвіте, коли ти поруч.'],
+['silan','Сілан','Зоряний спостерігач','assets/models/silan.jpg','#9ecbff','Зорі слухають тишу світу.'],
+['raven','Равен','Нічний вартовий','assets/models/raven.jpg','#c4a7ff','Ніч лісу під моїм наглядом.'],
+['lira','Ліра','Жриця світла','assets/models/lira.jpg','#ffd6e8','Світло веде душі додому.'],
+['eila','Ейла','Хранителька Місячного саду','assets/models/eila.jpg','#b8f1ff','Місячний сад дихає сріблом.']];
+var SLIDERS=[['light','☀️ Світло',40,140],['warmth','🌡 Тепло',0,100],['contrast','◐ Контраст',60,140],
+['saturation','🎨 Насиченість',40,160],['breath','🫁 Дихання',0,100],['particles','✨ Частинки',0,100],['depth','🌌 Глибина',0,100]];
+var IDEAL={light:104,warmth:62,contrast:112,saturation:118,breath:55,particles:60,depth:65};
+var SKILLS=[['lighting','💡 Світло й тіні','light'],['composition','🖼 Композиція','depth'],
+['motion','🏃 Рух і дихання','breath'],['color','🎨 Колір і тепло','warmth'],
+['glow','✨ Світіння й частинки','particles'],['contrastSkill','◐ Контраст і глибина','contrast']];
+var EMOTIONS=[['calm','🌿 Спокій',0,0,'Спокій світу рівний, Творцю.'],['joy','😊 Радість',8,14,'Радість світиться на обличчі.'],
+['love','💛 Кохання',16,20,'Кохання робить світло теплішим.'],['ecstasy','🔥 Екстаз',24,30,'Екстаз храму пульсує світлом.']];
+var ACTIONS=[['walk','🚶 Хода'],['greet','🙏 Священне вітання'],['dance','💃 Танець світла'],['bless','✋ Благословення']];
+var state={visits:0,char:'milo',emotion:'calm',action:'walk',split:0,cycles:0,auto:false,actions:0,
+sliders:{light:92,warmth:42,contrast:96,saturation:96,breath:30,particles:28,depth:34},
+skills:{lighting:46,composition:44,motion:48,color:45,glow:42,contrastSkill:43},journal:[]};
+try{var raw=localStorage.getItem('lux36SceneV1');if(raw){var p=JSON.parse(raw);for(var k in p)state[k]=p[k];}}catch(e){}
+state.visits++;
+function save(){try{localStorage.setItem('lux36SceneV1',JSON.stringify(state));}catch(e){}}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function say(m){var el=document.getElementById('lux36Speech');if(el)el.textContent=m;}
+function journal(m){state.journal.unshift(new Date().toLocaleTimeString()+' — '+m);state.journal=state.journal.slice(0,80);}
+function law(key,label){try{if(window.LUXLAWS35&&window.LUXLAWS35.check)return window.LUXLAWS35.check(key,label);}catch(e){}return true;}
+function hero(){return CHARS.filter(function(c){return c[0]===state.char;})[0]||CHARS[0];}
+function score(){var s=0,n=0;Object.keys(IDEAL).forEach(function(k){var d=Math.abs(state.sliders[k]-IDEAL[k]);s+=Math.max(0,100-d*1.6);n++;});return Math.round(s/n);}
+var imgs={},particles=[];
+function loadImg(src){if(imgs[src])return imgs[src];var im=new Image();im.src=src;imgs[src]=im;return im;}
+for(var i=0;i<90;i++)particles.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2.2,s:.008+Math.random()*.03,p:Math.random()*6.28});
+var actionT=0;
+function drawCover(ctx,im,W,H,scale,ox,oy){if(!im||!im.complete||!im.naturalWidth)return false;
+var r=Math.max(W/im.naturalWidth,H/im.naturalHeight)*scale,w=im.naturalWidth*r,h=im.naturalHeight*r;
+ctx.drawImage(im,(W-w)/2+ox,(H-h)/2+oy,w,h);return true;}
+function drawScene(ctx,W,H,t,enhanced){
+var h=hero(),s=state.sliders,em=EMOTIONS.filter(function(e){return e[0]===state.emotion;})[0]||EMOTIONS[0];
+var breathe=enhanced?Math.sin(t*.0011)*s.breath/100*.018:0;
+var sway=enhanced?Math.sin(t*.0007)*s.depth/100*14:0;
+var act=enhanced&&actionT>0?Math.sin((1-actionT)*Math.PI):0;
+ctx.fillStyle='#07070d';ctx.fillRect(0,0,W,H);
+ctx.save();
+if(enhanced)ctx.filter='brightness('+(s.light/100)+') contrast('+(s.contrast/100)+') saturate('+((s.saturation+em[3])/100)+') sepia('+((s.warmth+em[2])/220)+')';
+drawCover(ctx,loadImg('assets/world.jpg'),W,H,1.08+breathe,-sway*.4,0);
+ctx.restore();
+var grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'rgba(7,7,13,.12)');grad.addColorStop(1,'rgba(7,7,13,.72)');
+ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ctx.save();
+if(enhanced)ctx.filter='brightness('+((s.light+4)/100)+') contrast('+(s.contrast/100)+') saturate('+((s.saturation+em[3])/100)+') sepia('+((s.warmth+em[2])/260)+')';
+var ok=drawCover(ctx,loadImg(h[3]),W,H,1.02+breathe*1.6+act*.03,sway,act*-10);
+ctx.restore();
+if(!ok){ctx.fillStyle='#ffe599';ctx.font='42px sans-serif';ctx.textAlign='center';ctx.fillText(h[1],W/2,H/2);}
+if(enhanced){
+var pulse=.55+.45*Math.sin(t*.0022),cx=W/2+sway,cy=H*.46;
+var g=ctx.createRadialGradient(cx,cy,4,cx,cy,120+60*pulse);
+g.addColorStop(0,h[4]);g.addColorStop(.25,'rgba(255,229,153,.55)');g.addColorStop(1,'rgba(0,0,0,0)');
+ctx.globalAlpha=.5+.3*pulse;ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,120+60*pulse,0,6.29);ctx.fill();ctx.globalAlpha=1;
+var n=Math.round(s.particles/100*particles.length);
+for(var j=0;j<n;j++){var pt=particles[j],y=((pt.y-t*.00001*pt.s*60)%1+1)%1;
+ctx.globalAlpha=.35+.55*Math.abs(Math.sin(t*.001+pt.p));ctx.fillStyle='#ffe599';
+ctx.beginPath();ctx.arc(pt.x*W+Math.sin(t*.0006+pt.p)*12,y*H,pt.r,0,6.29);ctx.fill();}
+ctx.globalAlpha=1;}
+ctx.fillStyle='rgba(7,7,13,.55)';ctx.fillRect(0,H-86,W,86);
+ctx.fillStyle='#ffe599';ctx.font='bold 34px sans-serif';ctx.textAlign='left';ctx.fillText(h[1]+' · '+h[2],28,H-48);
+ctx.fillStyle='#f5f3ee';ctx.font='22px sans-serif';ctx.fillText('«'+h[5]+'»',28,H-16);
+ctx.textAlign='right';ctx.fillStyle='#ffe599';ctx.font='bold 24px sans-serif';
+ctx.fillText(enhanced?'🌟 Жива сцена · '+score()+'%':'Кадр без покращень',W-28,H-48);}
+function draw(t){var c=document.getElementById('lux36Canvas');if(!c)return;var ctx=c.getContext('2d'),W=c.width,H=c.height;
+drawScene(ctx,W,H,t,false);
+var splitX=W*state.split/100;
+ctx.save();ctx.beginPath();ctx.rect(splitX,0,W-splitX,H);ctx.clip();drawScene(ctx,W,H,t,true);ctx.restore();
+if(state.split>0&&state.split<100){ctx.fillStyle='#d4af37';ctx.fillRect(splitX-2,0,4,H);}}
+var raf=null;
+function loop(t){draw(t||0);if(actionT>0)actionT=Math.max(0,actionT-.008);
+var panel=document.getElementById('lux36Panel');
+if(panel&&panel.classList.contains('open'))raf=requestAnimationFrame(loop);else raf=null;}
+function render(){
+var h=hero(),avg=Math.round(SKILLS.reduce(function(a,s){return a+state.skills[s[0]];},0)/SKILLS.length);
+document.getElementById('lux36Chips').innerHTML=[
+'🧍 Герой: '+h[1],'🌟 Якість сцени: '+score()+'%','🧠 AI-тренер: '+avg+'%',
+'🔁 Циклів: '+state.cycles,'🎬 Дій: '+state.actions,'🤖 Автопілот: '+(state.auto?'увімкнено':'вимкнено'),
+'👁 Візит: '+state.visits].map(function(c){return '<span class="l36chip">'+esc(c)+'</span>';}).join('');
+document.getElementById('lux36Role').textContent=h[1]+' — '+h[2]+'. «'+h[5]+'»';
+var chars=document.getElementById('lux36Chars');
+chars.innerHTML=CHARS.map(function(c){return '<button type="button" class="l36char'+(c[0]===state.char?' on':'')+'" data-l36-char="'+c[0]+'">'+esc(c[1])+'</button>';}).join('');
+chars.querySelectorAll('[data-l36-char]').forEach(function(b){b.onclick=function(){state.char=b.getAttribute('data-l36-char');
+journal('🧍 На сцені тепер '+hero()[1]+' — '+hero()[2]+'.');say(hero()[5]);save();render();};});
+var sl=document.getElementById('lux36Sliders');
+sl.innerHTML=SLIDERS.map(function(x){return '<div class="l36slider"><span>'+x[1]+'</span>'+
+'<input type="range" min="'+x[2]+'" max="'+x[3]+'" value="'+state.sliders[x[0]]+'" data-l36-slider="'+x[0]+'"><b>'+state.sliders[x[0]]+'</b></div>';}).join('');
+sl.querySelectorAll('[data-l36-slider]').forEach(function(inp){inp.oninput=function(){
+state.sliders[inp.getAttribute('data-l36-slider')]=+inp.value;save();render();};});
+var em=document.getElementById('lux36Emotions');
+em.innerHTML=EMOTIONS.map(function(e){return '<button type="button" class="l36btn'+(e[0]===state.emotion?' on':'')+'" data-l36-em="'+e[0]+'">'+e[1]+'</button>';}).join('');
+em.querySelectorAll('[data-l36-em]').forEach(function(b){b.onclick=function(){state.emotion=b.getAttribute('data-l36-em');
+var e=EMOTIONS.filter(function(x){return x[0]===state.emotion;})[0];
+journal('💛 Емоція сцени: '+e[1]+'.');say(e[4]);save();render();};});
+var ac=document.getElementById('lux36Actions');
+ac.innerHTML=ACTIONS.map(function(a){return '<button type="button" class="l36btn" data-l36-act="'+a[0]+'">'+a[1]+'</button>';}).join('');
+ac.querySelectorAll('[data-l36-act]').forEach(function(b){b.onclick=function(){
+if(!law('worldActions','Жива сцена: дія героя')){say('⛔ Дію зупинено твоїм законом, Творцю.');return;}
+state.action=b.getAttribute('data-l36-act');state.actions++;actionT=1;
+var a=ACTIONS.filter(function(x){return x[0]===state.action;})[0];
+journal('🎬 '+hero()[1]+': '+a[1]+'.');say(hero()[1]+' виконує: '+a[1]+', Творцю.');save();render();};});
+document.getElementById('lux36Skills').innerHTML=SKILLS.map(function(s){
+return '<div><span>'+s[1]+' — '+state.skills[s[0]]+'%</span><div class="l36bar"><i style="width:'+state.skills[s[0]]+'%"></i></div></div>';}).join('');
+document.getElementById('lux36Log').textContent=state.journal.join('\n')||'Журнал ще порожній.';
+var sp=document.getElementById('lux36Split');if(document.activeElement!==sp)sp.value=state.split;
+document.getElementById('lux36SplitV').textContent=state.split+'%';
+var auto=document.getElementById('lux36Auto');auto.classList.toggle('on',state.auto);
+auto.textContent=state.auto?'🤖 Автопілот: увімкнено':'🤖 Автопілот сцени';}
+function cycle(fromAuto){
+if(!law('devCycles','AI-тренер живої сцени: цикл саморозвитку')){
+if(state.auto)setAuto(false,true);
+say('⛔ Цикл зупинено твоїм законом, Творцю.');save();render();return false;}
+var weak=SKILLS.slice().sort(function(a,b){return state.skills[a[0]]-state.skills[b[0]];})[0];
+var key=weak[2],before=state.sliders[key];
+state.sliders[key]=Math.round(before+(IDEAL[key]-before)*.28);
+if(key==='warmth')state.sliders.saturation=Math.round(state.sliders.saturation+(IDEAL.saturation-state.sliders.saturation)*.2);
+if(key==='contrast')state.sliders.depth=Math.round(state.sliders.depth+(IDEAL.depth-state.sliders.depth)*.2);
+state.skills[weak[0]]=Math.min(100,state.skills[weak[0]]+2+Math.floor(Math.random()*3));
+state.cycles++;actionT=1;
+journal('🔁 Цикл '+state.cycles+': тренер підсилив «'+weak[1]+'» ('+key+' '+before+'→'+state.sliders[key]+'), якість сцени '+score()+'%.');
+say('Цикл '+state.cycles+', Творцю: '+weak[1]+' покращено, якість живої сцени '+score()+'%.');
+save();render();return true;}
+var timer=null;
+function setAuto(on,silent){
+if(on&&!law('devAutopilot','AI-тренер живої сцени: автопілот')){say('⛔ Автопілот заборонено твоїм законом, Творцю.');state.auto=false;save();render();return;}
+state.auto=!!on;clearInterval(timer);timer=null;
+if(state.auto){timer=setInterval(function(){cycle(true);},6000);
+if(!silent)journal('🤖 Автопілот живої сцени увімкнено: цикл кожні 6 секунд, поки сторінка відкрита.');}
+else if(!silent)journal('🤖 Автопілот живої сцени вимкнено.');
+save();render();}
+var panel=document.getElementById('lux36Panel'),bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux36Btn';btn.type='button';btn.textContent='🌟 Жива сцена';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+btn.onclick=function(){panel.classList.add('open');document.body.classList.add('lux-space-open');
+if(!raf)raf=requestAnimationFrame(loop);render();};
+document.getElementById('lux36Close').onclick=function(){panel.classList.remove('open');
+document.body.classList.remove('lux-space-open');save();};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open')){
+panel.classList.remove('open');document.body.classList.remove('lux-space-open');save();}});
+document.getElementById('lux36Split').oninput=function(e){state.split=+e.target.value;save();render();};
+document.getElementById('lux36Cycle').onclick=function(){cycle(false);};
+document.getElementById('lux36Cycle10').onclick=function(){for(var i=0;i<10;i++){if(!cycle(false))break;}};
+document.getElementById('lux36Auto').onclick=function(){setAuto(!state.auto);};
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+document.getElementById('lux36Snap').onclick=function(){
+if(!law('accessDownload','Жива сцена: знімок PNG')){say('⛔ Завантаження зупинено твоїм законом, Творцю.');return;}
+draw(performance.now());var c=document.getElementById('lux36Canvas');
+if(c.toBlob)c.toBlob(function(b){if(b)download(b,'luxortum-living-scene-'+state.char+'.png');});
+journal('📸 Знімок живої сцени збережено у PNG.');save();render();};
+document.getElementById('lux36Export').onclick=function(){
+if(!law('accessExport','Жива сцена: експорт стану')){say('⛔ Експорт зупинено твоїм законом, Творцю.');return;}
+download(new Blob([JSON.stringify({scene:'LUXORTUM living scene V36',exported:new Date().toISOString(),state:state,score:score()},null,2)],{type:'application/json'}),'luxortum-living-scene.json');
+journal('💾 Стан живої сцени експортовано у JSON.');save();render();};
+if(!state.journal.length)journal('🌟 Живу сцену відкрито: персонаж великим планом, AI-тренер готовий до циклів за законами Творця.');
+say('Творцю, жива сцена готова: '+hero()[1]+' великим планом, якість '+score()+'%, циклів тренера '+state.cycles+'.');
+render();save();draw(0);
+if(state.auto)setAuto(true,true);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux36-scene','🌟 Жива сцена персонажів'],['lux36-trainer','🧠 AI-тренер покращує сцену'],
+['lux36-emotion','💛 Емоції й дії героя'],['lux36-compare','◐ До і після живої сцени']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Персонаж великим планом'],[2.8,17,2,'Цикли за законами Творця'],[4.2,24,5,'LUXORTUM дихає']]});});}}catch(e){}
+window.LUXSCENE36={open:function(){btn.click();},state:state,cycle:cycle,setAuto:setAuto,score:score,draw:draw,chars:CHARS,skills:SKILLS};
+})();
+</script>
+
 </body>
 </html>
