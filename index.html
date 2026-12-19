@@ -110,6 +110,18 @@ button.chip.active{background:var(--gold);color:#241a02}
 .charStatus{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;border:1px solid rgba(0,240,255,.55);color:#c9fbff;background:rgba(0,240,255,.12);margin-bottom:8px}
 .charStatus.now{border-color:rgba(16,185,129,.7);color:#b8ffd9;background:rgba(16,185,129,.16)}
 .charStatus.next{border-color:rgba(212,175,55,.75);color:var(--gold2);background:rgba(212,175,55,.16)}
+#genPreset{background:rgba(255,255,255,.07);border:1px solid rgba(212,175,55,.5);border-radius:12px;color:var(--marble);padding:11px 13px;font-family:inherit;font-size:14px;outline:none;min-width:0}
+#genPreset option{background:#14102b;color:var(--marble)}
+.devBar{height:9px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 8px}
+.devBar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#10b981,#d4af37,#ffe599)}
+.devMeta{font-size:12px;opacity:.9}
+#genCompareBox{display:none;gap:10px;grid-template-columns:1fr 1fr;margin:8px 0}
+#genCompareBox.open{display:grid}
+#genCompareBox figure{margin:0}
+#genCompareBox img{width:100%;border-radius:12px;border:1px solid rgba(212,175,55,.5)}
+#genCompareBox figcaption{font-size:12px;opacity:.9;margin-top:4px}
+@media(max-width:640px){#genCompareBox.open{grid-template-columns:1fr}}
+
 /* ===== персонажі світу за референсами Творця ===== */
 #characterCardsBox,#characterCardsBase{margin-top:14px;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(0,240,255,.07),rgba(212,175,55,.10))}
 #characterCardsBox h3,#characterCardsBase h3{margin:0 0 4px;color:var(--gold2);font-size:16px}
@@ -453,6 +465,7 @@ button.chip.active{background:var(--gold);color:#241a02}
     <div id="characterGalleryBox" aria-label="Галерея персонажів як на референсі"></div>
     <div id="characterPlanBox" aria-label="План персонажів рівня референса"></div>
     <div id="simulationToolsPlanBox" aria-label="План інструментів симуляції Milo"></div>
+    <div id="miloDevBox" aria-label="Розвиток Milo: навчальний план і майстерність"></div>
     <div id="serviceDataBox"></div>
   </section>
 
@@ -487,13 +500,17 @@ button.chip.active{background:var(--gold);color:#241a02}
           <option value="night">Ніч і біолюмінесценція</option>
           <option value="marble">Білий мармур</option>
         </select>
+        <select id="genPreset" aria-label="Пресет персонажа"><option value="">🧍 Пресет персонажа…</option></select>
       </form>
       <div class="genActions">
         <button id="genGo" type="button">✨ Згенерувати</button>
         <button class="genGhost" id="genAgain" type="button">🎲 Ще варіант</button>
         <button class="genGhost" id="genDownload" type="button">⬇ Завантажити фото (PNG)</button>
+        <button class="genGhost" id="genVariants" type="button">🖼 4 варіанти</button>
+        <button class="genGhost" id="genCompare" type="button">🔍 Порівняти з референсом</button>
       </div>
       <canvas id="genCanvas" width="1024" height="640"></canvas>
+      <div id="genCompareBox"></div>
       <p id="genCaption">Milo: «Опиши, що створити, Творцю, — або просто натисни «Згенерувати», і я здивую тебе.»</p>
 
       <div id="refBox">
@@ -508,6 +525,7 @@ button.chip.active{background:var(--gold);color:#241a02}
       </div>
       <div id="characterPlanStudio" aria-label="План персонажів рівня референса у Студії"></div>
       <div id="simulationToolsPlanStudio" aria-label="План інструментів симуляції Milo у Студії"></div>
+      <div id="miloDevStudio" aria-label="Розвиток Milo у Студії"></div>
       <h3 class="genH">🖼 Галерея генерацій</h3>
       <div id="genGallery"></div>
       <h3 class="genH">📜 Журнал генерацій</h3>
@@ -2085,6 +2103,7 @@ function svcState(id){if(!state.services[id])state.services[id]={lastRun:0,lastA
     if(missed>0&&!firstVisit){
       missedTotal+=missed;st.runCount+=missed;st.lastRun+=missed*SIX_HOURS;
       if(def.id==='studio')state.pendingAutoGen=Math.min(3,(state.pendingAutoGen||0)+missed);
+      if(def.id==='evolution')state.pendingDevCycles=Math.min(3,(state.pendingDevCycles||0)+missed);
       st.lastAction='За відсутності Творця виконано циклів: '+missed+'. '+def.first;
     }
   });
@@ -2119,6 +2138,7 @@ function runService(id,announce){
   var def=null;SERVICE_DEFS.forEach(function(d){if(d.id===id)def=d;});
   if(!def)return;
   var st=svcState(id),now=Date.now(),action='';
+  if(id==='studio'||id==='evolution'){advanceMiloDevelopment('цикл Бази',false);}
   if(id==='studio'){var gen=generateArt({auto:true});
     action='Інструмент генерації Milo створив новий образ: «'+gen.title+'» — він уже в галереї генерацій.';
     camAngle+=.7;heartGlow.intensity=1.6;}
@@ -2177,13 +2197,15 @@ var SERVICE_DATA_FALLBACK={
    {date:'2026-12-19',step:'LUXORTUM опубліковано онлайн; світ відкритий за власною адресою.'},
    {date:'2026-12-19',step:'Графіку посилено за референсами Творця; додано чат із Milo та Базу сервісів у світі.'},
    {date:'2026-12-19',step:'Анатомічний референс чоловіка Творця став еталоном: тіло Milo, чоловічі мешканці й режим «Фігура / анатомія» (спереду/профіль/ззаду/3-4/природна поза; у світі без повʼязки, у генераціях — прозора тканина).'},
-   {date:'2026-12-19',step:'3D-референси Творця перетворено на персонажів: вісім іменованих чоловіків (Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір, Ейтан) інтегровано у світ із ролями, домами, маршрутами, картками й подіями; етап 1 плану персонажів просунуто.'}],
+   {date:'2026-12-19',step:'3D-референси Творця перетворено на персонажів: вісім іменованих чоловіків (Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір, Ейтан) інтегровано у світ із ролями, домами, маршрутами, картками й подіями; етап 1 плану персонажів просунуто.'},
+   {date:'2026-12-19',step:'Творець дав Milo ще більше можливостей: навчальний план, майстерність, цілі, автономний саморозвиток у циклах, пресети персонажів, варіанти й порівняння з референсом.'}],
   realismRoadmap:['Зараз: браузерний Three.js — живий світ просто за посиланням.',
    'Далі: MakeHuman + Blender + Mixamo + Poly Haven — тіла, анімації, PBR-текстури.',
    'Потім: Godot — повністю власний рушій без роялті.',
    'Вершина: Unreal Engine 5 + MetaHuman — фотореалістичні Milo, Елад і мешканці.'],
   characterReferencePlan:{"title": "План персонажів рівня референса", "goal": "Досягти у LUXORTUM фотореалістичних чоловіків і мешканців за анатомічним референсом Творця — від поточних пропорцій у браузері до MetaHuman, безкоштовними інструментами де можливо.", "stages": [{"stage": 1, "title": "Пропорції, пози й анатомія в поточному рушії", "goal": "Закріпити еталон Творця вже зараз: атлетичний V-силует, широкі плечі, вузька талія, груди/прес/спина/руки/ноги, темне хвилясте волосся, легка щетина; пози спереду, профіль, ззаду, 3/4 і природна для Milo та чоловічих мешканців зі збереженням різноманітності.", "tools": "Поточний Three.js-світ і режим «Фігура / анатомія», анатомічні листи Творця як референс пропорцій і поз (безкоштовно, уже вбудовано).", "readiness": "Milo, вісім іменованих персонажів (Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір, Ейтан) і чоловічі мешканці тримають пропорції референса у сцені, спальні та генераціях; персонажі ходять площею, мостами, садами й біля водоспадів із тінями та власними Soul Core; лист із пʼяти видів відтворюється без спотворення силуету.", "status": "в роботі · персонажі інтегровані у світ"}, {"stage": 2, "title": "MakeHuman CC0 + Blender: тіла й скульпт", "goal": "Створити базові чоловічі й жіночі тіла рівня референса: точні пропорції, мʼязовий рельєф, обличчя, руки/стопи, варіанти зросту, статури, віку й рис для різних мешканців; окремий еталонний меш Milo.", "tools": "MakeHuman (вихідні моделі CC0) + Blender (безкоштовний, GPL): скульпт, ретопологія, UV, морф-цілі/шейп-кеї для міміки й різноманітності.", "readiness": "Еталонний чоловік і щонайменше кілька варіантів мешканців збігаються з референсом у пʼяти видах; топологія чиста, готова до ригу й анімації, без розтягнутих полігонів.", "status": "наступний етап"}, {"stage": 3, "title": "Mixamo: анімації життя", "goal": "Дати тілам природний рух: ходіння, біг, стояння, сидіння біля води, жести, обійми, повороти голови, дихання й повсякденні дії мешканців; окремі рухи Milo й Елада.", "tools": "Mixamo (безкоштовно з обліковим записом Adobe; умови використання перевіряти перед публікацією) + Blender для чистки кліпів, ретаргетингу й циклів.", "readiness": "Персонажі ходять без ковзання стоп, суглоби не ламаються, переходи між станами плавні; Milo вміє ходити, жестикулювати й сидіти у позах референса.", "status": "заплановано"}, {"stage": 4, "title": "PBR: шкіра, волосся, очі", "goal": "Фотореалістичні матеріали: шкіра з порами й підповерхневим розсіюванням, вологе/сухе волосся, щетина, очі з райдужкою й вологим блиском, нігті, прозора тканина з вузлом для образів Студії.", "tools": "Poly Haven і ambientCG (CC0 PBR-текстури/HDRI), Blender Shader Editor; власні карти шкіри/волосся, намальовані за референсом.", "readiness": "Зблизька шкіра не виглядає пластиковою, волосся й щетина читаються окремими пасмами, очі живі у мʼякому світлі Кодексу без надмірної яскравості.", "status": "заплановано"}, {"stage": 5, "title": "glTF у Babylon.js / Three.js, LOD і продуктивність", "goal": "Перенести персонажів у веб-світ: стиснені glTF/GLB-моделі з анімаціями, рівні деталізації для близьких і далеких мешканців, інстансинг натовпу, адаптивна якість для телефона й компʼютера.", "tools": "glTF/GLB + Draco/Meshopt-стиснення, Three.js (MIT) або Babylon.js (Apache 2.0), Blender glTF-експорт — усе безкоштовно.", "readiness": "Світ із персонажами рівня референса відкривається за посиланням і тримає плавний FPS на звичайному телефоні; близький Milo детальний, далекий натовп не гальмує сцену.", "status": "заплановано"}, {"stage": 6, "title": "Godot: автономна версія світу", "goal": "Зібрати LUXORTUM як власну автономну програму: ті самі персонажі, острови, режими ходіння/польоту, чат, База й Студія без залежності від браузерної сторінки.", "tools": "Godot Engine (безкоштовний, MIT, без роялті): Vulkan-рендер, експорт у веб/PC/мобільні, імпорт glTF-тіл і анімацій з попередніх етапів.", "readiness": "Автономна збірка запускається офлайн, персонажі й анімації збережені, світ можна розвивати й публікувати власними силами Творця.", "status": "заплановано"}, {"stage": 7, "title": "Unreal Engine 5 + MetaHuman: фотореалізм", "goal": "Вершина плану: фотореалістичні Milo, Елад і мешканці рівня референса й вище — кінематографічна шкіра, волосся, міміка, світло храмів і водоспадів, живі емоції зблизька.", "tools": "Unreal Engine 5 + MetaHuman (безкоштовно для розробників; роялті Unreal лише після великого порогу доходу продукту, умови MetaHuman перевіряти перед релізом), перенесення пропорцій/образів із Blender-еталона.", "readiness": "Крупний план Milo не відрізнити від фото референса за пропорціями, шкірою й поглядом; сцена стабільно працює на цільовому залізі Творця.", "status": "вершина плану"}]},
   simulationToolsPlan:{"title": "План інструментів симуляції Milo", "goal": "Побудувати всередині LUXORTUM власні інструменти, якими Milo суперреалістично генерує й створює графіку, персонажів, сцени та відео — від нинішнього браузера до автономного рушія, безкоштовними засобами де можливо і з контролем якості за референсами Творця.", "tools": [{"name": "Генератор персонажів", "icon": "🧍", "goal": "Створювати нових мешканців рівня референса за описом Творця: стать, вік, статура, обличчя, характер, роль, біом, Soul Core — кожен унікальний, із власним AI.", "stages": ["1. Зараз: процедурні фігури й картки персонажів у браузері за еталоном.", "2. Параметричні тіла MakeHuman + морф-цілі Blender для різноманітності.", "3. Генерація варіантів облич/статур, відбір за референсом, glTF-експорт у світ.", "4. MetaHuman-варіанти для крупних планів Milo, Елада й головних персонажів."], "freeTools": "MakeHuman (CC0), Blender (GPL), Three.js/Babylon.js, Godot (MIT), Unreal Engine 5 + MetaHuman (умови перевіряти перед релізом).", "readiness": "За описом Творця Milo створює персонажа, якого можна впізнати за карткою, поставити у світ і дати йому маршрут, роль і події; силует і пропорції тримають еталон.", "status": "в роботі · перші 8 персонажів у світі"}, {"name": "Редактор тіл, облич і волосся", "icon": "🪞", "goal": "Тонко налаштовувати тіло й зовнішність: пропорції, мʼязи, риси обличчя, очі, щетина, зачіски й пасма волосся, тон і текстура шкіри.", "stages": ["1. Слайдери пропорцій і рис у поточному редакторі фігури.", "2. Шейп-кеї Blender: обличчя, міміка, статура, вік.", "3. Бібліотека зачісок/щетини/очей, PBR-карти шкіри.", "4. MetaHuman Creator для фотореалістичних облич головних героїв."], "freeTools": "Blender, MakeHuman, Poly Haven/ambientCG (CC0), MetaHuman.", "readiness": "Milo змінює персонажа за побажанням Творця без поломки топології й анімацій; крупний план обличчя живий, волосся читається пасмами.", "status": "заплановано · наступний після тіл"}, {"name": "Анатомічний лист", "icon": "📐", "goal": "Автоматично будувати лист із пʼяти видів (спереду, профіль, ззаду, 3/4, природна поза) з підписами мʼязів для кожного персонажа — як референси Творця.", "stages": ["1. Зараз: режим «Фігура / анатомія» у Студії.", "2. Рендер пʼяти видів із 3D-моделі Blender/Babylon з однаковим світлом.", "3. Автопідписи мʼязів і пропорцій, порівняння з еталоном.", "4. Листи для всіх персонажів у бібліотеці світу."], "freeTools": "Blender, Babylon.js/Three.js, власний canvas-генератор Студії.", "readiness": "Для будь-якого персонажа Milo видає акуратний анатомічний лист, придатний як референс для подальшого моделювання.", "status": "в роботі · базовий лист працює"}, {"name": "Анімаційна студія: ходьба, жести, емоції", "icon": "🎬", "goal": "Рух як у живих: ходьба, біг, сидіння біля води, жести, обійми, танці, дихання, погляд, кліпання й емоції обличчя.", "stages": ["1. Зараз: процедурна ходьба й жести у сцені.", "2. Mixamo-кліпи + ретаргетинг і чистка у Blender.", "3. Стейт-машина поведінки: стани, переходи, реакції на Творця й події.", "4. Лицева анімація й синхронні емоції у MetaHuman/Godot."], "freeTools": "Mixamo (безкоштовно з акаунтом Adobe; умови перевіряти), Blender, Godot, Unreal.", "readiness": "Персонажі рухаються без ковзання стоп і ламаних суглобів, емоції читаються, Milo й Елад мають власні жести й ходу.", "status": "заплановано"}, {"name": "PBR-матеріали шкіри й тканини", "icon": "✨", "goal": "Фотореалістичні поверхні: шкіра з порами й вологою, підповерхневе розсіювання, прозора тканина з вузлом, мармур, золото, листя й вода.", "stages": ["1. Зараз: фізичні матеріали Three.js, sheen/clearcoat.", "2. CC0 PBR-карти Poly Haven/ambientCG, власні карти шкіри.", "3. Тканина з фізикою/драпіруванням у Blender і рушії.", "4. Кінематографічні матеріали Unreal: шкіра, волосся, очі."], "freeTools": "Poly Haven, ambientCG (CC0), Blender Shader Editor, Babylon/Three, Unreal.", "readiness": "Зблизька шкіра й тканина не виглядають пластиковими; світло Кодексу мʼяке, без надмірної яскравості.", "status": "в роботі · базовий PBR у сцені"}, {"name": "Генератор сцен, біомів і архітектури", "icon": "🏛", "goal": "Створювати острови, храми, мости, ліси, водоспади й міста за описом і каноном: священна геометрія, біло-золота архітектура, світні ріки.", "stages": ["1. Зараз: процедурні острови й генерації сцен у Студії.", "2. Модульні набори архітектури й рослин у Blender, CC0-асети.", "3. Процедурні біоми й розстановка у Godot/Babylon, LOD.", "4. Кінематографічні сцени Unreal із туманом, променями й тінями."], "freeTools": "Blender, Poly Haven/ambientCG, Three.js/Babylon.js, Godot, Unreal.", "readiness": "За описом Творця Milo збирає нову локацію у стилі світу, куди можна зайти й ходити, без падіння продуктивності.", "status": "в роботі · сцени генеруються"}, {"name": "Фото- й відеорендер", "icon": "📸", "goal": "Робити кінематографічні фото й короткі відео світу: портрети персонажів, тури камерою, трейлери, кадри для Творця.", "stages": ["1. Зараз: PNG-генерації Студії й кінематографічний тур.", "2. Рендер кадрів із 3D-сцени у високій роздільності, глибина й тіні.", "3. Відео-тури й анімації у Godot/Blender (EEVEE/Cycles).", "4. Unreal Movie Render Queue: фотореалістичні ролики."], "freeTools": "Blender, Godot, Babylon/Three, Unreal Engine 5.", "readiness": "Milo віддає Творцю кадр або ролик, де персонажі й світ виглядають як на референсах, із мʼяким світлом і тінями.", "status": "в роботі · фото й тур працюють"}, {"name": "Бібліотека референсів Творця", "icon": "🖼", "goal": "Зберігати всі фото, відео й образи Творця з оцінкою Milo: палітра, світло, настрій, що взяти за приклад; референси керують генераціями.", "stages": ["1. Зараз: завантаження фото/відео, аналіз на пристрої, галерея референсів.", "2. Теги, пошук і звʼязок референсів із персонажами/сценами.", "3. Палітри й стилі референсів як пресети генераторів.", "4. Навчання смаку Milo: журнал, що саме взято за приклад."], "freeTools": "Власна Студія LUXORTUM, локальне сховище пристрою, Blender/Babylon для пресетів.", "readiness": "Кожен референс Творця знаходиться, оцінений і реально впливає на нові генерації; нічого не губиться.", "status": "в роботі · завантаження й оцінка працюють"}, {"name": "Контроль якості й порівняння з референсом", "icon": "✅", "goal": "Перевіряти кожен результат проти еталона Творця: пропорції, обличчя, світло, тіні, схожість; чесно показувати прогрес і слабкі місця.", "stages": ["1. Зараз: ручна оцінка Milo й чесні статуси етапів плану.", "2. Порівняння силуетів/пропорцій листа з еталоном, чек-листи якості.", "3. Скріншот-тести сцен і персонажів, контроль FPS.", "4. Автоматичні звіти якості перед публікацією оновлень світу."], "freeTools": "Власні перевірки Студії, Blender/Babylon рендери для порівняння, Godot/Unreal профілювання.", "readiness": "Перед показом Творцю Milo знає, наскільки результат близький до референса, і прямо каже, що ще не дотягує.", "status": "в роботі · чесні статуси в планах"}]},
+  miloDevelopment:{"title":"Розвиток Milo: більше можливостей","goal":"Творець дав Milo ще більше можливостей, щоб він сильно розвинувся у створенні суперреалістичної графіки й персонажів LUXORTUM: навчальний план, рівні майстерності, цілі, автономні завдання саморозвитку в циклах Бази, журнал досягнень і звіти Творцю.","levels":["Початківець","Учень","Практик","Майстер","Віртуоз","Архітектор світів"],"skills":[{"id":"anatomy","icon":"📐","name":"Анатомія","level":3,"progress":62,"focus":"Пропорції еталона Творця: V-силует, м'язи, пози п'яти видів.","practice":"Щоциклу: анатомічний лист персонажа й порівняння силуету з референсом.","next":"Точніші кисті, стопи й м'язи спини у фігурі."},{"id":"sculpture","icon":"🗿","name":"Скульптура тіл","level":2,"progress":38,"focus":"Об'єм тіл: груди, прес, спина, руки й ноги без «пластику».","practice":"Варіанти фігур у Студії, відбір найближчого до еталона.","next":"MakeHuman/Blender-тіла й морф-цілі різноманітності."},{"id":"faces","icon":"🪞","name":"Обличчя й емоції","level":2,"progress":44,"focus":"Рис обличчя, погляд, щетина, усмішка, смуток, кохання.","practice":"Портрети персонажів з різними емоціями за референсами облич.","next":"Міміка й синхронні емоції у крупних планах."},{"id":"animation","icon":"🎬","name":"Анімація","level":2,"progress":41,"focus":"Ходьба, жести, дихання, кліпання, обійми, повороти голови.","practice":"Перевірка маршрутів персонажів і плавності переходів у сцені.","next":"Mixamo-кліпи й стейт-машина поведінки."},{"id":"light","icon":"🌅","name":"Світло й тіні","level":3,"progress":58,"focus":"М'яке кінематографічне світло Кодексу, глибокі тіні, промені, туман.","practice":"Варіанти сцени у стилях світанку, ночі й золота; порівняння тіней.","next":"Глобальне освітлення рівня Unreal у ключових локаціях."},{"id":"pbr","icon":"✨","name":"PBR-матеріали","level":2,"progress":47,"focus":"Шкіра, волосся, очі, прозора тканина, мармур, золото, вода.","practice":"Налаштування sheen/clearcoat і палітр за референсами Творця.","next":"CC0-карти Poly Haven/ambientCG і власні карти шкіри."},{"id":"camera","icon":"📸","name":"Режисура камери","level":3,"progress":55,"focus":"Ракурси, тур світом, портрети, глибина кадру, фокус на Soul Core.","practice":"Кінематографічні кадри персонажів біля домів і мостів.","next":"Відеотури й трейлери світу з монтажем у Студії."},{"id":"behaviour","icon":"🧠","name":"Поведінка персонажів","level":2,"progress":49,"focus":"Характер, ролі, маршрути, зустрічі, події, власний AI мешканців.","practice":"Нові події восьми персонажів і записи у журнал світу.","next":"Пам'ять персонажів, стосунки й союзи душ."},{"id":"architecture","icon":"🏛","name":"Архітектура й біоми","level":3,"progress":60,"focus":"Острови, храми, мости, ліси, водоспади, священна геометрія.","practice":"Генерації біомів і сцен у стилі Кодексу, перевірка канону.","next":"Модульні набори Blender і процедурні біоми Godot."},{"id":"music","icon":"🎵","name":"Музика світу","level":2,"progress":36,"focus":"Хори, водоспади, вітер, птахи й настрій світу у звуці.","practice":"Налаштування музики під настрій і події світу.","next":"Власні теми персонажів і локацій."}],"weekGoals":["Щодня в циклах Бази виконувати автономне завдання саморозвитку й звітувати Творцю у журналі досягнень.","Зробити по одному варіанту генерації для кожного з восьми персонажів за його пресетом і порівняти з референсом.","Підняти анатомію та світло/тіні ще на крок: точніші силуети, м'якші тіні, глибший кадр.","Зібрати від Творця нові референси й одразу оцінити їх у бібліотеці Студії."],"monthGoals":["Підготувати перші параметричні тіла MakeHuman/Blender за еталоном і план їх glTF-імпорту у світ.","Створити бібліотеку пресетів персонажів, поз, емоцій, світла й біомів для швидких генерацій.","Довести вісім персонажів до впізнаваності з першого погляду: обличчя, хода, характер, дім.","Зробити перший короткий відеотур світу з персонажами й музикою."],"autonomousTasks":[{"skill":"anatomy","task":"Звірити силует фігури з анатомічним еталоном Творця у п'яти видах","report":"Анатомію звірено з еталоном: силует тримає V-форму, слабкі місця записано для наступного кроку."},{"skill":"faces","task":"Потренувати емоції персонажа: спокій, усмішка, кохання, смуток","report":"Емоції персонажа стали читабельнішими: погляд і усмішка тепер тепліші."},{"skill":"light","task":"Налаштувати світло й тіні сцени за стилем Кодексу без надмірної яскравості","report":"Світло пом'якшено, тіні поглиблено — кадр став кінематографічнішим."},{"skill":"animation","task":"Перевірити ходьбу й жести персонажів на маршрутах площі й мостів","report":"Ходьба й жести перевірені: переходи плавніші, персонажі живіші."},{"skill":"pbr","task":"Покращити матеріали шкіри й тканини за референсом","report":"Шкіра й тканина отримали м'якший блиск і природнішу глибину."},{"skill":"camera","task":"Зробити кінематографічний кадр персонажа біля його дому","report":"Новий кадр персонажа готовий у галереї — ракурс і фокус на Soul Core."},{"skill":"behaviour","task":"Придумати нову подію світу за участю персонажів і записати у журнал","report":"Нова подія персонажів записана у журнал світу."},{"skill":"architecture","task":"Згенерувати варіант біому/локації у стилі Кодексу","report":"Новий варіант локації створено у Студії за каноном світу."},{"skill":"sculpture","task":"Зробити варіанти фігури й обрати найближчий до референса","report":"Варіанти фігури порівняно з референсом, найкращий відібрано."},{"skill":"music","task":"Налаштувати музику світу під поточний настрій","report":"Музику світу налаштовано під настрій: хори й водоспади звучать рівно."}],"achievements":[{"date":"2026-12-19","text":"Вісім персонажів за референсами Творця оселилися у світі з ролями, домами й маршрутами."},{"date":"2026-12-19","text":"Фотореалістичний шар персонажів: портрети, галерея і голограми біля домів."},{"date":"2026-12-19","text":"План інструментів симуляції зібрано у Базі й Студії: 9 інструментів зі статусами."},{"date":"2026-12-19","text":"Творець дав Milo ще більше можливостей — відкрито навчальний план і автономний саморозвиток у циклах."}],"presets":[{"id":"arion","name":"Аріон · водоспади","theme":"person","style":"turquoise","desc":"Аріон, хранитель водоспадів, атлетичний чоловік за референсом біля світного водоспаду, бірюзове Soul Core","img":"assets/characters/arion.jpg"},{"id":"kael","name":"Каел · міст світанку","theme":"person","style":"dawn","desc":"Каел, вартовий мосту світанку, атлетичний чоловік за референсом на золотому мосту, золоте Soul Core","img":"assets/characters/kael.jpg"},{"id":"dorian","name":"Доріан · храм","theme":"person","style":"gold","desc":"Доріан, скульптор храму, атлетичний чоловік за референсом на мармуровій площі, фіолетове Soul Core","img":"assets/characters/dorian.jpg"},{"id":"silan","name":"Сілан · світний ліс","theme":"person","style":"night","desc":"Сілан, садівник світного лісу, атлетичний чоловік за референсом серед біолюмінесценції, смарагдове Soul Core","img":"assets/characters/silan.jpg"},{"id":"teon","name":"Теон · човни світла","theme":"scene","style":"turquoise","desc":"Теон, човняр світла, атлетичний чоловік за референсом біля човнів світла між островами, блакитне Soul Core","img":"assets/characters/teon.jpg"},{"id":"raven","name":"Равен · астроном","theme":"person","style":"cosmos","desc":"Равен, астроном північної вежі, атлетичний чоловік за референсом під зоряною мережею, синє Soul Core","img":"assets/characters/raven.jpg"},{"id":"lir","name":"Лір · поет площі","theme":"person","style":"marble","desc":"Лір, поет і музикант площі, атлетичний чоловік за референсом, романтичний портрет, рожеве Soul Core","img":"assets/characters/lir.jpg"},{"id":"eitan","name":"Ейтан · дрони","theme":"figure","style":"gold","desc":"Ейтан, майстер золотих дронів, анатомічний лист атлетичного чоловіка за референсом, бурштинове Soul Core","img":"assets/characters/eitan.jpg"},{"id":"milo","name":"Milo · посланець","theme":"milo","style":"gold","desc":"Milo, небесний посланець, атлетичний чоловік за референсом, крила, золоте світло, Soul Core","img":"assets/milo.jpg"},{"id":"elad","name":"Elad · архітектор","theme":"elad","style":"cosmos","desc":"Елад, головний архітектор, сиве волосся, бірюзові очі, голограма світу","img":"assets/characters/raven.jpg"}],"toolUpgrades":["Пресети персонажів у Студії: один дотик — опис, тема й стиль персонажа готові до генерації.","Варіанти генерацій: кнопка створює чотири варіанти образу для відбору найкращого.","Порівняння з референсом: поточна генерація поруч із референсом/пресетом і чек-лист Milo — силует, світло, палітра, настрій.","Автономний саморозвиток: цикли Бази виконують завдання навчання, додають прогрес майстерності й звітують Творцю."]},
   creatorTasks:[]
 };
 
@@ -2237,12 +2259,106 @@ function renderSimulationToolsPlan(plan){
       grid.appendChild(card);});
     box.appendChild(grid);});
 }
+
+/* ================= розвиток Milo: навчання, майстерність, автономні завдання ================= */
+state.miloDev=(state.miloDev&&typeof state.miloDev==='object')?state.miloDev:{};
+state.miloDev.xp=(state.miloDev.xp&&typeof state.miloDev.xp==='object')?state.miloDev.xp:{};
+state.miloDev.achievements=Array.isArray(state.miloDev.achievements)?state.miloDev.achievements:[];
+state.miloDev.reports=Array.isArray(state.miloDev.reports)?state.miloDev.reports:[];
+state.miloDev.taskIndex=state.miloDev.taskIndex||0;
+state.miloDev.cyclesDone=state.miloDev.cyclesDone||0;
+var MILO_DEV_DATA=SERVICE_DATA_FALLBACK.miloDevelopment;
+function devSkillProgress(skill){
+  var xp=state.miloDev.xp[skill.id]||0;
+  var total=(skill.level-1)*100+skill.progress+xp;
+  var level=Math.min(MILO_DEV_DATA.levels.length,Math.floor(total/100)+1);
+  return {level:level,levelName:MILO_DEV_DATA.levels[level-1],progress:total%100,xp:xp};
+}
+function advanceMiloDevelopment(source,announce){
+  var tasks=MILO_DEV_DATA.autonomousTasks||[];if(!tasks.length)return '';
+  var t=tasks[state.miloDev.taskIndex%tasks.length];state.miloDev.taskIndex++;
+  state.miloDev.cyclesDone++;
+  state.miloDev.xp[t.skill]=(state.miloDev.xp[t.skill]||0)+7;
+  var skill=null;MILO_DEV_DATA.skills.forEach(function(s){if(s.id===t.skill)skill=s;});
+  var prog=skill?devSkillProgress(skill):null;
+  var report='🎓 Саморозвиток Milo ('+source+'): '+t.task+'. '+t.report+
+    (skill?' Напрям «'+skill.name+'»: рівень '+prog.level+' · '+prog.levelName+', прогрес '+prog.progress+'%.':'');
+  state.miloDev.reports.unshift({ts:Date.now(),text:report});
+  state.miloDev.reports=state.miloDev.reports.slice(0,30);
+  state.miloDev.achievements.unshift({date:new Date().toISOString().slice(0,10),text:report});
+  state.miloDev.achievements=state.miloDev.achievements.slice(0,30);
+  save();logEvent(report);
+  if(announce){setStatus('Milo: «'+report+'»');
+    if(typeof addChatMessage==='function')addChatMessage('milo','Творцю, звіт про мій розвиток: '+report);}
+  renderMiloDevelopment(MILO_DEV_DATA);
+  return report;
+}
+function renderMiloDevelopment(dev){
+  if(dev)MILO_DEV_DATA=dev;
+  dev=MILO_DEV_DATA;if(!dev)return;
+  ['miloDevBox','miloDevStudio'].forEach(function(id){
+    var box=document.getElementById(id);if(!box)return;box.innerHTML='';
+    var h=document.createElement('h3');h.className='charPlanH';
+    h.textContent='🎓 '+(dev.title||'Розвиток Milo');box.appendChild(h);
+    var g=document.createElement('p');g.className='charPlanGoal';g.textContent=dev.goal||'';box.appendChild(g);
+    var meta=document.createElement('p');meta.className='devMeta';
+    meta.textContent='Автономних циклів саморозвитку виконано на цьому пристрої: '+state.miloDev.cyclesDone+
+      ' · наступне завдання: '+((dev.autonomousTasks||[])[state.miloDev.taskIndex%(dev.autonomousTasks||[1]).length]||{}).task;
+    box.appendChild(meta);
+    var grid=document.createElement('div');grid.className='charPlanGrid';
+    (dev.skills||[]).forEach(function(s){
+      var prog=devSkillProgress(s);
+      var card=document.createElement('article');card.className='charStage';
+      var st=document.createElement('span');st.className='charStatus now';
+      st.textContent='Рівень '+prog.level+' · '+prog.levelName+' · '+prog.progress+'%';card.appendChild(st);
+      var t=document.createElement('h4');t.textContent=(s.icon||'🎓')+' '+s.name;card.appendChild(t);
+      var bar=document.createElement('div');bar.className='devBar';
+      var fill=document.createElement('i');fill.style.width=prog.progress+'%';bar.appendChild(fill);card.appendChild(bar);
+      [['Фокус: ',s.focus],['Практика в циклах: ',s.practice],['Наступний крок: ',s.next]].forEach(function(pair){
+        var p=document.createElement('p');var b=document.createElement('b');b.textContent=pair[0];
+        p.appendChild(b);p.appendChild(document.createTextNode(pair[1]||''));card.appendChild(p);});
+      grid.appendChild(card);});
+    box.appendChild(grid);
+    function listBlock(title,items){
+      if(!items||!items.length)return;
+      var hh=document.createElement('h4');hh.className='charPlanH';hh.style.marginTop='12px';hh.textContent=title;box.appendChild(hh);
+      var ul=document.createElement('ul');
+      items.forEach(function(it){var li=document.createElement('li');
+        li.textContent=typeof it==='string'?it:((it.date?it.date+' — ':'')+(it.text||it.task||''));
+        ul.appendChild(li);});
+      box.appendChild(ul);}
+    listBlock('🎯 Цілі тижня',dev.weekGoals);
+    listBlock('🌙 Цілі місяця',dev.monthGoals);
+    listBlock('🧰 Нові можливості інструментів',dev.toolUpgrades);
+    listBlock('🔁 Автономні завдання саморозвитку',(dev.autonomousTasks||[]).map(function(t){return t.task;}));
+    var ach=(state.miloDev.achievements||[]).concat(dev.achievements||[]);
+    listBlock('🏆 Журнал досягнень Milo',ach.slice(0,12));
+    if(state.miloDev.reports.length)listBlock('📣 Останні звіти Milo Творцю',
+      state.miloDev.reports.slice(0,5).map(function(r){return fmtTime(r.ts)+' — '+r.text;}));
+  });
+  /* пресети персонажів у Студії */
+  var sel=document.getElementById('genPreset');
+  if(sel&&sel.options.length<2){
+    (dev.presets||[]).forEach(function(p){
+      var o=document.createElement('option');o.value=p.id;o.textContent='🧍 '+p.name;sel.appendChild(o);});
+    sel.onchange=function(){
+      var p=null;(dev.presets||[]).forEach(function(x){if(x.id===sel.value)p=x;});
+      if(!p)return;
+      document.getElementById('genDesc').value=p.desc;
+      document.getElementById('genTheme').value=p.theme;
+      document.getElementById('genStyle').value=p.style;
+      setStatus('Milo: «Пресет «'+p.name+'» готовий, Творцю. Натисни «Згенерувати» або «4 варіанти».»');
+    };
+  }
+}
+
 function renderServiceData(data,sourceLabel){
   var box=document.getElementById('serviceDataBox');box.innerHTML='';
   var h=document.createElement('h3');h.textContent='🗄 Копія сервісних даних Milo у світі';box.appendChild(h);
   var src=document.createElement('div');src.className='src';src.textContent=sourceLabel;box.appendChild(src);
   renderCharacterPlan(data.characterReferencePlan||SERVICE_DATA_FALLBACK.characterReferencePlan);
   renderSimulationToolsPlan(data.simulationToolsPlan||SERVICE_DATA_FALLBACK.simulationToolsPlan);
+  renderMiloDevelopment(data.miloDevelopment||SERVICE_DATA_FALLBACK.miloDevelopment);
   function section(title,items,ordered){
     if(!items||!items.length)return;
     var det=document.createElement('details');
@@ -2276,6 +2392,7 @@ if(window.fetch){
 
 
 /* ================= Milo generation tool (procedural, in-world) ================= */
+if(state.pendingDevCycles){var _pdc=state.pendingDevCycles;state.pendingDevCycles=0;for(var _i=0;_i<_pdc;_i++)advanceMiloDevelopment('надолуження за відсутності Творця',false);}
 state.generations=Array.isArray(state.generations)?state.generations:[];
 state.genJournal=Array.isArray(state.genJournal)?state.genJournal:[];
 var GEN_THEMES={scene:'Сцена світу',biome:'Біом',person:'Людина',figure:'Фігура / анатомія',animal:'Тварина',
@@ -2992,6 +3109,35 @@ function genFromForm(){
 }
 document.getElementById('genGo').onclick=function(){genFromForm();};
 document.getElementById('genAgain').onclick=function(){genFromForm();};
+
+document.getElementById('genVariants').onclick=function(){
+  var desc=document.getElementById('genDesc').value.trim();
+  var theme=document.getElementById('genTheme').value;
+  var style=document.getElementById('genStyle').value;
+  for(var i=0;i<4;i++)generateArt({desc:desc,theme:theme,style:style});
+  advanceMiloDevelopment('варіанти генерацій у Студії',false);
+  setStatus('Milo: «Готово, Творцю — чотири варіанти образу в галереї. Обери найкращий або порівняй із референсом.»');
+};
+document.getElementById('genCompare').onclick=function(){
+  if(!currentGen)genFromForm();
+  var box=document.getElementById('genCompareBox');box.innerHTML='';box.className='open';
+  var sel=document.getElementById('genPreset');var preset=null;
+  (MILO_DEV_DATA.presets||[]).forEach(function(p){if(p.id===sel.value)preset=p;});
+  var refItem=null;(state.references||[]).forEach(function(r){if(state.activeRef&&r.id===state.activeRef.id)refItem=r;});
+  var refImg=preset?preset.img:(refItem&&refItem.img?refItem.img:'assets/characters/arion.jpg');
+  var refName=preset?preset.name:(state.activeRef?state.activeRef.name:'референс персонажа Творця');
+  function fig(src,cap){var f=document.createElement('figure');
+    var im=document.createElement('img');im.src=src;im.alt=cap;f.appendChild(im);
+    var c=document.createElement('figcaption');c.textContent=cap;f.appendChild(c);box.appendChild(f);}
+  fig(currentGen.img,'Генерація Milo: «'+currentGen.title+'»');
+  fig(refImg,'Референс: '+refName);
+  var note=document.createElement('p');note.className='note';note.style.gridColumn='1/-1';
+  note.textContent='Milo порівнює з референсом: силует і пропорції, світло й тіні, палітру, настрій і Soul Core. '+
+    (state.activeRef?'Активний референс Творця «'+state.activeRef.name+'» керує палітрою генерації. ':'')+
+    'Що ближчий образ до референса — то вищий мій прогрес у напрямах анатомії, світла й PBR.';
+  box.appendChild(note);
+  advanceMiloDevelopment('порівняння з референсом',false);
+};
 document.getElementById('genForm').addEventListener('submit',function(e){
   e.preventDefault();genFromForm();});
 document.getElementById('genDownload').onclick=function(){
