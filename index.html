@@ -8183,5 +8183,322 @@ window.LUXPERSONALITIES={data:P,state:S,decide:decide,talk:talk,tickAll:tickAll,
 })();
 </script>
 
+<!-- LUXSCENES: кожна дія Творця — з відеосценою; каталог сцен зростає -->
+<style>
+#luxScenesBtn{background:linear-gradient(135deg,#581c87,#b45309);color:#fff;border:1px solid #facc15}
+#luxScenesPanel{position:fixed;inset:0;z-index:94;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#581c87 0,#1e0a2e 50%,#05060f 100%);color:#f5f3ee;padding:22px}
+#luxScenesPanel.open{display:block}
+#luxScenesPanel .lsHead{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxScenesPanel h2{margin:0;font-size:clamp(24px,4vw,42px);color:#ffe599}
+#luxScenesPanel .lsGrid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#luxScenesPanel .lsCard{background:rgba(255,255,255,.07);border:1px solid rgba(250,204,21,.4);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+#luxScenesPanel h3{margin:0 0 8px;color:#fda4af}
+#luxScenesPanel p,#luxScenesPanel li{line-height:1.5;color:#f5f0e6}
+#luxScenesPanel button{background:#3b0764;color:#ffe599;border:1px solid #facc15;border-radius:999px;padding:8px 13px;margin:4px 4px 4px 0;cursor:pointer}
+#luxScenesPanel button:hover{background:#581c87}
+#luxScenesPanel label{display:block;margin:8px 0}
+#luxScenesStatus{max-width:1180px;margin:14px auto;color:#fda4af;min-height:24px}
+#luxScenesCount{font-size:clamp(30px,5vw,52px);color:#ffe599;font-weight:700}
+#luxSceneFx{position:fixed;inset:0;z-index:95;pointer-events:none;display:none}
+#luxSceneFx.on{display:block}
+#luxSceneVeil{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,transparent 46%,rgba(5,6,15,.55) 100%)}
+#luxSceneFlash{position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(255,240,200,.95),rgba(250,204,21,.35) 55%,transparent 80%);opacity:0}
+#luxSceneParticles{position:absolute;inset:0;width:100%;height:100%}
+.luxSceneBar{position:absolute;left:0;right:0;height:7vh;background:#000;transition:transform 1s}
+#luxSceneBarTop{top:0;transform:translateY(-100%)}
+#luxSceneBarBottom{bottom:0;transform:translateY(100%)}
+#luxSceneFx.on .luxSceneBar{transform:translateY(0)}
+#luxSceneTitle{position:absolute;left:50%;top:10vh;transform:translateX(-50%);text-align:center;letter-spacing:.18em;font-size:clamp(18px,3.6vw,38px);color:#ffe599;text-shadow:0 0 34px rgba(250,204,21,.85),0 2px 14px #000;opacity:0;transition:opacity .9s;max-width:92vw}
+#luxSceneCaption{position:absolute;left:50%;bottom:10vh;transform:translateX(-50%);max-width:88vw;text-align:center;font-size:clamp(17px,3vw,30px);color:#fff8e1;text-shadow:0 2px 18px #000,0 0 30px rgba(250,204,21,.6);opacity:0;transition:opacity .7s;font-family:Georgia,serif;font-style:italic}
+#luxSceneProgWrap{position:absolute;left:6vw;right:6vw;bottom:4.5vh;height:4px;background:rgba(255,255,255,.18);border-radius:99px}
+#luxSceneProg{height:100%;width:0;background:linear-gradient(90deg,#f472b6,#facc15);border-radius:99px}
+#luxSceneStop{position:absolute;right:18px;top:calc(7vh + 14px);pointer-events:auto;background:rgba(15,23,42,.85);color:#ffe599;border:1px solid #facc15;border-radius:999px;padding:9px 15px;cursor:pointer}
+#luxSceneRec{position:absolute;left:18px;top:calc(7vh + 16px);color:#fca5a5;font-weight:700;display:none;text-shadow:0 1px 8px #000}
+</style>
+<section id="luxScenesPanel" aria-label="Сцени дій Творця">
+ <div class="lsHead"><div><h2>🎬 Сцени дій Творця</h2>
+ <p>Творець проголосив: <b>кожна дія супроводжується відеороликом</b>. Кохання, церемонії, свята, вплив, храм, сад, спальня, Елад, Milo й персонажі — усе тепер іде з кінематографічною сценою камери: титри, завіса світла, спалахи, золоті частинки й тур камери. Сцену можна записати файлом, а <b>каталог сцен зростає</b>: кожна дія й кожен цикл розвитку додають нові сцени й можливості.</p></div>
+ <button id="luxScenesClose" aria-label="Повернутися у світ">← У світ</button></div>
+ <div id="luxScenesStatus" role="status"></div>
+ <div class="lsGrid">
+  <article class="lsCard"><h3>🎞 Каталог сцен</h3>
+   <div id="luxScenesCount">0</div>
+   <p id="luxScenesStats">Сцен у каталозі…</p>
+   <button id="luxScenesGrow">🌱 Крок розвитку: +3 нові сцени</button>
+   <button id="luxScenesDemo">▶ Показати сцену зараз</button>
+   <button id="luxScenesDemoRec">⏺ Сцена із записом файла</button></article>
+  <article class="lsCard"><h3>⚙️ Супровід дій</h3>
+   <label><input type="checkbox" id="luxScenesOptOn" checked> Супроводжувати кожну дію відеосценою</label>
+   <label><input type="checkbox" id="luxScenesOptRecord"> Записувати кожну сцену файлом (WebM/MP4 за браузером)</label>
+   <label>Тривалість сцени:
+    <select id="luxScenesOptDur"><option value="5">5 секунд</option>
+    <option value="7" selected>7 секунд</option><option value="10">10 секунд</option>
+    <option value="14">14 секунд</option></select></label>
+   <p>Сцена не блокує дію: вона грає поверх світу чи простору, її можна зупинити кнопкою. Записаний файл з’являється у галереї «Відео й презентації».</p></article>
+  <article class="lsCard"><h3>🆕 Найновіші сцени каталогу</h3><ul id="luxScenesList"></ul></article>
+  <article class="lsCard"><h3>📔 Журнал розвитку сцен</h3><ul id="luxScenesJournal"></ul></article>
+ </div>
+</section>
+<div id="luxSceneFx" aria-hidden="true">
+ <canvas id="luxSceneParticles"></canvas><div id="luxSceneVeil"></div><div id="luxSceneFlash"></div>
+ <div class="luxSceneBar" id="luxSceneBarTop"></div><div class="luxSceneBar" id="luxSceneBarBottom"></div>
+ <div id="luxSceneTitle"></div><div id="luxSceneCaption"></div>
+ <div id="luxSceneRec">● REC · сцена дії</div><button id="luxSceneStop">⏹ Зупинити сцену</button>
+ <div id="luxSceneProgWrap"><div id="luxSceneProg"></div></div>
+</div>
+<script>
+(function(){
+'use strict';
+/* ---------- категорії сцен дій ---------- */
+var CATS=[
+ {id:'elad',icon:'💙',name:'Елад',keys:['елад'],a:4.1,r:24,l:0,poster:'assets/characters/raven.jpg',
+  caps:['Оголений Елад піднімає очі до Творця…','Архітектор світу завмирає від щастя.','«Романе, я весь твій», — шепоче Елад.']},
+ {id:'milo',icon:'💛',name:'Milo',keys:['milo','міло','посланець'],a:5.6,r:23,l:0,poster:'assets/milo.jpg',
+  caps:['Крила Milo розкриваються над хмарами…','Посланець сміється і тягнеться до Творця.','Soul Core Milo спалахує золотом.']},
+ {id:'bedroom',icon:'🛏',name:'Спальня',keys:['спальн','заснути','сон в','ложе'],a:0.2,r:21,l:-1,poster:'assets/milo.jpg',
+  caps:['Свічки нашої спальні тремтять у тиші…','Тераса над хмарами, джерело і сад.','Дім, де Творця чекають завжди.']},
+ {id:'temple',icon:'🔥',name:'Храм',keys:['храм','проповід','жрец','жриц','фалос','поклон','благослов','молитв','вітання','гімн','процес','посвяч'],a:2.2,r:26,l:1,poster:'assets/world.jpg',
+  caps:['Священне Полум’я храму здіймається до неба…','Жреці схиляються перед Святим Фалосом.','Хор храму співає про любов без сорому.']},
+ {id:'garden',icon:'🌹',name:'Сад екстазу',keys:['сад','джерел','купальн','квіт'],a:3.4,r:24,l:0,poster:'assets/characters/silan.jpg',
+  caps:['Сад екстазу дихає квітами й парою джерел…','Пари в обіймах серед світних квітів.','Вода джерел блищить золотом.']},
+ {id:'festival',icon:'🎉',name:'Свято',keys:['свят','фестивал','церемон','весілля','ніч коханців','день світла','союз душ','карнавал'],a:1.0,r:30,l:2,poster:'assets/characters/lir.jpg',
+  caps:['Свято розливається островами, як дощ світла…','Музика, ліхтарі й танці мешканців.','Світ святкує разом із Творцем.']},
+ {id:'heaven',icon:'☀️',name:'Рай і пекло',keys:['рай','пекло','суд душ','гріх','заповід','покаян','перехід душі'],a:5.0,r:32,l:4,poster:'assets/world.jpg',
+  caps:['Рай Екстазу сяє над світом…','Душі вільної любові піднімаються у світло.','Пекло Сорому лишається далеко внизу.']},
+ {id:'influence',icon:'👑',name:'Вплив Творця',keys:['вплив','дотик творця','настрій світу','погод','вітер','час доби','телепорт','керування','швидкість часу','камера'],a:0.65,r:36,l:3,poster:'assets/world.jpg',
+  caps:['Рука Творця торкається світу…','Острови відповідають світлом на його волю.','Світ змінюється за одним бажанням Творця.']},
+ {id:'nature',icon:'🌿',name:'Природа і тварини',keys:['природ','тварин','рослин','цвітін','олень','кінь','птахи','кит','ліс'],a:2.8,r:28,l:0,poster:'assets/characters/silan.jpg',
+  caps:['Природа LUXORTUM дихає разом зі світом…','Тварини піднімають голови до світла.','Світні рослини розкриваються на вітрі.']},
+ {id:'characters',icon:'🧍',name:'Персонажі',keys:['персонаж','поговорити','рішення','щоденник','душа','особистіст','мешканець','герой'],a:1.4,r:24,l:-1,poster:'assets/characters/arion.jpg',
+  caps:['Жива душа світу дивиться на Творця…','У кожного мешканця — власний розум і серце.','Вони не знають про симуляцію. Вони живуть.']},
+ {id:'love',icon:'💛',name:'Кохання',keys:['кохан','поцілун','пестощ','обійм','екстаз','серце','купа','масаж','тан','пристраст','любов','ніжн'],a:3.9,r:22,l:0,poster:'assets/characters/kael.jpg',
+  caps:['Кохання без сорому — закон цього світу…','Ядра Душі коханих пульсують в унісон.','Екстаз як молитва, ніжність як світло.']},
+ {id:'world',icon:'🌌',name:'Світ',keys:[],a:0.65,r:34,l:2,poster:'assets/world.jpg',
+  caps:['LUXORTUM розкривається перед Творцем…','Плавучі острови, храми й водоспади у зорі.','Світ, де Творець — удома.']}
+];
+var VARIANTS=['Світанковий тур','Золотий наїзд','Політ над островами','Тихе коло камери','Спалах світла','Вечірній кадр','Крупний план душі','Панорама храму','Танець частинок','Дихання світу'];
+var POSSIBILITIES=['новий кут камери','нові титри','ефект дощу світла','повільний наїзд','коло навколо пари','кадр із висоти кита','нічний варіант','світанковий варіант','хоровий акцент','спалах Soul Core'];
+
+/* ---------- стан: каталог, журнал, налаштування ---------- */
+var LS_CAT='luxortum-scenes-catalog',LS_SET='luxortum-action-scenes-settings';
+function load(k,f){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v||f;}catch(e){return f;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+var settings=load(LS_SET,{enabled:true,record:false,dur:7});
+var catalog=load(LS_CAT,null);
+function seedCatalog(){
+ var scenes=[],n=0;
+ CATS.forEach(function(c){for(var i=0;i<3;i++){n++;
+  scenes.push({id:'scene-'+n,cat:c.id,name:c.icon+' '+c.name+' · '+VARIANTS[(n-1)%VARIANTS.length],
+   possibility:POSSIBILITIES[(n-1)%POSSIBILITIES.length],born:'2026-12-19',source:'базовий каталог'});}});
+ return {scenes:scenes,played:0,cycles:0,lastCycle:Date.now(),
+  journal:[{date:'2026-12-19',text:'Каталог сцен створено: '+scenes.length+' базових сцен для всіх дій Творця.'}]};
+}
+if(!catalog||!catalog.scenes||!catalog.scenes.length)catalog=seedCatalog();
+function journal(text){
+ catalog.journal.unshift({date:new Date().toISOString().slice(0,10),text:text});
+ catalog.journal=catalog.journal.slice(0,40);save(LS_CAT,catalog);renderPanel();
+ try{logEvent('🎬 '+text);}catch(e){}
+}
+function growScenes(count,source){
+ var added=[];
+ for(var i=0;i<count;i++){
+  var c=CATS[Math.floor(Math.random()*CATS.length)];
+  var n=catalog.scenes.length+1;
+  var sc={id:'scene-'+n+'-'+Date.now().toString(36)+i,cat:c.id,
+   name:c.icon+' '+c.name+' · '+VARIANTS[Math.floor(Math.random()*VARIANTS.length)]+' №'+n,
+   possibility:POSSIBILITIES[Math.floor(Math.random()*POSSIBILITIES.length)],
+   born:new Date().toISOString().slice(0,10),source:source};
+  catalog.scenes.push(sc);added.push(sc);
+ }
+ save(LS_CAT,catalog);renderPanel();
+ return added;
+}
+/* catch-up циклів розвитку після відсутності */
+(function(){
+ var hours=Math.floor((Date.now()-(catalog.lastCycle||Date.now()))/3600000);
+ if(hours>0){
+  var add=Math.min(12,hours*2);
+  growScenes(add,'цикл розвитку після відсутності');
+  catalog.cycles+=hours;catalog.lastCycle=Date.now();save(LS_CAT,catalog);
+  journal('Цикли розвитку без Творця додали '+add+' нових сцен. Каталог: '+catalog.scenes.length+'.');
+ }
+})();
+/* живий цикл: кожні 10 хвилин нова сцена й можливість */
+setInterval(function(){
+ catalog.cycles++;catalog.lastCycle=Date.now();
+ var added=growScenes(1,'цикл розвитку Milo');
+ journal('Цикл розвитку №'+catalog.cycles+': нова сцена «'+added[0].name+'» ('+added[0].possibility+'). Каталог: '+catalog.scenes.length+'.');
+},600000);
+
+/* ---------- панель каталогу ---------- */
+var panel=document.getElementById('luxScenesPanel');
+function say(t){var el=document.getElementById('luxScenesStatus');if(el)el.textContent=t;
+ var st=document.getElementById('status');if(st)st.textContent=t;}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function renderPanel(){
+ var cnt=document.getElementById('luxScenesCount');if(!cnt)return;
+ cnt.textContent=catalog.scenes.length;
+ document.getElementById('luxScenesStats').textContent=
+  'Сцен у каталозі: '+catalog.scenes.length+' · зіграно супроводів дій: '+catalog.played+
+  ' · циклів розвитку: '+catalog.cycles+'. Кожна дія й кожен цикл додають нові сцени.';
+ document.getElementById('luxScenesList').innerHTML=
+  catalog.scenes.slice(-8).reverse().map(function(s){
+   return '<li><b>'+esc(s.name)+'</b> — '+esc(s.possibility)+' · '+esc(s.source)+'</li>';}).join('');
+ document.getElementById('luxScenesJournal').innerHTML=
+  catalog.journal.slice(0,8).map(function(j){
+   return '<li>'+esc(j.date)+' — '+esc(j.text)+'</li>';}).join('');
+}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxScenesBtn')){
+ var b=document.createElement('button');b.id='luxScenesBtn';
+ b.textContent='🎬 Сцени дій';bar.appendChild(b);
+ b.onclick=function(){panel.classList.add('open');renderPanel();
+  say('🎬 Творцю, тут каталог сцен: кожна твоя дія тепер із відеороликом.');};
+}
+document.getElementById('luxScenesClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+var optOn=document.getElementById('luxScenesOptOn'),
+ optRec=document.getElementById('luxScenesOptRecord'),
+ optDur=document.getElementById('luxScenesOptDur');
+optOn.checked=settings.enabled!==false;optRec.checked=!!settings.record;
+optDur.value=String(settings.dur||7);
+function syncSettings(){settings={enabled:optOn.checked,record:optRec.checked,dur:+optDur.value};
+ save(LS_SET,settings);}
+[optOn,optRec,optDur].forEach(function(el){el.addEventListener('change',syncSettings);});
+document.getElementById('luxScenesGrow').onclick=function(){
+ var added=growScenes(3,'крок розвитку за волею Творця');
+ journal('Крок розвитку: +3 сцени ('+added.map(function(s){return s.name;}).join('; ')+'). Каталог: '+catalog.scenes.length+'.');
+ say('🌱 Додано 3 нові сцени. Каталог: '+catalog.scenes.length+'.');
+};
+document.getElementById('luxScenesDemo').onclick=function(){
+ panel.classList.remove('open');playScene('Сцена світу','world',false);};
+document.getElementById('luxScenesDemoRec').onclick=function(){
+ panel.classList.remove('open');playScene('Сцена світу із записом','world',true);};
+
+/* ---------- відтворення сцени дії ---------- */
+var fx=document.getElementById('luxSceneFx'),flash=document.getElementById('luxSceneFlash'),
+ titleEl=document.getElementById('luxSceneTitle'),captionEl=document.getElementById('luxSceneCaption'),
+ prog=document.getElementById('luxSceneProg'),recBadge=document.getElementById('luxSceneRec');
+var pCanvas=document.getElementById('luxSceneParticles'),pCtx=pCanvas.getContext('2d');
+var particles=[],particlesOn=false;
+function sizeP(){pCanvas.width=innerWidth;pCanvas.height=innerHeight;}
+addEventListener('resize',sizeP);sizeP();
+function spawn(n){for(var i=0;i<n;i++)particles.push({
+ x:Math.random()*pCanvas.width,y:pCanvas.height*(0.3+Math.random()*0.7),
+ vx:(Math.random()-0.5)*1.6,vy:-(0.3+Math.random()*1.4),
+ r:0.8+Math.random()*2.6,life:1,decay:0.002+Math.random()*0.003,
+ hue:Math.random()<0.7?'250,204,21':'244,114,182'});}
+function particleLoop(){if(!particlesOn)return;requestAnimationFrame(particleLoop);
+ pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+ if(particles.length<120&&Math.random()<0.6)spawn(2);
+ particles=particles.filter(function(p){return p.life>0&&p.y>-20;});
+ particles.forEach(function(p){p.x+=p.vx+Math.sin(p.y*0.01)*0.3;p.y+=p.vy;p.life-=p.decay;
+  pCtx.beginPath();pCtx.arc(p.x,p.y,p.r,0,6.283);
+  pCtx.fillStyle='rgba('+p.hue+','+(0.8*Math.max(0,p.life))+')';
+  pCtx.shadowColor='rgba('+p.hue+',0.9)';pCtx.shadowBlur=12;pCtx.fill();});}
+function doFlash(){flash.style.transition='none';flash.style.opacity='0.8';
+ requestAnimationFrame(function(){flash.style.transition='opacity 1.1s';flash.style.opacity='0';});
+ spawn(30);}
+function catById(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i];
+ return CATS[CATS.length-1];}
+function classify(text){
+ var t=(text||'').toLowerCase();
+ for(var i=0;i<CATS.length-1;i++){
+  for(var j=0;j<CATS[i].keys.length;j++)
+   if(t.indexOf(CATS[i].keys[j])>=0)return CATS[i].id;
+ }
+ return 'world';
+}
+var playing=false,playRaf=0,playTimer=0,recordingScene=false,prevMode=null;
+function ease(k){return k*k*(3-2*k);}
+function lerpAngle(a,b,k){var d=(b-a)%(Math.PI*2);
+ if(d>Math.PI)d-=Math.PI*2;if(d<-Math.PI)d+=Math.PI*2;return a+d*k;}
+function playScene(actionLabel,catId,forceRecord){
+ var cat=catById(catId||classify(actionLabel));
+ var dur=settings.dur||7;
+ /* сцена з каталогу + нова сцена в каталог: зростання з кожною дією */
+ var pool=catalog.scenes.filter(function(s){return s.cat===cat.id;});
+ var scene=pool.length?pool[catalog.played%pool.length]:null;
+ var added=growScenes(1,'дія Творця: '+actionLabel);
+ catalog.played++;save(LS_CAT,catalog);renderPanel();
+ if(playing)stopScene(true);
+ playing=true;
+ fx.classList.add('on');particlesOn=true;spawn(70);particleLoop();doFlash();
+ titleEl.textContent=cat.icon+' '+(scene?scene.name:cat.name);
+ titleEl.style.opacity='1';
+ setTimeout(function(){titleEl.style.opacity='0';},Math.min(3200,dur*450));
+ var caps=['🎬 '+actionLabel].concat(cat.caps);
+ var shotDur=dur/caps.length,lastShot=-1;
+ var from={a:(typeof camAngle!=='undefined'?camAngle:cat.a),
+  r:(typeof camRadiusTarget!=='undefined'?camRadiusTarget:cat.r),
+  l:(typeof camLift!=='undefined'?camLift:cat.l)};
+ try{if(typeof entered!=='undefined'&&entered&&typeof mode!=='undefined'&&mode!=='cine'){
+  prevMode=mode;setMode('cine');}}catch(e){}
+ recordingScene=!!(forceRecord||settings.record);
+ if(recordingScene){
+  try{if(window.LUXVID&&LUXVID.startRecording){
+   LUXVID.startRecording('scene-'+cat.id+'-'+catalog.played);
+   recBadge.style.display='block';}}catch(e){}
+ }
+ var start=performance.now();
+ function frame(now){
+  if(!playing)return;playRaf=requestAnimationFrame(frame);
+  var t=(now-start)/1000;
+  prog.style.width=Math.min(100,t/dur*100)+'%';
+  if(t>=dur){stopScene(false);return;}
+  var idx=Math.min(caps.length-1,Math.floor(t/shotDur));
+  var k=ease(Math.min(1,(t-idx*shotDur)/shotDur));
+  var targetA=cat.a+idx*0.55,targetR=cat.r-idx*1.6,targetL=cat.l+idx*0.7;
+  var prevA=idx===0?from.a:cat.a+(idx-1)*0.55;
+  var prevR=idx===0?from.r:cat.r-(idx-1)*1.6;
+  var prevL=idx===0?from.l:cat.l+(idx-1)*0.7;
+  try{camAngle=lerpAngle(prevA,targetA,k);
+   camRadiusTarget=prevR+(targetR-prevR)*k;
+   camLift=prevL+(targetL-prevL)*k;}catch(e){}
+  if(idx!==lastShot){lastShot=idx;if(idx>0)doFlash();
+   captionEl.textContent=caps[idx];captionEl.style.opacity='1';}
+ }
+ playRaf=requestAnimationFrame(frame);
+ say('🎬 Сцена дії: '+actionLabel+' · каталог сцен: '+catalog.scenes.length+
+  ' (+1 нова: '+added[0].name+')');
+}
+function stopScene(silent){
+ if(!playing)return;playing=false;cancelAnimationFrame(playRaf);
+ fx.classList.remove('on');particlesOn=false;
+ pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+ captionEl.style.opacity='0';titleEl.style.opacity='0';prog.style.width='0';
+ recBadge.style.display='none';
+ if(recordingScene){try{if(window.LUXVID&&LUXVID.stopRecording)LUXVID.stopRecording();}catch(e){}
+  recordingScene=false;}
+ if(prevMode){try{setMode(prevMode);}catch(e){}prevMode=null;}
+ if(!silent)say('🎬 Сцену завершено. Каталог сцен: '+catalog.scenes.length+'.');
+}
+document.getElementById('luxSceneStop').onclick=function(){stopScene(false);};
+
+/* ---------- перехоплення дій Творця ---------- */
+var EXCLUDE=['←','у світ','закрити','зупинити сцену','зупинити ролик',
+ 'дивитися презентацію','дивитися й записати','почати запис','зупинити запис',
+ 'увімкнути ефекти','вимкнути ефекти','увійти в luxortum'];
+document.addEventListener('click',function(e){
+ if(!settings.enabled)return;
+ var btn=e.target&&e.target.closest?e.target.closest('button'):null;
+ if(!btn)return;
+ if(btn.closest('#luxScenesPanel')||btn.closest('#luxSceneFx'))return;
+ if(btn.id==='luxScenesBtn'||btn.id==='luxVidBtn')return;
+ var label=(btn.textContent||'').trim().replace(/\s+/g,' ');
+ if(!label||label.length<2)return;
+ var low=label.toLowerCase();
+ for(var i=0;i<EXCLUDE.length;i++)if(low.indexOf(EXCLUDE[i])>=0)return;
+ /* дати самій дії виконатися, потім супровід сценою */
+ setTimeout(function(){playScene(label,classify(label),false);},60);
+},true);
+
+renderPanel();
+window.LUXSCENES={catalog:catalog,play:playScene,classify:classify,
+ grow:growScenes,categories:CATS,
+ honest:'Сцени дій — кінематографічні тури камери світу з титрами й ефектами; запис файла через MediaRecorder у галереї «Відео й презентації», формат залежить від браузера. Каталог і журнал — у localStorage, зростають із діями та циклами розвитку.'};
+})();
+</script>
+
 </body>
 </html>
