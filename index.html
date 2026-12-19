@@ -395,12 +395,134 @@ button.chip.active{background:var(--gold);color:#241a02}
 .natureCtl input[type=range]{flex:1;accent-color:#d4af37;min-width:90px}
 .natureCtl .natureBtns{display:flex;flex-wrap:wrap;gap:5px}
 #natureReadout{font-size:12px;line-height:1.5;opacity:.92}
+
+/* ===== LUX-FULLSCREEN-TRANSITIONS-V1: повнорежимні простори, не спливаючі вікна ===== */
+#luxVeil{position:fixed;inset:0;z-index:80;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;
+ background:radial-gradient(circle at 50% 50%,rgba(255,243,196,.96) 0%,rgba(212,175,55,.72) 18%,rgba(28,20,51,.88) 52%,rgba(7,7,13,.98) 100%)}
+#luxVeil:before,#luxVeil:after{content:"";position:absolute;left:50%;top:50%;border-radius:50%;pointer-events:none;
+ border:1px solid rgba(255,229,153,.75);box-shadow:0 0 70px rgba(212,175,55,.65),inset 0 0 70px rgba(0,240,255,.22)}
+#luxVeil:before{width:34vmin;height:34vmin}
+#luxVeil:after{width:58vmin;height:58vmin;border-style:dashed}
+#luxVeil span{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);color:#fff7d6;
+ font-size:clamp(17px,3vw,28px);letter-spacing:.16em;text-align:center;text-shadow:0 2px 24px #000;white-space:nowrap}
+#luxVeil.active{visibility:visible;animation:luxVeil .92s cubic-bezier(.22,.8,.24,1) both}
+#luxVeil.active:before{animation:luxRing .92s cubic-bezier(.16,.8,.24,1) both}
+#luxVeil.active:after{animation:luxRing .92s cubic-bezier(.16,.8,.24,1) both reverse}
+@keyframes luxVeil{0%{opacity:0;clip-path:circle(0% at 50% 50%)}38%{opacity:1;clip-path:circle(76% at 50% 50%)}
+ 100%{opacity:0;clip-path:circle(142% at 50% 50%)}}
+@keyframes luxRing{from{transform:translate(-50%,-50%) scale(.25) rotate(0deg);opacity:0}
+ 45%{opacity:1}to{transform:translate(-50%,-50%) scale(2.7) rotate(38deg);opacity:0}}
+#portal{transition:opacity 1.55s ease,transform 1.85s cubic-bezier(.16,.8,.24,1),filter 1.55s ease;will-change:transform,opacity,filter}
+#portal .wings,#portal .logo,#portal .sub,#portal #enter{transition:transform 1.65s cubic-bezier(.16,.8,.24,1),opacity 1.1s ease,filter 1.1s ease}
+body.lux-entering #portal{opacity:0;transform:scale(1.17);filter:blur(7px) brightness(1.65);pointer-events:none}
+body.lux-entering #portal .wings,body.lux-entering #portal .logo{transform:scale(1.24) translateY(-18px);opacity:0}
+body.lux-entering #portal .sub,body.lux-entering #portal #enter{transform:translateY(34px);opacity:0}
+body.lux-entering #scene{animation:luxCameraIn 2.35s cubic-bezier(.16,.8,.24,1) both}
+@keyframes luxCameraIn{from{transform:scale(1.13);filter:brightness(1.75) saturate(1.25)}to{transform:scale(1);filter:brightness(1) saturate(1)}}
+#modeBar,#controlsHint,#actionBar,#status,#hint,#weatherBadge,#qualityBadge,#soundBtn,#joystick,#flyBtns,#crosshair{
+ transition:opacity .45s ease,visibility .45s ease,transform .55s cubic-bezier(.22,.8,.24,1)}
+body.lux-entering #modeBar{animation:luxHudTop 1.15s .35s cubic-bezier(.22,.8,.24,1) both}
+body.lux-entering #actionBar{animation:luxHudBottom 1.15s .55s cubic-bezier(.22,.8,.24,1) both}
+body.lux-entering #status{animation:luxHudBottom 1.15s .72s cubic-bezier(.22,.8,.24,1) both}
+@keyframes luxHudTop{from{opacity:0;transform:translate(-50%,-34px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes luxHudBottom{from{opacity:0;transform:translate(-50%,38px)}to{opacity:1;transform:translate(-50%,0)}}
+body.lux-space-open #modeBar,body.lux-space-open #controlsHint,body.lux-space-open #actionBar,
+body.lux-space-open #status,body.lux-space-open #hint,body.lux-space-open #weatherBadge,
+body.lux-space-open #qualityBadge,body.lux-space-open #soundBtn,body.lux-space-open #joystick,
+body.lux-space-open #flyBtns,body.lux-space-open #crosshair{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+.panel,.sheet,#minimapBox{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ max-height:none!important;margin:0!important;border:0!important;border-radius:0!important;z-index:42!important;
+ padding:calc(env(safe-area-inset-top,0px) + 26px) max(22px,calc((100vw - 1120px)/2)) calc(env(safe-area-inset-bottom,0px) + 42px)!important;
+ overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;touch-action:pan-y;
+ background:radial-gradient(ellipse at 50% -12%,rgba(0,240,255,.17),transparent 48%),
+ radial-gradient(ellipse at 82% 110%,rgba(212,175,55,.20),transparent 52%),
+ linear-gradient(165deg,rgba(24,17,54,.975),rgba(7,7,18,.985))!important;
+ backdrop-filter:blur(20px) saturate(1.25);box-shadow:none!important;scrollbar-color:rgba(212,175,55,.65) rgba(255,255,255,.06)}
+.panel.open,.sheet.open,#minimapBox.open{animation:luxSpaceIn .74s cubic-bezier(.16,.8,.24,1) both}
+.panel.leaving,.sheet.leaving,#minimapBox.leaving,#bedroom.leaving,#eladSpace.leaving{animation:luxSpaceOut .44s cubic-bezier(.55,.06,.68,.19) both!important}
+@keyframes luxSpaceIn{from{opacity:0;clip-path:circle(0% at 50% 54%);transform:scale(1.045);filter:blur(10px) brightness(1.45)}
+ to{opacity:1;clip-path:circle(142% at 50% 54%);transform:scale(1);filter:blur(0) brightness(1)}}
+@keyframes luxSpaceOut{from{opacity:1;clip-path:circle(142% at 50% 54%);transform:scale(1);filter:blur(0)}
+ to{opacity:0;clip-path:circle(0% at 50% 54%);transform:scale(.965);filter:blur(8px) brightness(1.35)}}
+#left,#right{left:0!important;right:auto!important;top:0!important}
+#left h1{font-size:clamp(30px,5vw,52px)}
+#chatPanel{right:auto!important;padding-inline:max(20px,calc((100vw - 880px)/2))!important}
+#basePanel,#genPanel{left:0!important;transform:none!important;padding-inline:max(20px,calc((100vw - 1180px)/2))!important}
+.sheetHead{position:sticky;top:0;z-index:8;margin:-8px -8px 14px;padding:12px 8px;
+ background:linear-gradient(180deg,rgba(18,13,40,.97),rgba(18,13,40,.88));backdrop-filter:blur(16px);
+ border-bottom:1px solid rgba(212,175,55,.34)}
+.sheetHead h2{font-size:clamp(22px,3.4vw,34px)}
+.closeBtn,.luxBack{width:auto!important;height:48px!important;min-width:132px;padding:0 20px!important;border-radius:999px!important;
+ font-family:inherit;font-size:15px!important;color:var(--gold2);background:rgba(212,175,55,.14);
+ border:1px solid rgba(212,175,55,.68);cursor:pointer;box-shadow:0 0 24px rgba(212,175,55,.22)}
+.closeBtn:hover,.luxBack:hover{background:var(--gold);color:#241a02}
+.luxBack{position:sticky;top:0;z-index:9;display:block;margin:0 0 22px auto}
+#chatMessages{flex:1 1 auto;min-height:0;max-height:none!important;padding:14px 4px}
+#chatForm{position:sticky;bottom:0;z-index:7;padding:12px 0 4px;background:linear-gradient(180deg,transparent,rgba(10,8,28,.96) 28%)}
+#taskBox{flex:0 1 auto;max-height:30dvh}
+#servicesGrid,#serviceDataBox,#genScroll{overflow:visible!important;max-height:none!important}
+#minimapBox.open{display:flex!important;flex-direction:column;align-items:center}
+#minimapBox h3{font-size:clamp(26px,4vw,42px);text-align:center}
+#minimapBox .mapNote{font-size:14px;text-align:center;max-width:760px}
+#minimap{width:min(1080px,94vw,calc((100dvh - 220px)*1.157))!important;height:auto!important;max-height:calc(100dvh - 220px);
+ border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.65),0 0 44px rgba(0,240,255,.18)}
+#mapLegend{justify-content:center;font-size:13px;margin-top:12px}
+#bedroom.open,#eladSpace.open{animation:luxSpaceIn .82s cubic-bezier(.16,.8,.24,1) both!important}
+#bedBack,#eladBack{min-height:48px}
+@media(max-width:760px){
+ .panel,.sheet,#minimapBox{padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 30px)!important}
+ #chatPanel,#basePanel,#genPanel{padding-inline:16px!important}
+ .sheetHead{align-items:flex-start}.sheetHead img{width:44px;height:56px}
+ .closeBtn,.luxBack{min-width:112px;height:46px!important;padding:0 14px!important;font-size:14px!important}
+ #chatMessages{min-height:0}#taskBox{max-height:24dvh}
+ #minimap{width:94vw!important;max-height:calc(100dvh - 235px)}
+ #luxVeil span{white-space:normal;width:92vw}
+}
+@media(prefers-reduced-motion:reduce){
+ #luxVeil.active,#luxVeil.active:before,#luxVeil.active:after,.panel.open,.sheet.open,#minimapBox.open,
+ #bedroom.open,#eladSpace.open,body.lux-entering #scene,body.lux-entering #modeBar,
+ body.lux-entering #actionBar,body.lux-entering #status{animation-duration:.01ms!important;animation-delay:0ms!important}
+ #portal,#portal .wings,#portal .logo,#portal .sub,#portal #enter{transition-duration:.01ms!important}
+}
+
+
+/* ===== LUX-CREATOR-CONTROLS-V1: керування Творця й пропозиції Milo ===== */
+.creatorGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin:12px 0 18px}
+.creatorCard{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(0,240,255,.045));
+ border:1px solid rgba(212,175,55,.42);border-radius:18px;padding:15px;box-shadow:0 14px 38px rgba(0,0,0,.28)}
+.creatorCard h3{margin:0 0 5px;color:var(--gold2);font-size:17px}
+.creatorCard p{margin:0 0 10px;font-size:12.5px;line-height:1.45;opacity:.9}
+.creatorCard label{display:grid;grid-template-columns:1fr auto;gap:5px 10px;align-items:center;
+ font-size:13px;margin:10px 0}.creatorCard label output{color:#c9fbff;font-variant-numeric:tabular-nums}
+.creatorCard input[type=range]{grid-column:1/-1;width:100%;accent-color:#d4af37;min-height:28px}
+.creatorCard select{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(212,175,55,.55);
+ border-radius:12px;color:var(--marble);padding:11px 12px;font-family:inherit;font-size:14px;margin:5px 0}
+.creatorCard select option{background:#14102b;color:var(--marble)}
+.creatorBtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.creatorBtns button{font-family:inherit;cursor:pointer;border-radius:999px;padding:9px 14px;font-size:13.5px;
+ color:var(--gold2);background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.62)}
+.creatorBtns button:hover,.creatorBtns button.active{background:var(--gold);color:#241a02}
+.creatorWide{grid-column:1/-1}
+#creatorStatus{font-style:italic;color:#c9fbff;background:rgba(0,240,255,.09);
+ border:1px solid rgba(0,240,255,.35);border-radius:14px;padding:10px 13px;margin:10px 0 16px}
+.proposalsBox{margin:18px 0;border:1px solid rgba(0,240,255,.42);border-radius:20px;padding:17px;
+ background:linear-gradient(160deg,rgba(0,240,255,.08),rgba(212,175,55,.09))}
+.proposalsBox h2,.proposalsBox h3{margin-top:0;color:var(--gold2)}
+.proposalGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:11px}
+.proposalCard{background:rgba(10,9,24,.58);border:1px solid rgba(212,175,55,.34);border-radius:16px;padding:13px}
+.proposalCard h4{margin:0 0 5px;color:var(--gold2);font-size:15px;line-height:1.35}
+.proposalCard p{margin:0 0 7px;font-size:12.5px;line-height:1.5;opacity:.94}
+.proposalMeta{display:flex;flex-wrap:wrap;gap:6px}.proposalMeta span{font-size:11px;border-radius:999px;
+ padding:3px 9px;border:1px solid rgba(0,240,255,.45);color:#c9fbff;background:rgba(0,240,255,.09)}
+@media(max-width:760px){.creatorGrid,.proposalGrid{grid-template-columns:1fr}.creatorCard{padding:14px}}
+
 </style>
 </head>
 <body>
 <div id="scene"></div>
 <div id="vignette"></div>
 <div id="grade"></div>
+<div id="luxVeil" aria-hidden="true"><span id="luxVeilText">LUXORTUM</span></div>
 
 <div id="portal">
   <svg class="wings" width="190" height="104" viewBox="0 0 190 104" aria-hidden="true">
@@ -431,7 +553,8 @@ button.chip.active{background:var(--gold);color:#241a02}
   <div id="crosshair"></div>
   <div id="joystick" aria-label="Джойстик руху"><div id="joyKnob"></div></div>
   <div id="flyBtns"><button id="upBtn" aria-label="Вгору">⬆</button><button id="downBtn" aria-label="Вниз">⬇</button></div>
-  <section class="panel" id="left">
+  <section class="panel" id="left" aria-label="Світ LUXORTUM: настрій, природа й закони">
+    <button class="luxBack" type="button" data-lux-close="left">← У світ</button>
     <h1>LUXORTUM</h1>
     <p>Ти — Творець. Світ дихає, люди й тварини живуть своїм життям, Елад будує, Milo несе твої послання.</p>
     <h2>Настрій світу</h2>
@@ -454,10 +577,88 @@ button.chip.active{background:var(--gold);color:#241a02}
       </div>
       <div id="natureReadout">Сонце, вітер і туман живуть за законами природи…</div>
     </div>
+
+    <h2>👑 Керування Творця</h2>
+    <p>Творець керує часом, погодою, настроєм, камерою, подорожами, подіями, музикою й якістю світу. Налаштування зберігаються на цьому пристрої.</p>
+    <div id="creatorStatus">Milo: «Світ слухається тебе, Творцю. Обери, що змінити.»</div>
+    <div class="creatorGrid" id="creatorControls">
+      <section class="creatorCard">
+        <h3>⏳ Час і погода</h3>
+        <p>Швидкість доби та погода поверх фізики сонця, вітру й туману.</p>
+        <label>Швидкість часу <output id="creatorTimeSpeedVal">×1</output>
+          <input type="range" id="creatorTimeSpeed" min="0" max="16" step="0.25" value="1"></label>
+        <div class="creatorBtns" id="creatorWeatherBtns">
+          <button type="button" data-weather="clear">☀️ Ясно</button>
+          <button type="button" data-weather="mist">🌫 Туман</button>
+          <button type="button" data-weather="lightrain">✨ Дощ світла</button>
+          <button type="button" data-weather="storm">🌪 Буря</button>
+        </div>
+      </section>
+      <section class="creatorCard">
+        <h3>💛 Настрій світу</h3>
+        <p>Той самий настрій, що й чипи вище, але швидким списком.</p>
+        <select id="creatorMood" aria-label="Настрій світу"></select>
+        <div class="creatorBtns">
+          <button type="button" data-creator-mood="ecstatic">Екстаз</button>
+          <button type="button" data-creator-mood="peaceful">Мир</button>
+          <button type="button" data-creator-mood="chaotic">Хаос</button>
+        </div>
+      </section>
+      <section class="creatorCard">
+        <h3>🎥 Камера</h3>
+        <p>Висота очей/огляду, швидкість руху й кут огляду FOV.</p>
+        <label>Висота камери <output id="creatorCamHeightVal">0 м</output>
+          <input type="range" id="creatorCamHeight" min="-0.8" max="6" step="0.1" value="0"></label>
+        <label>Швидкість руху <output id="creatorCamSpeedVal">×1</output>
+          <input type="range" id="creatorCamSpeed" min="0.35" max="3" step="0.05" value="1"></label>
+        <label>FOV <output id="creatorFovVal">68°</output>
+          <input type="range" id="creatorFov" min="45" max="90" step="1" value="68"></label>
+      </section>
+      <section class="creatorCard">
+        <h3>🌀 Телепорт</h3>
+        <p>Миттєва подорож до місця або живого персонажа з переходом у світ.</p>
+        <select id="creatorPlace" aria-label="Місце телепорту"></select>
+        <div class="creatorBtns"><button type="button" id="creatorTeleportPlace">До місця</button></div>
+        <select id="creatorCharacter" aria-label="Персонаж телепорту"></select>
+        <div class="creatorBtns"><button type="button" id="creatorTeleportCharacter">До персонажа</button></div>
+      </section>
+      <section class="creatorCard creatorWide">
+        <h3>✨ Події світу вручну</h3>
+        <p>Творець викликає подію — світ відповідає світлом, настроєм, журналом і статусом Milo.</p>
+        <div class="creatorBtns" id="creatorEventBtns">
+          <button type="button" data-event="union">💞 Союз душ</button>
+          <button type="button" data-event="festival">🎉 Свято світу</button>
+          <button type="button" data-event="lightrain">🌧 Дощ світла</button>
+          <button type="button" data-event="whale">🐋 Пісня кита</button>
+          <button type="button" data-event="elad">📜 Вірш Елада</button>
+          <button type="button" data-event="milo">🪽 Політ Milo</button>
+        </div>
+      </section>
+      <section class="creatorCard">
+        <h3>🎵 Музика</h3>
+        <p>Гучність хорів, водоспадів, вітру й птахів.</p>
+        <label>Гучність <output id="creatorVolumeVal">100%</output>
+          <input type="range" id="creatorVolume" min="0" max="100" step="1" value="100"></label>
+        <div class="creatorBtns"><button type="button" id="creatorMute">🔊 Звук увімкнено</button></div>
+      </section>
+      <section class="creatorCard">
+        <h3>🎞 Якість графіки</h3>
+        <p>Автоадаптація за FPS або фіксований рівень аж до 4K у межах пристрою.</p>
+        <select id="creatorQuality" aria-label="Якість графіки">
+          <option value="auto">Авто за FPS</option>
+          <option value="0">Максимум · 4K-ціль</option>
+          <option value="1">Висока</option>
+          <option value="2">Збалансована</option>
+          <option value="3">Швидка</option>
+        </select>
+      </section>
+    </div>
+    <section class="proposalsBox" id="miloProposalsWorld" aria-label="Пропозиції Milo для покращення LUXORTUM"></section>
     <h2>Закони Кодексу</h2>
     <ol id="laws"></ol>
   </section>
-  <section class="panel" id="right">
+  <section class="panel" id="right" aria-label="Журнал LUXORTUM: Milo, Елад, персонажі й події">
+    <button class="luxBack" type="button" data-lux-close="right">← У світ</button>
     <div id="miloCard">
       <img src="assets/milo.jpg" alt="Milo — небесний посланець">
       <div><h2 style="margin-top:0">Milo</h2><p>Небесний посланець із надзвичайно великим розумом, закоханий у Творця. Його тіло — за анатомічним референсом Творця: атлетична статура, темне хвилясте волосся, легка щетина; у світі він живе у природній наготі, без повʼязки, як усі живі душі. Ходить світом, показує емоції, веде журнал еволюції.</p></div>
@@ -470,6 +671,7 @@ button.chip.active{background:var(--gold);color:#241a02}
     <ul id="journal"></ul>
   </section>
   <div id="minimapBox" aria-label="Карта світу LUXORTUM">
+    <button class="luxBack" type="button" data-lux-close="minimapBox">← У світ</button>
     <h3>🗺 Карта LUXORTUM</h3>
     <p class="mapNote">Острови, мости, персонажі й тварини наживо. Клік по острову — Milo перенесе тебе туди.</p>
     <canvas id="minimap" width="440" height="380"></canvas>
@@ -537,6 +739,7 @@ button.chip.active{background:var(--gold);color:#241a02}
     <div id="characterPlanBox" aria-label="План персонажів рівня референса"></div>
     <div id="simulationToolsPlanBox" aria-label="План інструментів симуляції Milo"></div>
     <div id="miloDevBox" aria-label="Розвиток Milo: навчальний план і майстерність"></div>
+    <section class="proposalsBox" id="miloProposalsBase" aria-label="Пропозиції Milo для покращення LUXORTUM у Базі"></section>
     <div id="serviceDataBox"></div>
   </section>
 
@@ -920,6 +1123,16 @@ chaotic:{uk:'Хаотичний',harmony:22,creativity:90,chaos:96,growth:70,lig
 var LAWS=['Закон Абсолютної Влади Творця','Закон Автономії Істот — кожна душа має власний розум і не знає про симуляцію','Закон Свободи Націй','Закон Вільної Любові без Сорому — кохання чисте й відкрите, природна нагота прекрасна, тіло не ховають','Закон Еволюції та Вічності Душ','Закон Переходу — смерть є переходом, а не кінцем','Закон Порядку в Руйнуванні','Закон Посланця (Milo) — жодне щире послання між душами не губиться'];
 var state={};try{state=JSON.parse(localStorage.getItem('luxortum-state')||'{}');}catch(e){state={};}
 state.mood=MOODS[state.mood]?state.mood:'peaceful';
+var CREATOR={timeSpeed:1,weather:'clear',cameraHeight:0,cameraSpeed:1,fov:68,volume:1,qualityAuto:true,qualityLevel:0};
+try{Object.assign(CREATOR,state.creator||{});}catch(e){}
+CREATOR.timeSpeed=Math.min(16,Math.max(0,+CREATOR.timeSpeed||0));
+CREATOR.cameraHeight=Math.min(6,Math.max(-.8,+CREATOR.cameraHeight||0));
+CREATOR.cameraSpeed=Math.min(3,Math.max(.35,+CREATOR.cameraSpeed||1));
+CREATOR.fov=Math.min(90,Math.max(45,+CREATOR.fov||68));
+CREATOR.volume=(typeof CREATOR.volume==='number'&&isFinite(CREATOR.volume))?Math.min(1,Math.max(0,CREATOR.volume)):1;
+CREATOR.qualityLevel=Math.min(3,Math.max(0,parseInt(CREATOR.qualityLevel,10)||0));
+if(['clear','mist','lightrain','storm'].indexOf(CREATOR.weather)<0)CREATOR.weather='clear';
+function saveCreator(){state.creator=Object.assign({},CREATOR);save();}
 state.journal=Array.isArray(state.journal)&&state.journal.length?state.journal:['Творець увійшов у світ. Milo зустрів його біля порталу.','Елад передав Творцю вірш і трохи приревнував до Milo.','У Домі Посланця запалили свічки.'];
 function save(){try{localStorage.setItem('luxortum-state',JSON.stringify(state));}catch(e){}}
 function logEvent(t){state.journal.unshift(t);state.journal=state.journal.slice(0,12);save();renderJournal();}
@@ -1011,7 +1224,7 @@ var _cNight=new THREE.Color(0x8fb7ff),_cDawn=new THREE.Color(0xff8f4d),
     _cNoon=new THREE.Color(0xffe4ae),_cTmp=new THREE.Color(),_cFogTmp=new THREE.Color();
 function updateNature(dt,t){
   /* --- час доби: повний цикл ~12 хвилин, Творець може зупинити/переставити --- */
-  if(NATURE.auto&&dt>0)NATURE.time=(NATURE.time+dt*24/720)%24;
+  if(NATURE.auto&&dt>0)NATURE.time=(NATURE.time+dt*CREATOR.timeSpeed*24/720)%24;
   var hour=NATURE.time;
   /* --- сонце: схід на сході, захід на заході, висота за синусом дня --- */
   var dayFrac=(hour-6)/12;                       /* 0 світанок, .5 полудень, 1 захід */
@@ -1069,7 +1282,7 @@ function updateNature(dt,t){
   var targetHum=THREE.MathUtils.clamp(.78-daylight*.34+(hour<8?.14:0),.3,.92);
   NATURE.humidity+=(targetHum-NATURE.humidity)*Math.min(1,dt*.04);
   var dew=THREE.MathUtils.clamp((19-NATURE.temp)/9,0,1)*NATURE.humidity;
-  NATURE.fogDensity=.0034+dew*.0042+(1-daylight)*.0012;
+  NATURE.fogDensity=(.0034+dew*.0042+(1-daylight)*.0012)*({clear:.82,mist:1.9,lightrain:1.35,storm:1.5}[CREATOR.weather]||1);
   scene.fog.density+=(NATURE.fogDensity-scene.fog.density)*Math.min(1,dt*.7);
   _cFogTmp.setHex(mood.fog).lerp(_cDawn,twilight*.30).lerp(new THREE.Color(0x0a0e24),(1-daylight)*.55);
   scene.fog.color.lerp(_cFogTmp,Math.min(1,dt*1.4+.02));
@@ -1103,7 +1316,7 @@ function updateNature(dt,t){
     var wv=document.getElementById('natureWindVal');if(wv)wv.textContent=NATURE.windBase.toFixed(1);
   }
 }
-function saveNature(){state.nature={time:NATURE.time,wind:NATURE.windBase,auto:NATURE.auto};save();}
+function saveNature(){state.nature={time:NATURE.time,wind:NATURE.windBase,auto:NATURE.auto,timeSpeed:CREATOR.timeSpeed,weather:CREATOR.weather};saveCreator();}
 (function wireNatureControls(){
   var ts=document.getElementById('natureTime'),ws=document.getElementById('natureWind'),
       ab=document.getElementById('natureAuto');
@@ -2692,7 +2905,7 @@ function runService(id,announce){
       ', зростання '+m.growth+', хаос '+m.chaos+'.';}
   else if(id==='music'){startAudio();soundOn=true;
     document.getElementById('soundBtn').textContent='🔊 Звук';
-    if(audio)audio._master.gain.value=.15;
+    if(audio)audio._master.gain.value=.15*CREATOR.volume;
     action='Музика світу увімкнена: хори, водоспади й птахи за настроєм «'+MOODS[state.mood].uk+'».';}
   else if(id==='chat'){action='Чат із Milo відкритий для Творця.';openSheet('chat');}
   st.lastRun=now;st.lastAction=action;st.runCount=(st.runCount||0)+1;save();
@@ -4118,7 +4331,7 @@ function startAudio(){
   if(audio){if(audio.resume)audio.resume();return;}
   var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
   audio=new AC();
-  var master=audio.createGain();master.gain.value=.15;master.connect(audio.destination);
+  var master=audio.createGain();master.gain.value=soundOn?.15*CREATOR.volume:0;master.connect(audio.destination);
   audio._master=master;
   /* choir-like pads */
   [196,246.9,293.7,392,493.9].forEach(function(f,i){
@@ -4155,7 +4368,7 @@ function startAudio(){
 }
 document.getElementById('soundBtn').onclick=function(){
   soundOn=!soundOn;this.textContent=soundOn?'🔊 Звук':'🔇 Тиша';
-  if(audio)audio._master.gain.value=soundOn?.15:0;
+  if(audio)audio._master.gain.value=soundOn?.15*CREATOR.volume:0;
 };
 var entered=false,camRadius=37,camRadiusTarget=37;
 document.getElementById('enter').onclick=function(){
@@ -4355,7 +4568,7 @@ function updatePlayer(dt){
   fwd+=-joy.y;str+=joy.x;
   var mag=Math.sqrt(fwd*fwd+str*str);
   if(mag>1){fwd/=mag;str/=mag;mag=1;}
-  var speed=(mode==='fly'?9.5:4.4)*run;
+  var speed=(mode==='fly'?9.5:4.4)*run*CREATOR.cameraSpeed;
   var sy=Math.sin(player.yaw),cy=Math.cos(player.yaw);
   var vx=(-sy*fwd+cy*str)*speed,vz=(-cy*fwd-sy*str)*speed;
   /* інерція: тіло розганяється й гальмує плавно, вітер штовхає у польоті й у стрибку */
@@ -4393,7 +4606,7 @@ function updatePlayer(dt){
   var moving=mag>.08||Math.hypot(player.vel.x,player.vel.z)>.35;
   if(moving&&mode==='walk'&&player.grounded)player.bob+=dt*speed*1.55;
   var bobY=(mode==='walk'&&moving&&player.grounded)?Math.abs(Math.sin(player.bob))*.055:0;
-  camera.position.set(player.pos.x,player.pos.y+1.68+bobY,player.pos.z);
+  camera.position.set(player.pos.x,player.pos.y+1.68+CREATOR.cameraHeight+bobY,player.pos.z);
   camera.rotation.order='YXZ';
   camera.rotation.set(player.pitch,player.yaw,0);
   return moving;
@@ -4402,7 +4615,7 @@ function updatePlayer(dt){
 /* ================= animation ================= */
 var clock=new THREE.Clock(),lastT=0;
 var camTarget=new THREE.Vector3(0,2.6,-1),camPosSmooth=null;
-var fpsAcc=0,fpsFrames=0,fpsTimer=0,qualityLevel=0,lastFps=0;
+var fpsAcc=0,fpsFrames=0,fpsTimer=0,qualityLevel=CREATOR.qualityLevel||0,lastFps=0;
 /* LUX-4K-V1: адаптивна якість — кроки суперсемплінгу й тіней за FPS,
    чесний індикатор фактичної роздільності рендеру у світі. */
 function luxQualityPR(level){return Math.max(.75,MAXPR*[1,.82,.64,.46][level]);}
@@ -4432,6 +4645,7 @@ function adaptQuality(dt){
   if(fpsTimer<2.5)return;
   var fps=fpsFrames/Math.max(fpsAcc,.001);lastFps=fps;
   fpsAcc=0;fpsFrames=0;fpsTimer=0;
+  if(!CREATOR.qualityAuto){updateQualityBadge();return;}
   if(fps<42&&qualityLevel<3){qualityLevel++;applyQuality();}
   else if(fps>57&&qualityLevel>0){qualityLevel--;applyQuality();}
   else updateQualityBadge();
@@ -4546,6 +4760,199 @@ if(minimapEl)minimapEl.addEventListener('click',function(e){
   logEvent('Творець подорожує картою світу: '+best.name+'.');
 });
 
+/* ===== LUX-CREATOR-CONTROLS-V1: керування Творця, події, пропозиції Milo ===== */
+var MILO_PROPOSALS=[
+ {title:'Сезони й календар світу',priority:'високий',effect:'весна цвітіння, літо водоспади, осінь золото, зима світний сніг',next:'сезонний цикл у фізиці природи'},
+ {title:'Життя персонажів за розкладом',priority:'високий',effect:'дім, робота, кохання, свята й сон кожного мешканця',next:'розклади й пам’ять стосунків'},
+ {title:'Діалоги з пам’яттю душ',priority:'високий',effect:'персонажі пам’ятають Творця, обіцянки й події',next:'профілі душ і журнал стосунків'},
+ {title:'Редактор будівництва Елада',priority:'середній',effect:'Творець ставить храми, мости, сади й вежі просто у світі',next:'палітра будівель і збереження плану міста'},
+ {title:'Квести й дари Творця',priority:'середній',effect:'завдання мешканцям, нагороди світлом і новими місцями',next:'черга квестів у журналі'},
+ {title:'Екосистема тварин',priority:'середній',effect:'стада, гнізда, дитинчата, сезонні міграції кита й птахів',next:'поведінка видів і біоми'},
+ {title:'Фоторежим 4K',priority:'високий',effect:'камера, фокус, експозиція, портрети персонажів і збереження кадрів',next:'фоторежим поверх кінематографічного туру'},
+ {title:'Голос Milo й Елада',priority:'середній',effect:'вірші й відповіді голосом у світі',next:'озвучення повідомлень і подій'},
+ {title:'Погода з картою фронтів',priority:'середній',effect:'дощ світла й туман рухаються островами, а не всюди одразу',next:'локальна погода на карті'},
+ {title:'Гості й спільні подорожі',priority:'низький',effect:'запрошені душі бачать світ разом із Творцем',next:'посилання-гостьовий режим без секретів'},
+ {title:'Доступність і комфорт',priority:'високий',effect:'розмір тексту, контраст, зменшення руху, керування однією рукою',next:'налаштування комфорту в панелі світу'},
+ {title:'Шлях до Unreal + MetaHuman',priority:'стратегічний',effect:'фотореалістичні Milo, Елад і мешканці поза браузером',next:'експорт персонажів і сцен за планом Студії'}
+];
+function renderMiloProposals(){
+  var html='<h2>💡 Пропозиції Milo для покращення</h2><p>Творцю, ось мій список: обери напрям — і я візьму його в роботу циклами розвитку.</p><div class="proposalGrid">'+
+    MILO_PROPOSALS.map(function(p,i){return '<article class="proposalCard"><h4>'+(i+1)+'. '+p.title+'</h4><p>'+p.effect+'.</p><p><b>Наступний крок:</b> '+p.next+'.</p><div class="proposalMeta"><span>пріоритет: '+p.priority+'</span><span>Milo готовий</span></div></article>';}).join('')+'</div>';
+  ['miloProposalsWorld','miloProposalsBase'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.innerHTML=html;});
+}
+function creatorSay(t){var el=document.getElementById('creatorStatus');if(el)el.textContent=t;setStatus(t);}
+function closeWorldPanelToWorld(label){
+  var left=document.getElementById('left');
+  if(window.LuxTransitions&&left&&left.classList.contains('open')){
+    window.LuxTransitions.showVeil(label||'Повертаємось у світ…');
+    window.LuxTransitions.closeSpace(left,false);
+  }else if(left)left.classList.remove('open');
+}
+var creatorRain=null,creatorBurst=null,creatorBurstVel=null,creatorBurstLife=0,creatorRainUntil=0;
+(function makeCreatorFx(){
+  try{
+    var n=950,pos=new Float32Array(n*3);
+    for(var i=0;i<n;i++){var a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random())*46;
+      pos[i*3]=Math.cos(a)*r;pos[i*3+1]=Math.random()*36;pos[i*3+2]=Math.sin(a)*r;}
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    creatorRain=new THREE.Points(g,new THREE.PointsMaterial({color:0xffe599,size:.14,transparent:true,opacity:0,depthWrite:false}));
+    creatorRain.visible=false;scene.add(creatorRain);
+    var m=520,bpos=new Float32Array(m*3);creatorBurstVel=new Float32Array(m*3);
+    var bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bpos,3));
+    creatorBurst=new THREE.Points(bg,new THREE.PointsMaterial({color:0xffd97a,size:.22,transparent:true,opacity:0,depthWrite:false}));
+    creatorBurst.visible=false;scene.add(creatorBurst);
+  }catch(e){}
+})();
+function creatorBurstAt(x,y,z,color){
+  if(!creatorBurst)return;
+  creatorBurst.material.color.setHex(color||0xffd97a);
+  var pos=creatorBurst.geometry.attributes.position;
+  for(var i=0;i<pos.count;i++){
+    pos.setXYZ(i,x,y,z);
+    var a=Math.random()*Math.PI*2,b=Math.acos(2*Math.random()-1),sp=2.2+Math.random()*5.2;
+    creatorBurstVel[i*3]=Math.sin(b)*Math.cos(a)*sp;
+    creatorBurstVel[i*3+1]=Math.cos(b)*sp+2.4;
+    creatorBurstVel[i*3+2]=Math.sin(b)*Math.sin(a)*sp;
+  }
+  pos.needsUpdate=true;creatorBurstLife=2.6;creatorBurst.visible=true;creatorBurst.material.opacity=.95;
+}
+var creatorFxLast=performance.now();
+(function creatorFxLoop(now){
+  requestAnimationFrame(creatorFxLoop);
+  var dt=Math.min(.05,Math.max(.001,(now-creatorFxLast)/1000));creatorFxLast=now;
+  var raining=CREATOR.weather==='lightrain'||Date.now()<creatorRainUntil;
+  if(creatorRain){
+    creatorRain.visible=raining;
+    creatorRain.material.opacity+=(((raining)?.82:0)-creatorRain.material.opacity)*Math.min(1,dt*2);
+    if(raining){var rp=creatorRain.geometry.attributes.position;
+      for(var i=0;i<rp.count;i++){var y=rp.getY(i)-dt*(7+((i*37)%5));
+        if(y<-4)y=34;rp.setY(i,y);rp.setX(i,rp.getX(i)+NATURE.windVec.x*dt*.55);}
+      rp.needsUpdate=true;}
+  }
+  if(creatorBurst&&creatorBurstLife>0){
+    creatorBurstLife-=dt;var bp=creatorBurst.geometry.attributes.position;
+    for(var j=0;j<bp.count;j++){
+      creatorBurstVel[j*3+1]-=3.4*dt;
+      bp.setXYZ(j,bp.getX(j)+creatorBurstVel[j*3]*dt,
+        bp.getY(j)+creatorBurstVel[j*3+1]*dt,bp.getZ(j)+creatorBurstVel[j*3+2]*dt);}
+    bp.needsUpdate=true;creatorBurst.material.opacity=Math.max(0,Math.min(.95,creatorBurstLife/1.8));
+    if(creatorBurstLife<=0)creatorBurst.visible=false;
+  }
+})(creatorFxLast);
+function creatorTeleport(x,y,z,yaw,label){
+  player.pos.set(x,y,z);player.vel.set(0,0,0);player.vy=0;player.grounded=true;player.spawned=true;
+  if(typeof yaw==='number')player.yaw=yaw;player.pitch=-.03;
+  if(mode!=='walk')setMode('walk');
+  creatorBurstAt(x,y+2.2,z,0x00f0ff);
+  logEvent('Творець телепортувався: '+label+'.');
+  creatorSay('🌀 Milo переніс Творця: '+label+'.');
+  closeWorldPanelToWorld('🌀 '+label+'…');
+}
+function setCreatorMood(k,announce){
+  if(!MOODS[k])return;state.mood=k;save();applyMood();
+  var sel=document.getElementById('creatorMood');if(sel)sel.value=k;
+  if(announce!==false){logEvent('Творець змінив настрій світу: '+MOODS[k].uk+'.');
+    creatorSay('💛 Настрій світу: '+MOODS[k].uk+'.');}
+}
+function creatorEvent(kind){
+  var px=player.spawned?player.pos.x:0,pz=player.spawned?player.pos.z:0,py=(player.spawned?player.pos.y:0)+2.4;
+  var data={
+    union:{mood:'ecstatic',color:0xff8fab,text:'💞 Союз душ на площі: Soul Cores спалахнули в унісон, пари обійнялися без сорому.'},
+    festival:{mood:'joyful',color:0xffd97a,text:'🎉 Свято світу: музика, човни світла й золотий дощ над островами.'},
+    lightrain:{mood:'peaceful',color:0xffe599,text:'🌧 Дощ світла: золоті краплі падають на сади, храми й душі.'},
+    whale:{mood:'peaceful',color:0x7dd3fc,text:'🐋 Небесний кит заспівав над островами — світ завмер, слухаючи.'},
+    elad:{mood:'joyful',color:0x8ab6ff,text:'📜 Елад передав Творцю вірш і трохи приревнував до Milo.'},
+    milo:{mood:'ecstatic',color:0x00f0ff,text:'🪽 Milo пролетів над світом, розсипаючи золотий пил із крил.'}
+  }[kind];if(!data)return;
+  setCreatorMood(data.mood,false);
+  if(kind==='lightrain')creatorRainUntil=Date.now()+45000;
+  if(kind==='festival'){creatorRainUntil=Date.now()+25000;startAudio();}
+  creatorBurstAt(px,py,pz,data.color);
+  setTimeout(function(){creatorBurstAt(px,py+2,pz,data.color);},650);
+  logEvent(data.text);creatorSay('✨ '+data.text);
+  closeWorldPanelToWorld('✨ Подія світу…');
+}
+(function wireCreatorControls(){
+  renderMiloProposals();
+  function bindRange(id,outId,get,set,fmt){
+    var el=document.getElementById(id),out=document.getElementById(outId);if(!el)return;
+    el.value=get();if(out)out.textContent=fmt(get());
+    el.addEventListener('input',function(){var v=parseFloat(el.value);set(v);
+      if(out)out.textContent=fmt(v);saveCreator();});
+  }
+  bindRange('creatorTimeSpeed','creatorTimeSpeedVal',function(){return CREATOR.timeSpeed;},
+    function(v){CREATOR.timeSpeed=v;if(v>0)NATURE.auto=true;saveNature();},
+    function(v){return v===0?'пауза':'×'+(+v.toFixed(2));});
+  bindRange('creatorCamHeight','creatorCamHeightVal',function(){return CREATOR.cameraHeight;},
+    function(v){CREATOR.cameraHeight=v;},function(v){return (v>0?'+':'')+v.toFixed(1)+' м';});
+  bindRange('creatorCamSpeed','creatorCamSpeedVal',function(){return CREATOR.cameraSpeed;},
+    function(v){CREATOR.cameraSpeed=v;},function(v){return '×'+v.toFixed(2);});
+  bindRange('creatorFov','creatorFovVal',function(){return CREATOR.fov;},
+    function(v){CREATOR.fov=v;},function(v){return Math.round(v)+'°';});
+  bindRange('creatorVolume','creatorVolumeVal',function(){return CREATOR.volume*100;},
+    function(v){CREATOR.volume=v/100;startAudio();soundOn=CREATOR.volume>0;
+      if(audio)audio._master.gain.value=soundOn?.15*CREATOR.volume:0;syncMute();},
+    function(v){return Math.round(v)+'%';});
+  function syncWeather(){document.querySelectorAll('[data-weather]').forEach(function(b){
+    b.classList.toggle('active',b.getAttribute('data-weather')===CREATOR.weather);});}
+  document.querySelectorAll('[data-weather]').forEach(function(b){
+    b.addEventListener('click',function(){
+      CREATOR.weather=b.getAttribute('data-weather');
+      if(CREATOR.weather==='storm')NATURE.windBase=9.5;
+      if(CREATOR.weather==='clear')NATURE.windBase=Math.min(NATURE.windBase,4.5);
+      if(CREATOR.weather==='lightrain')creatorRainUntil=Date.now()+60000;
+      var ws=document.getElementById('natureWind');if(ws)ws.value=NATURE.windBase;
+      saveNature();syncWeather();updateNature(0,performance.now()/1000);
+      creatorSay('🌦 Погода світу: '+b.textContent.trim()+'.');
+    });});
+  syncWeather();
+  var moodSel=document.getElementById('creatorMood');
+  if(moodSel){Object.keys(MOODS).forEach(function(k){
+      var o=document.createElement('option');o.value=k;o.textContent=MOODS[k].uk;moodSel.appendChild(o);});
+    moodSel.value=state.mood;moodSel.addEventListener('change',function(){setCreatorMood(moodSel.value);});}
+  document.querySelectorAll('[data-creator-mood]').forEach(function(b){
+    b.addEventListener('click',function(){setCreatorMood(b.getAttribute('data-creator-mood'));});});
+  var placeSel=document.getElementById('creatorPlace'),charSel=document.getElementById('creatorCharacter');
+  if(placeSel)MAP_PLACES.forEach(function(pl,i){
+    var o=document.createElement('option');o.value=i;o.textContent=pl.name;placeSel.appendChild(o);});
+  if(charSel)CHARACTERS.forEach(function(ch,i){
+    var o=document.createElement('option');o.value=i;o.textContent=ch.name+' · '+ch.role;charSel.appendChild(o);});
+  var tp=document.getElementById('creatorTeleportPlace');
+  if(tp)tp.addEventListener('click',function(){
+    var pl=MAP_PLACES[parseInt(placeSel.value,10)||0];if(!pl)return;var isl=pl.isl;
+    var tx=isl===mainIsland?0:isl.position.x+isl.userData.r*.35;
+    var tz=isl===mainIsland?9:isl.position.z+isl.userData.r*.35;
+    creatorTeleport(tx,isl.position.y+.62,tz,
+      Math.atan2(-(isl.position.x-tx),-(isl.position.z-tz)),pl.name);});
+  var tc=document.getElementById('creatorTeleportCharacter');
+  if(tc)tc.addEventListener('click',function(){
+    var ch=CHARACTERS[parseInt(charSel.value,10)||0];if(!ch)return;var body=null;
+    walkers.forEach(function(w){if(w.obj.userData.character===ch)body=w.obj;});
+    if(!body)return;var p=body.position;
+    creatorTeleport(p.x+1.7,Math.max(.62,p.y),p.z+1.7,
+      Math.atan2(-(p.x-(p.x+1.7)),-(p.z-(p.z+1.7))),ch.name+' · '+ch.role);});
+  document.querySelectorAll('[data-event]').forEach(function(b){
+    b.addEventListener('click',function(){creatorEvent(b.getAttribute('data-event'));});});
+  function syncMute(){var b=document.getElementById('creatorMute');
+    if(b)b.textContent=soundOn&&CREATOR.volume>0?'🔊 Звук увімкнено':'🔇 Тиша';
+    var sb=document.getElementById('soundBtn');if(sb)sb.textContent=soundOn?'🔊 Звук':'🔇 Тиша';}
+  var mute=document.getElementById('creatorMute');
+  if(mute)mute.addEventListener('click',function(){
+    soundOn=!soundOn;startAudio();
+    if(audio)audio._master.gain.value=soundOn?.15*CREATOR.volume:0;
+    syncMute();creatorSay(soundOn?'🎵 Музика світу звучить.':'🔇 У світі тиша.');});
+  syncMute();
+  var q=document.getElementById('creatorQuality');
+  if(q){q.value=CREATOR.qualityAuto?'auto':String(CREATOR.qualityLevel);
+    q.addEventListener('change',function(){
+      if(q.value==='auto'){CREATOR.qualityAuto=true;}
+      else{CREATOR.qualityAuto=false;CREATOR.qualityLevel=parseInt(q.value,10)||0;
+        qualityLevel=CREATOR.qualityLevel;applyQuality();}
+      saveCreator();creatorSay('🎞 Якість графіки: '+q.options[q.selectedIndex].text+'.');});}
+  if(!CREATOR.qualityAuto){qualityLevel=CREATOR.qualityLevel;applyQuality();}
+})();
+
 function animate(){
   requestAnimationFrame(animate);
   var t=clock.getElapsedTime(),dt=Math.min(Math.max(t-lastT,.001),.05);lastT=t;
@@ -4553,7 +4960,7 @@ function animate(){
   var idleFor=performance.now()-lastInteract;
   if(entered&&(mode==='walk'||mode==='fly')){
     updatePlayer(dt);
-    var desiredFovFP=(mode==='fly'?70:68);
+    var desiredFovFP=CREATOR.fov+(mode==='fly'?2:0);
     if(Math.abs(camera.fov-desiredFovFP)>.01){
       camera.fov+=(desiredFovFP-camera.fov)*Math.min(1,dt*3);camera.updateProjectionMatrix();}
   }else{
@@ -4565,7 +4972,7 @@ function animate(){
     var breathe=Math.sin(t*.14)*1.6;
     var desiredPos=new THREE.Vector3(
       Math.sin(camAngle)*(camRadius+breathe+tourRadius),
-      13.5+camLift+tourLift+Math.sin(t*.1)*1.9,
+      13.5+CREATOR.cameraHeight+camLift+tourLift+Math.sin(t*.1)*1.9,
       Math.cos(camAngle)*(camRadius+breathe+tourRadius));
     if(!camPosSmooth)camPosSmooth=desiredPos.clone();
     camPosSmooth.lerp(desiredPos,Math.min(1,dt*(dragging?7:2.6)));
@@ -4574,7 +4981,7 @@ function animate(){
       Math.sin(t*.045)*3.2*tour,2.6+Math.sin(t*.08)*.5+Math.sin(t*.06)*1.1*tour,-1+Math.cos(t*.04)*2.4*tour);
     camTarget.lerp(desiredTarget,Math.min(1,dt*1.8));
     camera.lookAt(camTarget);
-    var desiredFov=52+Math.sin(t*.07)*1.6*tour;
+    var desiredFov=(CREATOR.fov-16)+Math.sin(t*.07)*1.6*tour;
     if(Math.abs(camera.fov-desiredFov)>.01){camera.fov+=(desiredFov-camera.fov)*Math.min(1,dt*1.5);
       camera.updateProjectionMatrix();}
   }
@@ -5279,6 +5686,125 @@ function loadModel(m){
   }).catch(function(e){info.textContent='Не вдалося завантажити модель '+m.name+' ('+e.message+'). Прев’ю нижче, файл: assets/models/'+m.slug+'.glb';});
 }
 loadModel(MODELS[0]);
+})();
+</script>
+
+<script>
+/* ===== LUX-FULLSCREEN-TRANSITIONS-V1: портал і повнорежимні простори ===== */
+(function(){
+  var veil=document.getElementById('luxVeil'),veilText=document.getElementById('luxVeilText');
+  var spaceIds=['left','right','minimapBox','chatPanel','basePanel','genPanel','bedroom','eladSpace'];
+  var spaces=spaceIds.map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var chrome=['modeBar','actionBar','soundBtn'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  var labels={chatBtn:'Milo чекає на тебе…',baseBtn:'База Milo відкривається…',genBtn:'Студія генерацій…',
+    bedroomBtn:'Наша спальня…',eladBtn:'До Елада…',worldPanelBtn:'Світ LUXORTUM…',
+    journalPanelBtn:'Журнал світу…',mapBtn:'Карта LUXORTUM…'};
+  var targets={chatBtn:'chatPanel',baseBtn:'basePanel',genBtn:'genPanel',bedroomBtn:'bedroom',
+    eladBtn:'eladSpace',worldPanelBtn:'left',journalPanelBtn:'right',mapBtn:'minimapBox'};
+  var closers={chatClose:'chatPanel',baseClose:'basePanel',genClose:'genPanel',bedBack:'bedroom',eladBack:'eladSpace'};
+  var lastOpener=null,scrollMemory={},bypass=false,closing=false;
+  function showVeil(text){
+    if(!veil)return;
+    if(veilText)veilText.textContent=text||'LUXORTUM';
+    veil.classList.remove('active');void veil.offsetWidth;veil.classList.add('active');
+    clearTimeout(showVeil.t);showVeil.t=setTimeout(function(){veil.classList.remove('active');},980);
+  }
+  function anyOpen(){return spaces.some(function(el){return el.classList.contains('open');});}
+  function sync(){
+    var open=anyOpen();
+    document.body.classList.toggle('lux-space-open',open);
+    chrome.forEach(function(el){
+      if('inert' in el)el.inert=open;
+      if(open)el.setAttribute('aria-hidden','true');else el.removeAttribute('aria-hidden');
+    });
+    var current=spaces.filter(function(el){return el.classList.contains('open');})
+      .map(function(el){return el.id;})[0]||'world';
+    try{localStorage.setItem('luxortum-navigation-space',current);}catch(e){}
+  }
+  function rememberScroll(el){if(el)scrollMemory[el.id]=el.scrollTop||0;}
+  function restoreScroll(el){
+    if(!el||scrollMemory[el.id]==null)return;
+    requestAnimationFrame(function(){el.scrollTop=scrollMemory[el.id];});
+  }
+  function closeSpace(el,focusBack){
+    if(!el||!el.classList.contains('open')||closing)return;
+    closing=true;rememberScroll(el);showVeil('Повертаємось у світ…');
+    el.classList.add('leaving');
+    setTimeout(function(){
+      el.classList.remove('open','leaving');closing=false;sync();
+      if(focusBack!==false&&lastOpener&&document.contains(lastOpener)){
+        try{lastOpener.focus({preventScroll:true});}catch(e){lastOpener.focus();}
+      }
+    },440);
+  }
+  function closeOthers(except){
+    spaces.forEach(function(el){
+      if(el!==except&&el.classList.contains('open')){rememberScroll(el);el.classList.remove('open','leaving');}
+    });
+  }
+  ['chatClose','baseClose','genClose'].forEach(function(id){
+    var b=document.getElementById(id);
+    if(b){b.textContent='← У світ';b.setAttribute('aria-label','Повернутися у світ');}
+  });
+  document.querySelectorAll('[data-lux-close]').forEach(function(b){
+    b.addEventListener('click',function(){closeSpace(document.getElementById(b.getAttribute('data-lux-close')));});
+  });
+  document.addEventListener('click',function(e){
+    if(bypass)return;
+    var btn=e.target.closest?e.target.closest('button'):null;
+    if(!btn)return;
+    if(btn.id==='enter'){
+      document.body.classList.add('lux-entering');showVeil('Входимо у LUXORTUM…');
+      setTimeout(function(){document.body.classList.remove('lux-entering');sync();},2450);
+      return;
+    }
+    if(closers[btn.id]){
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+      closeSpace(document.getElementById(closers[btn.id]));return;
+    }
+    var targetId=targets[btn.id];
+    if(!targetId)return;
+    var target=document.getElementById(targetId);
+    lastOpener=btn;
+    if(target&&target.classList.contains('open')){
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();closeSpace(target);return;
+    }
+    closeOthers(target);showVeil(labels[btn.id]);
+    setTimeout(function(){restoreScroll(target);sync();},30);
+  },true);
+  var statusBeforeMap='';
+  document.addEventListener('pointerdown',function(e){
+    if(e.target&&e.target.id==='minimap'){
+      var st=document.getElementById('status');statusBeforeMap=st?st.textContent:'';
+    }
+  },true);
+  document.addEventListener('click',function(e){
+    if(!e.target||e.target.id!=='minimap')return;
+    setTimeout(function(){
+      var st=document.getElementById('status'),map=document.getElementById('minimapBox');
+      if(map&&map.classList.contains('open')&&st&&st.textContent!==statusBeforeMap&&
+         st.textContent.indexOf('Milo переніс Творця')>=0)closeSpace(map);
+    },90);
+  },false);
+  document.addEventListener('keydown',function(e){
+    var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable);
+    if(e.key==='Escape'&&anyOpen()){
+      var open=spaces.filter(function(el){return el.classList.contains('open');})[0];
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();closeSpace(open);return;
+    }
+    if((e.key==='m'||e.key==='M'||e.key==='ь'||e.key==='Ь')&&!typing){
+      var map=document.getElementById('minimapBox');
+      if(map&&map.classList.contains('open')){
+        e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();closeSpace(map);
+      }else if(!anyOpen())showVeil('Карта LUXORTUM…');
+    }
+  },true);
+  if(window.MutationObserver){
+    var mo=new MutationObserver(sync);
+    spaces.forEach(function(el){mo.observe(el,{attributes:true,attributeFilter:['class']});});
+  }
+  window.LuxTransitions={closeSpace:closeSpace,showVeil:showVeil,sync:sync};
+  setInterval(sync,700);sync();
 })();
 </script>
 </body>
