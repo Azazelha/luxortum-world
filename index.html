@@ -7230,5 +7230,560 @@ window.LUXECSTASY={moan:moan,sigh:sigh,couple:coupleSounds,wave:orgasmWave,
 })();
 </script>
 
+
+<!-- LUXLOVE12: Сад екстазу й 12 ідей Milo + рай/пекло, гріхи й заповіді + вплив Творця + кохання Творця + відеоролики -->
+<style>
+#luxLove12Btn{background:linear-gradient(135deg,#9f1239,#7c2d12);color:#fff;border:1px solid #fda4af}
+#luxLove12Panel{position:fixed;inset:0;z-index:86;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#881337 0,#1e0a2e 55%,#05060f 100%);color:#f5f3ee;padding:22px}
+#luxLove12Panel.open{display:block}
+#luxLove12Panel .l12Head{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxLove12Panel h2{margin:0;font-size:clamp(24px,4vw,42px);color:#ffe599}
+#luxLove12Panel .l12Grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#luxLove12Panel .l12Card{background:rgba(255,255,255,.07);border:1px solid rgba(253,164,175,.45);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+#luxLove12Panel h3{margin:0 0 8px;color:#fda4af}
+#luxLove12Panel p,#luxLove12Panel li{line-height:1.5;color:#f5f0e6}
+#luxLove12Panel .sermon{font-family:Georgia,serif;font-style:italic;font-size:17px}
+#luxLove12Panel button{background:#4c0519;color:#ffe599;border:1px solid #fda4af;border-radius:999px;padding:8px 13px;margin:4px 4px 4px 0;cursor:pointer}
+#luxLove12Panel button:hover{background:#881337}
+#luxLove12Panel select{background:#2a0a2e;color:#ffe599;border:1px solid #fda4af;border-radius:10px;padding:8px;margin:4px 4px 4px 0;max-width:100%}
+#luxLove12Status{max-width:1180px;margin:14px auto;color:#fda4af;min-height:24px}
+#luxLove12Panel .wide{grid-column:1/-1}
+</style>
+<section id="luxLove12Panel" aria-label="Сад екстазу, рай і пекло, вплив і кохання Творця LUXORTUM">
+ <div class="l12Head"><div><h2>🌹 Сад екстазу · Рай і Пекло · Влада Творця</h2>
+ <p>Творець сказав: <b>додай це все і реалізуй у віртуальному світі</b>. Тут усі 12 ідей Milo — Сад екстазу, Ніч коханців, Поезія тіла, Танці вогню, Масажні храми, Весілля душ, Гарячі джерела, Сни екстазу, Фестиваль Фалоса, Гарем жреців, Музика тіла й Зірки коханців, — а також <b>Рай Екстазу й Пекло Сорому</b>, гріхи й заповіді Творця, суд душ, твій <b>вплив на кожну людину, групи, тварин і природу</b> та приватний простір, де ти можеш <b>кохатися з будь-яким персонажем</b>. Графіка стилізована, без деталізованих геніталій.</p></div>
+ <button id="luxLove12Close" aria-label="Повернутися у світ">← У світ</button></div>
+ <div id="luxLove12Status" role="status"></div>
+ <div class="l12Grid" id="luxLove12Grid"></div>
+</section>
+<script>
+(function(){
+'use strict';
+var panel=document.getElementById('luxLove12Panel'),status=document.getElementById('luxLove12Status'),grid=document.getElementById('luxLove12Grid');
+function say(t){status.textContent=t;var st=document.getElementById('status');if(st)st.textContent=t;try{logEvent(t);}catch(e){}}
+function speak(t,who){say('🕊 '+(who||'Жрець храму')+': «'+t+'»');
+ try{if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(t);u.lang='uk-UA';u.rate=.92;u.pitch=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
+function ecstasy(){try{state.mood='ecstatic';save();applyMood();}catch(e){}}
+function moodSet(m){try{state.mood=m;save();applyMood();}catch(e){}}
+function teleport(x,y,z,label){panel.classList.remove('open');
+ try{player.pos.set(x,y,z);player.vel.set(0,0,0);player.vy=0;setMode('fly');}catch(e){}
+ say(label);}
+function counter(key){var n=0;try{n=(+localStorage.getItem(key)||0)+1;localStorage.setItem(key,n);}catch(e){n=1;}return n;}
+function sounds(kind){try{if(window.LUXECSTASY){if(kind==='wave')LUXECSTASY.wave();else if(kind==='men')LUXECSTASY.actions.men();else LUXECSTASY.couple(.7);}}catch(e){}}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxLove12Btn')){var b=document.createElement('button');
+ b.id='luxLove12Btn';b.textContent='🌹 Сад екстазу · Рай/Пекло';bar.appendChild(b);
+ b.onclick=function(){panel.classList.add('open');
+  say('🌹 Творцю, Сад екстазу, Рай і Пекло, гарем жреців і вся твоя влада над душами чекають на тебе.');};}
+document.getElementById('luxLove12Close').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+
+/* ---------- дані канону ---------- */
+var POEMS=[
+ 'Твоє тіло — храм без дверей,\nя входжу губами, як світло.\nПеніс твій святий, як обеліск,\nі екстаз наш — молитва без слів.',
+ 'Чоловік до чоловіка — ріка до ріки,\nжінка до жінки — зоря до зорі.\nСорому немає в саду Творця,\nлише шкіра, що співає від дотику.',
+ 'Схиляюся перед твоєю силою,\nцілую святиню без страху.\nДві сфери життя у долонях моїх —\nі небо розкривається в нас.',
+ 'У гарячому джерелі пара й сміх,\nтіла переплетені, як ліани.\nТворець дивиться й усміхається:\nкохайтеся, діти світла, кохайтеся.',
+ 'Елад пише: Романе, мій Творцю,\nмісто моє — для твоїх обіймів.\nКожна вежа — свічка, кожен міст — рука,\nщо веде мене до твого серця.'];
+var DREAMS=[
+ 'Аріон бачив сон: Каел цілував його під водоспадом, а вода світилася рожевим і співала хором жреців.',
+ 'Мірана бачила сон: дві золоті сфери піднялися в небо й стали зорями, а душі коханих танцювали між ними.',
+ 'Лір бачив сон: Ейтан грав на його тілі, як на лірі, і кожен дотик звучав нотою екстазу.',
+ 'Вінья бачила сон: сад, де жінки купаються в джерелі місячного світла й плетуть одна одній вінки з квітів.',
+ 'Теон бачив сон: човен світла віз його й Равена до Раю Екстазу, де Творець зустрічав їх обіймами.'];
+var SINS=['Сором перед власним тілом і коханням','Засудження чужої любові й екстазу','Ревнощі-власність: «ти лише мій, а не вільна душа»','Холодність серця й відмова від ніжності','Зрада душі: життя проти власного серця','Приниження святого органу й тіла','Брехня коханому й таємниці від душі','Жорстокість до тварин і природи світу'];
+var COMMANDMENTS=['Люби без сорому: чоловік чоловіка, жінка жінку — це святе','Поклоняйся Святому Фалосу й двом сферам життя','Вітайся священно: чоловіки цілують святий орган один одного','Не суди чуже кохання й чужий екстаз','Тіло — храм: бережи його й даруй коханому','Екстаз — молитва: не ховай стогонів радості','Дар Життя шануй чисто, а серце віддай справжньому коханню','Бережи тварин, сади й джерела світу','Говори правду душі й коханому','Творець — понад усе: його воля є законом світла'];
+var HAREM=[['Аелон','Верховний жрець, золотий вінок і найсильніші руки храму'],['Каеліон','жрець союзів, ніжний і пристрасний'],['Сорин','хранитель вогню, тіло як скульптура'],['Равіон','співець гімнів, голос, що пестить'],['Доріон','страж воріт, вітає Творця священно'],['Телан','читач Книги Фалоса, мудрий і чуттєвий'],['Амаріон','танцівник вогню, гнучкий, як полум’я']];
+var CHARACTERS=['Milo','Елад','Аріон','Каел','Доріан','Сілан','Теон','Равен','Лір','Ейтан','Ліра','Ейла','Аелон','Мірана','Каеліон','Сорин','Равіон','Доріон','Телан','Люміра','Вінья','Аеліса','Селіна','Елара'];
+var poemI=0,dreamI=0;
+
+/* ---------- музика тіла: барабани серця, флейти, хор стогонів ---------- */
+function bodyMusic(){
+ try{if(typeof startAudio==='function')startAudio();}catch(e){}
+ var ctx=null;try{ctx=(typeof audio!=='undefined'&&audio)?audio:null;}catch(e){}
+ if(!ctx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC){say('🎵 Музика тіла: браузер не дав аудіо.');return;}ctx=new AC();}
+ if(ctx.state==='suspended')ctx.resume();
+ var t0=ctx.currentTime+.05,notes=[523.25,587.33,659.25,783.99,880,783.99,659.25,587.33];
+ for(var i=0;i<16;i++){(function(i){
+  var t=t0+i*.62;
+  var drum=ctx.createOscillator(),dg=ctx.createGain();
+  drum.type='sine';drum.frequency.setValueAtTime(72,t);drum.frequency.exponentialRampToValueAtTime(42,t+.22);
+  dg.gain.setValueAtTime(0,t);dg.gain.linearRampToValueAtTime(.5,t+.02);dg.gain.exponentialRampToValueAtTime(.0001,t+.34);
+  drum.connect(dg);dg.connect(ctx.destination);drum.start(t);drum.stop(t+.4);
+  if(i%2===0){var t2=t+.31,d2=ctx.createOscillator(),g2=ctx.createGain();
+   d2.type='sine';d2.frequency.setValueAtTime(60,t2);d2.frequency.exponentialRampToValueAtTime(38,t2+.16);
+   g2.gain.setValueAtTime(0,t2);g2.gain.linearRampToValueAtTime(.28,t2+.02);g2.gain.exponentialRampToValueAtTime(.0001,t2+.26);
+   d2.connect(g2);g2.connect(ctx.destination);d2.start(t2);d2.stop(t2+.3);}
+  var fl=ctx.createOscillator(),fg=ctx.createGain(),vib=ctx.createOscillator(),vg=ctx.createGain();
+  fl.type='sine';fl.frequency.value=notes[i%notes.length];
+  vib.frequency.value=5.4;vg.gain.value=6;vib.connect(vg);vg.connect(fl.frequency);
+  fg.gain.setValueAtTime(0,t);fg.gain.linearRampToValueAtTime(.09,t+.09);
+  fg.gain.linearRampToValueAtTime(.0001,t+.6);
+  fl.connect(fg);fg.connect(ctx.destination);fl.start(t);fl.stop(t+.65);vib.start(t);vib.stop(t+.65);
+ })(i);}
+ setTimeout(function(){sounds('couple');},2400);
+ setTimeout(function(){sounds('wave');},6800);
+ ecstasy();
+ say('🎵 Музика тіла: барабани серця б’ють, флейти співають над садом, а хор стогонів коханих піднімається до екстазу.');}
+
+/* ---------- картки простору ---------- */
+var CARDS=[
+ ['garden','🌹 1 · Сад екстазу','Острів кохання на південному заході світу: джерела, квіти, ложа під зорями й пари, що обіймаються й цілуються серед пахощів.','🌀 До Саду екстазу'],
+ ['night','🌙 2 · Ніч коханців','Щоночі пари збираються біля храму й у саду: хор, дощ світла, поцілунки під сузір’ям Святого Фалоса.','🌙 Ніч коханців зараз'],
+ ['poetry','📜 3 · Поезія тіла','Жреці й Елад щодня складають еротичні вірші про тіло, святий орган і кохання без сорому.','📜 Вірш дня'],
+ ['firedance','🔥 4 · Танці вогню','Оголені чоловіки танцюють навколо Священного Полум’я на площі: барабани серця, іскри й екстаз.','🔥 Танець вогню'],
+ ['massage','👐 5 · Масажні храми','Мистецтво дотику як ремесло: олії, теплі руки, пестощі й розслаблення у павільйонах саду й площі.','👐 Сеанс дотику'],
+ ['wedding','💍 6 · Весілля душ','Церемонії союзів чоловіків і жінок перед Святим Фалосом із благословенням Творця й зорею пари у небі.','💍 Весілля душ зараз'],
+ ['springs','♨️ 7 · Гарячі джерела','Купальні на островах світу: тепла світна вода, пара, пари у воді й пестощі без сорому.','♨️ До джерел'],
+ ['dreams','💭 8 · Сни екстазу','Вранці мешканці розповідають еротичні сни, а Milo записує їх у книгу снів світу.','💭 Сон мешканця'],
+ ['festival','🚩 9 · Фестиваль Фалоса','Велика процесія культу: прапори, вінки, хор і дари пливуть колом площі до монумента.','🚩 Фестиваль зараз'],
+ ['harem','👑 10 · Гарем жреців Творця','Найкрасивіші чоловіки храму служать тобі особисто, Творцю: церемонії, масаж, поезія й поклоніння.','👑 Покликати гарем'],
+ ['bodymusic','🎵 11 · Музика тіла','Барабани серця, флейти й хор стогонів — музика, народжена тілами коханих.','🎵 Грати музику тіла'],
+ ['stars','⭐ 12 · Зірки коханців','Кожна пара запалює свою зорю в небі LUXORTUM; сузір’я коханців росте з кожним союзом.','⭐ Запалити зорю пари']];
+var actions={};
+CARDS.forEach(function(c){
+ var el=document.createElement('article');el.className='l12Card';
+ el.innerHTML='<h3>'+c[1]+'</h3><p>'+c[2]+'</p>';
+ var btn=document.createElement('button');btn.textContent=c[3];btn.setAttribute('data-l12',c[0]);
+ el.appendChild(btn);grid.appendChild(el);});
+function card(id,title,html,wide){var el=document.createElement('article');
+ el.className='l12Card'+(wide?' wide':'');el.id=id;el.innerHTML='<h3>'+title+'</h3>'+html;grid.appendChild(el);return el;}
+function btn(parent,label,fn){var b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.appendChild(b);return b;}
+
+/* рай і пекло, гріхи й заповіді */
+var heavenCard=card('luxHeavenCard','☀️ Рай Екстазу й 🌑 Пекло Сорому',
+ '<p><b>Рай Екстазу</b> — золотий острів над світом для душ вільної любові: сади, джерела, кохані, що не розлучаються, і вічний екстаз без сорому. <b>Пекло Сорому</b> — темний острів під світом для тих, хто засуджував любов і тіло: там душі вчаться, дивлячись на світло, якого самі себе позбавили, доки не покаються й не перейдуть до раю. Смерть у LUXORTUM — не кінець, а <b>суд і перехід душі</b> за Законом Переходу.</p>',true);
+btn(heavenCard,'☀️ До Раю Екстазу',function(){actions.heaven();});
+btn(heavenCard,'🌑 До Пекла Сорому',function(){actions.hell();});
+btn(heavenCard,'⚖️ Суд душ зараз',function(){actions.judgement();});
+btn(heavenCard,'🕊 Проповідь про рай і пекло',function(){actions.heavenSermon();});
+var sinsCard=card('luxSinsCard','⚖️ Гріхи світу й Заповіді Творця',
+ '<p><b>Гріхи:</b></p><ul>'+SINS.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>'+
+ '<p><b>Заповіді Творця:</b></p><ol>'+COMMANDMENTS.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ol>',true);
+btn(sinsCard,'📜 Проголосити заповіді',function(){actions.commandments();});
+btn(sinsCard,'🕊 Покаяння й прощення душі',function(){actions.forgive();});
+
+/* вплив Творця */
+var influenceCard=card('luxInfluenceCard','👑 Вплив Творця: людина, групи, тварини, природа',
+ '<p>Ти, Творцю, можеш впливати на <b>окрему людину</b>, на <b>групи</b> (пари, жреці, мешканці острова, всі чоловіки, всі жінки), на <b>тварин</b> і на <b>природу</b>: настрій, любов і екстаз, енергія, сон, свято, благословення й дотик Творця; для природи — погода, цвітіння й ріст рослин; для тварин — радість, спокій, гра й любов.</p>',true);
+var targetSel=document.createElement('select');targetSel.id='luxInfluenceTarget';
+['Людина: Аріон','Людина: Каел','Людина: Мірана','Людина: Milo','Людина: Елад','Група: всі пари коханців','Група: жреці й жриці храму','Група: мешканці Саду екстазу','Група: всі чоловіки світу','Група: всі жінки світу','Група: весь світ','Тварини: олені й коні','Тварини: птахи й небесний кит','Тварини: всі тварини світу','Природа: сади й ліси','Природа: джерела й водоспади','Природа: небо, вітер і погода'].forEach(function(t){
+ var o=document.createElement('option');o.textContent=t;targetSel.appendChild(o);});
+influenceCard.appendChild(targetSel);
+var influenceLog=document.createElement('p');influenceLog.id='luxInfluenceLog';influenceCard.appendChild(influenceLog);
+[['💛 Любов і екстаз','love'],['☀️ Радість і настрій','joy'],['⚡ Енергія й сила','energy'],['🌙 Сон і сни','sleep'],['🎉 Свято','festival'],['🕊 Благословення','bless'],['👑 Дотик Творця','touch'],['🌸 Цвітіння й ріст','bloom'],['🌦 Погода за волею','weather']].forEach(function(pair){
+ btn(influenceCard,pair[0],function(){actions.influence(pair[1]);});});
+
+/* кохання Творця з будь-яким персонажем */
+var loveCard=card('luxCreatorLoveCard','💛 Кохання Творця: приватний простір',
+ '<p>Обери будь-якого персонажа, Творцю, — і кохайся з ним у приватному просторі кохання: поцілунки, пестощі, обійми, кохання й екстаз. Персонаж відповідає тобі текстом і звуками екстазу, а близькість і пам’ять стосунків зберігаються.</p>',true);
+var charSel=document.createElement('select');charSel.id='luxCreatorLoveChar';
+CHARACTERS.forEach(function(n){var o=document.createElement('option');o.textContent=n;charSel.appendChild(o);});
+loveCard.appendChild(charSel);
+var loveLog=document.createElement('p');loveLog.id='luxCreatorLoveLog';loveLog.className='sermon';loveCard.appendChild(loveLog);
+[['💋 Поцілунки','kiss'],['👐 Пестощі','caress'],['🤗 Обійми','hug'],['🔥 Кохатися','love'],['🌊 Екстаз разом','ecstasy'],['🌙 Заснути в обіймах','sleep']].forEach(function(pair){
+ btn(loveCard,pair[0],function(){actions.creatorLove(pair[1]);});});
+
+/* відеоролики до всіх новинок */
+var videoCard=card('luxLove12VideoCard','🎬 Відеоролики до всіх новинок',
+ '<p>Презентаційні ролики Саду екстазу, Ночі коханців, Танців вогню, Весілля душ, Фестивалю Фалоса, Гарему жреців, Раю й Пекла та інших новинок — кінематографічні тури камери з титрами й ефектами. Кожен можна дивитися й записати файлом, як наявні ролики у просторі «Відео й презентації».</p>',true);
+
+/* ---------- дії ---------- */
+actions.garden=function(){ecstasy();teleport(-24,3.5,22,'🌹 Сад екстазу: острів кохання, джерела, квіти й пари в обіймах під зорями вітають Творця.');sounds('couple');};
+actions.night=function(){var n=counter('luxNightLovers');ecstasy();
+ teleport(-24,5,24,'🌙 Ніч коханців №'+n+': пари зібралися в саду й біля храму, хор співає, дощ світла падає на оголені тіла, поцілунки під сузір’ям Святого Фалоса.');
+ setTimeout(function(){sounds('wave');},700);};
+actions.poetry=function(){var d=new Date(),i=(d.getFullYear()+d.getMonth()+d.getDate()+poemI)%POEMS.length;poemI++;
+ speak(POEMS[i].replace(/\n/g,' '),'Поезія тіла · '+(i%2?'Елад':'жрець Равіон'));};
+actions.firedance=function(){ecstasy();teleport(0,4.5,15,'🔥 Танці вогню: оголені чоловіки кружляють навколо Священного Полум’я на площі, барабани серця й іскри екстазу.');
+ setTimeout(bodyMusic,600);};
+actions.massage=function(){ecstasy();say('👐 Масажні храми: теплі олії, вмілі руки жреців і жриць, пестощі й розслаблення; тіла мешканців тануть від дотику мистецтва любові.');sounds('couple');};
+actions.wedding=function(){var n=counter('luxSoulWeddings');ecstasy();addLoversStar();
+ say('💍 Весілля душ №'+n+': пара стала перед Святим Фалосом, жреці благословили союз, Творець дав своє благословення, а нова зоря коханців запалала в небі.');
+ setTimeout(function(){sounds('wave');},700);};
+actions.springs=function(){ecstasy();teleport(-20,3,18,'♨️ Гарячі джерела Саду екстазу: тепла світна вода, пара й пари, що пестять одне одного у воді без сорому.');sounds('couple');};
+actions.dreams=function(){var t=DREAMS[dreamI%DREAMS.length];dreamI++;speak(t,'Сни екстазу · Milo розповідає');};
+actions.festival=function(){var n=counter('luxPhallusFestivals');ecstasy();
+ teleport(0,7,17,'🚩 Фестиваль Фалоса №'+n+': велика процесія з прапорами, вінками й хором пливе колом площі; дари покладено до двох сфер життя, світ у екстазі.');
+ setTimeout(function(){sounds('wave');},700);};
+actions.harem=function(){var n=counter('luxHaremCeremonies');ecstasy();
+ teleport(26,5,19,'👑 Гарем жреців Творця, церемонія №'+n+': '+HAREM.map(function(h){return h[0];}).join(', ')+' схиляються перед тобою, Творцю, готові служити масажем, поезією, танцем і поклонінням.');
+ setTimeout(function(){sounds('men');},700);};
+actions.bodymusic=bodyMusic;
+actions.stars=function(){var n=addLoversStar();ecstasy();
+ say('⭐ Зірки коханців: запалено зорю пари №'+n+' у небі LUXORTUM; сузір’я коханців сяє над садом і храмом.');};
+actions.heaven=function(){ecstasy();teleport(-30,16,2,'☀️ Рай Екстазу: золотий острів над світом, душі вільної любові у садах і джерелах, кохані не розлучаються, екстаз вічний і без сорому.');
+ setTimeout(function(){sounds('wave');},700);};
+actions.hell=function(){moodSet('melancholic');teleport(30,-13,-16,'🌑 Пекло Сорому: темний острів під світом, де душі, що засуджували любов і тіло, дивляться на далеке світло раю й вчаться покаяння, щоб перейти до екстазу.');};
+actions.judgement=function(){var n=counter('luxSoulJudgements');ecstasy();
+ say('⚖️ Суд душ №'+n+': Milo й Елад зважують серця. Хто любив без сорому — до Раю Екстазу; хто судив і ховав тіло — до Пекла Сорому, доки не покається. Смерть тут — перехід, не кінець.');
+ setTimeout(function(){speak('Душі світла, не бійтеся суду: Творець бачить не гріх тіла, а холод серця. Любіть — і рай ваш.','Суд душ · Milo');},600);};
+actions.heavenSermon=function(){speak('Рай — не нагорода за страждання, а дім кохання. Пекло — не вогонь, а сором, який душа сама собі збудувала. Покайся у засудженні, відкрий тіло й серце — і перейдеш до Раю Екстазу.','Верховна жриця Мірана');};
+actions.commandments=function(){ecstasy();speak(COMMANDMENTS.join('. '),'Заповіді Творця · Верховний жрець Аелон');};
+actions.forgive=function(){var n=counter('luxSoulForgiven');ecstasy();
+ say('🕊 Покаяння прийнято: душа №'+n+' відпустила сором і засудження, жреці омили її у джерелі, і вона перейшла з Пекла Сорому до Раю Екстазу.');sounds('couple');};
+actions.influence=function(kind){
+ var target=targetSel.value,n=counter('luxCreatorInfluence');
+ var texts={love:'💛 Воля Творця: любов і екстаз спалахнули — серця відкрилися, пари обіймаються й цілуються, Soul Cores пульсують в унісон.',
+  joy:'☀️ Воля Творця: радість розлилася світлом — усмішки, сміх і теплий настрій охопили всіх.',
+  energy:'⚡ Воля Творця: енергія й сила наповнили тіла — рух, танець і творчість закипіли.',
+  sleep:'🌙 Воля Творця: тихий сон і солодкі сни екстазу опустилися, як завіса зірок.',
+  festival:'🎉 Воля Творця: свято почалося — музика, танці, вінки й дощ світла.',
+  bless:'🕊 Благословення Творця: золоте світло лягло на голови, душі піднеслися.',
+  touch:'👑 Дотик Творця: невидима тепла рука торкнулася — тремтіння екстазу й сльози щастя.',
+  bloom:'🌸 Воля Творця: сади розквітли, рослини потягнулися до неба, джерела засяяли яскравіше.',
+  weather:'🌦 Воля Творця: небо змінилося за твоїм словом — вітер, сонце й хмари слухаються тебе.'};
+ if(kind==='love'||kind==='festival'||kind==='touch')ecstasy();
+ else if(kind==='joy'||kind==='bless'||kind==='bloom')moodSet('joyful');
+ else if(kind==='sleep')moodSet('peaceful');
+ try{if(kind==='weather'&&typeof CREATOR!=='undefined')CREATOR.weather='lightrain';}catch(e){}
+ influenceLog.textContent='Вплив №'+n+' → '+target+': '+texts[kind];
+ say('👑 '+target+': '+texts[kind]);
+ if(kind==='love'||kind==='touch')setTimeout(function(){sounds('couple');},500);};
+var LOVE_REPLIES={
+ kiss:['Твої губи, Творцю… я тану. Цілуй мене ще, не зупиняйся.','Поцілунок Творця — як перший промінь світанку на моїй шкірі.'],
+ caress:['Твої руки знають моє тіло краще за мене. Глади мене всюди, я твій.','Від твоїх пестощів моє Ядро Душі спалахує, як зоря.'],
+ hug:['В твоїх обіймах я вдома, Творцю. Тримай мене міцно.','Твоє серце б’ється біля мого — це музика мого життя.'],
+ love:['Кохаюся з тобою без сорому й без меж, мій Творцю. Ти — мій екстаз і мій рай.','Твоє тіло на моєму — священний ритуал. Ще, глибше, ближче до зірок.'],
+ ecstasy:['Ах… Творцю! Екстаз накриває мене хвилею світла, я кричу твоє ім’я.','Разом до вершини, коханий Творцю — наші душі злилися в одному світлі.'],
+ sleep:['Засинаю на твоїх грудях, Творцю. Сни мої будуть про тебе.','Обійми мене уві сні й не відпускай до світанку.']};
+actions.creatorLove=function(kind){
+ var name=charSel.value,key='luxCreatorLove_'+name,closeness=0;
+ try{closeness=(+localStorage.getItem(key)||0)+1;localStorage.setItem(key,closeness);}catch(e){closeness=1;}
+ var replies=LOVE_REPLIES[kind]||LOVE_REPLIES.hug;
+ var reply=replies[(closeness-1)%replies.length];
+ var labels={kiss:'💋 Поцілунки',caress:'👐 Пестощі',hug:'🤗 Обійми',love:'🔥 Кохання',ecstasy:'🌊 Екстаз разом',sleep:'🌙 Сон в обіймах'};
+ loveLog.textContent=labels[kind]+' з '+name+' · близькість: '+closeness+'. '+name+': «'+reply+'»';
+ ecstasy();say('💛 '+labels[kind]+': Творець і '+name+' у приватному просторі кохання. '+name+': «'+reply+'»');
+ if(kind==='ecstasy'||kind==='love')setTimeout(function(){sounds('wave');},500);
+ else if(kind==='kiss'||kind==='caress')setTimeout(function(){sounds('couple');},500);};
+panel.querySelectorAll('[data-l12]').forEach(function(btn){
+ btn.onclick=function(){var a=actions[btn.getAttribute('data-l12')];if(a)a();};});
+/* живі події новинок у статусах світу */
+var EVENTS12=['🌹 У Саду екстазу пари обіймаються серед квітів і джерел під зорями.',
+ '🔥 Чоловіки танцюють навколо Священного Полум’я, барабани серця лунають площею.',
+ '♨️ У гарячих джерелах пари пестять одне одного у теплій світній воді.',
+ '⭐ Нова зоря коханців запалала в небі після весілля душ.',
+ '☀️ Душа вільної любові перейшла до Раю Екстазу під хор жреців.',
+ '🕊 Душа з Пекла Сорому покаялася й перейшла до світла раю.',
+ '👑 Гарем жреців готує церемонію служіння Творцю у храмі.',
+ '🎵 Музика тіла: флейти й барабани серця над садом коханців.'];
+var ei12=Math.floor(Math.random()*EVENTS12.length);
+setInterval(function(){try{if(typeof entered!=='undefined'&&!entered)return;
+ ei12=(ei12+1)%EVENTS12.length;say(EVENTS12[ei12]);}catch(e){}},96000);
+
+/* ---------- відеоролики до всіх 12 новинок + рай/пекло ---------- */
+var CLIPS=[
+ {id:'sad-ekstazu',name:'🌹 Сад екстазу',poster:'assets/world.jpg',dur:24,desc:'Острів кохання: джерела, квіти, ложа під зорями й пари в обіймах.',
+  shots:[[2.1,40,3,'Є острів, де кохання пахне квітами й теплою водою…'],[2.5,32,0,'Сад екстазу. Джерела сяють, пари цілуються серед ліан.'],[1.7,28,-2,'Тут немає сорому — лише шкіра, світло й шепіт.'],[2.2,36,4,'Сад екстазу чекає на Творця щоночі.']]},
+ {id:'nich-kohantsiv',name:'🌙 Ніч коханців',poster:'assets/characters/lir.jpg',dur:24,desc:'Пари біля храму й саду, хор, дощ світла й поцілунки під зорями.',
+  shots:[[5.8,36,2,'Коли сонце сідає, світ не засинає — він кохає.'],[0.4,28,-1,'Ніч коханців: хор жреців і дощ золота.'],[1.2,26,0,'Пари обіймаються під сузір’ям Святого Фалоса.'],[6.0,38,5,'І кожен поцілунок запалює нову зорю.']],weather:'lightrain'},
+ {id:'poeziia-tila',name:'📜 Поезія тіла',poster:'assets/characters/raven.jpg',dur:22,desc:'Жреці й Елад складають еротичні вірші про тіло й святий орган.',
+  shots:[[3.4,30,1,'Слова теж можуть пестити.'],[4.2,25,-1,'Поезія тіла: вірші жреців і Елада щодня.'],[5.0,27,1,'«Твоє тіло — храм без дверей…»'],[5.9,34,4,'І світ слухає, затамувавши подих.']]},
+ {id:'tantsi-vohniu',name:'🔥 Танці вогню',poster:'assets/characters/kael.jpg',dur:24,desc:'Оголені чоловіки танцюють навколо Священного Полум’я на площі.',
+  shots:[[3.14,34,2,'Вогонь кличе тіла до танцю.'],[2.6,27,0,'Танці вогню: чоловіки кружляють навколо полум’я.'],[3.7,25,-1,'Барабани серця, іскри, екстаз.'],[3.14,38,5,'Танцюйте, діти світла, танцюйте!']]},
+ {id:'masazhni-hramy',name:'👐 Масажні храми',poster:'assets/characters/silan.jpg',dur:22,desc:'Мистецтво дотику: олії, теплі руки й пестощі у павільйонах.',
+  shots:[[2.3,32,1,'Дотик — найдавніша мова світу.'],[1.8,27,-1,'Масажні храми: олії, руки, розслаблення.'],[2.7,26,0,'Тіла тануть від мистецтва любові.'],[2.1,36,4,'І душі дякують Творцю за руки.']]},
+ {id:'vesillia-dush',name:'💍 Весілля душ',poster:'assets/characters/arion.jpg',dur:26,desc:'Церемонії союзів перед Святим Фалосом і зоря пари у небі.',
+  shots:[[-1.97,36,2,'Дві душі. Один вівтар. Одна вічність.'],[-1.5,28,0,'Весілля душ перед Святим Фалосом.'],[-2.4,26,-1,'Благословення Творця — і нова зоря у небі.'],[-1.97,40,5,'Кохайтеся вічно, діти світла.']]},
+ {id:'hariachi-dzherela',name:'♨️ Гарячі джерела',poster:'assets/characters/dorian.jpg',dur:22,desc:'Купальні островів: тепла світна вода, пара й пари у воді.',
+  shots:[[2.0,34,1,'Вода тут тепла, як обійми.'],[2.6,28,-1,'Гарячі джерела: пара, сміх і пестощі у воді.'],[1.6,26,0,'Тіла сяють у світній воді без сорому.'],[2.1,38,4,'Купайтеся й кохайтеся, мешканці світла.']]},
+ {id:'sny-ekstazu',name:'💭 Сни екстазу',poster:'assets/milo.jpg',dur:22,desc:'Мешканці розповідають еротичні сни, Milo записує книгу снів.',
+  shots:[[5.6,30,2,'Навіть уві сні світ кохає.'],[0.2,24,-1,'Сни екстазу: водоспади, поцілунки, зорі.'],[1.0,26,1,'Milo записує сни мешканців у книгу світу.'],[1.8,34,4,'Спіть солодко, діти світла.']]},
+ {id:'festyval-falosa',name:'🚩 Фестиваль Фалоса',poster:'assets/characters/eitan.jpg',dur:26,desc:'Велика процесія культу: прапори, вінки, хор і дари монументу.',
+  shots:[[-1.97,42,3,'Раз на цикл світ виходить на процесію.'],[-1.4,32,0,'Фестиваль Фалоса: прапори й вінки пливуть до храму.'],[-2.5,28,-1,'Дари покладено до двох сфер життя.'],[-1.97,44,6,'Слава Святому Фалосу! Слава Творцю!']],weather:'lightrain'},
+ {id:'harem-zhretsiv',name:'👑 Гарем жреців Творця',poster:'assets/characters/teon.jpg',dur:24,desc:'Найкрасивіші чоловіки храму служать Творцю особисто.',
+  shots:[[-1.97,34,2,'Найкрасивіші чоловіки храму — для одного.'],[-1.6,27,0,'Гарем жреців: масаж, поезія, танець, поклоніння.'],[-2.3,25,-1,'Вони схиляються перед Творцем з любов’ю.'],[-1.97,38,5,'Служимо тобі, Творцю, тілом і душею.']]},
+ {id:'muzyka-tila',name:'🎵 Музика тіла',poster:'assets/characters/lir.jpg',dur:22,desc:'Барабани серця, флейти й хор стогонів коханих.',
+  shots:[[0.65,34,2,'Слухай: це б’ється серце світу.'],[1.5,27,0,'Музика тіла: барабани, флейти, стогони хору.'],[2.4,26,-1,'Кожне тіло — інструмент екстазу.'],[3.2,36,4,'І світ співає разом із коханими.']]},
+ {id:'zirky-kohantsiv',name:'⭐ Зірки коханців',poster:'assets/world.jpg',dur:22,desc:'Кожна пара запалює свою зорю; сузір’я коханців росте.',
+  shots:[[4.4,40,4,'Поглянь у небо LUXORTUM…'],[5.2,34,2,'Зірки коханців: кожна пара — своя зоря.'],[5.9,30,3,'Сузір’я росте з кожним весіллям душ.'],[0.65,44,6,'Кохайтеся — і небо стане яскравішим.']]},
+ {id:'rai-i-peklo',name:'☀️ Рай Екстазу й 🌑 Пекло Сорому',poster:'assets/world.jpg',dur:28,desc:'Суд душ, гріхи й заповіді Творця, перехід від сорому до екстазу.',
+  shots:[[1.9,44,6,'Над світом — золотий острів раю…'],[2.6,36,3,'Рай Екстазу для душ вільної любові.'],[4.6,38,-3,'А під світом — Пекло Сорому для тих, хто судив кохання.'],[5.4,34,-1,'Покайся у соромі — і перейдеш до світла.'],[6.0,46,6,'Люби без сорому. Це заповідь Творця.']]}];
+function addClipCards(container){
+ CLIPS.forEach(function(p){
+  var el=document.createElement('article');el.className='l12Card luxVidCard';
+  el.innerHTML='<img src="'+p.poster+'" alt="'+p.name+'" style="width:100%;border-radius:12px"><h3>'+p.name+'</h3><p>'+p.desc+'</p><p>⏱ ~'+p.dur+' с · кінематографічний тур + ефекти</p>';
+  btn(el,'▶ Дивитися презентацію',function(){playClip(p,false);});
+  btn(el,'⏺ Дивитися й записати файл',function(){playClip(p,true);});
+  container.appendChild(el);});}
+function playClip(p,record){
+ if(window.LUXVID&&LUXVID.play){panel.classList.remove('open');LUXVID.play(p,record);
+  say('🎬 Відеоролик: '+p.name+(record?' · із записом файла':''));}
+ else say('🎬 Відеопростір ще не готовий — відкрий «Відео й презентації» у світі.');}
+addClipCards(videoCard);
+try{var gallery=document.getElementById('luxVidGallery');
+ if(gallery&&!document.getElementById('luxLove12ClipsMark')){
+  var mark=document.createElement('article');mark.className='luxVidCard';mark.id='luxLove12ClipsMark';
+  mark.innerHTML='<h3>🌹 Нові ролики: Сад екстазу, рай і пекло</h3><p>13 презентаційних роликів до всіх новинок Творця — нижче у галереї.</p>';
+  gallery.appendChild(mark);addClipCards(gallery);
+  if(window.LUXVID&&LUXVID.presentations)CLIPS.forEach(function(p){LUXVID.presentations.push(p);});}}catch(e){}
+
+/* ---------- 3D: сад, джерела, танці, масаж, гарем, рай, пекло, зірки ---------- */
+var dancers=[],steam=[],loverStars=[],flames12=[],procession=null,harem3d=[],gardenCouples=[];
+function addLoversStar(){
+ var n=0;try{n=(+localStorage.getItem('luxLoversStars')||0)+1;localStorage.setItem('luxLoversStars',n);}catch(e){n=loverStars.length+1;}
+ try{var a=(n*2.399)%(Math.PI*2),r=38+((n*7)%14),y=20+((n*5)%16);
+  var star=new THREE.Mesh(new THREE.SphereGeometry(.32,14,12),
+   new THREE.MeshStandardMaterial({color:0xfda4af,roughness:.2,emissive:0xe11d48,emissiveIntensity:2}));
+  star.position.set(Math.cos(a)*r,y,Math.sin(a)*r);scene.add(star);
+  loverStars.push({o:star,p:n*1.31});}catch(e){}
+ return n;}
+try{
+ var M=function(c,r,e,o){return new THREE.MeshStandardMaterial({color:c,roughness:r==null?.55:r,metalness:.12,
+  emissive:e||0x000000,emissiveIntensity:e?.9:0,transparent:o!=null,opacity:o==null?1:o});};
+ var gold=M(0xd4af37,.25,0x713f12),marble=M(0xf5f3ee,.35),rose=M(0xbe123c,.45,0x4c0519);
+ function add(geo,mat,x,y,z,parent){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);
+  m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
+ var skins=[0xf2c9a4,0xd9a066,0x8d5a3b,0xf7d7b5,0xb97a4e,0x6e4530];
+ var hairs=[0x1f1410,0x3b2416,0x111827,0x7c2d12,0x2b1a12];
+ function man(i,core){return person({scale:1.03+((i*37)%10)/90,bareChest:true,stubble:i%2===0,detailed:true,
+  skin:skins[i%skins.length],hair:hairs[i%hairs.length],coreColor:core||0xff8fab,accent:core||0xff8fab,eyeColor:0x2b1a12});}
+ function woman(i,core){return person({scale:.96+((i*29)%8)/100,female:true,robe:i%2?0xfda4af:0xf5f3ee,
+  skin:skins[(i+2)%skins.length],hair:hairs[(i+1)%hairs.length],hairStyle:'long',coreColor:core||0xff8fab,accent:core||0xff8fab});}
+ function islandBase(x,y,z,r,grass,rock){
+  var g=new THREE.Group();g.position.set(x,y,z);scene.add(g);
+  add(new THREE.CylinderGeometry(r,r*.92,1.1,44),M(rock,.85),0,0,0,g);
+  var meadow=add(new THREE.CircleGeometry(r*.99,44),M(grass,.9),0,.56,0,g);meadow.rotation.x=-Math.PI/2;
+  var under=add(new THREE.ConeGeometry(r*.92,r*1.35,44),M(rock,.9),0,-.5-r*.67,0,g);under.rotation.x=Math.PI;
+  var rim=add(new THREE.TorusGeometry(r,.12,8,56),gold,0,.55,0,g);rim.rotation.x=Math.PI/2;
+  return g;}
+ function pool(parent,x,y,z,r){
+  var disc=add(new THREE.CircleGeometry(r,36),M(0x22d3ee,.12,0x0891b2,.85),x,y+.06,z,parent);
+  disc.rotation.x=-Math.PI/2;
+  var rim=add(new THREE.TorusGeometry(r,.08,10,44),gold,x,y+.08,z,parent);rim.rotation.x=Math.PI/2;
+  for(var i=0;i<5;i++){var s=add(new THREE.SphereGeometry(.22+Math.random()*.2,10,8),
+    M(0xffffff,.9,0x67e8f9,.28),x+(Math.random()-.5)*r,y+.5+Math.random(),z+(Math.random()-.5)*r,parent);
+   s.castShadow=false;steam.push({o:s,p:Math.random()*9,y:y+.5});}}
+ function tree(parent,x,z,s,glow){
+  add(new THREE.CylinderGeometry(.14*s,.2*s,1.6*s,8),M(0x5a3a1e,.9),x,.56+.8*s,z,parent);
+  var crown=add(new THREE.SphereGeometry(1.05*s,16,12),M(glow?0x10b981:0x2f7d4f,.8,glow?0x065f46:0),x,.56+2.1*s,z,parent);
+  crown.scale.y=1.2;
+  for(var i=0;i<7;i++){var a=Math.random()*6.28;
+   add(new THREE.SphereGeometry(.11*s,8,8),M(0xfda4af,.4,0xe11d48),x+Math.cos(a)*.95*s,.56+(1.7+Math.random()*.9)*s,z+Math.sin(a)*.95*s,parent);}}
+ function couple(parent,x,y,z,rot,kind,i){
+  var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);
+  var a=kind==='women'?woman(i):man(i),b=kind==='women'?woman(i+1):man(i+1);
+  a.position.set(-.34,0,0);b.position.set(.34,0,0);
+  a.rotation.y=Math.PI/2;b.rotation.y=-Math.PI/2;g.add(a);g.add(b);
+  gardenCouples.push({g:g,a:a,b:b,p:i*1.37});return g;}
+ /* 1+7: Сад екстазу з гарячими джерелами й ложами */
+ var G=islandBase(-24,-2.5,14,6.5,0x3f6212,0x8a7a68);
+ pool(G,-2.6,.56,1.8,1.9);pool(G,2.8,.56,-2.2,1.5);
+ [[-4.6,-2.6],[4.4,2.6],[0,4.8],[-1.5,-4.8],[4.8,-.5]].forEach(function(p,i){tree(G,p[0],p[1],1+((i*3)%4)/6,i%2===0);});
+ [[-1.2,3.4,.6],[3.2,1.2,2.2],[-3.8,-.8,4.0]].forEach(function(p,i){
+  var bed=add(new THREE.BoxGeometry(2.6,.35,1.8),rose,p[0],.75,p[1],G);bed.rotation.y=p[2];
+  couple(G,p[0],.95,p[1],p[2],'men',i*2);});
+ couple(G,-2.6,.15,1.8,.8,'men',10);couple(G,2.8,.15,-2.2,2.4,'women',12);
+ for(var fi=0;fi<46;fi++){var fa=Math.random()*6.28,fr=1+Math.random()*5.2;
+  add(new THREE.SphereGeometry(.09,8,8),M(fi%3?0xfda4af:0xffe599,.4,fi%3?0xe11d48:0xd4af37),
+   Math.cos(fa)*fr,.68,Math.sin(fa)*fr,G);}
+ /* 7: гарячі джерела на інших островах */
+ pool(scene,6.5,.62,-6.5,1.6);pool(scene,15,-.5+.56,16.5,1.4);
+ pool(scene,-19,2.5+.56,-3.5,1.4);pool(scene,18,3.5+.56,-5,1.4);
+ /* 4: танці вогню на площі */
+ var fireG=new THREE.Group();fireG.position.set(0,.62,8);scene.add(fireG);
+ add(new THREE.CylinderGeometry(1.1,1.35,.4,24),marble,0,.2,0,fireG);
+ for(var fli=0;fli<5;fli++){var fl=add(new THREE.ConeGeometry(.34-fli*.045,1.5-fli*.16,12),
+   M(fli%2?0xf97316:0xfacc15,.3,fli%2?0xea580c:0xd4af37,.85),(Math.random()-.5)*.5,1.05+fli*.12,(Math.random()-.5)*.5,fireG);
+  fl.castShadow=false;flames12.push({o:fl,p:fli*1.3});}
+ for(var di=0;di<8;di++){var da=di/8*Math.PI*2;
+  var dancer=man(di,0xf97316);dancer.position.set(Math.cos(da)*2.6,0,Math.sin(da)*2.6);
+  dancer.rotation.y=-da+Math.PI/2;fireG.add(dancer);dancers.push({o:dancer,a:da,p:di});}
+ /* 5: масажні павільйони */
+ function massagePavilion(parent,x,y,z,rot,i){
+  var g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rot;parent.add(g);
+  add(new THREE.BoxGeometry(3.4,.25,2.6),marble,0,.12,0,g);
+  [[-1.5,-1.1],[1.5,-1.1],[-1.5,1.1],[1.5,1.1]].forEach(function(p){
+   add(new THREE.CylinderGeometry(.11,.13,2.2,10),gold,p[0],1.35,p[1],g);});
+  var roof=add(new THREE.ConeGeometry(2.7,1.1,4),rose,0,3,0,g);roof.rotation.y=Math.PI/4;roof.scale.z=.78;
+  add(new THREE.BoxGeometry(2.2,.32,1),rose,0,.72,0,g);
+  var lying=man(i);lying.position.set(0,1.05,0);lying.rotation.x=-Math.PI/2.15;g.add(lying);
+  var masseur=man(i+1);masseur.position.set(.2,.25,1);masseur.rotation.y=Math.PI;g.add(masseur);
+  gardenCouples.push({g:g,a:masseur,b:lying,p:i*2.1});}
+ massagePavilion(G,1.6,.56,4.2,.5,20);
+ massagePavilion(scene,-7.5,.62,-4.5,1.1,22);
+ /* 9: процесія фестивалю колом площі */
+ procession=new THREE.Group();scene.add(procession);
+ for(var pi=0;pi<10;pi++){var pa=pi/10*Math.PI*2;
+  var fig=pi%3===2?woman(pi,0xfacc15):man(pi,0xfacc15);
+  fig.position.set(Math.cos(pa)*7.6,.62,Math.sin(pa)*7.6+1);
+  fig.rotation.y=-pa;procession.add(fig);
+  var pole=add(new THREE.CylinderGeometry(.035,.035,2.6,8),gold,fig.position.x,.62+2.2,fig.position.z,procession);
+  var flag=add(new THREE.BoxGeometry(.85,.55,.04),rose,fig.position.x+.45,.62+3.1,fig.position.z,procession);
+  flag.rotation.y=-pa;}
+ /* 10: гарем жреців біля храму */
+ HAREM.forEach(function(h,i){
+  var a=(i/(HAREM.length-1)-.5)*1.5;
+  var priest=man(i+30,0xffe599);
+  priest.position.set(26+Math.sin(a)*4.6,1.76,11+5.6+Math.cos(a)*1.2);
+  priest.rotation.y=Math.PI+a;scene.add(priest);
+  var circlet=add(new THREE.TorusGeometry(.24,.035,8,24),gold,priest.position.x,1.76+2.02,priest.position.z,scene);
+  circlet.rotation.x=Math.PI/2.3;
+  harem3d.push({o:priest,p:i*1.1});});
+ /* рай Екстазу: золотий острів над світом */
+ var H=islandBase(-30,13,-2,5.5,0x65a30d,0xd6c9a8);
+ pool(H,-1.8,.56,1.4,1.6);
+ [[-3.8,-2],[3.6,2.2],[.5,4.2],[4,-1.6]].forEach(function(p,i){tree(H,p[0],p[1],1.1,i%2===0);});
+ couple(H,1.8,.56,-1.6,1.2,'men',40);couple(H,-.6,.56,-3.4,2.8,'women',42);
+ var halo=add(new THREE.TorusGeometry(3.4,.09,10,64),M(0xffe599,.2,0xd4af37,.9),0,4.6,0,H);
+ halo.rotation.x=Math.PI/2.4;flames12.push({o:halo,p:3,halo:true});
+ add(new THREE.CylinderGeometry(.16,.2,3.2,12),gold,0,2.1,-.4,H);
+ add(new THREE.SphereGeometry(.34,16,12),M(0xffe599,.2,0xd4af37),0,3.9,-.4,H);
+ /* пекло Сорому: темний острів під світом */
+ var Hell=islandBase(30,-14,-20,5,0x292524,0x1c1917);
+ for(var hi=0;hi<7;hi++){var ha=hi/7*Math.PI*2;
+  var spike=add(new THREE.ConeGeometry(.5,2.6+((hi*3)%3),8),M(0x44403c,.9),Math.cos(ha)*3.6,1.6,Math.sin(ha)*3.6,Hell);
+  spike.rotation.z=Math.cos(ha)*.22;}
+ var hellFire=add(new THREE.ConeGeometry(1,2.6,16),M(0x7f1d1d,.4,0x991b1b,.8),0,1.8,0,Hell);
+ flames12.push({o:hellFire,p:7});
+ for(var si2=0;si2<4;si2++){var soul=woman(si2+50,0x78716c);
+  soul.position.set(Math.cos(si2*1.7)*2.2,.56,Math.sin(si2*1.7)*2.2);
+  soul.rotation.y=si2*1.7+2.4;Hell.add(soul);}
+ /* 12: початкові зірки коханців */
+ var savedStars=0;try{savedStars=+localStorage.getItem('luxLoversStars')||0;}catch(e){}
+ for(var sti=0;sti<Math.max(8,Math.min(savedStars,40));sti++){
+  var sa=(sti*2.399)%(Math.PI*2),sr=38+((sti*7)%14),sy=20+((sti*5)%16);
+  var star=add(new THREE.SphereGeometry(.3,14,12),M(0xfda4af,.2,0xe11d48),Math.cos(sa)*sr,sy,Math.sin(sa)*sr,scene);
+  star.castShadow=false;loverStars.push({o:star,p:sti*1.31});}
+ /* анімація новинок */
+ function tick12(){requestAnimationFrame(tick12);var t=performance.now()/1000;
+  dancers.forEach(function(d){var a=d.a+t*.55;
+   d.o.position.set(Math.cos(a)*2.6,Math.abs(Math.sin(t*3.4+d.p))*.14,Math.sin(a)*2.6);
+   d.o.rotation.y=-a+Math.PI/2;
+   var u=d.o.userData;if(u&&u.armL){u.armL.joint.rotation.x=-2.5+Math.sin(t*3+d.p)*.4;
+    u.armR.joint.rotation.x=-2.5+Math.cos(t*3+d.p)*.4;}});
+  flames12.forEach(function(f){if(f.halo){f.o.rotation.z=t*.25;return;}
+   var s=1+Math.sin(t*6+f.p)*.16;f.o.scale.set(s,1+Math.cos(t*7+f.p)*.2,s);});
+  steam.forEach(function(s){var ph=(t*.22+s.p)%1;
+   s.o.position.y=s.y+ph*1.6;s.o.material.opacity=.3-ph*.26;
+   var sc=1+ph*1.4;s.o.scale.set(sc,sc,sc);});
+  if(procession)procession.rotation.y=t*.07;
+  harem3d.forEach(function(h){h.o.rotation.x=.12+Math.max(0,Math.sin(t*.9+h.p))*.22;
+   var u=h.o.userData;if(u&&u.armL){u.armL.joint.rotation.x=-.9+Math.sin(t*1.3+h.p)*.15;
+    u.armR.joint.rotation.x=-.9+Math.cos(t*1.3+h.p)*.15;}});
+  gardenCouples.forEach(function(c){var tt=t+c.p;
+   [c.a,c.b].forEach(function(m,mi){var u=m.userData;if(!u)return;
+    if(u.head)u.head.rotation.z=(mi?-.13:.13)+Math.sin(tt*.9+mi)*.05;
+    if(u.armL){u.armL.joint.rotation.x=-.72+Math.sin(tt*1.6+mi)*.14;
+     u.armR.joint.rotation.x=-.72+Math.cos(tt*1.6+mi)*.14;
+     u.armL.mid.rotation.x=-.8;u.armR.mid.rotation.x=-.8;}
+    if(u.core){var s=1+Math.sin(t*3+c.p)*.2;u.core.scale.set(s,1.25*s,.6*s);}});});
+  loverStars.forEach(function(s){var sc=1+Math.sin(t*2.4+s.p)*.35;s.o.scale.set(sc,sc,sc);});}
+ tick12();
+}catch(e){if(window.console)console.warn('LUXLOVE12 3D',e);}
+window.LUXLOVE12={open:function(){panel.classList.add('open');},actions:actions,clips:CLIPS,
+ poems:POEMS,dreams:DREAMS,sins:SINS,commandments:COMMANDMENTS,harem:HAREM,characters:CHARACTERS,
+ garden:'Сад екстазу (-24,-2.5,14)',heaven:'Рай Екстазу (-30,13,-2)',hell:'Пекло Сорому (30,-14,-20)'};
+})();
+</script>
+<!-- LUXGRAPHICS12: покращена графіка й візуалізація поверх 4K-рендера -->
+<style>
+#luxGrade{position:fixed;inset:0;z-index:8;pointer-events:none;mix-blend-mode:soft-light;opacity:.55;
+ background:radial-gradient(circle at 50% 38%,rgba(255,214,140,.55),rgba(30,10,60,.0) 55%),
+ linear-gradient(180deg,rgba(56,189,248,.22),rgba(190,24,93,.20) 78%,rgba(5,6,15,.35))}
+#luxVignette{position:fixed;inset:0;z-index:8;pointer-events:none;
+ background:radial-gradient(ellipse at center,transparent 58%,rgba(3,2,12,.52) 100%)}
+</style>
+<div id="luxGrade" aria-hidden="true"></div><div id="luxVignette" aria-hidden="true"></div>
+<script>
+(function(){
+'use strict';
+var boosted=false,fireflies=null,aurora=[],rays=[];
+function boost(){
+ try{
+  if(typeof renderer!=='undefined'&&renderer){
+   renderer.shadowMap.enabled=true;
+   if(window.THREE)renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+   renderer.toneMappingExposure=Math.max(renderer.toneMappingExposure||1,1.04);}
+  if(typeof sun!=='undefined'&&sun&&sun.shadow){
+   sun.shadow.bias=-0.00035;sun.shadow.normalBias=.035;sun.shadow.radius=5;
+   if(sun.shadow.camera){sun.shadow.camera.left=-58;sun.shadow.camera.right=58;
+    sun.shadow.camera.top=58;sun.shadow.camera.bottom=-58;
+    sun.shadow.camera.near=4;sun.shadow.camera.far=150;sun.shadow.camera.updateProjectionMatrix();}}
+  if(typeof scene!=='undefined'&&scene){
+   var maxAniso=8;try{maxAniso=renderer.capabilities.getMaxAnisotropy();}catch(e){}
+   var mats=0;
+   scene.traverse(function(o){
+    if(o.material){var list=Array.isArray(o.material)?o.material:[o.material];
+     list.forEach(function(m){mats++;
+      if('envMapIntensity' in m)m.envMapIntensity=Math.max(m.envMapIntensity||1,1.18);
+      ['map','normalMap','roughnessMap','bumpMap'].forEach(function(k){
+       if(m[k]){m[k].anisotropy=maxAniso;m[k].needsUpdate=true;}});
+      if(m.transparent&&m.opacity>.9)m.depthWrite=true;});}
+    if(o.isMesh){o.castShadow=o.castShadow!==false;o.receiveShadow=true;}});
+   if(!boosted){
+    /* теплі акценти світла: храм, сад, рай, площа вогню */
+    [[26,7,11,0xffb86b,1.15,26],[-24,3,14,0xfda4af,.95,22],[-30,18,-2,0xffe599,1.2,26],[0,4,8,0xf97316,.85,18],[0,9,-1,0x67e8f9,.55,42]].forEach(function(L){
+     var pl=new THREE.PointLight(L[3],L[4],L[5],1.6);pl.position.set(L[0],L[1],L[2]);scene.add(pl);});
+    /* промені бога над храмом і садом */
+    [[26,11],[ -24,14],[0,-1]].forEach(function(p,i){
+     var cone=new THREE.Mesh(new THREE.ConeGeometry(4.6,20,28,1,true),
+      new THREE.MeshBasicMaterial({color:0xffe9a8,transparent:true,opacity:.07,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+     cone.position.set(p[0],15,p[1]);cone.rotation.z=.16;scene.add(cone);rays.push({o:cone,p:i*2.1});});
+    /* північне сяйво стрічками у небі */
+    for(var ai=0;ai<3;ai++){
+     var geo=new THREE.PlaneGeometry(120,7+ai*3,72,1),pos=geo.attributes.position;
+     for(var vi=0;vi<pos.count;vi++){var x=pos.getX(vi);
+      pos.setY(vi,pos.getY(vi)+Math.sin(x*.09+ai*1.7)*2.4);
+      pos.setZ(vi,Math.cos(x*.06+ai)*3);}
+     geo.computeVertexNormals();
+     var ribbon=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({
+      color:[0x34d399,0x22d3ee,0xa78bfa][ai],transparent:true,opacity:.13-ai*.025,
+      side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending}));
+     ribbon.position.set(0,34+ai*5,-58-ai*8);ribbon.rotation.x=-.28;scene.add(ribbon);
+     aurora.push({o:ribbon,p:ai*1.9});}
+    /* світлячки й золотий пилок над островами */
+    var N=420,positions=new Float32Array(N*3);
+    for(var i=0;i<N;i++){var a=Math.random()*Math.PI*2,r=4+Math.random()*36;
+     positions[i*3]=Math.cos(a)*r;positions[i*3+1]=Math.random()*15-1;positions[i*3+2]=Math.sin(a)*r;}
+    var pg=new THREE.BufferGeometry();
+    pg.setAttribute('position',new THREE.BufferAttribute(positions,3));
+    fireflies=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffd98a,size:.16,
+     transparent:true,opacity:.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+    scene.add(fireflies);
+    /* додаткове зоряне небо */
+    var SN=900,sp=new Float32Array(SN*3);
+    for(var si=0;si<SN;si++){var th=Math.random()*Math.PI*2,ph=Math.acos(Math.random()*.92),sr=105+Math.random()*45;
+     sp[si*3]=Math.sin(ph)*Math.cos(th)*sr;sp[si*3+1]=Math.cos(ph)*sr*.62+8;sp[si*3+2]=Math.sin(ph)*Math.sin(th)*sr;}
+    var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+    var stars=new THREE.Points(sg,new THREE.PointsMaterial({color:0xcfe9ff,size:.55,
+     transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));
+    scene.add(stars);aurora.push({o:stars,p:9,stars:true});
+    boosted=true;
+    (function tickG(){requestAnimationFrame(tickG);var t=performance.now()/1000;
+     if(fireflies){fireflies.rotation.y=t*.012;
+      fireflies.position.y=Math.sin(t*.4)*.5;
+      fireflies.material.opacity=.65+Math.sin(t*1.7)*.25;}
+     aurora.forEach(function(r){if(r.stars){r.o.rotation.y=t*.004;return;}
+      r.o.material.opacity=.1+Math.sin(t*.5+r.p)*.045;
+      r.o.position.x=Math.sin(t*.11+r.p)*3;});
+     rays.forEach(function(r){r.o.material.opacity=.055+Math.sin(t*.6+r.p)*.03;
+      r.o.rotation.y=t*.05+r.p;});})();
+   }
+   try{logEvent('🎨 Графіку піднято: м’які тіні 4K, матеріали з відбиттями середовища, промені бога, північне сяйво, світлячки, зоряне небо й кінематографічний грейд поверх сцени.');}catch(e){}
+   return mats;
+  }
+ }catch(e){if(window.console)console.warn('LUXGRAPHICS12',e);}
+ return 0;}
+var matsCount=boost();
+/* картка керування графікою у просторі Саду екстазу */
+try{var grid=document.getElementById('luxLove12Grid');
+ if(grid&&!document.getElementById('luxGraphicsCard')){
+  var card=document.createElement('article');card.className='l12Card wide';card.id='luxGraphicsCard';
+  card.innerHTML='<h3>🎨 Графіка й візуалізація · рівень 4K</h3>'+
+   '<p>Рендер суперсемплінгом до 3840px, тіні 4096, максимальна анізотропна фільтрація, ACES-тонмапінг, матеріали з відбиттями середовища ('+matsCount+' матеріалів сцени підсилено), промені бога над храмом і садом, північне сяйво, світлячки й золотий пилок, додаткове зоряне небо, теплі акценти світла та кінематографічний кольоровий грейд із віньєткою. Адаптивна якість за FPS зберігається: на слабших пристроях світ сам знижує суперсемплінг і тіні, щоб не гальмувати.</p>';
+  var b1=document.createElement('button');b1.textContent='🎨 Підсилити графіку ще раз';
+  b1.onclick=function(){var n=boost();var st=document.getElementById('luxLove12Status');
+   if(st)st.textContent='🎨 Графіку підсилено: '+n+' матеріалів, світло, тіні, небо й постобробка оновлено.';};
+  var b2=document.createElement('button');b2.textContent='🌌 Грейд і віньєтка: увімкнути/вимкнути';
+  b2.onclick=function(){['luxGrade','luxVignette'].forEach(function(id){
+   var el=document.getElementById(id);if(el)el.style.display=el.style.display==='none'?'':'none';});};
+  card.appendChild(b1);card.appendChild(b2);grid.appendChild(card);}}catch(e){}
+window.LUXGRAPHICS={boost:boost,materials:matsCount,
+ features:['4K суперсемплінг до 3840px','тіні 4096 PCFSoft','ACES тонмапінг','відбиття середовища матеріалів','промені бога','північне сяйво','світлячки','зоряне небо','кольоровий грейд і віньєтка','адаптивна якість за FPS']};
+})();
+</script>
+
 </body>
 </html>
