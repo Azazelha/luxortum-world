@@ -17241,5 +17241,283 @@ status();
 })();
 </script>
 
+
+<!-- LUX-ONLINE-MODE-V41 -->
+<style>
+#lux41Pill{position:fixed;top:calc(10px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:290;
+ display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.55);
+ background:rgba(7,7,13,.72);color:#f5f3ee;font-family:Georgia,serif;font-size:14px;cursor:pointer;backdrop-filter:blur(8px);
+ -webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:40px}
+#lux41Pill .dot{width:11px;height:11px;border-radius:50%;background:#37e08b;box-shadow:0 0 10px #37e08b;flex:none}
+#lux41Pill.off .dot{background:#ff5a5a;box-shadow:0 0 10px #ff5a5a}
+#lux41Pill.sync .dot{background:#ffe599;box-shadow:0 0 12px #ffe599;animation:lux41pulse 1s infinite}
+@keyframes lux41pulse{50%{transform:scale(1.45)}}
+#lux41Panel{position:fixed;inset:0;z-index:300;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;
+ background:radial-gradient(ellipse at 50% 0%,#1c1433 0%,#07070d 60%);color:#f5f3ee;font-family:Georgia,serif;
+ padding:calc(18px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));
+ -webkit-tap-highlight-color:transparent}
+#lux41Panel.open{display:block}
+#lux41Panel .l41wrap{max-width:860px;margin:0 auto}
+#lux41Panel h2{letter-spacing:.2em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,34px)}
+#lux41Panel .l41sub{text-align:center;opacity:.88;font-style:italic;margin:0 0 16px;line-height:1.5}
+#lux41Panel .l41hero{border-radius:22px;overflow:hidden;border:1px solid rgba(212,175,55,.4);margin:0 0 16px;position:relative}
+#lux41Panel .l41hero img{width:100%;height:min(300px,42vh);object-fit:cover;display:block;filter:brightness(.82)}
+#lux41Panel .l41hero div{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;background:linear-gradient(transparent,rgba(7,7,13,.92));font-size:17px;line-height:1.45}
+#lux41Panel .l41chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;justify-content:center}
+#lux41Panel .l41chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux41Panel .l41card{background:rgba(28,20,51,.55);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux41Panel .l41card h3{margin:0 0 10px;color:#ffe599;font-size:18px}
+#lux41Panel .l41btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux41Panel button{min-height:50px;padding:12px 20px;border-radius:999px;border:1px solid rgba(212,175,55,.65);
+ background:rgba(28,20,51,.8);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux41Panel button:active{transform:scale(.97)}
+#lux41Panel button.l41gold{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux41Panel button.on{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux41Panel .l41log{font-size:14px;line-height:1.6;opacity:.94;white-space:pre-wrap;max-height:240px;overflow-y:auto}
+#lux41Panel .l41bar{height:10px;border-radius:6px;background:rgba(245,243,238,.14);overflow:hidden;margin:5px 0 12px}
+#lux41Panel .l41bar i{display:block;height:100%;background:linear-gradient(90deg,#10b981,#00f0ff,#ffe599);border-radius:6px;transition:width .5s}
+#lux41Panel select{min-height:48px;border-radius:12px;background:#1c1433;color:#f5f3ee;border:1px solid rgba(212,175,55,.55);font-family:inherit;font-size:16px;padding:8px 12px}
+#lux41Panel .l41honest{font-size:14px;line-height:1.6;opacity:.85;text-align:center;max-width:660px;margin:10px auto 0}
+@media (max-width:560px){#lux41Panel button{flex:1 1 42%}#lux41Pill{font-size:13px;padding:7px 11px}}
+</style>
+<button type="button" id="lux41Pill" aria-label="Онлайн-режим LUXORTUM"><span class="dot"></span><span id="lux41PillText">Онлайн</span></button>
+<div id="lux41Panel" role="dialog" aria-label="Онлайн-режим програми LUXORTUM">
+ <div class="l41wrap">
+  <h2>🌐 Онлайн-режим</h2>
+  <p class="l41sub">Програма LUXORTUM на iPhone живе онлайн: бачить мережу, синхронізує стан,
+  підтягує оновлення з живого сайту й веде онлайн-цикли, поки додаток відкритий.</p>
+  <div class="l41chips" id="lux41Chips"></div>
+  <div class="l41hero"><img src="assets/world.jpg" alt="LUXORTUM">
+   <div id="lux41Say">Світ на зв’язку, Творцю ✨</div></div>
+  <div class="l41card"><h3>📡 Мережа й синхронізація</h3>
+   <div class="l41log" id="lux41Net">Перевіряю мережу…</div>
+   <div class="l41btns">
+    <button type="button" class="l41gold" id="lux41Sync">🔄 Синхронізувати зараз</button>
+    <button type="button" id="lux41Update">⬇️ Перевірити оновлення</button>
+    <button type="button" id="lux41Ping">📶 Перевірити зв’язок</button>
+   </div></div>
+  <div class="l41card"><h3>🧠 Онлайн-цикли світу</h3>
+   <div id="lux41Skills"></div>
+   <label>Інтервал циклу:
+    <select id="lux41Interval">
+     <option value="15">15 секунд</option><option value="30">30 секунд</option>
+     <option value="60">1 хвилина</option><option value="180">3 хвилини</option>
+    </select></label>
+   <div class="l41btns">
+    <button type="button" id="lux41Cycle">▶ Один онлайн-цикл</button>
+    <button type="button" id="lux41Auto">▶ Автопілот онлайн</button>
+   </div></div>
+  <div class="l41card"><h3>💾 Стан на пристрої</h3>
+   <div class="l41log" id="lux41State">—</div>
+   <div class="l41btns">
+    <button type="button" id="lux41Export">⬇️ Експорт стану JSON</button>
+    <button type="button" id="lux41ImportBtn">⬆️ Імпорт стану</button>
+    <input type="file" id="lux41Import" accept="application/json" style="display:none">
+   </div></div>
+  <div class="l41card"><h3>📜 Журнал онлайн-життя</h3><div class="l41log" id="lux41Log"></div></div>
+  <div class="l41btns"><button type="button" id="lux41Close">✕ Закрити</button></div>
+  <p class="l41honest">Чесно, Творцю: онлайн-режим працює, поки програма відкрита на екрані.
+  iOS не дає PWA-програмі безперервно працювати у фоні: коли ти згортаєш додаток, цикли стають на паузу
+  й самі продовжуються при відкритті, а стан зберігається на пристрої. Синхронізація йде з живим сайтом
+  azazelha.github.io/luxortum-world; спільного серверного стану між відвідувачами статичний сайт не має —
+  твій стан живе на твоєму iPhone і переноситься експортом JSON.</p>
+ </div>
+</div>
+<script>
+(function(){
+'use strict';
+var KEY='lux41OnlineV1';
+var SKILLS=[['sync','Синхронізація'],['learn','Навчання онлайн'],['world','Життя світу'],['care','Догляд стану']];
+var state={visits:0,cycles:0,syncs:0,pings:0,auto:false,intervalSec:30,lastSync:'',lastVersion:0,
+ lastPingMs:0,skills:{sync:20,learn:18,world:24,care:16},journal:[]};
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;
+var timer=null,syncing=false;
+var pill=document.getElementById('lux41Pill'),pillText=document.getElementById('lux41PillText');
+var panel=document.getElementById('lux41Panel');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux41Btn';btn.type='button';btn.textContent='🌐 Онлайн-режим';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();render();}
+function say(t){document.getElementById('lux41Say').textContent=t;}
+function law(key,label){try{if(window.LUXLAWS35&&window.LUXLAWS35.check)return window.LUXLAWS35.check(key,label);}catch(e){}return true;}
+function standalone(){return window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+function netInfo(){
+ var c=navigator.connection||{};
+ var parts=[navigator.onLine?'🟢 Онлайн':'🔴 Офлайн'];
+ if(c.effectiveType)parts.push('📶 '+c.effectiveType.toUpperCase());
+ if(c.downlink)parts.push('⬇️ ~'+c.downlink+' Мбіт/с');
+ if(c.rtt)parts.push('⏱ '+c.rtt+' мс');
+ if(state.lastPingMs)parts.push('🏓 пінг '+state.lastPingMs+' мс');
+ return parts;}
+function localStateStats(){
+ var n=0,bytes=0;
+ try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(k&&k.indexOf('lux')===0){n++;bytes+=(localStorage.getItem(k)||'').length;}}}catch(e){}
+ return {keys:n,kb:Math.round(bytes/102.4)/10};}
+function render(){
+ pill.classList.toggle('off',!navigator.onLine);
+ pill.classList.toggle('sync',syncing);
+ pillText.textContent=syncing?'Синхронізація…':(navigator.onLine?'Онлайн':'Офлайн');
+ var chips=[navigator.onLine?'🟢 Онлайн':'🔴 Офлайн',
+  standalone()?'✅ Програма на екрані':'🌐 Браузер',
+  '🔄 Синхронізацій: '+state.syncs,'🧠 Циклів: '+state.cycles,
+  state.lastVersion?'📦 Версія світу: V'+state.lastVersion:'📦 Версія ще не синхронізована',
+  state.auto?'▶ Автопілот: кожні '+state.intervalSec+' с':'⏸ Автопілот вимкнено'];
+ document.getElementById('lux41Chips').innerHTML=chips.map(function(x){
+  return '<span class="l41chip">'+x+'</span>';}).join('');
+ document.getElementById('lux41Net').textContent=netInfo().join(' · ')+'\n'+
+  (state.lastSync?'Остання синхронізація: '+state.lastSync:'Синхронізації ще не було.')+'\n'+
+  (navigator.onLine?'Живий сайт: azazelha.github.io/luxortum-world — програма підтягує свіжу версію світу.'
+                   :'Інтернету немає: світ працює з офлайн-кешу й збереженого стану.');
+ var st=localStateStats();
+ document.getElementById('lux41State').textContent=
+  'Збережених розділів стану LUXORTUM на пристрої: '+st.keys+' (~'+st.kb+' КБ).\n'+
+  'Візитів програми: '+state.visits+'. Стан синхронізується з живим сайтом і зберігається локально.';
+ document.getElementById('lux41Skills').innerHTML=SKILLS.map(function(s){
+  return '<div>'+s[1]+' — <b>'+state.skills[s[0]]+'%</b><div class="l41bar"><i style="width:'+
+   state.skills[s[0]]+'%"></i></div></div>';}).join('');
+ document.getElementById('lux41Log').textContent=state.journal.join('\n');
+ var ab=document.getElementById('lux41Auto');
+ ab.textContent=state.auto?'⏸ Автопілот онлайн':'▶ Автопілот онлайн';
+ ab.classList.toggle('on',!!state.auto);
+ document.getElementById('lux41Interval').value=String(state.intervalSec);
+}
+function weakest(){var w=SKILLS[0][0];SKILLS.forEach(function(s){
+ if(state.skills[s[0]]<state.skills[w])w=s[0];});return w;}
+function grow(key){state.skills[key]=Math.min(100,state.skills[key]+1+Math.floor(Math.random()*3));}
+function fetchLive(){
+ return fetch('milo-services.json?lux41='+Date.now(),{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw new Error('HTTP '+r.status);return r.json();});}
+function sync(manual){
+ if(syncing)return Promise.resolve(false);
+ if(!navigator.onLine){say('🔴 Офлайн, Творцю — синхронізація чекатиме інтернету.');
+  if(manual)journal('🔴 Синхронізацію відкладено: немає інтернету.');render();return Promise.resolve(false);}
+ if(manual&&!law('devCycles','Онлайн-режим: синхронізація')){say('⛔ Синхронізацію зупинено твоїм законом, Творцю.');return Promise.resolve(false);}
+ syncing=true;render();
+ var t0=performance.now();
+ return fetchLive().then(function(d){
+  syncing=false;state.syncs++;state.lastPingMs=Math.max(1,Math.round(performance.now()-t0));
+  state.lastSync=new Date().toLocaleString('uk-UA');
+  var ver=(d&&d.evolutionJournal&&d.evolutionJournal.length)||0;
+  var fresh=ver>state.lastVersion;
+  if(ver)state.lastVersion=ver;
+  grow('sync');
+  journal(fresh?'🔄 Синхронізовано з живим сайтом: знайдено свіжішу версію світу (журнал '+ver+').'
+               :'🔄 Синхронізовано з живим сайтом: версія світу актуальна (журнал '+ver+').');
+  say(fresh?'✨ На живому сайті свіжіша версія світу, Творцю — натисни «Перевірити оновлення».'
+           :'✅ Світ синхронізовано, Творцю. Усе актуально.');
+  save();render();return true;
+ }).catch(function(e){syncing=false;
+  journal('⚠️ Синхронізація не вдалася: '+e.message+'. Світ далі працює локально.');
+  say('⚠️ Не вдалося синхронізуватися — світ працює з кешу й стану на пристрої.');
+  save();render();return false;});
+}
+function ping(){
+ if(!navigator.onLine){say('🔴 Офлайн, Творцю.');render();return;}
+ var t0=performance.now();
+ fetch('milo-services.json?lux41ping='+Date.now(),{cache:'no-store',method:'HEAD'})
+  .catch(function(){return fetchLive();})
+  .then(function(){state.pings++;state.lastPingMs=Math.max(1,Math.round(performance.now()-t0));
+   journal('🏓 Зв’язок із живим сайтом: '+state.lastPingMs+' мс.');
+   say('📶 Зв’язок є, Творцю: '+state.lastPingMs+' мс до живого сайту.');save();render();})
+  .catch(function(){say('⚠️ Живий сайт не відповідає — перевір інтернет.');render();});
+}
+function cycle(auto){
+ if(!law('devCycles','Онлайн-режим: цикл')){say('⛔ Цикл зупинено твоїм законом, Творцю.');setAuto(false);return false;}
+ state.cycles++;
+ var w=weakest();grow(w);
+ var names={sync:'синхронізацію',learn:'навчання онлайн',world:'життя світу',care:'догляд стану'};
+ journal('🧠 Онлайн-цикл №'+state.cycles+': AI підсилив '+names[w]+' до '+state.skills[w]+'%.');
+ say('🧠 Онлайн-цикл №'+state.cycles+' виконано, Творцю.');
+ save();render();
+ if(navigator.onLine)sync(false);
+ return true;
+}
+function setAuto(on,quiet){
+ if(on&&!law('devAutopilot','Онлайн-режим: автопілот')){say('⛔ Автопілот зупинено твоїм законом, Творцю.');on=false;}
+ state.auto=!!on;
+ if(timer){clearInterval(timer);timer=null;}
+ if(state.auto){timer=setInterval(function(){if(!document.hidden)cycle(true);},state.intervalSec*1000);
+  if(!quiet)journal('▶ Онлайн-автопілот увімкнено: цикл кожні '+state.intervalSec+' с, поки програма відкрита.');}
+ else if(!quiet)journal('⏸ Онлайн-автопілот вимкнено.');
+ save();render();
+}
+function checkUpdate(){
+ if(!navigator.onLine){say('🔴 Офлайн — оновлення підтягнеться, коли повернеться інтернет.');return;}
+ say('⬇️ Перевіряю оновлення на живому сайті…');
+ var before=state.lastVersion;
+ sync(true).then(function(ok){
+  var apply=function(){
+   if(state.lastVersion>before){say('✨ Є свіжіша версія світу — перезавантажую програму…');
+    journal('⬇️ Застосовую оновлення світу з живого сайту.');
+    setTimeout(function(){location.reload();},900);}
+   else say('✅ Програма вже на найсвіжішій версії світу, Творцю.');};
+  if('serviceWorker' in navigator){
+   navigator.serviceWorker.getRegistration().then(function(r){
+    if(r)return r.update();}).then(apply).catch(apply);
+  }else apply();
+ });
+}
+pill.onclick=function(){panel.classList.add('open');render();};
+btn.onclick=function(){panel.classList.add('open');render();};
+document.getElementById('lux41Close').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+document.getElementById('lux41Sync').onclick=function(){sync(true);};
+document.getElementById('lux41Ping').onclick=ping;
+document.getElementById('lux41Update').onclick=checkUpdate;
+document.getElementById('lux41Cycle').onclick=function(){cycle(false);};
+document.getElementById('lux41Auto').onclick=function(){setAuto(!state.auto);};
+document.getElementById('lux41Interval').onchange=function(){
+ state.intervalSec=parseInt(this.value,10)||30;
+ journal('⏱ Інтервал онлайн-циклу: '+state.intervalSec+' с.');
+ if(state.auto)setAuto(true,true);save();render();};
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+document.getElementById('lux41Export').onclick=function(){
+ if(!law('accessExport','Онлайн-режим: експорт стану')){say('⛔ Експорт зупинено твоїм законом, Творцю.');return;}
+ var all={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+  if(k&&k.indexOf('lux')===0)all[k]=localStorage.getItem(k);}}catch(e){}
+ download(new Blob([JSON.stringify({module:'LUX-ONLINE-MODE-V41',
+  exported:new Date().toISOString(),online:state,localState:all},null,2)],
+  {type:'application/json'}),'luxortum-iphone-state.json');
+ journal('💾 Стан програми експортовано у JSON — його можна перенести на інший пристрій.');save();render();};
+var imp=document.getElementById('lux41Import');
+document.getElementById('lux41ImportBtn').onclick=function(){imp.click();};
+imp.onchange=function(){
+ var f=imp.files&&imp.files[0];if(!f)return;
+ f.text().then(function(t){var d=JSON.parse(t);
+  if(d.localState)for(var k in d.localState)if(k.indexOf('lux')===0)localStorage.setItem(k,d.localState[k]);
+  journal('⬆️ Стан програми імпортовано з файла. Перезавантажую світ…');save();render();
+  setTimeout(function(){location.reload();},900);
+ }).catch(function(){say('⚠️ Не вдалося імпортувати стан — файл не підходить.');});};
+window.addEventListener('online',function(){
+ journal('🟢 Інтернет повернувся — синхронізую світ.');
+ say('🟢 Знову онлайн, Творцю ✨');render();sync(false);});
+window.addEventListener('offline',function(){
+ journal('🔴 Інтернет зник — світ далі живе офлайн зі збереженим станом.');
+ say('🔴 Офлайн, Творцю. Світ збережено на пристрої.');render();});
+if(navigator.connection&&navigator.connection.addEventListener)
+ navigator.connection.addEventListener('change',render);
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){save();}
+ else{render();if(navigator.onLine)sync(false);}});
+window.addEventListener('pagehide',save);
+if(!state.journal.length)journal('🌐 Онлайн-режим відкрито: індикатор мережі, синхронізація з живим сайтом, онлайн-цикли за законами Творця.');
+render();save();
+if(state.auto)setAuto(true,true);
+if(navigator.onLine)setTimeout(function(){sync(false);},1200);
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux41-online','🌐 Онлайн-режим iPhone'],['lux41-sync','🔄 Синхронізація світу'],
+['lux41-cycles','🧠 Онлайн-цикли AI'],['lux41-update','⬇️ Оновлення з живого сайту']].forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Світ на зв’язку'],[2.8,17,2,'AI живе онлайн'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXONLINE41={open:function(){panel.classList.add('open');render();},state:state,
+ sync:sync,ping:ping,cycle:cycle,setAuto:setAuto,checkUpdate:checkUpdate,render:render};
+})();
+</script>
+
 </body>
 </html>
