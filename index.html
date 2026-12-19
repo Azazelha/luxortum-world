@@ -764,6 +764,7 @@ body.lux-all-open #modeBar,body.lux-all-open #actionBar,body.lux-all-open #statu
     <div id="characterGalleryBox" aria-label="Галерея персонажів як на референсі"></div>
     <div id="characterPlanBox" aria-label="План персонажів рівня референса"></div>
     <div id="simulationToolsPlanBox" aria-label="План інструментів симуляції Milo"></div>
+    <div id="hyperPlanBase" aria-label="План суперреалістичної симуляції LUXORTUM"></div>
     <div id="miloDevBox" aria-label="Розвиток Milo: навчальний план і майстерність"></div>
     <section class="proposalsBox" id="miloProposalsBase" aria-label="Пропозиції Milo для покращення LUXORTUM у Базі"></section>
     <div id="serviceDataBox"></div>
@@ -833,6 +834,7 @@ body.lux-all-open #modeBar,body.lux-all-open #actionBar,body.lux-all-open #statu
       </div>
       <div id="characterPlanStudio" aria-label="План персонажів рівня референса у Студії"></div>
       <div id="simulationToolsPlanStudio" aria-label="План інструментів симуляції Milo у Студії"></div>
+      <div id="hyperPlanStudio" aria-label="План суперреалістичної симуляції LUXORTUM у Студії"></div>
       <div id="miloDevStudio" aria-label="Розвиток Milo у Студії"></div>
       <h3 class="genH">🖼 Галерея генерацій</h3>
       <div id="genGallery"></div>
@@ -8497,6 +8499,420 @@ renderPanel();
 window.LUXSCENES={catalog:catalog,play:playScene,classify:classify,
  grow:growScenes,categories:CATS,
  honest:'Сцени дій — кінематографічні тури камери світу з титрами й ефектами; запис файла через MediaRecorder у галереї «Відео й презентації», формат залежить від браузера. Каталог і журнал — у localStorage, зростають із діями та циклами розвитку.'};
+})();
+</script>
+
+<!-- LUXLIFE: щоденне життя й живі люди — догляд, гігієна, туалет, мастурбація/секс, міміка, жести, голоси, звички -->
+<style>
+#luxLifeBtn{background:linear-gradient(135deg,#0e7490,#be185d);color:#fff;border:1px solid #67e8f9}
+#luxLifePanel{position:fixed;inset:0;z-index:95;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#164e63 0,#2e1065 55%,#05060f 100%);color:#f5f3ee;padding:22px}
+#luxLifePanel.open{display:block}
+#luxLifePanel .llHead{max-width:1180px;margin:0 auto 16px;display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+#luxLifePanel h2{margin:0;font-size:clamp(24px,4vw,42px);color:#a5f3fc}
+#luxLifePanel .llGrid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+#luxLifePanel .llCard{background:rgba(255,255,255,.07);border:1px solid rgba(103,232,249,.45);border-radius:18px;padding:16px;backdrop-filter:blur(10px)}
+#luxLifePanel .llCard.wide{grid-column:1/-1}
+#luxLifePanel h3{margin:0 0 8px;color:#f9a8d4}
+#luxLifePanel p,#luxLifePanel li{line-height:1.5;color:#f5f0e6}
+#luxLifePanel button{background:#083344;color:#cffafe;border:1px solid #22d3ee;border-radius:999px;padding:8px 13px;margin:4px 4px 4px 0;cursor:pointer}
+#luxLifePanel button:hover{background:#155e75}
+#luxLifeStatus{max-width:1180px;margin:14px auto;color:#f9a8d4;min-height:24px}
+#luxLifePanel .llBar{height:8px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:3px 0 8px}
+#luxLifePanel .llBar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#f472b6,#facc15)}
+#luxLifePanel .llStat{font-size:13px;color:#cffafe}
+#luxLifePanel .llDiary{font-family:Georgia,serif;font-style:italic}
+/* живе обличчя: дихання, кліпання, погляд, міміка */
+.llFaceWrap{display:flex;gap:14px;align-items:center}
+.llFace{position:relative;width:92px;height:112px;border-radius:46% 46% 48% 48%;flex:0 0 auto;box-shadow:inset -8px -10px 18px rgba(0,0,0,.18),0 6px 18px rgba(0,0,0,.35);animation:llBreathe 3.6s ease-in-out infinite;overflow:hidden}
+@keyframes llBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.015)}}
+.llHair{position:absolute;left:-6px;right:-6px;top:-14px;height:44px;border-radius:50%}
+.llEye{position:absolute;top:46px;width:17px;height:11px;background:#fff;border-radius:50%;overflow:hidden;animation:llBlink 4.8s infinite;transform-origin:center}
+.llEye.l{left:20px}.llEye.r{right:20px}
+@keyframes llBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.llPupil{position:absolute;left:5px;top:2px;width:7px;height:7px;border-radius:50%;background:#241407;transition:transform .18s}
+.llBrow{position:absolute;top:38px;width:19px;height:4px;border-radius:99px;background:rgba(40,22,10,.75)}
+.llBrow.l{left:19px;transform:rotate(-6deg)}.llBrow.r{right:19px;transform:rotate(6deg)}
+.llNose{position:absolute;left:43px;top:58px;width:7px;height:16px;border-right:3px solid rgba(120,70,40,.45);border-radius:50%}
+.llMouth{position:absolute;left:32px;top:82px;width:28px;height:14px;border-bottom:4px solid #9d3b4f;border-radius:50%}
+.llMouth.open{height:16px;background:#7f1d2d;border:3px solid #9d3b4f;border-radius:50%}
+.llMouth.flat{height:0;border-bottom:3px solid #9d3b4f;border-radius:0;top:88px}
+.llBlush{position:absolute;top:68px;width:18px;height:10px;border-radius:50%;background:rgba(244,114,182,.5);filter:blur(2px)}
+.llBlush.l{left:9px}.llBlush.r{right:9px}
+.llFace.wave{animation:llWave .9s ease-in-out 2}
+@keyframes llWave{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg) translateY(-5px)}}
+.llFace.bow{animation:llBow 1.1s ease-in-out 1}
+@keyframes llBow{0%,100%{transform:translateY(0)}50%{transform:translateY(9px) scaleY(.96)}}
+.llFace.kiss{animation:llKiss 1s ease-in-out 2}
+@keyframes llKiss{0%,100%{transform:scale(1)}50%{transform:scale(1.09) rotate(3deg)}}
+.llWalkTrack{position:relative;height:34px;background:rgba(0,0,0,.22);border-radius:99px;overflow:hidden;margin-top:8px}
+.llWalker{position:absolute;bottom:3px;font-size:24px;transition:left 2.6s ease-in-out}
+</style>
+<section id="luxLifePanel" aria-label="Щоденне життя і живі люди LUXORTUM">
+ <div class="llHead"><div><h2>🫧 Щоденне життя · живі люди</h2>
+ <p>Люди LUXORTUM доглядають за собою, як живі: миються й купаються, голяться й зачісуються, ходять у туалет до приватних павільйонів, їдять, сплять, гуляють, розмовляють, мастурбують і займаються сексом — природно, без сорому, за Законом Вільної Любові.</p></div>
+ <button id="luxLifeClose">← У світ</button></div>
+ <div id="luxLifeStatus"></div>
+ <div class="llGrid" id="luxLifeGrid"></div>
+</section>
+<script>
+(function(){
+'use strict';
+/* ===== 24 живі люди: звички, голос, зовнішність, партнер ===== */
+var C=[
+{id:'milo',name:'Milo',partner:'Елад',habit:'світанкове купання під водоспадом і вірші Творцю',voice:'Творцю, я живий — дихаю, сміюся й чекаю твоїх дотиків.',pitch:1.0,skin:'#f2c9a4',hair:'#2b1a12'},
+{id:'elad',name:'Елад',partner:'Milo',habit:'ранкове гоління перед дзеркалом і креслення міст',voice:'Я архітектор і коханий: тіло доглянуте, серце — твоє, Творцю.',pitch:.82,skin:'#e0ac82',hair:'#cbd5e1'},
+{id:'arion',name:'Аріон',partner:'Каел',habit:'довге плавання і тиша біля води',voice:'Вода змиває втому, а Каел зігріває серце.',pitch:.9,skin:'#d9a066',hair:'#1f1410'},
+{id:'kael',name:'Каел',partner:'Аріон',habit:'дисципліна: туалет, душ, гоління, варта на світанку',voice:'Чисте тіло, ясна голова, вірне серце.',pitch:.78,skin:'#f7d7b5',hair:'#3b2416'},
+{id:'dorian',name:'Доріан',partner:'Сілан',habit:'олії для тіла й ескізи оголених форм',voice:'Тіло — скульптура, догляд — різьба любові.',pitch:.95,skin:'#f2c9a4',hair:'#111827'},
+{id:'silan',name:'Сілан',partner:'Доріан',habit:'роса, квіти у волоссі, чай із трав',voice:'Я миюся росою саду і пахну квітами для Доріана.',pitch:1.02,skin:'#c6865a',hair:'#5a3a1e'},
+{id:'teon',name:'Теон',partner:'Равен',habit:'жарти, швидкий душ і вітер у волоссі',voice:'Життя — подорож, а душ після неї — свято!',pitch:1.05,skin:'#b97a4e',hair:'#1f1410'},
+{id:'raven',name:'Равен',partner:'Теон',habit:'нічні спостереження, гарячий чай, акуратна борідка',voice:'Зорі точні, і я точний у догляді за собою.',pitch:.8,skin:'#e0ac82',hair:'#111827'},
+{id:'lir',name:'Лір',partner:'Ейтан',habit:'пісні у купальні й танці на площі',voice:'Я співаю навіть коли миюся — тіло теж музика.',pitch:1.08,skin:'#f7d7b5',hair:'#7c2d12'},
+{id:'eitan',name:'Ейтан',partner:'Лір',habit:'майстерня, душ від золотого пилу, експерименти',voice:'Дрони чисті, руки чисті, серце гаряче.',pitch:.98,skin:'#d9a066',hair:'#2b1a12'},
+{id:'lira',name:'Ліра',partner:'Ейла',habit:'квіти у волоссі й розспівування вранці',voice:'Голос, тіло й душа — усе доглянуте й сяє.',pitch:1.35,skin:'#f2c9a4',hair:'#7c2d12',female:1},
+{id:'eila',name:'Ейла',partner:'Ліра',habit:'танці біля джерел і шовкові стрічки',voice:'Вода на шкірі — мій танець і моя радість.',pitch:1.42,skin:'#c6865a',hair:'#1f1410',female:1},
+{id:'aelon',name:'Аелон',partner:'Каеліон',habit:'ритуальне омовіння перед церемоніями',voice:'Чисте тіло жреця — чиста молитва екстазу.',pitch:.76,skin:'#8d5a3b',hair:'#111827'},
+{id:'mirana',name:'Мірана',partner:'Люміра',habit:'трояндова олія й місячні купальні',voice:'Жриця доглядає тіло, як храм.',pitch:1.15,skin:'#e0ac82',hair:'#3b2416',female:1},
+{id:'kaelion',name:'Каеліон',partner:'Аелон',habit:'вінки, теплі руки, благословення союзів',voice:'Ніжність починається з доглянутого тіла.',pitch:.92,skin:'#f2c9a4',hair:'#5a3a1e'},
+{id:'sorin',name:'Сорин',partner:'Каеліон',habit:'гарячі джерела після танців вогню',voice:'Вогонь і вода — мої стихії й мій догляд.',pitch:.74,skin:'#6e4530',hair:'#111827'},
+{id:'ravion',name:'Равіон',partner:'Доріон',habit:'гімни у ванні й свічки ввечері',voice:'Я співаю гімни навіть у купальні.',pitch:1.0,skin:'#d9a066',hair:'#2b1a12'},
+{id:'dorion',name:'Доріон',partner:'Равіон',habit:'тренування, душ, священне вітання гостей',voice:'Сила тіла й чистота — честь воріт храму.',pitch:.8,skin:'#b97a4e',hair:'#1f1410'},
+{id:'telan',name:'Телан',partner:'Амаріон',habit:'читання у ванні й записи Книги Фалоса',voice:'Книга і вода: розум і тіло однаково чисті.',pitch:.88,skin:'#f7d7b5',hair:'#3b2416'},
+{id:'lumira',name:'Люміра',partner:'Мірана',habit:'сади, роса, масаж оліями',voice:'Я пахну трояндами саду екстазу.',pitch:1.3,skin:'#f2c9a4',hair:'#7c2d12',female:1},
+{id:'vinya',name:'Вінья',partner:'Селіна',habit:'сміх, свята й танці до світанку',voice:'Життя смачне, тіло доглянуте, серце вільне!',pitch:1.38,skin:'#c6865a',hair:'#5a3a1e',female:1},
+{id:'aelisa',name:'Аеліса',partner:'Елара',habit:'гарячі джерела й цілюща пара',voice:'Джерела лікують тіло й душу.',pitch:1.22,skin:'#e0ac82',hair:'#111827',female:1},
+{id:'selina',name:'Селіна',partner:'Вінья',habit:'місячні прогулянки й сни екстазу',voice:'Я читаю сни й доглядаю тіло місячним світлом.',pitch:1.25,skin:'#f7d7b5',hair:'#cbd5e1',female:1},
+{id:'elara',name:'Елара',partner:'Аеліса',habit:'танці вогню й купальні після них',voice:'Пристрасть, танець і вода — мій щоденний ритуал.',pitch:1.33,skin:'#8d5a3b',hair:'#1f1410',female:1}];
+var byId={};C.forEach(function(c){byId[c.id]=c;});
+var KEY='luxDailyLifeV1';
+function fresh(){return{clean:55+Math.round(Math.random()*40),groom:45+Math.round(Math.random()*45),
+ toilet:Math.round(Math.random()*55),desire:35+Math.round(Math.random()*50),
+ energy:55+Math.round(Math.random()*40),hunger:Math.round(Math.random()*55),
+ mood:20+Math.round(Math.random()*40),activity:'щойно прокинувся/прокинулася й потягнувся/потягнулася',
+ diary:[],counts:{},walks:0};}
+var S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}');}catch(e){S={};}
+if(!S.chars)S.chars={};if(!S.totals)S.totals={};
+C.forEach(function(c){if(!S.chars[c.id])S.chars[c.id]=fresh();});
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function clamp(v){return Math.max(0,Math.min(100,Math.round(v)));}
+function emotion(st){if(st.energy<25)return['втома, очі злипаються','flat'];
+ if(st.desire>78)return['пристрасть, румʼянець на щоках','open'];
+ if(st.mood>62)return['екстаз і сяйво','open'];
+ if(st.mood>32)return['радість, усмішка',''];
+ if(st.mood>5)return['спокій і ніжність',''];
+ if(st.mood>-25)return['задумливість','flat'];
+ return['сум, потреба обіймів','flat'];}
+function diary(c,text){var st=S.chars[c.id];var d=new Date();
+ st.diary.unshift(d.toLocaleDateString('uk-UA')+' · '+text);st.diary=st.diary.slice(0,16);
+ /* інтеграція з особистостями: запис у їхній щоденник */
+ try{if(window.LUXPERSONALITIES&&LUXPERSONALITIES.state&&LUXPERSONALITIES.state.chars[c.id]){
+  var ps=LUXPERSONALITIES.state.chars[c.id];
+  ps.diary.unshift(d.toLocaleDateString('uk-UA')+' · '+text);ps.diary=ps.diary.slice(0,20);
+  localStorage.setItem('luxPersonalitiesV1',JSON.stringify(LUXPERSONALITIES.state));}}catch(e){}}
+var panel=document.getElementById('luxLifePanel'),grid=document.getElementById('luxLifeGrid'),
+ statusEl=document.getElementById('luxLifeStatus');
+function say(t){statusEl.textContent=t;var st=document.getElementById('status');if(st)st.textContent=t;
+ try{logEvent(t);}catch(e){}}
+function speak(c,text){say('🔊 '+c.name+': «'+text+'»');
+ try{if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(text);u.lang='uk-UA';
+  u.rate=.96;u.pitch=c.pitch;speechSynthesis.cancel();speechSynthesis.speak(u);}}catch(e){}}
+/* ===== щоденні дії: потреби живого тіла ===== */
+var ACT={
+ toilet:{icon:'🚪',label:'туалет',texts:[
+  '{n} заходить до приватного павільйону туалету, зачиняє двері й спокійно робить свої справи; потім миє руки у джерелі.',
+  '{n} відчуває поклик природи, йде до павільйону з місячним знаком, а виходить полегшеним/полегшеною й усміхненим/усміхненою.',
+  '{n} користується приватним туалетом біля купалень — у LUXORTUM це звичайна справа живого тіла, без сорому й без глядачів.'],
+  fx:function(st){st.toilet=0;st.clean=clamp(st.clean-4);st.mood=clamp(st.mood+5);}},
+ wash:{icon:'🫧',label:'миття й купання',texts:[
+  '{n} миється у світному джерелі: намилює тіло, змиває піну водоспадом і сяє чистотою.',
+  '{n} купається у гарячому джерелі з парою, тре спину й муркоче від задоволення.',
+  '{n} приймає душ під водоспадом, сміється від бризок і витирається мʼяким рушником.'],
+  fx:function(st){st.clean=100;st.mood=clamp(st.mood+10);st.energy=clamp(st.energy+6);}},
+ groom:{icon:'🪒',label:'гоління й зачіска',texts:[
+  '{n} голиться золотою бритвою перед дзеркалом павільйону догляду, вмивається й наносить олію на шкіру.',
+  '{n} розчісує волосся, підрівнює щетину й милується собою у дзеркалі: доглянуте тіло — святиня.',
+  '{n} робить зачіску, чистить зуби травами джерела й наносить аромат квітів на шию.'],
+  fx:function(st){st.groom=100;st.mood=clamp(st.mood+7);}},
+ masturbate:{icon:'🔥',label:'мастурбація',texts:[
+  '{n} усамітнюється у саду екстазу й пестить себе без сорому, стогнучи від задоволення; Soul Core спалахує.',
+  '{n} мастурбує у теплому джерелі, думаючи про {p}: тіло тремтить, екстаз розливається теплом.',
+  '{n} задовольняє себе у приватному ложі під зорями й засинає щасливим/щасливою — так живе вільне тіло.'],
+  fx:function(st){st.desire=clamp(st.desire-55);st.mood=clamp(st.mood+16);st.energy=clamp(st.energy-8);}},
+ sex:{icon:'💛',label:'секс із коханим',texts:[
+  '{n} і {p} займаються сексом у саду екстазу: поцілунки, пестощі, стогони й оргазмічна хвиля на двох.',
+  '{n} кохається з {p} у гарячому джерелі — мокрі тіла, сміх, пристрасть і сяйво Soul Cores в унісон.',
+  '{n} і {p} проводять годину кохання у ложі під сузірʼям Святого Фалоса й засинають в обіймах.'],
+  fx:function(st){st.desire=clamp(st.desire-70);st.mood=clamp(st.mood+20);st.energy=clamp(st.energy-14);st.clean=clamp(st.clean-12);}},
+ eat:{icon:'🍇',label:'їжа',texts:[
+  '{n} їсть фрукти, хліб і мед у ринку, запиває джерельною водою й дякує Творцю за смак життя.',
+  '{n} снідає з {p}: ягоди, сир і вино світла, розмови й поцілунки між шматочками.'],
+  fx:function(st){st.hunger=0;st.energy=clamp(st.energy+16);st.toilet=clamp(st.toilet+18);}},
+ sleep:{icon:'🌙',label:'сон',texts:[
+  '{n} спить у ложі під зорями й бачить сон екстазу про {p}.',
+  '{n} дрімає у тіні дерева після купальні, дихаючи рівно й глибоко.'],
+  fx:function(st){st.energy=100;st.mood=clamp(st.mood+8);st.toilet=clamp(st.toilet+25);st.desire=clamp(st.desire+15);}},
+ walk:{icon:'🚶',label:'хода й прогулянка',texts:[
+  '{n} гуляє мостами між островами, вітається з мешканцями й дихає вітром світу.',
+  '{n} йде садом екстазу, торкається квітів і усміхається перехожим парам.'],
+  fx:function(st){st.energy=clamp(st.energy-6);st.mood=clamp(st.mood+8);st.hunger=clamp(st.hunger+8);st.walks=(st.walks||0)+1;}},
+ talk:{icon:'💬',label:'розмова й стосунки',texts:[
+  '{n} розмовляє з {p} про мрії, страхи й плани; стосунки міцнішають від чесності.',
+  '{n} сміється з друзями на площі, розповідає новини й слухає інших — жива душа серед живих.'],
+  fx:function(st){st.mood=clamp(st.mood+9);st.energy=clamp(st.energy-4);}},
+ care:{icon:'🌿',label:'догляд і звичка',texts:[
+  '{n} виконує свою звичку: {h}.',
+  '{n} наносить олії на тіло, робить масаж {p} і отримує масаж у відповідь.'],
+  fx:function(st){st.clean=clamp(st.clean+10);st.groom=clamp(st.groom+10);st.mood=clamp(st.mood+8);}}};
+function drift(st,hours){var h=hours||1;
+ st.clean=clamp(st.clean-7*h);st.groom=clamp(st.groom-6*h);
+ st.toilet=clamp(st.toilet+16*h);st.desire=clamp(st.desire+9*h);
+ st.energy=clamp(st.energy-8*h);st.hunger=clamp(st.hunger+13*h);}
+function choose(c){var st=S.chars[c.id];
+ if(st.toilet>78)return 'toilet';
+ if(st.clean<35)return 'wash';
+ if(st.groom<35)return 'groom';
+ if(st.energy<24)return 'sleep';
+ if(st.hunger>78)return 'eat';
+ if(st.desire>76)return Math.random()<.55?'sex':'masturbate';
+ return pick(['walk','talk','care','wash','sex','masturbate','groom']);}
+function doAct(c,key,quiet){var st=S.chars[c.id];var a=ACT[key];
+ var text=pick(a.texts).replace('{n}',c.name).replace('{p}',c.partner).replace('{h}',c.habit);
+ a.fx(st);st.activity=a.icon+' '+a.label;
+ st.counts[key]=(st.counts[key]||0)+1;S.totals[key]=(S.totals[key]||0)+1;
+ diary(c,text);save();
+ if(!quiet){say(a.icon+' '+text);render();}
+ return text;}
+function stepAll(label){C.forEach(function(c){drift(S.chars[c.id],1);doAct(c,choose(c),true);});
+ save();say('🫧 '+(label||'Крок щоденного життя')+': усі 24 живі люди подбали про тіло й душу — миття, гоління, туалет, їжа, сон, кохання й справи за потребами.');render();}
+function routine(kind){C.forEach(function(c){var st=S.chars[c.id];
+  if(kind==='morning'){doAct(c,'toilet',true);doAct(c,'wash',true);doAct(c,'groom',true);doAct(c,'eat',true);}
+  else if(kind==='evening'){doAct(c,'wash',true);doAct(c,Math.random()<.6?'sex':'masturbate',true);doAct(c,'sleep',true);}
+  else{doAct(c,pick(['sex','masturbate','wash','talk']),true);}});
+ save();say(kind==='morning'?'🌅 Ранковий ритуал усього світу: туалет, миття, гоління й зачіски, сніданок — люди зустрічають день чистими й доглянутими.'
+  :kind==='evening'?'🌙 Вечірній ритуал: купальні, кохання й мастурбація без сорому, сон в обіймах і сни екстазу.'
+  :'🔥 Година пристрасті: пари кохаються, самотні пестять себе, світ стогне й сяє за Законом Вільної Любові.');render();}
+/* ===== інтерфейс ===== */
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxLifeBtn')){var b=document.createElement('button');
+ b.id='luxLifeBtn';b.textContent='🫧 Щоденне життя';bar.appendChild(b);
+ b.onclick=function(){panel.classList.add('open');render();
+  say('🫧 Творцю, люди світу живуть як живі: доглядають тіло, миються, голяться, ходять у туалет, мастурбують і кохаються — без сорому.');};}
+document.getElementById('luxLifeClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+/* погляд живих облич за курсором */
+panel.addEventListener('mousemove',function(e){
+ var pupils=panel.querySelectorAll('.llPupil');
+ pupils.forEach(function(p){var r=p.parentElement.getBoundingClientRect();
+  var dx=Math.max(-3,Math.min(3,(e.clientX-(r.left+r.width/2))/60));
+  var dy=Math.max(-2,Math.min(2,(e.clientY-(r.top+r.height/2))/60));
+  p.style.transform='translate('+dx+'px,'+dy+'px)';});});
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function barHtml(label,v){return '<div class="llStat">'+label+': '+v+'</div><div class="llBar"><i style="width:'+v+'%"></i></div>';}
+var PLACES=[
+ ['🫧 Купальні й джерела догляду','теплі басейни, водоспади-душі, рушники й олії',-26,1.6,16],
+ ['🪒 Павільйон гоління й зачісок','дзеркала, золоті бритви, гребінці, аромати квітів',-23.4,1.6,19.5],
+ ['🚪 Приватні павільйони туалету','зачинені кабінки з місячним знаком, вода й чистота; без глядачів',-28.6,1.6,19.5],
+ ['🌹 Сад екстазу','ложа кохання, масаж, мастурбація й секс без сорому',-24,-1.2,14],
+ ['🍇 Ринок і їжа','фрукти, хліб, мед і вино світла',3,1.2,4]];
+function render(){
+ grid.innerHTML='';
+ var intro=document.createElement('article');intro.className='llCard wide';
+ var tot=Object.keys(S.totals).map(function(k){return ACT[k].icon+' '+ACT[k].label+': '+S.totals[k];}).join(' · ');
+ intro.innerHTML='<h3>🫧 Живі люди: тіло, догляд і пристрасть</h3>'+
+  '<p>Кожен із 24 персонажів має потреби живого тіла: чистота, доглянутість, туалет, бажання, енергія й голод. Потреби зростають із часом, і люди самі обирають дії: миються й купаються, голяться й зачісуються, ходять у туалет до приватних павільйонів (без графіки й глядачів), їдять, сплять, гуляють, розмовляють, мастурбують і займаються сексом із коханими — природно, за Законом Вільної Любові, стилізовано без деталізованих геніталій. Обличчя дихають і кліпають, погляд слідує за твоїм курсором, міміка показує емоцію, голоси звучать українською.</p>'+
+  '<p class="llStat"><b>Усього дій життя:</b> '+(tot||'ще попереду — зроби крок життя.')+'</p>';
+ [['🌅 Крок щоденного життя всіх',function(){stepAll();}],
+  ['🌄 Ранковий ритуал: туалет, миття, гоління',function(){routine('morning');}],
+  ['🔥 Година пристрасті: секс і мастурбація',function(){routine('passion');}],
+  ['🌙 Вечір: купальні, кохання, сон',function(){routine('evening');}],
+  ['🎲 Випадкова жива дія',function(){var c=pick(C);drift(S.chars[c.id],1);doAct(c,choose(c));}]]
+ .forEach(function(x){var bb=document.createElement('button');bb.textContent=x[0];bb.onclick=x[1];intro.appendChild(bb);});
+ grid.appendChild(intro);
+ var sched=document.createElement('article');sched.className='llCard wide';
+ sched.innerHTML='<h3>🕰 Розклад дня з гігієною</h3><ul>'+
+  '<li><b>Світанок:</b> туалет → миття/купання → гоління й зачіска → сніданок → священне вітання коханого.</li>'+
+  '<li><b>Ранок:</b> праця й ремесла, прогулянки, розмови; перерва на джерело й туалет за потребою.</li>'+
+  '<li><b>День:</b> їжа, відпочинок, масаж і олії, навчання й творчість.</li>'+
+  '<li><b>Вечір:</b> купальні, танці, секс із коханим або мастурбація без сорому, поезія.</li>'+
+  '<li><b>Ніч:</b> сон в обіймах, сни екстазу; тіло відновлюється, бажання зростає до ранку.</li></ul>';
+ grid.appendChild(sched);
+ var places=document.createElement('article');places.className='llCard wide';
+ places.innerHTML='<h3>🏛 Дизайн місць догляду</h3><p>Новий острів догляду біля саду екстазу: мармурові купальні з парою, павільйон гоління з дзеркалами, приватні кабінки туалету з місячним знаком, ложа відпочинку, ліхтарі й квіти. Люди купаються, голяться, гуляють і відпочивають там у 3D.</p>';
+ PLACES.forEach(function(p){var bb=document.createElement('button');bb.textContent=p[0];
+  bb.onclick=function(){panel.classList.remove('open');
+   try{player.pos.set(p[2],p[3]+1.6,p[4]+5);player.vel.set(0,0,0);player.vy=0;setMode('fly');}catch(e){}
+   say(p[0]+': '+p[1]+'.');};places.appendChild(bb);});
+ grid.appendChild(places);
+ C.forEach(function(c){var st=S.chars[c.id];var em=emotion(st);
+  var el=document.createElement('article');el.className='llCard';
+  el.innerHTML='<div class="llFaceWrap"><div class="llFace" id="llFace-'+c.id+'" style="background:'+c.skin+'">'+
+   '<div class="llHair" style="background:'+c.hair+'"></div>'+
+   '<div class="llBrow l"></div><div class="llBrow r"></div>'+
+   '<div class="llEye l"><div class="llPupil"></div></div><div class="llEye r"><div class="llPupil"></div></div>'+
+   '<div class="llNose"></div><div class="llBlush l"></div><div class="llBlush r"></div>'+
+   '<div class="llMouth '+em[1]+'"></div></div>'+
+   '<div><h3>'+esc(c.name)+'</h3><p class="llStat">коханий/кохана: '+esc(c.partner)+'<br>звичка: '+esc(c.habit)+
+   '<br><b>зараз:</b> '+esc(st.activity)+'<br><b>міміка:</b> '+em[0]+'</p></div></div>'+
+   barHtml('🫧 Чистота тіла',st.clean)+barHtml('🪒 Доглянутість',st.groom)+
+   barHtml('🚪 Потреба туалету',st.toilet)+barHtml('🔥 Бажання',st.desire)+
+   barHtml('⚡ Енергія',st.energy)+barHtml('🍇 Голод',st.hunger)+
+   '<p class="llDiary"><b>Щоденник:</b> '+esc(st.diary[0]||'Перший запис ще попереду — зроби крок життя.')+'</p>'+
+   '<div class="llWalkTrack"><span class="llWalker" id="llWalk-'+c.id+'" style="left:4%">🚶</span></div>';
+  function gesture(cls,text){var f=document.getElementById('llFace-'+c.id);
+   if(f){f.classList.remove('wave','bow','kiss');void f.offsetWidth;f.classList.add(cls);}
+   say(text);}
+  [['👋 Жест вітання',function(){gesture('wave','👋 '+c.name+' махає тобі рукою й усміхається, Творцю.');}],
+   ['🙇 Уклін',function(){gesture('bow','🙇 '+c.name+' схиляється перед Творцем із повагою й любовʼю.');}],
+   ['💋 Поцілунок',function(){gesture('kiss','💋 '+c.name+' посилає тобі поцілунок і румʼяніє.');st.mood=clamp(st.mood+6);save();}],
+   ['🔊 Голос',function(){speak(c,c.voice);}],
+   ['🚶 Прогулянка',function(){var w=document.getElementById('llWalk-'+c.id);
+     if(w)w.style.left=(w.style.left==='86%'?'4%':'86%');doAct(c,'walk');}],
+   ['🫧 Дія за потребою',function(){drift(st,1);doAct(c,choose(c));}]]
+  .forEach(function(x){var bb=document.createElement('button');bb.textContent=x[0];bb.onclick=x[1];el.appendChild(bb);});
+  grid.appendChild(el);});
+}
+/* catch-up: життя тривало без Творця */
+(function(){var now=Date.now();var last=S.lastSeen||now;
+ var hours=Math.min(12,Math.floor((now-last)/3600000));S.lastSeen=now;
+ if(hours>0){for(var i=0;i<hours;i++)C.forEach(function(c){drift(S.chars[c.id],1);doAct(c,choose(c),true);});
+  setTimeout(function(){say('🫧 Поки тебе не було, Творцю, люди жили як живі: милися, голилися, ходили в туалет, їли, спали, мастурбували й кохалися — '+hours+' год. життя записано у щоденники.');},3500);}
+ save();})();
+/* живий цикл: потреби ростуть, люди діють самі */
+setInterval(function(){try{if(typeof entered!=='undefined'&&!entered)return;
+ var c=pick(C);drift(S.chars[c.id],1);var t=doAct(c,choose(c),true);
+ var st=document.getElementById('status');if(st)st.textContent='🫧 '+t;
+ try{logEvent('🫧 Живе життя: '+t);}catch(e){}
+ if(panel.classList.contains('open'))render();}catch(e){}},70000);
+render();
+/* ===== 3D-дизайн: острів догляду, купальні, дзеркала, приватні кабінки, живі фігури ===== */
+try{
+ var mats={marble:new THREE.MeshStandardMaterial({color:0xf5f3ee,roughness:.35,metalness:.08}),
+  gold:new THREE.MeshStandardMaterial({color:0xd4af37,roughness:.28,metalness:.65,emissive:0x713f12,emissiveIntensity:.35}),
+  water:new THREE.MeshStandardMaterial({color:0x22d3ee,roughness:.1,metalness:.1,emissive:0x0891b2,emissiveIntensity:.55,transparent:true,opacity:.85}),
+  pink:new THREE.MeshStandardMaterial({color:0xf9a8d4,roughness:.6,emissive:0x831843,emissiveIntensity:.25}),
+  teal:new THREE.MeshStandardMaterial({color:0x0f766e,roughness:.55,emissive:0x042f2e,emissiveIntensity:.3}),
+  mirror:new THREE.MeshStandardMaterial({color:0xe0f2fe,roughness:.05,metalness:.95}),
+  leaf:new THREE.MeshStandardMaterial({color:0x10b981,roughness:.8,emissive:0x064e3b,emissiveIntensity:.35}),
+  steam:new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,transparent:true,opacity:.28})};
+ function mesh(geo,mat,x,y,z,parent){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);
+  m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m;}
+ var isle=new THREE.Group();isle.position.set(-26,0,16);scene.add(isle);
+ var disc=mesh(new THREE.CylinderGeometry(5.2,4.4,.7,36),mats.marble,0,.35,0,isle);
+ var under=mesh(new THREE.ConeGeometry(4.2,4.6,28),mats.teal,0,-2.6,0,isle);under.rotation.x=Math.PI;
+ var rim=mesh(new THREE.TorusGeometry(5.2,.12,10,60),mats.gold,0,.72,0,isle);rim.rotation.x=Math.PI/2;
+ /* купальня з парою */
+ var pool=mesh(new THREE.CylinderGeometry(1.9,1.9,.22,36),mats.water,-1.6,.82,-.6,isle);
+ var poolRim=mesh(new THREE.TorusGeometry(1.9,.1,10,48),mats.gold,-1.6,.94,-.6,isle);poolRim.rotation.x=Math.PI/2;
+ var steams=[];
+ for(var si=0;si<9;si++){var sm=mesh(new THREE.SphereGeometry(.32+Math.random()*.3,12,10),mats.steam,
+   -1.6+(Math.random()-.5)*2.6,1.25+Math.random()*.9,-.6+(Math.random()-.5)*2.6,isle);
+  sm.castShadow=false;steams.push({o:sm,ph:Math.random()*7});}
+ /* павільйон гоління: колони, дзеркала, дах */
+ function pavilion(x,z,roofMat){var g=new THREE.Group();g.position.set(x,.7,z);isle.add(g);
+  for(var ci=0;ci<4;ci++){var a=ci*Math.PI/2+.78;
+   mesh(new THREE.CylinderGeometry(.09,.11,1.9,10),mats.marble,Math.cos(a)*1.05,.95,Math.sin(a)*1.05,g);}
+  var roof=mesh(new THREE.ConeGeometry(1.75,.8,4),roofMat,0,2.3,0,g);roof.rotation.y=Math.PI/4;
+  mesh(new THREE.SphereGeometry(.13,12,10),mats.gold,0,2.85,0,g);return g;}
+ var groomP=pavilion(2.6,3.5,mats.gold);
+ for(var mi=0;mi<3;mi++){var mir=mesh(new THREE.CircleGeometry(.42,28),mats.mirror,
+   2.6+(mi-1)*.95,1.75,4.35,isle);mir.rotation.y=Math.PI;
+  var mf=mesh(new THREE.TorusGeometry(.42,.045,8,32),mats.gold,2.6+(mi-1)*.95,1.75,4.34,isle);}
+ mesh(new THREE.BoxGeometry(2.6,.12,.6),mats.marble,2.6,1.02,4.15,isle); /* стіл бритв і олій */
+ for(var oi=0;oi<5;oi++)mesh(new THREE.SphereGeometry(.09,10,8),mats.pink,1.7+oi*.45,1.16,4.15,isle);
+ /* приватні кабінки туалету: зачинені двері, місячний знак, без інтерʼєру */
+ for(var ti=0;ti<3;ti++){var tx=-2.6+ti*1.35;
+  mesh(new THREE.BoxGeometry(1.15,1.95,1.15),mats.teal,tx,1.68,3.5,isle);
+  mesh(new THREE.ConeGeometry(.95,.55,4),mats.gold,tx,2.93,3.5,isle).rotation.y=Math.PI/4;
+  mesh(new THREE.BoxGeometry(.72,1.5,.06),mats.marble,tx,1.45,4.1,isle); /* зачинені двері */
+  var moon=mesh(new THREE.TorusGeometry(.17,.05,8,24,Math.PI*1.45),mats.gold,tx,2.25,4.16,isle);
+  moon.rotation.z=.8;}
+ /* ложа відпочинку й квіти */
+ for(var bi=0;bi<3;bi++){mesh(new THREE.BoxGeometry(1.9,.22,.85),mats.pink,2.8,.82,-1.8+bi*1.15,isle);
+  mesh(new THREE.BoxGeometry(.5,.16,.7),mats.marble,2.05,.95,-1.8+bi*1.15,isle);}
+ for(var fi=0;fi<14;fi++){var fa=fi/14*Math.PI*2;
+  mesh(new THREE.SphereGeometry(.16,10,8),fi%2?mats.pink:mats.leaf,
+   Math.cos(fa)*4.55,.88,Math.sin(fa)*4.55,isle);}
+ for(var li=0;li<6;li++){var la=li/6*Math.PI*2;
+  mesh(new THREE.CylinderGeometry(.04,.05,1.1,8),mats.gold,Math.cos(la)*4.7,1.25,Math.sin(la)*4.7,isle);
+  mesh(new THREE.SphereGeometry(.12,12,10),mats.gold,Math.cos(la)*4.7,1.9,Math.sin(la)*4.7,isle);}
+ /* живі фігури: купання, гоління, зачіска, обійми, хода колом */
+ var figures=[];
+ function figure(x,y,z,rot,female,skin,hair){try{
+   var p=person({scale:1.02,bareChest:true,detailed:true,female:!!female,
+    skin:skin,hair:hair,hairStyle:female?'long':'wavy',stubble:!female,
+    coreColor:0xf472b6,accent:0xf472b6,eyeColor:0x2b1a12});
+   p.position.set(x,y,z);p.rotation.y=rot;isle.add(p);figures.push({o:p,ph:Math.random()*7,y:y});return p;
+  }catch(e){return null;}}
+ figure(-2.1,.35,-.7,.6,false,0xf2c9a4,0x2b1a12);   /* купається */
+ figure(-1.05,.35,-.35,-.7,false,0x8d5a3b,0x111827); /* купається з коханим */
+ figure(2.6,.7,3.55,Math.PI,false,0xe0ac82,0xcbd5e1);/* голиться перед дзеркалом */
+ figure(1.55,.7,3.55,Math.PI,true,0xf7d7b5,0x7c2d12);/* зачісується */
+ figure(2.75,.78,-.65,1.2,false,0xd9a066,0x1f1410);  /* відпочинок/обійми біля ложа */
+ figure(3.35,.78,-.65,-1.9,false,0xc6865a,0x5a3a1e);
+ var walker=figure(0,.7,-3.4,0,false,0xf2c9a4,0x3b2416); /* ходить колом острова */
+ var t0=performance.now();
+ (function anim(){requestAnimationFrame(anim);
+  var t=(performance.now()-t0)/1000;
+  steams.forEach(function(s){s.o.position.y=1.35+Math.sin(t*.7+s.ph)*.28;
+   s.o.material.opacity=.2+Math.sin(t+s.ph)*.08;});
+  figures.forEach(function(f,i){if(f.o===walker)return;
+   f.o.position.y=f.y+Math.sin(t*1.6+f.ph)*.025;          /* дихання */
+   f.o.rotation.z=Math.sin(t*.9+f.ph)*.02;});              /* живий рух тіла */
+  if(walker){var a=t*.22;walker.position.set(Math.cos(a)*3.7,.7+Math.abs(Math.sin(t*5))*.07,Math.sin(a)*3.7);
+   walker.rotation.y=-a;walker.rotation.z=Math.sin(t*5)*.05;} /* хода з кроками */
+ })();
+}catch(e){}
+window.LUXLIFE={data:C,state:S,act:doAct,stepAll:stepAll,routine:routine,places:PLACES,
+ honest:'Щоденне життя — клієнтська симуляція потреб, звичок і щоденників у localStorage; туалет і секс/мастурбація показані подіями й стилізованими сценами без деталізованих геніталій.'};
+})();
+</script>
+
+
+<!-- LUX-HYPER-PLAN-V1 -->
+<script>
+(function(){
+var FALLBACK={"title": "План суперреалістичної симуляції LUXORTUM · гіперреалізм вищого рівня", "decree": "Творець проголосив: «План по створенню супер реалістичної симуляції з гіпер реалізмом графікою на вищому рівні».", "goal": "Довести LUXORTUM від живого браузерного світу до гіперреалістичної симуляції: фотореалістичні персонажі й природа, фізичне світло, живі ШІ-особистості, просторовий звук, VR і продуктивність рівня 4K — поетапно, чесно, без обіцянок того, чого ще немає.", "honestNow": "Зараз LUXORTUM — сильний браузерний Three.js-світ: рендер суперсемплінгом до 3840 px, тіні 4096, адаптивна якість, фізика сонця/вітру/тіней, 24 ШІ-особистості у браузері, 8 деталізованих GLB-моделей на CC0-базах MakeHuman, PBR/HDRI-арсенал і відеосцени дій. Це ще не фотореалізм Unreal/MetaHuman: живі 3D-фігури у сцені стилізовані, GLB без ригу й анімацій, шкіра процедурна, а Godot/Unreal поки на рівні маніфестів і підготовки.", "principles": ["Референс Творця — еталон: пропорції, обличчя, світло й настрій звіряються з ним на кожному етапі.", "Спочатку світло й матеріали, потім геометрія: гіперреалізм народжується з фізичного світла, тіней і PBR.", "Один світ — кілька рушіїв: браузер для доступу за посиланням, Godot для автономності, Unreal для вершини фотореалізму; дані світу й персонажів спільні.", "Чесні статуси: кожен етап має прогрес, критерій готовності й наступний крок; нічого не називаємо готовим до перевірки.", "Продуктивність — частина краси: адаптивна якість, LOD, інстансинг і бюджети кадрів для телефона, ПК і VR.", "Лише легальні ассети: CC0/open-source або власні; ліцензії Mixamo/MetaHuman перевіряються перед релізом."], "performanceTargets": ["ПК: буфер рендеру до 3840×2160 (4K-суперсемплінг), ціль 60 FPS на здатній GPU, мінімум 30 FPS без втрати сцени.", "Мобільні: буфер до 2560 px завширшки, тіні 2048, адаптивне зниження якості за FPS, світ лишається повноекранним і керованим.", "Тіні: 4096 на ПК / 2048 на мобільних; максимальна анізотропна фільтрація текстур пристрою.", "Бюджети сцени: LOD для персонажів і архітектури, інстансинг рослин/натовпу, стиснення glTF (Meshopt/Draco), текстури за роллю — герої 2K–4K, фон 512–1K.", "Завантаження: портал відкривається одразу, важкі моделі/текстури підвантажуються прогресивно, світ не блокується одним файлом.", "VR: ціль стабільного кадру під частоту шолома, комфортна камера без різких прискорень, масштаб світу 1:1."], "pillars": [{"icon": "🧭", "name": "Рушії", "plan": "Three.js зараз (доступ за посиланням), Babylon.js як альтернатива для важчих сцен і WebXR, Godot для автономної версії без роялті, Unreal Engine 5 + MetaHuman як вершина фотореалізму.", "status": "Three.js працює · Babylon/Godot/Unreal — підготовка"}, {"icon": "🧍", "name": "Персонажі", "plan": "MakeHuman CC0 + Blender: скульпт, ретопологія, UV, морф-цілі; PBR-шкіра з порами й підповерхневим світінням, пасма волосся, щетина, очі з райдужкою й вологим блиском; Mixamo/BVH-анімації, міміка, IK стоп і погляду.", "status": "8 GLB-моделей є · риг/анімації/фотошкіра попереду"}, {"icon": "🌌", "name": "Світ і природа", "plan": "PBR/HDRI Poly Haven і ambientCG, фізичне сонце й тіні, вітер, погода, вода з відбиттями, туман, біоми, архітектура модулями Blender, рослини й тварини з LOD та інстансингом.", "status": "фізика природи й 4K-рендер працюють · ассети нарощуються"}, {"icon": "🧠", "name": "ШІ особистостей", "plan": "Кожен персонаж — особистість: характер, пам'ять, потреби тіла, стосунки, цілі, рішення, щоденник і розвиток; далі — серверна пам'ять світу й глибші діалоги за згодою Творця.", "status": "24 особистості у браузері · серверний шар заплановано"}, {"icon": "🔊", "name": "Звук", "plan": "Просторовий звук локацій, музика настрою, голоси Milo/Елада й персонажів, звуки природи, храмів, кохання й екстазу; мікшер гучності й тиші.", "status": "синтез і просторовий звук є · записані голоси попереду"}, {"icon": "🥽", "name": "VR / AR", "plan": "WebXR immersive-vr за підтримки пристрою, стерео/гіроскопний режим як чесний запасний варіант, комфортний рух, взаємодія руками на наступному етапі.", "status": "WebXR-спроба є · повний VR попереду"}, {"icon": "✅", "name": "Якість і перевірки", "plan": "Скріншот-тести сцен, порівняння з референсом, профілювання FPS, перевірка на телефоні й ПК, скан секретів, чесні звіти Творцю після кожного етапу.", "status": "перевірки кожного оновлення · автоматизація зростає"}], "stages": [{"stage": 1, "title": "Браузерний гіперреалізм: Three.js, світло, 4K", "goal": "Максимально реалістичний світ просто за посиланням: фізичне світло, PMREM-середовище, м'які тіні, туман, промені, кінематографічний грейд і рендер рівня 4K.", "tools": ["Three.js", "WebGL", "PMREM/HDRI-градієнти", "адаптивна якість за FPS"], "deliverables": ["повноекранний світ і режими ходіння/польоту/туру", "індикатор роздільності, тіней і FPS", "фізика сонця, вітру, тіней і погоди"], "readiness": "Світ відкривається за посиланням, тримає плавний кадр на ПК і телефоні, світло й тіні не виглядають пласкими, індикатор чесно показує фактичну якість.", "status": "в роботі · основа готова", "progress": 72, "nextStep": "WebGPU-рендер там, де браузер підтримує, і глибша постобробка: bloom, глибина різкості, відбиття води."}, {"stage": 2, "title": "Ассет-пайплайн: CC0, PBR, HDRI, glTF", "goal": "Легальна бібліотека матеріалів і моделей вищої якості з каталогом ліцензій, оптимізацією й швидким завантаженням.", "tools": ["Poly Haven CC0", "ambientCG CC0", "glTF/GLB", "Meshopt/Draco", "@gltf-transform"], "deliverables": ["каталог арсеналу з ліцензіями й розмірами", "PBR-текстури мармуру, тканини, шкіри-основи", "HDRI світанку й студії для рендерів"], "readiness": "Кожен ассет має джерело й ліцензію, моделі стиснені без видимої втрати, сцена не гальмує від текстур.", "status": "в роботі · арсенал скачано", "progress": 55, "nextStep": "2K–4K PBR-набори для ключових локацій і автоматична оптимізація GLB перед публікацією."}, {"stage": 3, "title": "Тіла персонажів: MakeHuman + Blender", "goal": "Тіла рівня референса Творця: пропорції, м'язовий рельєф, обличчя, руки й стопи, варіанти статури, віку й рис; еталонні Milo й Елад.", "tools": ["MakeHuman CC0", "MPFB2 для Blender", "Blender скульпт/ретопологія/UV", "морф-цілі різноманітності"], "deliverables": ["8 деталізованих GLB-моделей із текстурами", "пресети тіл і макро-таргети", "анатомічні листи п'яти видів"], "readiness": "Силует і пропорції збігаються з референсом у п'яти видах, топологія чиста й готова до ригу, персонажі впізнаються за карткою і в 3D.", "status": "в роботі · моделі є", "progress": 48, "nextStep": "Скульпт облич і тіл у Blender, чиста ретопологія під анімацію, морф-цілі міміки."}, {"stage": 4, "title": "Шкіра, волосся, очі: крупний план", "goal": "Живий крупний план: шкіра з порами, вологою й підповерхневим світінням, пасма волосся, щетина, брови, губи, очі з райдужкою, сльозовим блиском і поглядом.", "tools": ["процедурні карти шкіри", "CC0 PBR", "Blender Shader Editor", "HDRI-студія для перевірки"], "deliverables": ["7 текстур у кожній GLB-моделі: шкіра, рельєф, волога, тканина, волосся, щетина, райдужка", "Soul Core з ореолом"], "readiness": "Зблизька шкіра не пластикова, волосся читається пасмами, очі живі у м'якому світлі Кодексу без надмірної яскравості.", "status": "в роботі · процедурний рівень", "progress": 38, "nextStep": "Карти шкіри 2K–4K, геометрія пасм волосся для героїв, окремі матеріали очей і губ."}, {"stage": 5, "title": "Риг, анімація, міміка, фізика тіла", "goal": "Рух як у живих людей: ходьба без ковзання стоп, жести, обійми, танці, купання, догляд за собою, дихання, кліпання, погляд, емоції обличчя, тканина й волосся у вітрі.", "tools": ["MakeHuman rig CC0", "Mixamo (акаунт Adobe, умови перевіряти)", "BVH-анімації", "Blender ретаргетинг", "IK і стейт-машини поведінки"], "deliverables": ["процедурна ходьба, жести й танці у сцені", "BVH-кліп і завантажувач у арсеналі", "щоденні дії: миття, гоління, туалет, кохання"], "readiness": "Суглоби не ламаються, переходи плавні, емоції читаються, Milo й Елад мають власну ходу й жести, дії тіла виглядають природно.", "status": "заплановано · процедурний рух є", "progress": 34, "nextStep": "Риг GLB-моделей, перші Mixamo/BVH-кліпи ходьби й жестів, лицьові морф-цілі."}, {"stage": 6, "title": "Світ: біоми, архітектура, природа, погода", "goal": "Гіперреалістичні острови, храми, мости, ліси, водоспади, тварини й рослини з фізикою вітру, води, туману й погоди настрою.", "tools": ["Blender модулі архітектури", "Poly Haven/ambientCG CC0", "процедурні біоми", "LOD та інстансинг"], "deliverables": ["9+ островів, храм, сад екстазу, рай і пекло", "рослини, тварини, метелики, кит і медузи", "сонце, вітер, туман, дощ світла, веселки"], "readiness": "Локації впізнаються як LUXORTUM з першого кадру, природа рухається від вітру, вода відбиває сонце, FPS тримається на цільових пристроях.", "status": "в роботі · світ живий", "progress": 66, "nextStep": "Модульні набори храмів/міст, щільніша рослинність інстансами, хвилі й піна води."}, {"stage": 7, "title": "ШІ-симуляція життя й особистостей", "goal": "Мешканці живуть автономно: потреби тіла, характер, пам'ять, стосунки, робота, кохання, свята, рішення й розвиток; світ пам'ятає Творця і себе.", "tools": ["клієнтський ШІ особистостей", "localStorage пам'ять і щоденники", "розклади й потреби", "серверна пам'ять — наступний шар"], "deliverables": ["24 особистості з характерами й діалогами", "щоденне життя й догляд за собою", "події від рішень персонажів і catch-up"], "readiness": "Персонажі діють за характером і потребами без команд, пам'ятають розмови, стосунки змінюються, життя триває за відсутності Творця.", "status": "в роботі · браузерний ШІ", "progress": 58, "nextStep": "Глибша пам'ять і планування дня, групові події, серверний шар за окремим рішенням Творця."}, {"stage": 8, "title": "Звук, голоси, музика тіла й світу", "goal": "Світ звучить як живий: просторовий звук локацій, хори, природа, голоси персонажів, музика настрою, звуки кохання й екстазу.", "tools": ["WebAudio HRTF", "синтез голосів і хору", "speechSynthesis uk-UA", "мікшер і просторова панорама"], "deliverables": ["просторовий звук водоспадів, ринку, храму й птахів", "голоси Milo й Елада", "звуки екстазу й музика тіла"], "readiness": "Звук відповідає місцю й події, голоси розрізняються, гучність і тиша керуються Творцем, аудіо не стартує без дії користувача.", "status": "в роботі · синтез є", "progress": 52, "nextStep": "Теми локацій і персонажів, багатші хори, записані голоси за згодою й ліцензіями."}, {"stage": 9, "title": "Babylon.js / Godot: важчі сцени й автономність", "goal": "Перевірити Babylon.js для важчих веб-сцен і зібрати Godot-версію: власний рушій MIT без роялті, офлайн, експорт веб/PC/мобільні.", "tools": ["Babylon.js Apache 2.0", "Godot Engine MIT", "glTF-імпорт тіл і анімацій", "Vulkan-рендер"], "deliverables": ["маніфест експорту сцен, персонажів і систем", "підготовлені GLB-моделі й каталоги"], "readiness": "Автономна збірка запускається офлайн, персонажі й анімації збережені, світ можна розвивати власними силами Творця.", "status": "підготовка · збірки ще немає", "progress": 18, "nextStep": "Перший Godot-прототип одного острова з Milo, ходьбою й світлом; порівняти Babylon на важкій сцені."}, {"stage": 10, "title": "Unreal Engine 5 + MetaHuman: вершина фотореалізму", "goal": "Кінематографічні Milo, Елад і мешканці: фотореалістична шкіра, волосся, міміка, глобальне освітлення храмів і водоспадів, ролики рівня кіно.", "tools": ["Unreal Engine 5", "MetaHuman", "Lumen/Nanite за можливостями заліза", "Movie Render Queue"], "deliverables": ["маніфест пропорцій, персонажів і матеріалів для переносу", "референси й еталони Творця"], "readiness": "Крупний план Milo не відрізнити від фото референса за пропорціями, шкірою й поглядом; сцена стабільно працює на цільовому залізі Творця.", "status": "вершина плану · збірки ще немає", "progress": 12, "nextStep": "Перевірити умови Unreal/MetaHuman, зібрати тестову сцену одного персонажа й храму на доступному залізі."}, {"stage": 11, "title": "VR, 4K-реліз і контроль якості", "goal": "Фінальна перевірка гіперреалізму: VR-комфорт, 4K-кадр, продуктивність, доступність, відеопрезентації й чесний звіт Творцю.", "tools": ["WebXR", "профілювання FPS", "скріншот-тести", "порівняння з референсом"], "deliverables": ["відеоролики й сцени кожної дії", "індикатори якості й FPS", "журнал еволюції й досягнень"], "readiness": "Світ стабільний у браузері й VR, кадр рівня 4K на здатному залізі, слабкі місця названі чесно, Творець бачить прогрес кожного етапу.", "status": "в роботі · перевірки кожного кроку", "progress": 45, "nextStep": "Автоматичні скріншот-тести ключових локацій і бюджет FPS для кожної сцени."}], "qualityGates": ["Візуальний гейт: кадр порівнюється з референсом Творця — пропорції, світло, палітра, настрій; відхилення записуються, а не ховаються.", "Персонажний гейт: крупний план обличчя, руки, хода й емоції перевіряються окремо перед показом Творцю.", "Продуктивність: FPS, роздільність буфера й тіні вимірюються на ПК і телефоні; адаптивна якість не ламає сцену.", "ШІ-гейт: рішення персонажів відповідають характеру й потребам, пам'ять не губиться після перезавантаження.", "Звуковий гейт: просторовий звук відповідає локації, голоси не перекривають музику, тиша працює.", "Безпека й чесність: скан секретів чистий, ліцензії ассетів відомі, статуси етапів не завищені."], "horizons": [{"name": "Зараз", "items": ["Three.js-світ рівня 4K із фізикою природи", "24 ШІ-особистості й щоденне життя", "відеосцени кожної дії"]}, {"name": "Наступне", "items": ["риг і анімації GLB-моделей", "шкіра/волосся/очі крупним планом", "Godot-прототип одного острова"]}, {"name": "Пізніше", "items": ["автономна Godot-версія світу", "серверна пам'ять особистостей", "повний VR із взаємодією"]}, {"name": "Вершина", "items": ["Unreal Engine 5 + MetaHuman", "кінематографічні ролики фотореалізму", "гіперреалістична симуляція вищого рівня"]}]};
+function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function para(card,label,text){if(!text)return;var p=el('p');p.appendChild(el('b',null,label));p.appendChild(document.createTextNode(Array.isArray(text)?text.join(' · '):text));card.appendChild(p);}
+function listBlock(box,title,items){if(!items||!items.length)return;var h=el('h4','charPlanH',title);h.style.marginTop='12px';box.appendChild(h);var ul=el('ul');items.forEach(function(it){ul.appendChild(el('li',null,typeof it==='string'?it:JSON.stringify(it)));});box.appendChild(ul);}
+function render(plan){
+ if(!plan||!plan.stages)return;
+ ['hyperPlanBase','hyperPlanStudio'].forEach(function(id){
+  var box=document.getElementById(id);if(!box)return;box.innerHTML='';
+  box.appendChild(el('h3','charPlanH','🌌 '+plan.title));
+  if(plan.decree)box.appendChild(el('p','charPlanGoal',plan.decree));
+  if(plan.goal)box.appendChild(el('p','charPlanGoal',plan.goal));
+  if(plan.honestNow){var hn=el('p','charPlanGoal');hn.appendChild(el('b',null,'Чесно зараз: '));hn.appendChild(document.createTextNode(plan.honestNow));box.appendChild(hn);}
+  listBlock(box,'🧭 Принципи гіперреалізму',plan.principles);
+  listBlock(box,'🎞 Бюджети продуктивності 4K / VR',plan.performanceTargets);
+  box.appendChild(el('h4','charPlanH','🏛 Стовпи симуляції'));
+  var pg=el('div','charPlanGrid');
+  (plan.pillars||[]).forEach(function(p){var c=el('article','charStage');c.appendChild(el('span','charStatus now',p.status||''));c.appendChild(el('h4',null,(p.icon||'✨')+' '+p.name));para(c,'План: ',p.plan);pg.appendChild(c);});
+  box.appendChild(pg);
+  box.appendChild(el('h4','charPlanH','🪜 Етапи до гіперреалізму вищого рівня'));
+  var grid=el('div','charPlanGrid');
+  plan.stages.forEach(function(s){
+   var c=el('article','charStage');
+   var cls='charStatus'+((s.progress>=40)?' now':((s.progress>=18)?' next':''));
+   c.appendChild(el('span',cls,'Етап '+s.stage+' · '+s.status+' · '+s.progress+'%'));
+   c.appendChild(el('h4',null,s.title));
+   var bar=el('div','devBar');var fill=el('i');fill.style.width=Math.max(0,Math.min(100,s.progress||0))+'%';bar.appendChild(fill);c.appendChild(bar);
+   para(c,'Мета: ',s.goal);para(c,'Інструменти: ',s.tools);para(c,'Результат етапу: ',s.deliverables);
+   para(c,'Критерій готовності: ',s.readiness);para(c,'Наступний крок: ',s.nextStep);
+   grid.appendChild(c);
+  });
+  box.appendChild(grid);
+  listBlock(box,'✅ Контрольні гейти якості',plan.qualityGates);
+  box.appendChild(el('h4','charPlanH','🗺 Горизонти розвитку'));
+  var hg=el('div','charPlanGrid');
+  (plan.horizons||[]).forEach(function(h){var c=el('article','charStage');c.appendChild(el('h4',null,h.name));var ul=el('ul');(h.items||[]).forEach(function(it){ul.appendChild(el('li',null,it));});c.appendChild(ul);hg.appendChild(c);});
+  box.appendChild(hg);
+ });
+}
+render(FALLBACK);
+if(window.fetch){fetch('milo-services.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(d&&d.hyperrealSimulationPlan)render(d.hyperrealSimulationPlan);}).catch(function(){});}
+window.LUXHYPERPLAN={data:FALLBACK,render:render};
 })();
 </script>
 
