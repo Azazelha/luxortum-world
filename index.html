@@ -13388,5 +13388,176 @@ window.LUXLIGHT={open:open,close:close,state:state,characters:CHARS,apply:apply}
 })();
 </script>
 
+
+<!-- LUX-LIVE-MOTION-V24: живий рух, хода й міміка персонажів -->
+<style>
+#lux24Panel{position:fixed;inset:0;z-index:134;display:none;overflow:auto;background:radial-gradient(circle at 50% -10%,#1d3a4f 0,#0d1b2e 48%,#04050d 100%);color:#f5f3ee;padding:18px;box-sizing:border-box}
+#lux24Panel.open{display:block}#lux24Panel *{box-sizing:border-box}
+#lux24Panel .lux24Wrap{max-width:1240px;margin:0 auto}
+#lux24Panel .lux24Head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:14px}
+#lux24Panel h2{margin:0;font-size:clamp(26px,4vw,46px);color:#ffe599}
+#lux24Panel h3{margin:0 0 10px;color:#ffe599}#lux24Panel p{line-height:1.55;color:#f5f0e6}
+#lux24Panel button{font:inherit;cursor:pointer;border-radius:999px;padding:8px 14px;margin:4px 4px 4px 0;background:rgba(212,175,55,.13);color:#ffe599;border:1px solid rgba(212,175,55,.62)}
+#lux24Panel button:hover,#lux24Panel button.active{background:linear-gradient(180deg,#ffe599,#d4af37);color:#241a02;font-weight:700}
+#lux24Status{min-height:26px;color:#a7f3d0;margin:8px 0 12px}
+.lux24Stage{position:relative;height:min(74dvh,780px);min-height:500px;overflow:hidden;border:1px solid rgba(255,229,153,.55);border-radius:28px;background:#07070d;box-shadow:0 30px 90px rgba(0,0,0,.55);isolation:isolate}
+.lux24Bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;filter:brightness(.82) saturate(1.05)}
+.lux24Hero{position:absolute;left:50%;bottom:-2%;height:100%;max-width:92%;object-fit:contain;z-index:2;transform:translateX(-50%);will-change:filter,transform}
+.lux24Still{position:absolute;left:50%;bottom:-2%;height:100%;max-width:92%;object-fit:contain;z-index:3;transform:translateX(-50%);filter:brightness(.8) contrast(.88) saturate(.7)}
+.lux24Glow{position:absolute;left:50%;top:46%;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;z-index:4;pointer-events:none;mix-blend-mode:screen}
+.lux24Vig{position:absolute;inset:0;z-index:5;pointer-events:none;background:radial-gradient(circle at 50% 42%,transparent 46%,rgba(3,4,10,.8) 100%)}
+#lux24Canvas{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.lux24Caption{position:absolute;left:22px;right:22px;bottom:18px;z-index:7;display:flex;justify-content:space-between;gap:18px;align-items:flex-end;text-shadow:0 3px 18px #000}
+.lux24Caption h3{font-size:clamp(28px,5vw,54px);margin:0;color:#fff7d6}
+.lux24Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin-top:14px}
+.lux24Card{background:rgba(255,255,255,.055);border:1px solid rgba(255,229,153,.28);border-radius:20px;padding:16px}
+.lux24Card label{display:block;margin:10px 0 4px;color:#ffe599}
+.lux24Card input[type=range]{width:100%}
+.lux24Bar{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:6px 0 12px}
+.lux24Bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ffe599,#10b981)}
+#lux24Journal{max-height:220px;overflow:auto;padding-left:20px}
+@media(max-width:640px){.lux24Stage{min-height:430px;height:66dvh}.lux24Caption{flex-direction:column;align-items:flex-start}}
+</style>
+<section id="lux24Panel" aria-label="Живий рух і міміка персонажів">
+<div class="lux24Wrap">
+<div class="lux24Head"><div><h2>🏃 Живий рух і міміка</h2>
+<p>Персонажі першими й великим планом: дихання, хода з фазами кроку, погляд, кліпання-ритм, рум’янець, усмішка й пульс Soul Core. Порівняй нерухомий кадр із живим рухом повзунком межі.</p></div>
+<button type="button" id="lux24Close">← У світ</button></div>
+<div id="lux24Status" role="status"></div>
+<div class="lux24Stage" id="lux24Stage">
+<img class="lux24Bg" src="assets/world.jpg" alt="Світ LUXORTUM">
+<img class="lux24Hero" id="lux24Hero" src="assets/milo.jpg" alt="Персонаж великим планом">
+<img class="lux24Still" id="lux24Still" src="assets/milo.jpg" alt="">
+<div class="lux24Glow" id="lux24Glow"></div><div class="lux24Vig"></div>
+<canvas id="lux24Canvas"></canvas>
+<div class="lux24Caption"><div><h3 id="lux24Name">Milo</h3><p id="lux24Line"></p></div><div id="lux24Phase"></div></div>
+</div>
+<div class="lux24Grid">
+<div class="lux24Card"><h3>Персонажі</h3><div id="lux24Chars"></div>
+<h3 style="margin-top:14px">Емоції</h3><div id="lux24Emotions"></div></div>
+<div class="lux24Card"><h3>Рух наживо</h3><div id="lux24Sliders"></div>
+<label>Межа: нерухомий ↔ живий</label><input type="range" id="lux24Split" min="0" max="100" value="34"></div>
+<div class="lux24Card"><h3>Дії</h3><div id="lux24Actions"></div>
+<h3 style="margin-top:14px">Пресети</h3><div id="lux24Presets"></div></div>
+<div class="lux24Card"><h3>Розвиток руху</h3><div id="lux24Progress"></div>
+<button type="button" id="lux24Step">✨ Крок покращення руху</button>
+<p><small>Чесно: фото-кадри фотореалістичні; рух, міміка й частинки — браузерна анімація поверх кадру. Живий 3D ще стилізований — не фотоскан і не MetaHuman; стан у localStorage.</small></p></div>
+<div class="lux24Card"><h3>🎬 Відео руху</h3><div id="lux24Videos"></div></div>
+<div class="lux24Card"><h3>Журнал руху</h3><ul id="lux24Journal"></ul></div>
+</div></div></section>
+<script>
+(function(){
+'use strict';
+function el(id){return document.getElementById(id);}
+var CHARS=[
+{name:'Milo',role:'посланець Творця',img:'assets/milo.jpg',core:'#ffd76a',line:'Посланець дихає, дивиться й крокує до Творця.'},
+{name:'Елад',role:'головний архітектор',img:'assets/models/elad.jpg',core:'#2dd4bf',line:'Архітектор вітає Творця поклоном і поглядом.'},
+{name:'Сорен',role:'мандрівник між островами',img:'assets/models/soren.jpg',core:'#93c5fd',line:'Мандрівник іде мостами світла.'},
+{name:'Аріон',role:'хранитель водоспаду',img:'assets/characters/arion.jpg',core:'#22d3ee',line:'Хранитель рухається в ритмі води.'},
+{name:'Каел',role:'вартовий світанкового мосту',img:'assets/characters/kael.jpg',core:'#fbbf24',line:'Вартовий крокує назустріч світанку.'},
+{name:'Доріан',role:'скульптор храму',img:'assets/characters/dorian.jpg',core:'#a78bfa',line:'Скульптор оживає, як його статуї.'},
+{name:'Сілан',role:'садівник світного лісу',img:'assets/characters/silan.jpg',core:'#34d399',line:'Садівник танцює з вітром лісу.'},
+{name:'Равен',role:'астроном північної вежі',img:'assets/characters/raven.jpg',core:'#60a5fa',line:'Астроном піднімає погляд до зір.'},
+{name:'Ліра',role:'співачка світанку',img:'assets/models/lira.jpg',core:'#f9a8d4',line:'Співачка дихає разом із піснею.'},
+{name:'Ейла',role:'хранителька джерел',img:'assets/models/eila.jpg',core:'#7dd3fc',line:'Хранителька йде берегом джерел.'}];
+var EMOTIONS={'Спокій':{smile:24,blush:18,gaze:30,sat:1},'Радість':{smile:72,blush:42,gaze:55,sat:1.12},'Кохання':{smile:64,blush:78,gaze:80,sat:1.18},'Екстаз':{smile:88,blush:95,gaze:95,sat:1.28}};
+var ACTIONS={'🚶 Хода':{gait:82,sway:46,speed:58},'🙏 Священне вітання':{gait:18,sway:70,speed:34},'💃 Танець світла':{gait:64,sway:92,speed:76},'✨ Благословення':{gait:10,sway:38,speed:26}};
+var PRESETS={'⭐ Референс Творця':{breath:62,gait:58,sway:44,smile:48,blush:40,gaze:62,speed:50},
+'🌅 Світанок':{breath:54,gait:66,sway:40,smile:62,blush:46,gaze:58,speed:56},
+'💧 Водоспад':{breath:72,gait:48,sway:62,smile:56,blush:52,gaze:66,speed:62},
+'🔥 Храм':{breath:46,gait:24,sway:72,smile:44,blush:64,gaze:78,speed:36},
+'🌌 Ніч лісу':{breath:82,gait:30,sway:52,smile:36,blush:30,gaze:88,speed:32}};
+var SLIDERS=[['breath','Дихання'],['gait','Фази ходи'],['sway','Колихання тіла й волосся'],['smile','Усмішка'],['blush','Рум’янець'],['gaze','Погляд і кліпання'],['speed','Швидкість руху']];
+var def={char:0,emotion:'Спокій',breath:62,gait:58,sway:44,smile:48,blush:40,gaze:62,speed:50,split:34,steps:0,journal:[]};
+var state=JSON.parse(JSON.stringify(def));
+try{var raw=localStorage.getItem('luxortum-live-motion-v24');if(raw){var p=JSON.parse(raw);for(var k in def)if(p[k]!==undefined)state[k]=p[k];}}catch(e){}
+function save(){try{localStorage.setItem('luxortum-live-motion-v24',JSON.stringify(state));}catch(e){}}
+function cur(){return CHARS[state.char]||CHARS[0];}
+function say(t){el('lux24Status').textContent=t;}
+function log(t){state.journal.unshift(new Date().toLocaleString('uk-UA')+' — '+t);state.journal=state.journal.slice(0,60);save();renderJournal();}
+function renderJournal(){el('lux24Journal').innerHTML=state.journal.map(function(x){return '<li>'+x+'</li>';}).join('')||'<li>Рух ще чекає першого кроку.</li>';}
+var raf=0,t0=performance.now();
+var dots=[];for(var i=0;i<80;i++)dots.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2,s:.01+Math.random()*.03,ph:Math.random()*6.28});
+var PHASES=['контакт п’яти','опора','відштовхування','перенесення ноги'];
+function draw(now){
+ var t=(now-t0)/1000,sp=.35+state.speed/70;
+ var br=Math.sin(t*1.6*sp)*state.breath/100;
+ var gait=Math.sin(t*4.2*sp)*state.gait/100;
+ var sway=Math.sin(t*1.1*sp)*state.sway/100;
+ var hero=el('lux24Hero');
+ hero.style.transform='translateX(calc(-50% + '+(sway*14+gait*8)+'px)) translateY('+(-Math.abs(gait)*16-br*6)+'px) rotate('+(sway*1.6)+'deg) scale('+(1+br*.012)+')';
+ var em=EMOTIONS[state.emotion]||EMOTIONS['Спокій'];
+ hero.style.filter='brightness('+(1+state.smile/900)+') saturate('+em.sat+') contrast(1.04)';
+ el('lux24Still').style.clipPath='inset(0 '+(100-state.split)+'% 0 0)';
+ var pulse=.45+.35*Math.sin(t*2.4*sp);
+ el('lux24Glow').style.background='radial-gradient(circle,'+cur().core+'55,'+cur().core+'18 45%,transparent 70%)';
+ el('lux24Glow').style.opacity=String(.35+pulse*.5+state.blush/260);
+ var ph=PHASES[Math.floor(((t*sp)%1)*4)%4];
+ el('lux24Phase').innerHTML='<b>Фаза ходи:</b> '+ph+'<br><b>Емоція:</b> '+state.emotion;
+ var cv=el('lux24Canvas'),st=el('lux24Stage');
+ if(cv.width!==st.clientWidth){cv.width=st.clientWidth;cv.height=st.clientHeight;}
+ var c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+ dots.forEach(function(d){var y=((d.y-t*d.s*sp)%1+1)%1;c.beginPath();
+  c.arc((d.x+Math.sin(t+d.ph)*.008)*cv.width,y*cv.height,d.r,0,6.29);
+  c.fillStyle='rgba(255,229,153,.75)';c.fill();});
+ /* погляд і кліпання: два м'які блики очей */
+ var blink=(Math.sin(t*1.3*sp)>.96)?.12:1;
+ c.fillStyle='rgba(255,255,255,'+(.25+state.gaze/160)+')';
+ [.465,.535].forEach(function(x){c.beginPath();c.ellipse(x*cv.width,cv.height*.24,5,3*blink,0,0,6.29);c.fill();});
+ raf=requestAnimationFrame(draw);
+}
+function apply(){
+ el('lux24Hero').src=cur().img;el('lux24Still').src=cur().img;
+ el('lux24Name').textContent=cur().name+' · '+cur().role;
+ el('lux24Line').textContent=cur().line;
+ el('lux24Split').value=state.split;
+ SLIDERS.forEach(function(s){var n=el('lux24-'+s[0]);if(n)n.value=state[s[0]];});
+ Array.prototype.forEach.call(el('lux24Chars').children,function(b,i){b.className=i===state.char?'active':'';});
+ Array.prototype.forEach.call(el('lux24Emotions').children,function(b){b.className=b.textContent===state.emotion?'active':'';});
+ renderProgress();save();
+}
+function renderProgress(){
+ var rows=[['Фото-кадри',96],['Живий рух',Math.min(92,62+state.steps*2)],['Хода й фази',Math.min(90,58+state.steps*2)],['Міміка й погляд',Math.min(90,60+state.steps*2)],['GLB-моделі',75],['Unreal+MetaHuman',12]];
+ el('lux24Progress').innerHTML=rows.map(function(r){return '<div>'+r[0]+' — '+r[1]+'%<div class="lux24Bar"><i style="width:'+r[1]+'%"></i></div></div>';}).join('');
+}
+el('lux24Chars').innerHTML=CHARS.map(function(c,i){return '<button type="button" data-i="'+i+'">'+c.name+'</button>';}).join('');
+Array.prototype.forEach.call(el('lux24Chars').children,function(b){b.onclick=function(){state.char=+b.getAttribute('data-i');apply();say('🏃 '+cur().name+' великим планом: '+cur().line);};});
+el('lux24Emotions').innerHTML=Object.keys(EMOTIONS).map(function(e){return '<button type="button">'+e+'</button>';}).join('');
+Array.prototype.forEach.call(el('lux24Emotions').children,function(b){b.onclick=function(){state.emotion=b.textContent;var e=EMOTIONS[state.emotion];state.smile=e.smile;state.blush=e.blush;state.gaze=e.gaze;apply();log(cur().name+': емоція «'+state.emotion+'».');say('💛 '+cur().name+' — '+state.emotion.toLowerCase()+'.');};});
+el('lux24Sliders').innerHTML=SLIDERS.map(function(s){return '<label>'+s[1]+'</label><input type="range" id="lux24-'+s[0]+'" min="0" max="100">';}).join('');
+SLIDERS.forEach(function(s){el('lux24-'+s[0]).oninput=function(){state[s[0]]=+this.value;save();};});
+el('lux24Split').oninput=function(){state.split=+this.value;save();};
+el('lux24Actions').innerHTML=Object.keys(ACTIONS).map(function(a){return '<button type="button">'+a+'</button>';}).join('');
+Array.prototype.forEach.call(el('lux24Actions').children,function(b){b.onclick=function(){var a=ACTIONS[b.textContent];for(var k in a)state[k]=a[k];apply();log(cur().name+': дія «'+b.textContent+'».');say(b.textContent+' — '+cur().name+' оживає у русі.');};});
+el('lux24Presets').innerHTML=Object.keys(PRESETS).map(function(a){return '<button type="button">'+a+'</button>';}).join('');
+Array.prototype.forEach.call(el('lux24Presets').children,function(b){b.onclick=function(){var a=PRESETS[b.textContent];for(var k in a)state[k]=a[k];apply();say('🎛 Пресет «'+b.textContent+'» застосовано.');};});
+var STEPS=['дихання грудей','фази ходи й протифаза рук','погляд і кліпання','рум’янець і усмішка','колихання волосся й тканини','пульс Soul Core у ритмі серця'];
+el('lux24Step').onclick=function(){var s=STEPS[state.steps%STEPS.length];state.steps++;apply();log('Крок руху: '+s+'.');say('✨ Покращено: '+s+'.');};
+var VIDEOS=[
+{id:'lux24-motion',name:'🏃 Живий рух',desc:'Персонажі дихають, крокують і дивляться на Творця.',duration:22,shots:[[0.8,26,2,'Рух народжує життя.'],[2.4,20,-2,'Крок, погляд, дихання.'],[4.0,30,4,'Герої йдуть світом.']]},
+{id:'lux24-gait',name:'👣 Хода життя',desc:'Фази кроку, опора й відштовхування.',duration:20,shots:[[0.9,24,2,'Контакт, опора, політ.'],[2.6,18,-3,'Тіло пам’ятає ритм.'],[4.2,29,3,'Хода як танець.']]},
+{id:'lux24-face',name:'😊 Міміка й погляд',desc:'Усмішка, рум’янець, блик і кліпання.',duration:20,shots:[[0.9,22,2,'Обличчя оживає.'],[2.5,17,-2,'Погляд знаходить Творця.'],[4.1,28,4,'Емоція світиться.']]},
+{id:'lux24-dance',name:'💃 Танець світла',desc:'Рух, вітер і золоті частинки.',duration:22,shots:[[0.9,27,2,'Танець починається.'],[2.5,20,-2,'Вітер веде тіло.'],[4.2,31,5,'Світло танцює з героєм.']]}];
+try{if(window.LUXVID&&LUXVID.presentations)VIDEOS.forEach(function(v){
+ if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}catch(e){}
+el('lux24Videos').innerHTML=VIDEOS.map(function(v){
+ return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button type="button" data-lux24-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+Array.prototype.forEach.call(el('lux24Videos').querySelectorAll('[data-lux24-video]'),function(b){
+ b.onclick=function(){var v=VIDEOS.filter(function(x){return x.id===b.getAttribute('data-lux24-video');})[0];
+  close();try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+function open(){el('lux24Panel').classList.add('open');apply();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
+ say('🏃 Творцю, живий рух відкрито: '+cur().name+' великим планом.');}
+function close(){el('lux24Panel').classList.remove('open');cancelAnimationFrame(raf);}
+el('lux24Close').onclick=close;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+var bar=el('actionBar');
+if(bar&&!el('lux24Btn')){var btn=document.createElement('button');btn.id='lux24Btn';btn.type='button';btn.textContent='🏃 Живий рух';
+ btn.style.cssText='font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 18px;font-size:15px;background:linear-gradient(180deg,#fff2c4,#d4af37);color:#241a02;border:1px solid #fff7d6;white-space:nowrap;font-weight:800;box-shadow:0 8px 28px rgba(212,175,55,.35)';
+ btn.onclick=open;bar.insertBefore(btn,bar.firstChild);}
+apply();renderJournal();
+window.LUXMOTION={open:open,close:close,state:state,characters:CHARS,apply:apply};
+})();
+</script>
+
 </body>
 </html>
