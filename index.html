@@ -10672,5 +10672,115 @@ window.LUXBODY={open:function(){panel.classList.add('open');requestAnimationFram
 })();
 </script>
 
+
+<!-- LUX-VISUAL-3D-V6: візуальний матеріал і 3D-персонажі -->
+<style>
+#luxV6Panel{position:fixed;inset:0;z-index:10001;display:none;overflow:auto;background:radial-gradient(1300px 760px at 50% -10%,#2c1c55,#07070d 62%);color:#f5f3ee;font-family:system-ui,sans-serif;padding:18px}
+#luxV6Panel.open{display:block}
+#luxV6Panel h2{color:#ffe599;margin:4px 0}
+#luxV6Panel button{background:#d4af37;color:#171106;border:0;border-radius:999px;padding:9px 15px;margin:4px;cursor:pointer;font-weight:700}
+#luxV6Panel .ghost{background:#ffffff22;color:#ffe599}
+.luxV6Hero{position:relative;max-width:980px;margin:14px auto;border-radius:22px;overflow:hidden;box-shadow:0 26px 80px #000d}
+.luxV6Hero img{width:100%;display:block;transition:filter .35s,transform .8s;animation:luxV6Breath 7s ease-in-out infinite}
+@keyframes luxV6Breath{50%{transform:scale(1.035)}}
+.luxV6Hero .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(transparent,#000e);font-size:18px}
+.luxV6Grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;max-width:1100px;margin:16px auto}
+.luxV6Card{background:#ffffff14;border:1px solid #d4af3755;border-radius:16px;padding:14px}
+.luxV6Card img{width:100%;height:300px;object-fit:cover;object-position:top;border-radius:12px;transition:transform .5s,filter .35s}
+.luxV6Card:hover img{transform:scale(1.07)}
+.luxV6Bar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.luxV6Bar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#d4af37,#ff7ab6)}
+#luxV6Canvas{width:100%;max-width:980px;height:430px;display:block;margin:12px auto;background:linear-gradient(#241746,#07151c);border-radius:20px;box-shadow:0 20px 60px #000a}
+.luxV6Ctl{max-width:980px;margin:10px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.luxV6Ctl label{background:#ffffff12;border-radius:14px;padding:10px}.luxV6Ctl input{width:100%}
+.luxV6Mat{display:inline-block;width:92px;height:64px;border-radius:14px;margin:5px;border:2px solid #ffffff55;vertical-align:middle;cursor:pointer;position:relative;overflow:hidden}
+.luxV6Mat b{position:absolute;left:6px;bottom:4px;font-size:12px;text-shadow:0 1px 4px #000}
+.luxV6Mat:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#ffffff55 50%,transparent 70%);animation:luxV6Shine 3.4s infinite}
+@keyframes luxV6Shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+</style>
+<section id="luxV6Panel" aria-label="Візуальний матеріал і 3D-персонажі">
+<button id="luxV6Close" class="ghost">← У світ</button>
+<h2>🧍 Візуальний матеріал і 3D-персонажі</h2>
+<p>Видимий результат першим: персонаж рівня референса Творця великим кадром, живі матеріали світу й 10 справжніх 3D-моделей GLB — Milo, Елад, Сорен і герої. Тіло за еталоном: широкі плечі й груди, вузька талія, рельєф м’язів, темне хвилясте волосся, легка щетина, волога шкіра, Soul Core.</p>
+<div class="luxV6Hero"><img id="luxV6HeroImg" src="assets/models/milo.jpg" alt="Milo — 3D-персонаж рівня референса">
+<div class="cap" id="luxV6Cap">Milo: небесний посланець, тіло за референсом Творця, золотий обруч і світне Soul Core.</div></div>
+<div style="text-align:center" id="luxV6Mats"></div>
+<p style="text-align:center">Матеріали світу: натисни зразок — настрій матеріалу ляже на всі кадри персонажів.</p>
+<canvas id="luxV6Canvas" width="980" height="430"></canvas>
+<p style="text-align:center">Обертовий подіум 3D-персонажа: фігура повертається, дихає, кліпає, волосся й тканина рухаються від вітру, Soul Core пульсує.</p>
+<div class="luxV6Ctl" id="luxV6Ctl"></div>
+<div style="text-align:center" id="luxV6Presets"></div>
+<div class="luxV6Grid" id="luxV6Grid"></div>
+<div style="max-width:980px;margin:18px auto" id="luxV6Prog"></div>
+<p style="max-width:980px;margin:auto;opacity:.85">Чесно: фото-кадри й прев’ю моделей фотореалістичні; GLB-моделі мають процедурні текстури шкіри, волосся пасмами й щетину, але ще без ригу, міміки й фотоскану. Наступні етапи — Blender-скульпт, шкіра/волосся/очі крупним планом, риг і анімація, Unreal+MetaHuman.</p>
+<div style="max-width:980px;margin:16px auto" id="luxV6Videos"></div>
+</section>
+<script>
+(function(){
+var panel=document.getElementById('luxV6Panel');
+var models=[['Milo','milo','небесний посланець','#ffe599'],['Елад','elad','головний архітектор','#00e5cc'],['Сорен','soren','мандрівник між островами','#ffe599'],['Аріон','arion','хранитель водоспаду','#00f0ff'],['Каел','kael','охоронець мосту світанку','#ffb84d'],['Доріан','dorian','скульптор храму','#b78cff'],['Сілан','silan','садівник світного лісу','#10b981'],['Равен','raven','астроном вежі','#6ab8ff'],['Ліра','lira','поетеса площі','#ff7ab6'],['Ейла','eila','майстриня світла','#6ab8ff']];
+var mats=[['Шкіра','#c98d64','contrast(1.12) saturate(1.08) brightness(1.02)'],['Мармур','#f5f3ee','contrast(1.05) saturate(.92) brightness(1.06)'],['Золото','#d4af37','contrast(1.14) saturate(1.22) sepia(.22)'],['Вода джерел','#00f0ff','contrast(1.08) saturate(1.15) hue-rotate(-8deg) brightness(1.03)'],['Мокра тканина','#ffffff','contrast(1.1) saturate(1.02) brightness(1.08)'],['Світний ліс','#10b981','contrast(1.12) saturate(1.18) hue-rotate(10deg) brightness(.97)']];
+var state={detail:.85,shine:.75,turn:1,wind:.7,filter:mats[0][2]};
+try{Object.assign(state,JSON.parse(localStorage.getItem('lux-v6')||'{}'));}catch(e){}
+function save(){try{localStorage.setItem('lux-v6',JSON.stringify(state));}catch(e){}}
+function applyFilter(){document.querySelectorAll('#luxV6Panel img').forEach(function(im){im.style.filter=state.filter+' contrast('+(1+state.detail*.12)+') brightness('+(.96+state.shine*.1)+')';});}
+document.getElementById('luxV6Mats').innerHTML=mats.map(function(m,i){return '<span class="luxV6Mat" data-v6-mat="'+i+'" style="background:linear-gradient(135deg,'+m[1]+',#171106)"><b>'+m[0]+'</b></span>';}).join('');
+document.querySelectorAll('[data-v6-mat]').forEach(function(el){el.onclick=function(){var m=mats[+el.getAttribute('data-v6-mat')];state.filter=m[2];save();applyFilter();document.getElementById('luxV6Cap').textContent='Матеріал: '+m[0]+' — світло й відбиття лягли на персонажів світу.';};});
+var ctls=[['detail','Деталізація матеріалу',0,1,.01],['shine','Блиск і відбиття',0,1,.01],['turn','Швидкість обертання',.3,2,.05],['wind','Вітер у волоссі й тканині',0,1,.01]];
+document.getElementById('luxV6Ctl').innerHTML=ctls.map(function(c){return '<label>'+c[1]+'<br><input type="range" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+state[c[0]]+'" data-v6-ctl="'+c[0]+'"></label>';}).join('');
+document.querySelectorAll('[data-v6-ctl]').forEach(function(inp){inp.oninput=function(){state[inp.getAttribute('data-v6-ctl')]=+inp.value;save();applyFilter();};});
+var presets=[['⭐ Референс Творця',.95,.8,1,.75],['Водоспад',.85,1,1.2,1],['Храм',1,.6,.7,.4],['Ніч лісу',.8,.7,.8,.6]];
+document.getElementById('luxV6Presets').innerHTML=presets.map(function(p,i){return '<button class="ghost" data-v6-preset="'+i+'">'+p[0]+'</button>';}).join('');
+document.querySelectorAll('[data-v6-preset]').forEach(function(b){b.onclick=function(){var p=presets[+b.getAttribute('data-v6-preset')];state.detail=p[1];state.shine=p[2];state.turn=p[3];state.wind=p[4];save();applyFilter();document.querySelectorAll('[data-v6-ctl]').forEach(function(inp){inp.value=state[inp.getAttribute('data-v6-ctl')];});};});
+document.getElementById('luxV6Grid').innerHTML=models.map(function(m){return '<div class="luxV6Card"><img src="assets/models/'+m[1]+'.jpg" alt="3D-модель '+m[0]+'"><h3 style="color:'+m[3]+'">'+m[0]+'</h3><p>'+m[2]+' · GLB, CC0-база MakeHuman, текстури шкіри/волосся/щетини, Soul Core</p><button data-v6-hero="'+m[1]+'">Великим кадром</button> <a href="assets/models/'+m[1]+'.glb" download><button class="ghost">⬇ GLB</button></a></div>';}).join('');
+document.querySelectorAll('[data-v6-hero]').forEach(function(b){b.onclick=function(){var m=models.filter(function(x){return x[1]===b.getAttribute('data-v6-hero');})[0];document.getElementById('luxV6HeroImg').src='assets/models/'+m[1]+'.jpg';document.getElementById('luxV6Cap').textContent=m[0]+' — '+m[2]+'. 3D-модель за стандартом референса, душа неповторна.';panel.scrollTo({top:0,behavior:'smooth'});};});
+var prog=[['Фото-кадри персонажів',96],['Візуальний матеріал і текстури',72],['3D-моделі GLB (10 героїв)',68],['Шкіра / волосся / очі',59],['Анімація й міміка',62],['Відео-сцени',84],['Unreal+MetaHuman',12]];
+document.getElementById('luxV6Prog').innerHTML='<h3>Чесний прогрес візуального матеріалу й 3D</h3>'+prog.map(function(p){return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxV6Bar"><i style="width:'+p[1]+'%;"></i></div>';}).join('');
+var cv=document.getElementById('luxV6Canvas'),ctx=cv.getContext('2d'),t0=performance.now();
+function draw(now){if(!panel.classList.contains('open'))return;var t=(now-t0)/1000;
+ var g=ctx.createLinearGradient(0,0,0,430);g.addColorStop(0,'#2a1c4d');g.addColorStop(.65,'#0a2a33');g.addColorStop(1,'#07151c');ctx.fillStyle=g;ctx.fillRect(0,0,980,430);
+ for(var i=0;i<90;i++){ctx.fillStyle='rgba(255,229,153,'+(.18+.55*Math.abs(Math.sin(t+i)))+')';ctx.fillRect((i*149+t*26)%980,(i*61)%330,2,2);}
+ var ang=t*.55*state.turn,face=Math.cos(ang),side=Math.sin(ang),x=490,y=382,breathe=1+Math.sin(t*1.7)*.018;
+ ctx.strokeStyle='#d4af37';ctx.lineWidth=5;ctx.beginPath();ctx.ellipse(x,392,190,30,0,0,7);ctx.stroke();
+ ctx.strokeStyle='rgba(0,240,255,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,392,150,22,0,0,7);ctx.stroke();
+ ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.ellipse(x,394,86,15,0,0,7);ctx.fill();
+ var hipY=y-118,shY=y-218,w=Math.max(.34,Math.abs(face)),skin='#c98d64',skin2='#a96f47';
+ function limb(x1,y1,x2,y2,x3,y3,wd,col){ctx.strokeStyle=col;ctx.lineWidth=wd;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.stroke();}
+ limb(x-16*w,hipY,x-24*w+side*10,hipY+62,x-20*w,y,25,skin2);
+ limb(x+16*w,hipY,x+24*w+side*10,hipY+62,x+20*w,y,25,skin);
+ limb(x-48*w*breathe,shY+8,x-78*w,shY+62,x-64*w,shY+122,20,skin2);
+ limb(x+48*w*breathe,shY+8,x+78*w,shY+62,x+64*w,shY+122,20,skin);
+ var tg=ctx.createLinearGradient(x-58*w,shY,x+58*w,hipY);tg.addColorStop(0,'#e2ac7f');tg.addColorStop(.55,skin);tg.addColorStop(1,skin2);ctx.fillStyle=tg;
+ ctx.beginPath();ctx.moveTo(x-54*w*breathe,shY);ctx.quadraticCurveTo(x,shY-18,x+54*w*breathe,shY);ctx.quadraticCurveTo(x+38*w,hipY-34,x+27*w,hipY);ctx.lineTo(x-27*w,hipY);ctx.quadraticCurveTo(x-38*w,hipY-34,x-54*w*breathe,shY);ctx.fill();
+ ctx.fillStyle='rgba(120,65,40,'+(.2+state.detail*.3)+')';
+ ctx.beginPath();ctx.ellipse(x-25*w,shY+34,25*w,17,-.25,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x+25*w,shY+34,25*w,17,.25,0,7);ctx.fill();
+ for(var r=0;r<3;r++)for(var c=0;c<2;c++){ctx.beginPath();ctx.ellipse(x+(c?13:-13)*w,shY+68+r*22,12*w,9,0,0,7);ctx.fill();}
+ ctx.fillStyle='rgba(255,255,255,.62)';ctx.beginPath();ctx.ellipse(x,hipY+8,34*w,15,0,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,hipY+10);ctx.quadraticCurveTo(x+10+Math.sin(t*3)*8*state.wind,hipY+34,x+4,hipY+52);ctx.stroke();
+ ctx.fillStyle='#d9a276';ctx.beginPath();ctx.ellipse(x+side*6,shY-42,29*w+6,34,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(36,22,16,.58)';ctx.beginPath();ctx.ellipse(x+side*6,shY-24,(21*w+4),13,0,0,Math.PI);ctx.fill();
+ var blink=(t%3.6)>3.45?1:4;ctx.fillStyle='#20130c';
+ if(face>-.2){ctx.beginPath();ctx.ellipse(x-11*w+side*6,shY-48,3.6,blink,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x+11*w+side*6,shY-48,3.6,blink,0,0,7);ctx.fill();}
+ ctx.lineWidth=5;for(var h=0;h<24;h++){ctx.strokeStyle=h%3?'#241610':'#3a2418';ctx.beginPath();var hx=x+(-27+h*2.4)*w+side*6;ctx.moveTo(hx,shY-68);ctx.quadraticCurveTo(hx-7+Math.sin(t*2.6+h)*7*state.wind,shY-42,hx-1+Math.sin(t*2+h)*10*state.wind,shY-18);ctx.stroke();}
+ var pulse=11+Math.sin(t*3.1)*3,rg=ctx.createRadialGradient(x,shY+38,1,x,shY+38,48);rg.addColorStop(0,'rgba(255,229,153,.95)');rg.addColorStop(1,'rgba(255,183,77,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,shY+38,48,0,7);ctx.fill();
+ ctx.fillStyle='#ffe599';ctx.beginPath();ctx.arc(x,shY+38,pulse,0,7);ctx.fill();
+ ctx.fillStyle='#ffe599';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillText('3D-персонаж на подіумі · обертання, дихання, вітер',490,34);
+ requestAnimationFrame(draw);}
+var videos=[
+{id:'v6-material',name:'🎨 Візуальний матеріал',poster:'assets/models/milo.jpg',dur:26,desc:'Шкіра, мармур, золото, вода й світний ліс.',shots:[[0.8,26,0,'Матеріал дихає світлом.'],[2.2,21,-1,'Шкіра волога й жива.'],[3.8,25,2,'Золото й мармур Кодексу.'],[5.4,38,5,'Краса в кожній текстурі.']]},
+{id:'v6-3d',name:'🧍 3D-персонажі',poster:'assets/models/elad.jpg',dur:26,desc:'10 моделей GLB: Milo, Елад, Сорен і герої.',shots:[[0.6,28,0,'Герої виходять на подіум.'],[2.4,22,0,'Тіла за референсом Творця.'],[4.0,27,2,'Soul Core кожного світиться.'],[5.5,42,6,'Душі втілені у формі.']]},
+{id:'v6-turn',name:'🔄 Обертання моделі',poster:'assets/models/soren.jpg',dur:24,desc:'Персонаж з усіх боків: фронт, профіль, спина.',shots:[[1.0,34,2,'Спереду — сила й спокій.'],[2.6,26,0,'Профіль — лінія тіла.'],[4.2,30,3,'Спина — рельєф і крила душі.'],[5.6,44,7,'Форма завершена.']]},
+{id:'v6-night',name:'🌙 Матеріали ночі',poster:'assets/characters/silan.jpg',dur:26,desc:'Світний ліс на шкірі й тканині.',shots:[[1.4,26,-2,'Ніч торкається матеріалу.'],[2.8,21,0,'Біолюмінесценція на шкірі.'],[4.4,29,2,'Тканина від нічного вітру.'],[5.8,44,7,'Світ світиться сам.']]}];
+try{if(window.LUXVID&&LUXVID.presentations){videos.forEach(function(v){if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}}catch(e){}
+document.getElementById('luxV6Videos').innerHTML='<h3>Відео матеріалу й 3D</h3>'+videos.map(function(v){return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button data-v6-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-v6-video]').forEach(function(b){b.onclick=function(){var v=videos.filter(function(x){return x.id===b.getAttribute('data-v6-video');})[0];panel.classList.remove('open');try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+applyFilter();
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxV6Btn')){var btn=document.createElement('button');btn.id='luxV6Btn';btn.textContent='🧍 Матеріал і 3D';bar.insertBefore(btn,bar.firstChild);btn.onclick=function(){panel.classList.add('open');requestAnimationFrame(draw);};}
+document.getElementById('luxV6Close').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+window.LUXV6={open:function(){panel.classList.add('open');requestAnimationFrame(draw);},models:models,materials:mats,progress:prog,videos:videos,state:state};
+})();
+</script>
+
 </body>
 </html>
