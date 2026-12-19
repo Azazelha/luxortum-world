@@ -418,6 +418,11 @@
    "date": "2026-12-19",
    "title": "Спринт реалізму V13",
    "text": "CC0-бази Poly Haven, 10 моделей перебудовано, кінематографічний кадр, до/після Milo."
+  },
+  {
+   "date": "2026-12-19",
+   "title": "Аудит кнопок і панелей: усі дії робочі",
+   "text": "Знайдено й виправлено: модулі світу зверталися до внутрішніх змінних головного скрипта (CHARACTERS, scene, state, player тощо) без експорту, тож частина панелей і кнопок падала; додано міст LUXCORE і guard, щоб панелі працювали навіть без 3D/CDN; виправлено колізію імені bar у модулі 15 ідей, camRadiusTarget/camLift у відео, чергу задач спринту й panel.scrollTo. Перевірено: ініт усіх 38 скриптів без помилок, клік по 959 кнопках, 104 поля вводу без помилок."
   }
  ],
  "laws": [
@@ -1406,7 +1411,7 @@
     "height_m": 1.786,
     "triangles": 52298,
     "glb": "milo.glb",
-    "glb_bytes": 4508388,
+    "glb_bytes": 4371708,
     "obj": "milo.obj",
     "preview": "previews/milo.jpg",
     "soulCore": "золоте",
@@ -1419,7 +1424,7 @@
     "height_m": 1.85,
     "triangles": 52522,
     "glb": "arion.glb",
-    "glb_bytes": 4491524,
+    "glb_bytes": 4346004,
     "obj": "arion.obj",
     "preview": "previews/arion.jpg",
     "soulCore": "бірюзове",
@@ -1432,7 +1437,7 @@
     "height_m": 1.786,
     "triangles": 52172,
     "glb": "kael.glb",
-    "glb_bytes": 4531084,
+    "glb_bytes": 4405964,
     "obj": "kael.obj",
     "preview": "previews/kael.jpg",
     "soulCore": "бурштинове",
@@ -1445,7 +1450,7 @@
     "height_m": 1.821,
     "triangles": 52550,
     "glb": "dorian.glb",
-    "glb_bytes": 4539396,
+    "glb_bytes": 4414956,
     "obj": "dorian.obj",
     "preview": "previews/dorian.jpg",
     "soulCore": "фіолетове",
@@ -1458,7 +1463,7 @@
     "height_m": 1.632,
     "triangles": 52676,
     "glb": "silan.glb",
-    "glb_bytes": 4522340,
+    "glb_bytes": 4386340,
     "obj": "silan.obj",
     "preview": "previews/silan.jpg",
     "soulCore": "смарагдове",
@@ -1471,7 +1476,7 @@
     "height_m": 1.857,
     "triangles": 52522,
     "glb": "raven.glb",
-    "glb_bytes": 4575008,
+    "glb_bytes": 4455328,
     "obj": "raven.obj",
     "preview": "previews/raven.jpg",
     "soulCore": "зоряно-синє",
@@ -1484,7 +1489,7 @@
     "height_m": 1.637,
     "triangles": 60998,
     "glb": "lira.glb",
-    "glb_bytes": 4945252,
+    "glb_bytes": 4737172,
     "obj": "lira.obj",
     "preview": "previews/lira.jpg",
     "soulCore": "рожеве",
@@ -1497,7 +1502,7 @@
     "height_m": 1.528,
     "triangles": 61488,
     "glb": "eila.glb",
-    "glb_bytes": 4897880,
+    "glb_bytes": 4727880,
     "obj": "eila.obj",
     "preview": "previews/eila.jpg",
     "soulCore": "блакитне",
@@ -1510,7 +1515,7 @@
     "height_m": 1.839,
     "triangles": 52508,
     "glb": "elad.glb",
-    "glb_bytes": 4559020,
+    "glb_bytes": 4418260,
     "obj": "elad.obj",
     "preview": "previews/elad.jpg",
     "soulCore": "бірюзове",
@@ -1523,7 +1528,7 @@
     "height_m": 1.804,
     "triangles": 52466,
     "glb": "soren.glb",
-    "glb_bytes": 4528896,
+    "glb_bytes": 4399696,
     "obj": "soren.obj",
     "preview": "previews/soren.jpg",
     "soulCore": "зоряне",
@@ -5042,5 +5047,19 @@
    "unrealMetaHuman": 12
   },
   "honest": "Photo frames photorealistic; live 3D browser-stylized, not photoscan/MetaHuman. Plant glTF models in archive, scene integration next step."
+ },
+ "buttonsAuditV14": {
+  "date": "2026-12-19",
+  "buttonsClicked": 959,
+  "inputsTested": 104,
+  "initErrors": 0,
+  "fixes": [
+   "LUXCORE bridge",
+   "core guard без 3D/CDN",
+   "bar/barHtml колізія",
+   "camRadiusTarget/camLift",
+   "units у черзі задач",
+   "panel.scrollTo guard"
+  ]
  }
 }

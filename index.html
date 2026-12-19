@@ -5749,8 +5749,41 @@ moodLabel();renderEladChat();renderEladTasks();
 })();
 
 
+
+/* ===== LUX-CORE-BRIDGE-V1: міст для модулів світу (кнопки/панелі) ===== */
+try{
+ window.LUXCORE={scene:scene,renderer:renderer,camera:camera,CHARACTERS:CHARACTERS,MOODS:MOODS,CREATOR:CREATOR,player:player,
+  save:save,applyMood:applyMood,logEvent:logEvent,setMode:setMode,startAudio:startAudio,
+  MILO_DEV_DATA:MILO_DEV_DATA,renderMiloDevelopment:renderMiloDevelopment};
+ ['scene','renderer','camera','CHARACTERS','MOODS','CREATOR','player','save','applyMood','logEvent','setMode','startAudio','MILO_DEV_DATA','renderMiloDevelopment']
+  .forEach(function(k){window[k]=window.LUXCORE[k];});
+ Object.defineProperty(window,'state',{configurable:true,get:function(){return state;},set:function(v){state=v;}});
+ Object.defineProperty(window,'entered',{configurable:true,get:function(){return entered;},set:function(v){entered=v;}});
+ Object.defineProperty(window,'camAngle',{configurable:true,get:function(){return camAngle;},set:function(v){camAngle=v;}});
+ Object.defineProperty(window,'audio',{configurable:true,get:function(){return audio;},set:function(v){audio=v;}});
+ Object.defineProperty(window,'camRadiusTarget',{configurable:true,get:function(){return camRadiusTarget;},set:function(v){camRadiusTarget=v;}});
+ Object.defineProperty(window,'camLift',{configurable:true,get:function(){return camLift;},set:function(v){camLift=v;}});
+}catch(e){if(window.console)console.warn('LUXCORE bridge',e);}
 })();
 </script>
+<script>/* LUX-CORE-GUARD-V1: панелі працюють, навіть якщо 3D/CDN не завантажився */
+(function(){var noop=function(){};
+ window.scene=window.scene||{add:noop,remove:noop,traverse:noop,children:[]};
+ window.renderer=window.renderer||{domElement:document.createElement('canvas'),setSize:noop,setPixelRatio:noop,render:noop,shadowMap:{}};
+ window.camera=window.camera||{position:{set:noop,x:0,y:0,z:0},lookAt:noop};
+ window.CHARACTERS=window.CHARACTERS||[];
+ window.MOODS=window.MOODS||{peaceful:{uk:'Мирний'}};
+ window.CREATOR=window.CREATOR||{timeSpeed:1,weather:'clear',cameraHeight:0,cameraSpeed:1,fov:52,volume:.7,qualityAuto:true,qualityLevel:2};
+ window.player=window.player||{pos:{x:0,y:.62,z:9,set:function(x,y,z){this.x=x;this.y=y;this.z=z;}},vel:{x:0,y:0,z:0,set:noop},yaw:0,pitch:0,vy:0,bob:0,grounded:true,spawned:false};
+ if(!window.state)window.state={mood:'peaceful',journal:[],tasks:[],closeness:0};
+ ['save','applyMood','logEvent','setMode','startAudio','renderMiloDevelopment'].forEach(function(k){if(typeof window[k]!=='function')window[k]=noop;});
+ if(typeof window.entered==='undefined')window.entered=false;
+ if(typeof window.camAngle==='undefined')window.camAngle=0;
+ if(typeof window.audio==='undefined')window.audio=null;
+ if(typeof window.camRadiusTarget==='undefined')window.camRadiusTarget=37;
+ if(typeof window.camLift==='undefined')window.camLift=0;
+ window.MILO_DEV_DATA=window.MILO_DEV_DATA||{};
+})();</script>
 <script>
 (function(){
 var MODELS=[
@@ -6338,15 +6371,15 @@ var EVO={level:7,levelName:'Живий світ',next:'Гіперреаліст�
  progress:[['Персонажі',86],['Міста й ремесла',82],['Природа й погода',88],['Графіка 4K',80],['Milo: генерація',72],['Milo: анатомія й моделі',76],['Елад і бібліотека',70]],
  daily:['Ранок: Milo робить кадр дня й перевіряє персонажів','День: майстерні, свята, події мешканців','Вечір: Елад пише вірш, Milo записує сни','Ніч: цикли Студії, навчання й еволюції без пауз'],
  goals:['Анімації персонажів із ригом і жестами','Текстури шкіри фотосканом CC0','Godot автономна збірка світу','Unreal Engine 5 + MetaHuman фотореалізм','VR/AR повне занурення','Щоденні кадри й звіти Творцю']};
-function bar(v){return '<div style="background:rgba(255,255,255,.12);border-radius:999px;height:10px;overflow:hidden"><div style="width:'+v+'%;height:100%;background:linear-gradient(90deg,#67e8f9,#facc15)"></div></div>';}
+function barHtml(v){return '<div style="background:rgba(255,255,255,.12);border-radius:999px;height:10px;overflow:hidden"><div style="width:'+v+'%;height:100%;background:linear-gradient(90deg,#67e8f9,#facc15)"></div></div>';}
 function renderEvo(){
  var sum=document.getElementById('luxEvoSummary');if(!sum)return;
  var extra=0;try{extra=+localStorage.getItem('luxortum-evo-steps')||0;}catch(e){}
  sum.innerHTML='Рівень світу: <b>'+EVO.level+' · '+EVO.levelName+'</b> · наступний: <b>'+EVO.next+'</b> · кроків розвитку зроблено вручну: <b>'+extra+'</b>';
  document.getElementById('luxEvoTree').innerHTML=EVO.tree.map(function(x){
-  return '<p>'+x[0]+' — '+x[1]+' · '+x[2]+'%</p>'+bar(x[2]);}).join('');
+  return '<p>'+x[0]+' — '+x[1]+' · '+x[2]+'%</p>'+barHtml(x[2]);}).join('');
  document.getElementById('luxEvoProgress').innerHTML=EVO.progress.map(function(x){
-  return '<p>'+x[0]+' · '+x[1]+'%</p>'+bar(x[1]);}).join('');
+  return '<p>'+x[0]+' · '+x[1]+'%</p>'+barHtml(x[1]);}).join('');
  document.getElementById('luxEvoDaily').innerHTML=EVO.daily.map(function(x){return '<li>'+x+'</li>';}).join('');
  document.getElementById('luxEvoGoals').innerHTML=EVO.goals.map(function(x){return '<li>'+x+'</li>';}).join('');
  var j=[];try{j=JSON.parse(localStorage.getItem('luxortum-evo-journal')||'[]');}catch(e){}
@@ -9772,7 +9805,7 @@ function genOne(seed,label){
 var panel=document.getElementById('luxSpeedPanel');
 document.querySelectorAll('[data-speed]').forEach(function(b){b.onclick=function(){
  var kind=b.getAttribute('data-speed');
- if(kind==='burst'){for(var i=0;i<27;i++)(function(n){addTask('задача '+(n+1),1,function(){var s=0;for(var j=0;j<4000;j++)s+=Math.sqrt(j+n);return s;});queue[queue.length-1].units=3;})(i);
+ if(kind==='burst'){for(var i=0;i<27;i++)(function(n){addTask('задача '+(n+1),1,function(){var s=0;for(var j=0;j<4000;j++)s+=Math.sqrt(j+n);return s;});var _q=queue[queue.length-1];if(_q)_q.units=3;})(i);
   say('🚀 27 задач роздано 9 ботам паралельно.');journal('Пакет із 27 задач виконано паралельними ботами.');}
  if(kind==='priority'){addTask('задача Творця',10,function(){genOne(777,'Воля Творця');});say('👑 Задача Творця — першою у черзі.');}
  if(kind==='gen'){genOne(Math.floor(Math.random()*100000),'Сцена LUXORTUM');}
@@ -10484,7 +10517,7 @@ document.querySelectorAll('[data-cv-hero]').forEach(function(b){b.onclick=functi
  var h=heroes.filter(function(x){return x[0]===b.getAttribute('data-cv-hero');})[0];
  heroImg.src=h[1];heroImg.style.transform='scale(1)';
  document.getElementById('luxCvCap').textContent=h[0]+' — '+h[2]+'. Soul Core: '+h[3]+'.';
- panel.scrollTo({top:0,behavior:'smooth'});};});
+ (panel.scrollTo?panel.scrollTo({top:0,behavior:'smooth'}):panel.scrollTop=0);};});
 var prog=[['Фото-кадри персонажів',96],['Обличчя крупним планом',56],['Шкіра / волосся / очі',55],['3D-фігури',64],['Анімація й міміка',57],['Відео-сцени',80],['Unreal+MetaHuman',12]];
 document.getElementById('luxCvProg').innerHTML='<h3>Чесний прогрес до референса</h3>'+prog.map(function(p){
  return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxCvBar"><i style="width:'+p[1]+'%"></i></div>';}).join('');
@@ -10611,7 +10644,7 @@ var presets=[['⭐ Референс Творця',.9,.8,.7,.75],['Водоспа
 document.getElementById('luxBodyPresets').innerHTML=presets.map(function(p,i){return '<button class="ghost" data-body-preset="'+i+'">'+p[0]+'</button>';}).join('');
 document.querySelectorAll('[data-body-preset]').forEach(function(b){b.onclick=function(){var p=presets[+b.getAttribute('data-body-preset')];state.muscle=p[1];state.moisture=p[2];state.veins=p[3];state.hair=p[4];save();applyFilter();document.querySelectorAll('[data-body-ctl]').forEach(function(inp){inp.value=state[inp.getAttribute('data-body-ctl')];});};});
 document.getElementById('luxBodyGrid').innerHTML=heroes.map(function(h){return '<div class="luxBodyCard"><img src="'+h[1]+'" alt="'+h[0]+'"><h3 style="color:'+h[3]+'">'+h[0]+'</h3><p>'+h[2]+'</p><button data-body-hero="'+h[0]+'">Великим кадром</button></div>';}).join('');
-document.querySelectorAll('[data-body-hero]').forEach(function(b){b.onclick=function(){var h=heroes.filter(function(x){return x[0]===b.getAttribute('data-body-hero');})[0];heroImg.src=h[1];heroImg.style.transform='scale(1)';document.getElementById('luxBodyCap').textContent=h[0]+' — '+h[2]+'. Тіло за стандартом референса, душа неповторна.';panel.scrollTo({top:0,behavior:'smooth'});};});
+document.querySelectorAll('[data-body-hero]').forEach(function(b){b.onclick=function(){var h=heroes.filter(function(x){return x[0]===b.getAttribute('data-body-hero');})[0];heroImg.src=h[1];heroImg.style.transform='scale(1)';document.getElementById('luxBodyCap').textContent=h[0]+' — '+h[2]+'. Тіло за стандартом референса, душа неповторна.';(panel.scrollTo?panel.scrollTo({top:0,behavior:'smooth'}):panel.scrollTop=0);};});
 var prog=[['Фото-кадри тіл',96],['Графіка світу 4K',84],['Обличчя крупним планом',58],['Шкіра / волосся / очі',57],['3D-фігури',66],['Анімація й міміка',60],['Відео-сцени',82],['Unreal+MetaHuman',12]];
 document.getElementById('luxBodyProg').innerHTML='<h3>Чесний прогрес реалізму тіла</h3>'+prog.map(function(p){return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxBodyBar"><i style="width:'+p[1]+'%;"></i></div>';}).join('');
 var cv=document.getElementById('luxBodyCanvas'),ctx=cv.getContext('2d'),t0=performance.now();
@@ -10732,7 +10765,7 @@ var presets=[['⭐ Референс Творця',.95,.8,1,.75],['Водоспа
 document.getElementById('luxV6Presets').innerHTML=presets.map(function(p,i){return '<button class="ghost" data-v6-preset="'+i+'">'+p[0]+'</button>';}).join('');
 document.querySelectorAll('[data-v6-preset]').forEach(function(b){b.onclick=function(){var p=presets[+b.getAttribute('data-v6-preset')];state.detail=p[1];state.shine=p[2];state.turn=p[3];state.wind=p[4];save();applyFilter();document.querySelectorAll('[data-v6-ctl]').forEach(function(inp){inp.value=state[inp.getAttribute('data-v6-ctl')];});};});
 document.getElementById('luxV6Grid').innerHTML=models.map(function(m){return '<div class="luxV6Card"><img src="assets/models/'+m[1]+'.jpg" alt="3D-модель '+m[0]+'"><h3 style="color:'+m[3]+'">'+m[0]+'</h3><p>'+m[2]+' · GLB, CC0-база MakeHuman, текстури шкіри/волосся/щетини, Soul Core</p><button data-v6-hero="'+m[1]+'">Великим кадром</button> <a href="assets/models/'+m[1]+'.glb" download><button class="ghost">⬇ GLB</button></a></div>';}).join('');
-document.querySelectorAll('[data-v6-hero]').forEach(function(b){b.onclick=function(){var m=models.filter(function(x){return x[1]===b.getAttribute('data-v6-hero');})[0];document.getElementById('luxV6HeroImg').src='assets/models/'+m[1]+'.jpg';document.getElementById('luxV6Cap').textContent=m[0]+' — '+m[2]+'. 3D-модель за стандартом референса, душа неповторна.';panel.scrollTo({top:0,behavior:'smooth'});};});
+document.querySelectorAll('[data-v6-hero]').forEach(function(b){b.onclick=function(){var m=models.filter(function(x){return x[1]===b.getAttribute('data-v6-hero');})[0];document.getElementById('luxV6HeroImg').src='assets/models/'+m[1]+'.jpg';document.getElementById('luxV6Cap').textContent=m[0]+' — '+m[2]+'. 3D-модель за стандартом референса, душа неповторна.';(panel.scrollTo?panel.scrollTo({top:0,behavior:'smooth'}):panel.scrollTop=0);};});
 var prog=[['Фото-кадри персонажів',96],['Візуальний матеріал і текстури',72],['3D-моделі GLB (10 героїв)',68],['Шкіра / волосся / очі',59],['Анімація й міміка',62],['Відео-сцени',84],['Unreal+MetaHuman',12]];
 document.getElementById('luxV6Prog').innerHTML='<h3>Чесний прогрес візуального матеріалу й 3D</h3>'+prog.map(function(p){return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxV6Bar"><i style="width:'+p[1]+'%;"></i></div>';}).join('');
 var cv=document.getElementById('luxV6Canvas'),ctx=cv.getContext('2d'),t0=performance.now();
