@@ -26,7 +26,7 @@
     "goal": "Створити базові чоловічі й жіночі тіла рівня референса: точні пропорції, мʼязовий рельєф, обличчя, руки/стопи, варіанти зросту, статури, віку й рис для різних мешканців; окремий еталонний меш Milo.",
     "readiness": "Еталонний чоловік і щонайменше кілька варіантів мешканців збігаються з референсом у пʼяти видах; топологія чиста, готова до ригу й анімації, без розтягнутих полігонів.",
     "stage": 2,
-    "status": "в роботі · CC0-бази скачано, пресети тіл створено",
+    "status": "в роботі · 8 GLB-моделей персонажів створено з CC0-баз, в'ювер у Студії",
     "title": "MakeHuman CC0 + Blender: тіла й скульпт",
     "tools": "MakeHuman (вихідні моделі CC0) + Blender (безкоштовний, GPL): скульпт, ретопологія, UV, морф-цілі/шейп-кеї для міміки й різноманітності."
    },
@@ -71,7 +71,81 @@
     "tools": "Unreal Engine 5 + MetaHuman (безкоштовно для розробників; роялті Unreal лише після великого порогу доходу продукту, умови MetaHuman перевіряти перед релізом), перенесення пропорцій/образів із Blender-еталона."
    }
   ],
-  "title": "План персонажів рівня референса"
+  "title": "План персонажів рівня референса",
+  "models3d": [
+   {
+    "name": "Milo",
+    "slug": "milo",
+    "role": "небесний посланець",
+    "glb": "assets/models/milo.glb",
+    "preview": "assets/models/milo.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   },
+   {
+    "name": "Аріон",
+    "slug": "arion",
+    "role": "хранитель водоспадів",
+    "glb": "assets/models/arion.glb",
+    "preview": "assets/models/arion.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   },
+   {
+    "name": "Каел",
+    "slug": "kael",
+    "role": "вартовий мосту світанку",
+    "glb": "assets/models/kael.glb",
+    "preview": "assets/models/kael.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   },
+   {
+    "name": "Доріан",
+    "slug": "dorian",
+    "role": "скульптор храму",
+    "glb": "assets/models/dorian.glb",
+    "preview": "assets/models/dorian.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   },
+   {
+    "name": "Сілан",
+    "slug": "silan",
+    "role": "садівник світного лісу",
+    "glb": "assets/models/silan.glb",
+    "preview": "assets/models/silan.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   },
+   {
+    "name": "Равен",
+    "slug": "raven",
+    "role": "астроном північної вежі",
+    "glb": "assets/models/raven.glb",
+    "preview": "assets/models/raven.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   },
+   {
+    "name": "Ліра",
+    "slug": "lira",
+    "role": "співачка площі",
+    "glb": "assets/models/lira.glb",
+    "preview": "assets/models/lira.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   },
+   {
+    "name": "Ейла",
+    "slug": "eila",
+    "role": "берегиня джерел",
+    "glb": "assets/models/eila.glb",
+    "preview": "assets/models/eila.jpg",
+    "triangles": 29492,
+    "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+   }
+  ]
  },
  "creatorTasks": [],
  "cycleHours": 6,
@@ -781,5 +855,79 @@
     "source": "polyhaven.com/a/marble_bust_01"
    }
   ]
- }
+ },
+ "models3d": [
+  {
+   "name": "Milo",
+   "slug": "milo",
+   "role": "небесний посланець",
+   "glb": "assets/models/milo.glb",
+   "preview": "assets/models/milo.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  },
+  {
+   "name": "Аріон",
+   "slug": "arion",
+   "role": "хранитель водоспадів",
+   "glb": "assets/models/arion.glb",
+   "preview": "assets/models/arion.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  },
+  {
+   "name": "Каел",
+   "slug": "kael",
+   "role": "вартовий мосту світанку",
+   "glb": "assets/models/kael.glb",
+   "preview": "assets/models/kael.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  },
+  {
+   "name": "Доріан",
+   "slug": "dorian",
+   "role": "скульптор храму",
+   "glb": "assets/models/dorian.glb",
+   "preview": "assets/models/dorian.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  },
+  {
+   "name": "Сілан",
+   "slug": "silan",
+   "role": "садівник світного лісу",
+   "glb": "assets/models/silan.glb",
+   "preview": "assets/models/silan.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  },
+  {
+   "name": "Равен",
+   "slug": "raven",
+   "role": "астроном північної вежі",
+   "glb": "assets/models/raven.glb",
+   "preview": "assets/models/raven.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  },
+  {
+   "name": "Ліра",
+   "slug": "lira",
+   "role": "співачка площі",
+   "glb": "assets/models/lira.glb",
+   "preview": "assets/models/lira.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  },
+  {
+   "name": "Ейла",
+   "slug": "eila",
+   "role": "берегиня джерел",
+   "glb": "assets/models/eila.glb",
+   "preview": "assets/models/eila.jpg",
+   "triangles": 29492,
+   "license": "CC0 1.0 (MakeHuman base) + LUXORTUM design"
+  }
+ ]
 }
