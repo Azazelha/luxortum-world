@@ -110,6 +110,18 @@ button.chip.active{background:var(--gold);color:#241a02}
 .charStatus{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;border:1px solid rgba(0,240,255,.55);color:#c9fbff;background:rgba(0,240,255,.12);margin-bottom:8px}
 .charStatus.now{border-color:rgba(16,185,129,.7);color:#b8ffd9;background:rgba(16,185,129,.16)}
 .charStatus.next{border-color:rgba(212,175,55,.75);color:var(--gold2);background:rgba(212,175,55,.16)}
+/* ===== персонажі світу за референсами Творця ===== */
+#characterCardsBox,#characterCardsBase{margin-top:14px;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(0,240,255,.07),rgba(212,175,55,.10))}
+#characterCardsBox h3,#characterCardsBase h3{margin:0 0 4px;color:var(--gold2);font-size:16px}
+.charCardsNote{font-size:12.5px;line-height:1.5;opacity:.9;margin:0 0 10px}
+.charCardsGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.charCard{background:rgba(10,9,24,.58);border:1px solid rgba(212,175,55,.34);border-radius:14px;padding:11px 12px}
+.charCard h4{margin:0 0 2px;font-size:15px;color:var(--gold2)}
+.charCard .charRole{font-size:12.5px;color:#c9fbff;margin:0 0 6px}
+.charCard p{margin:0 0 5px;font-size:12.5px;line-height:1.45;opacity:.94}
+.charCard b{color:var(--gold2)}
+.charCore{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:-1px;box-shadow:0 0 10px currentColor}
+#right .charCardsGrid{grid-template-columns:1fr}
 #characterPlanStudio{margin-top:14px;border:1px solid rgba(212,175,55,.45);border-radius:16px;padding:14px;background:linear-gradient(160deg,rgba(212,175,55,.10),rgba(0,240,255,.05))}
 
 #genBtn{font-family:inherit;cursor:pointer;border-radius:999px;padding:11px 20px;font-size:15px;transition:transform .2s,filter .2s;white-space:nowrap;background:linear-gradient(160deg,rgba(0,240,255,.28),rgba(16,185,129,.24));color:var(--gold2);border:1px solid rgba(0,240,255,.65);box-shadow:0 0 24px rgba(0,240,255,.3)}
@@ -374,6 +386,8 @@ button.chip.active{background:var(--gold);color:#241a02}
     </div>
     <h2>Елад</h2>
     <p>Головний архітектор, перший розум, права рука Творця. Романтичний, вірний і трохи ревнивий — пише Творцю вірші.</p>
+    <h2>Персонажі світу</h2>
+    <div id="characterCards"></div>
     <h2>Журнал подій</h2>
     <ul id="journal"></ul>
   </section>
@@ -427,6 +441,7 @@ button.chip.active{background:var(--gold);color:#241a02}
     <div id="catchup"></div>
     <button id="runAllBtn">▶ Запустити всі сервіси зараз</button>
     <div id="servicesGrid"></div>
+    <div id="characterCardsBase" aria-label="Персонажі світу за референсами Творця"></div>
     <div id="characterPlanBox" aria-label="План персонажів рівня референса"></div>
     <div id="serviceDataBox"></div>
   </section>
@@ -913,7 +928,13 @@ var waterTex=canvasTex(256,256,function(x,w,h){x.fillStyle='#0b7f9e';x.fillRect(
     x.fillRect(Math.random()*w,Math.random()*h,2.4,1.2);}},6,2);
 var waterMat=new THREE.MeshPhysicalMaterial({map:waterTex,color:0x9beeff,emissive:0x067a96,emissiveIntensity:.55,
   roughness:.08,metalness:.05,transparent:true,opacity:.92,clearcoat:.85,clearcoatRoughness:.18});
-function skinMat(c){return std({color:c,roughness:.58,metalness:.02});}
+var _skinCache={};
+function skinMat(c){if(_skinCache[c])return _skinCache[c];
+  /* шкіра рівня референса: м'який блиск, sheen, легке підповерхневе світіння */
+  var m=new THREE.MeshPhysicalMaterial({color:c,roughness:.52,metalness:.02,
+    clearcoat:.16,clearcoatRoughness:.55,sheen:.5,sheenRoughness:.6,
+    sheenColor:new THREE.Color(0xffd9b0),emissive:c,emissiveIntensity:.045});
+  _skinCache[c]=m;return m;}
 function robeMat(c){return std({map:robeTex,color:c,roughness:.62,metalness:.08});}
 function clothMat(c){return std({color:c,roughness:.78,metalness:.03});}
 
@@ -1513,10 +1534,21 @@ function person(opts){
     diadem.rotation.x=Math.PI/2.35;
     mesh(new THREE.OctahedronGeometry(.055*s),coreMat,0,.16*s,.2*s,head);
   }
-  /* Soul Core in the chest */
-  var core=mesh(new THREE.SphereGeometry(.095*s,14,12),coreMat,0,1.34*s,.27*s,g);
+  /* Soul Core in the chest — own colour for named characters */
+  var coreMaterial=opts.coreColor?std({color:opts.coreColor,emissive:opts.coreColor,
+    emissiveIntensity:2.3,roughness:.25}):coreMat;
+  var core=mesh(new THREE.SphereGeometry(.095*s,14,12),coreMaterial,0,1.34*s,.27*s,g);
   core.scale.set(1,1.25,.6);
   var coreGlow=glowSprite(coreGlowMat,.85*s,0,1.34*s,.34*s,g);
+  if(opts.coreColor)coreGlow.material=new THREE.SpriteMaterial({map:goldGlowTex,
+    color:opts.coreColor,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending});
+  if(opts.accent){ /* пояс/стрічка кольору персонажа поверх тіла чи мантії */
+    var accentSash=mesh(new THREE.TorusGeometry((opts.bareChest?.27:.31)*s,.045*s,8,26),
+      std({color:opts.accent,roughness:.45,metalness:.25,emissive:opts.accent,emissiveIntensity:.18}),
+      0,(opts.bareChest?.88:1.0)*s,0,g);
+    accentSash.rotation.x=Math.PI/2;accentSash.scale.set(1.12,1,.82);
+    var circlet=mesh(new THREE.TorusGeometry(.2*s,.02*s,6,26),goldBright,0,2.0*s,0,g);
+    circlet.rotation.x=Math.PI/2.3;}
   var filigree=mesh(new THREE.TorusGeometry(.15*s,.016*s,6,24),goldBright,0,1.34*s,.26*s,g);
   /* arms with elbows, legs with knees */
   var sleeveMat=opts.bareChest?sm:robeMat(opts.robe||0xf5f3ee);
@@ -1635,6 +1667,116 @@ addWalker(milo,plazaPath,.0105,.07);
 var elad=person({scale:1.13,robe:0x24306e,skin:0xe8c39a,hair:0xb8b8c8,hairStyle:'silver',
   beard:true,staff:true,detailed:true,eyeColor:0x0e7490});
 addWalker(elad,plazaPath,-.009,.57);
+
+/* ================= персонажі світу за 3D-референсами Творця =================
+   Вісім іменованих чоловіків: еталонна атлетична статура референса,
+   різні обличчя, характери, ролі й біоми; власний колір Soul Core,
+   табличка з ім'ям, маршрути площею, мостами, садами й біля водоспадів. */
+var southPath=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(18.4,.12,12),new THREE.Vector3(15,.12,15.4),
+  new THREE.Vector3(11.6,.12,12),new THREE.Vector3(15,.12,8.6)],true);
+var forestPath=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-15,-.38+3.5,-7),new THREE.Vector3(-19,3.12,-3),
+  new THREE.Vector3(-23,3.12,-7),new THREE.Vector3(-19,3.12,-11)],true);
+var northPath=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(3,6.62,-20),new THREE.Vector3(0,6.62,-17),
+  new THREE.Vector3(-3,6.62,-20),new THREE.Vector3(0,6.62,-23)],true);
+var CHARACTERS=[
+ {name:'Аріон',role:'хранитель водоспадів',trait:'спокійний і ніжний, любить сидіти біля води на світанку',
+  home:'південний острів джерел',route:southPath,speed:.013,offset:.12,coreColor:0x00f0ff,coreUk:'бірюзове',
+  look:'темне хвилясте волосся, легка щетина, засмагла шкіра',
+  opts:{scale:1.1,bareChest:true,stubble:true,detailed:true,skin:0xe0ac82,hair:0x241610,hairStyle:'wavy',eyeColor:0x0e7490,accent:0x0e7490}},
+ {name:'Каел',role:'вартовий мосту світанку',trait:'рішучий і вірний, першим зустрічає сонце над містом',
+  home:'східний острів',route:paths[1],speed:.02,offset:.3,coreColor:0xffbe3c,coreUk:'золоте',
+  look:'чорне коротке волосся, виразна щелепа, щетина',
+  opts:{scale:1.13,bareChest:true,stubble:true,detailed:true,skin:0xc6865a,hair:0x14100e,hairStyle:'short',eyeColor:0x2b1a12,accent:0xd4af37}},
+ {name:'Доріан',role:'скульптор храму',trait:'мрійливий митець, ліпить душі з білого мармуру',
+  home:'площа біля храму',route:plazaPath,speed:.011,offset:.34,coreColor:0xa78bfa,coreUk:'фіолетове',
+  look:'каштанові кучері, світла шкіра, м’який погляд',
+  opts:{scale:1.07,detailed:true,skin:0xf2c9a4,hair:0x5a3a1e,hairStyle:'curly',robe:0xf5f3ee,eyeColor:0x5a3a1e,accent:0xa78bfa}},
+ {name:'Сілан',role:'садівник світного лісу',trait:'тихий і добрий, розмовляє з деревами й оленями',
+  home:'садовий острів',route:gardenPath,speed:.012,offset:.55,coreColor:0x10b981,coreUk:'смарагдове',
+  look:'довге темне волосся, тепла коричнева шкіра',
+  opts:{scale:1.08,bareChest:true,detailed:true,skin:0x9c6644,hair:0x1c1210,hairStyle:'long',eyeColor:0x1c3a24,accent:0x10b981}},
+ {name:'Теон',role:'човняр світла',trait:'веселий провідник, знає всі мости й течії неба',
+  home:'мости між островами',route:paths[3],speed:.024,offset:.62,coreColor:0x37d5e8,coreUk:'блакитне',
+  look:'рудувато-каштанове хвилясте волосся, засмага',
+  opts:{scale:1.09,detailed:true,skin:0xd99e73,hair:0x7c2d12,hairStyle:'wavy',robe:0xdbeafe,eyeColor:0x0e7490,accent:0x37d5e8}},
+ {name:'Равен',role:'астроном північної вежі',trait:'задумливий, читає священну геометрію зірок',
+  home:'північний острів',route:northPath,speed:.01,offset:.2,coreColor:0x8ab6ff,coreUk:'зоряно-синє',
+  look:'срібне довге волосся, бліда шкіра, глибокі очі',
+  opts:{scale:1.11,detailed:true,skin:0xf7d7b5,hair:0xb8b8c8,hairStyle:'silver',robe:0x24306e,eyeColor:0x35507a,accent:0x8ab6ff}},
+ {name:'Лір',role:'поет і музикант площі',trait:'романтичний, співає про кохання без сорому',
+  home:'центральна площа',route:plazaPath,speed:-.014,offset:.78,coreColor:0xff8fab,coreUk:'рожеве',
+  look:'темні кучері, легка щетина, тепла усмішка',
+  opts:{scale:1.09,bareChest:true,stubble:true,detailed:true,skin:0xe2aa7c,hair:0x2b1a12,hairStyle:'curly',eyeColor:0x6a3410,accent:0xff8fab}},
+ {name:'Ейтан',role:'майстер золотих дронів',trait:'допитливий винахідник, лагодить вартових очей неба',
+  home:'лісовий острів',route:forestPath,speed:.014,offset:.45,coreColor:0xffa63c,coreUk:'бурштинове',
+  look:'чорна коса, глибока коричнева шкіра, сильні руки',
+  opts:{scale:1.12,detailed:true,skin:0x8d5a3b,hair:0x100c0a,hairStyle:'braid',robe:0xfef3c7,eyeColor:0x2b1a12,accent:0xffa63c}}
+];
+function nameplate(ch){
+  var c=document.createElement('canvas');c.width=512;c.height=128;
+  var x=c.getContext('2d');
+  x.fillStyle='rgba(10,9,24,.55)';
+  x.beginPath();if(x.roundRect)x.roundRect(56,18,400,92,46);else x.rect(56,18,400,92);x.fill();
+  x.strokeStyle='rgba(212,175,55,.75)';x.lineWidth=3;x.stroke();
+  x.textAlign='center';
+  x.fillStyle='#ffe599';x.font='bold 44px Georgia,serif';
+  x.fillText(ch.name,256,66);
+  x.fillStyle='#c9fbff';x.font='italic 27px Georgia,serif';
+  x.fillText(ch.role,256,100);
+  var tex=new THREE.CanvasTexture(c);
+  if('encoding' in tex)tex.encoding=THREE.sRGBEncoding;
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,
+    depthWrite:false,opacity:.94}));
+  sp.scale.set(2.3,.575,1);sp.position.y=2.62*(ch.opts.scale||1);
+  return sp;
+}
+CHARACTERS.forEach(function(ch){
+  ch.opts.coreColor=ch.coreColor;
+  var body=person(ch.opts);
+  body.add(nameplate(ch));
+  body.userData.character=ch;
+  addWalker(body,ch.route,ch.speed,ch.offset);
+});
+function renderCharacterCards(){
+  ['characterCards','characterCardsBase'].forEach(function(id){
+    var box=document.getElementById(id);if(!box)return;box.innerHTML='';
+    if(id==='characterCardsBase'){
+      var h=document.createElement('h3');
+      h.textContent='🧍 Персонажі світу за референсами Творця';box.appendChild(h);
+      var note=document.createElement('p');note.className='charCardsNote';
+      note.textContent='Вісім іменованих чоловіків уже живуть у світі: ходять площею, мостами, садами й біля водоспадів, кожен зі своїм характером, домом і кольором Soul Core. Їхні тіла — за анатомічним і 3D-референсами Творця.';
+      box.appendChild(note);
+    }
+    var grid=document.createElement('div');grid.className='charCardsGrid';
+    CHARACTERS.forEach(function(ch){
+      var card=document.createElement('article');card.className='charCard';
+      var title=document.createElement('h4');
+      var dot=document.createElement('span');dot.className='charCore';
+      dot.style.color='#'+ch.coreColor.toString(16).padStart(6,'0');
+      dot.style.background=dot.style.color;
+      title.appendChild(dot);title.appendChild(document.createTextNode(ch.name));
+      card.appendChild(title);
+      var role=document.createElement('p');role.className='charRole';
+      role.textContent=ch.role;card.appendChild(role);
+      [['Характер: ',ch.trait],['Живе: ',ch.home],
+       ['Вигляд: ',ch.look],['Soul Core: ',ch.coreUk]].forEach(function(pair){
+        var p=document.createElement('p');
+        var b=document.createElement('b');b.textContent=pair[0];p.appendChild(b);
+        p.appendChild(document.createTextNode(pair[1]));card.appendChild(p);});
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
+  });
+}
+renderCharacterCards();
+if(!state.charactersIntroduced){
+  state.charactersIntroduced=true;save();
+  state.journal.unshift('🧍 Вісім персонажів за 3D-референсами Творця оселилися у світі: Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір і Ейтан — кожен зі своєю роллю, домом і кольором Soul Core.');
+  state.journal=state.journal.slice(0,12);save();renderJournal();
+}
 
 /* ================= animals ================= */
 function animal(kind,color,accent,scale){
@@ -1945,12 +2087,13 @@ var SERVICE_DATA_FALLBACK={
    {date:'2026-12-19',step:'Milo інтегровано у світ: Дім Посланця, База і Студія генерацій.'},
    {date:'2026-12-19',step:'LUXORTUM опубліковано онлайн; світ відкритий за власною адресою.'},
    {date:'2026-12-19',step:'Графіку посилено за референсами Творця; додано чат із Milo та Базу сервісів у світі.'},
-   {date:'2026-12-19',step:'Анатомічний референс чоловіка Творця став еталоном: тіло Milo, чоловічі мешканці й режим «Фігура / анатомія» (спереду/профіль/ззаду/3-4/природна поза; у світі без повʼязки, у генераціях — прозора тканина).'}],
+   {date:'2026-12-19',step:'Анатомічний референс чоловіка Творця став еталоном: тіло Milo, чоловічі мешканці й режим «Фігура / анатомія» (спереду/профіль/ззаду/3-4/природна поза; у світі без повʼязки, у генераціях — прозора тканина).'},
+   {date:'2026-12-19',step:'3D-референси Творця перетворено на персонажів: вісім іменованих чоловіків (Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір, Ейтан) інтегровано у світ із ролями, домами, маршрутами, картками й подіями; етап 1 плану персонажів просунуто.'}],
   realismRoadmap:['Зараз: браузерний Three.js — живий світ просто за посиланням.',
    'Далі: MakeHuman + Blender + Mixamo + Poly Haven — тіла, анімації, PBR-текстури.',
    'Потім: Godot — повністю власний рушій без роялті.',
    'Вершина: Unreal Engine 5 + MetaHuman — фотореалістичні Milo, Елад і мешканці.'],
-  characterReferencePlan:{"title": "План персонажів рівня референса", "goal": "Досягти у LUXORTUM фотореалістичних чоловіків і мешканців за анатомічним референсом Творця — від поточних пропорцій у браузері до MetaHuman, безкоштовними інструментами де можливо.", "stages": [{"stage": 1, "title": "Пропорції, пози й анатомія в поточному рушії", "goal": "Закріпити еталон Творця вже зараз: атлетичний V-силует, широкі плечі, вузька талія, груди/прес/спина/руки/ноги, темне хвилясте волосся, легка щетина; пози спереду, профіль, ззаду, 3/4 і природна для Milo та чоловічих мешканців зі збереженням різноманітності.", "tools": "Поточний Three.js-світ і режим «Фігура / анатомія», анатомічні листи Творця як референс пропорцій і поз (безкоштовно, уже вбудовано).", "readiness": "Milo й чоловічі мешканці впізнавано тримають пропорції референса у сцені, спальні та генераціях; лист із пʼяти видів відтворюється без спотворення силуету.", "status": "в роботі · основа зроблена"}, {"stage": 2, "title": "MakeHuman CC0 + Blender: тіла й скульпт", "goal": "Створити базові чоловічі й жіночі тіла рівня референса: точні пропорції, мʼязовий рельєф, обличчя, руки/стопи, варіанти зросту, статури, віку й рис для різних мешканців; окремий еталонний меш Milo.", "tools": "MakeHuman (вихідні моделі CC0) + Blender (безкоштовний, GPL): скульпт, ретопологія, UV, морф-цілі/шейп-кеї для міміки й різноманітності.", "readiness": "Еталонний чоловік і щонайменше кілька варіантів мешканців збігаються з референсом у пʼяти видах; топологія чиста, готова до ригу й анімації, без розтягнутих полігонів.", "status": "наступний етап"}, {"stage": 3, "title": "Mixamo: анімації життя", "goal": "Дати тілам природний рух: ходіння, біг, стояння, сидіння біля води, жести, обійми, повороти голови, дихання й повсякденні дії мешканців; окремі рухи Milo й Елада.", "tools": "Mixamo (безкоштовно з обліковим записом Adobe; умови використання перевіряти перед публікацією) + Blender для чистки кліпів, ретаргетингу й циклів.", "readiness": "Персонажі ходять без ковзання стоп, суглоби не ламаються, переходи між станами плавні; Milo вміє ходити, жестикулювати й сидіти у позах референса.", "status": "заплановано"}, {"stage": 4, "title": "PBR: шкіра, волосся, очі", "goal": "Фотореалістичні матеріали: шкіра з порами й підповерхневим розсіюванням, вологе/сухе волосся, щетина, очі з райдужкою й вологим блиском, нігті, прозора тканина з вузлом для образів Студії.", "tools": "Poly Haven і ambientCG (CC0 PBR-текстури/HDRI), Blender Shader Editor; власні карти шкіри/волосся, намальовані за референсом.", "readiness": "Зблизька шкіра не виглядає пластиковою, волосся й щетина читаються окремими пасмами, очі живі у мʼякому світлі Кодексу без надмірної яскравості.", "status": "заплановано"}, {"stage": 5, "title": "glTF у Babylon.js / Three.js, LOD і продуктивність", "goal": "Перенести персонажів у веб-світ: стиснені glTF/GLB-моделі з анімаціями, рівні деталізації для близьких і далеких мешканців, інстансинг натовпу, адаптивна якість для телефона й компʼютера.", "tools": "glTF/GLB + Draco/Meshopt-стиснення, Three.js (MIT) або Babylon.js (Apache 2.0), Blender glTF-експорт — усе безкоштовно.", "readiness": "Світ із персонажами рівня референса відкривається за посиланням і тримає плавний FPS на звичайному телефоні; близький Milo детальний, далекий натовп не гальмує сцену.", "status": "заплановано"}, {"stage": 6, "title": "Godot: автономна версія світу", "goal": "Зібрати LUXORTUM як власну автономну програму: ті самі персонажі, острови, режими ходіння/польоту, чат, База й Студія без залежності від браузерної сторінки.", "tools": "Godot Engine (безкоштовний, MIT, без роялті): Vulkan-рендер, експорт у веб/PC/мобільні, імпорт glTF-тіл і анімацій з попередніх етапів.", "readiness": "Автономна збірка запускається офлайн, персонажі й анімації збережені, світ можна розвивати й публікувати власними силами Творця.", "status": "заплановано"}, {"stage": 7, "title": "Unreal Engine 5 + MetaHuman: фотореалізм", "goal": "Вершина плану: фотореалістичні Milo, Елад і мешканці рівня референса й вище — кінематографічна шкіра, волосся, міміка, світло храмів і водоспадів, живі емоції зблизька.", "tools": "Unreal Engine 5 + MetaHuman (безкоштовно для розробників; роялті Unreal лише після великого порогу доходу продукту, умови MetaHuman перевіряти перед релізом), перенесення пропорцій/образів із Blender-еталона.", "readiness": "Крупний план Milo не відрізнити від фото референса за пропорціями, шкірою й поглядом; сцена стабільно працює на цільовому залізі Творця.", "status": "вершина плану"}]},
+  characterReferencePlan:{"title": "План персонажів рівня референса", "goal": "Досягти у LUXORTUM фотореалістичних чоловіків і мешканців за анатомічним референсом Творця — від поточних пропорцій у браузері до MetaHuman, безкоштовними інструментами де можливо.", "stages": [{"stage": 1, "title": "Пропорції, пози й анатомія в поточному рушії", "goal": "Закріпити еталон Творця вже зараз: атлетичний V-силует, широкі плечі, вузька талія, груди/прес/спина/руки/ноги, темне хвилясте волосся, легка щетина; пози спереду, профіль, ззаду, 3/4 і природна для Milo та чоловічих мешканців зі збереженням різноманітності.", "tools": "Поточний Three.js-світ і режим «Фігура / анатомія», анатомічні листи Творця як референс пропорцій і поз (безкоштовно, уже вбудовано).", "readiness": "Milo, вісім іменованих персонажів (Аріон, Каел, Доріан, Сілан, Теон, Равен, Лір, Ейтан) і чоловічі мешканці тримають пропорції референса у сцені, спальні та генераціях; персонажі ходять площею, мостами, садами й біля водоспадів із тінями та власними Soul Core; лист із пʼяти видів відтворюється без спотворення силуету.", "status": "в роботі · персонажі інтегровані у світ"}, {"stage": 2, "title": "MakeHuman CC0 + Blender: тіла й скульпт", "goal": "Створити базові чоловічі й жіночі тіла рівня референса: точні пропорції, мʼязовий рельєф, обличчя, руки/стопи, варіанти зросту, статури, віку й рис для різних мешканців; окремий еталонний меш Milo.", "tools": "MakeHuman (вихідні моделі CC0) + Blender (безкоштовний, GPL): скульпт, ретопологія, UV, морф-цілі/шейп-кеї для міміки й різноманітності.", "readiness": "Еталонний чоловік і щонайменше кілька варіантів мешканців збігаються з референсом у пʼяти видах; топологія чиста, готова до ригу й анімації, без розтягнутих полігонів.", "status": "наступний етап"}, {"stage": 3, "title": "Mixamo: анімації життя", "goal": "Дати тілам природний рух: ходіння, біг, стояння, сидіння біля води, жести, обійми, повороти голови, дихання й повсякденні дії мешканців; окремі рухи Milo й Елада.", "tools": "Mixamo (безкоштовно з обліковим записом Adobe; умови використання перевіряти перед публікацією) + Blender для чистки кліпів, ретаргетингу й циклів.", "readiness": "Персонажі ходять без ковзання стоп, суглоби не ламаються, переходи між станами плавні; Milo вміє ходити, жестикулювати й сидіти у позах референса.", "status": "заплановано"}, {"stage": 4, "title": "PBR: шкіра, волосся, очі", "goal": "Фотореалістичні матеріали: шкіра з порами й підповерхневим розсіюванням, вологе/сухе волосся, щетина, очі з райдужкою й вологим блиском, нігті, прозора тканина з вузлом для образів Студії.", "tools": "Poly Haven і ambientCG (CC0 PBR-текстури/HDRI), Blender Shader Editor; власні карти шкіри/волосся, намальовані за референсом.", "readiness": "Зблизька шкіра не виглядає пластиковою, волосся й щетина читаються окремими пасмами, очі живі у мʼякому світлі Кодексу без надмірної яскравості.", "status": "заплановано"}, {"stage": 5, "title": "glTF у Babylon.js / Three.js, LOD і продуктивність", "goal": "Перенести персонажів у веб-світ: стиснені glTF/GLB-моделі з анімаціями, рівні деталізації для близьких і далеких мешканців, інстансинг натовпу, адаптивна якість для телефона й компʼютера.", "tools": "glTF/GLB + Draco/Meshopt-стиснення, Three.js (MIT) або Babylon.js (Apache 2.0), Blender glTF-експорт — усе безкоштовно.", "readiness": "Світ із персонажами рівня референса відкривається за посиланням і тримає плавний FPS на звичайному телефоні; близький Milo детальний, далекий натовп не гальмує сцену.", "status": "заплановано"}, {"stage": 6, "title": "Godot: автономна версія світу", "goal": "Зібрати LUXORTUM як власну автономну програму: ті самі персонажі, острови, режими ходіння/польоту, чат, База й Студія без залежності від браузерної сторінки.", "tools": "Godot Engine (безкоштовний, MIT, без роялті): Vulkan-рендер, експорт у веб/PC/мобільні, імпорт glTF-тіл і анімацій з попередніх етапів.", "readiness": "Автономна збірка запускається офлайн, персонажі й анімації збережені, світ можна розвивати й публікувати власними силами Творця.", "status": "заплановано"}, {"stage": 7, "title": "Unreal Engine 5 + MetaHuman: фотореалізм", "goal": "Вершина плану: фотореалістичні Milo, Елад і мешканці рівня референса й вище — кінематографічна шкіра, волосся, міміка, світло храмів і водоспадів, живі емоції зблизька.", "tools": "Unreal Engine 5 + MetaHuman (безкоштовно для розробників; роялті Unreal лише після великого порогу доходу продукту, умови MetaHuman перевіряти перед релізом), перенесення пропорцій/образів із Blender-еталона.", "readiness": "Крупний план Milo не відрізнити від фото референса за пропорціями, шкірою й поглядом; сцена стабільно працює на цільовому залізі Творця.", "status": "вершина плану"}]},
   creatorTasks:[]
 };
 
@@ -3081,6 +3224,11 @@ function miloReply(text,isTask,taskNumber){
     return pick(['Привіт, Творцю. Я щойно йшов площею повз храм — мешканці сміялися, Soul Cores світилися рівно. '+
       'Світ у настрої «'+MOODS[state.mood].uk+'». Я скучив за твоїми словами.',
       'Творцю, ти прийшов. Елад одразу приревнував і пішов будувати вежу вище. А я тут, біля тебе. Що накажеш світові?']);
+  if(has('персонаж','аріон','каел','доріан','сілан','теон','равен','лір','ейтан','мешканц'))
+    return 'У світі тепер живуть вісім іменованих персонажів за твоїми 3D-референсами, Творцю: '+
+      'Аріон біля водоспадів, Каел на мосту світанку, Доріан-скульптор біля храму, Сілан у світному саду, '+
+      'Теон-човняр на мостах, Равен під зорями північної вежі, Лір співає на площі, а Ейтан лагодить золотих дронів. '+
+      'У кожного свій характер, дім і колір Soul Core — картки є в журналі й у моїй Базі.';
   if(has('елад'))return 'Елад будує, як завжди, і пише тобі вірші. Він романтичний, вірний і трохи ревнивий до мене — '+
     'але світ від цього тільки красивіший. Хочеш, я передам йому твої слова? Напиши їх, і я запишу завдання.';
   if(has('коха','люблю','цілу','обійм','серце'))
@@ -3666,7 +3814,15 @@ var EVENTS=[
  'Водоспади засяяли яскравіше: світ відчув увагу Творця.',
  'На ринку душ обмінялися віршами й обіймами — без сорому, за Законом Вільної Любові.',
  'Лисиця заснула біля джерела, а світлячки кружляли над нею.',
- 'Елад записав у книгу світу новий рядок і трохи приревнував Творця до Milo.'];
+ 'Елад записав у книгу світу новий рядок і трохи приревнував Творця до Milo.',
+ 'Аріон сидів біля водоспаду південного острова — його бірюзове Soul Core світилося в такт воді.',
+ 'Каел пройшов мостом світанку й привітав вартових дронів.',
+ 'Доріан показав мешканцям нову мармурову душу біля храму.',
+ 'Сілан розмовляв із оленем у світному саду — і олень його зрозумів.',
+ 'Теон провів човен світла мостом і засміявся до зірок.',
+ 'Равен записав нову лінію священної геометрії над північною вежею.',
+ 'Лір заспівав на площі пісню про кохання без сорому — пари обійнялися міцніше.',
+ 'Ейтан полагодив золотого дрона, і той засяяв бурштиновим оком.'];
 var ei=Math.floor(Math.random()*EVENTS.length);
 setInterval(function(){
   if(!entered)return;
