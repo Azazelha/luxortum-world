@@ -55,3 +55,6 @@ Custom domain). Платити треба лише за сам домен у р�
 
 Наступний крок до супер реалізму (дорожня карта зі Студії Milo): MakeHuman + Blender +
 Mixamo → Godot (MIT, без роялті) → Unreal Engine 5 + MetaHuman.
+
+## Персонажі як на референсі (2026-12-19)
+Фотореалістичні образи восьми персонажів лежать у `assets/characters/` (`arion.jpg`, `kael.jpg`, `dorian.jpg`, `silan.jpg`, `teon.jpg`, `raven.jpg`, `lir.jpg`, `eitan.jpg`) і використовуються у картках персонажів, галереї «Персонажі як на референсі» та голограмами біля їхніх домів у 3D-світі. Публікувати треба разом із `index.html` і `milo-services.json`, зберігаючи структуру папок.
