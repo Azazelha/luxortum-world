@@ -10546,5 +10546,131 @@ window.LUXCV={open:function(){panel.classList.add('open');requestAnimationFrame(
 })();
 </script>
 
+
+<!-- LUX-BODY-REALISM-V5: графіка, дизайн, анімація, реалістичність тіла персонажів -->
+<style>
+#luxBodyPanel{position:fixed;inset:0;z-index:10000;display:none;overflow:auto;background:radial-gradient(1300px 760px at 50% -10%,#33205c,#07070d 62%);color:#f5f3ee;font-family:system-ui,sans-serif;padding:18px}
+#luxBodyPanel.open{display:block}
+#luxBodyPanel h2{color:#ffe599;margin:4px 0}
+#luxBodyPanel button{background:#d4af37;color:#171106;border:0;border-radius:999px;padding:9px 15px;margin:4px;cursor:pointer;font-weight:700}
+#luxBodyPanel .ghost{background:#ffffff22;color:#ffe599}
+.luxBodyHero{position:relative;max-width:980px;margin:14px auto;border-radius:22px;overflow:hidden;box-shadow:0 26px 80px #000d}
+.luxBodyHero img{width:100%;display:block;transition:filter .35s,transform .8s}
+.luxBodyHero .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 18px 14px;background:linear-gradient(transparent,#000e);font-size:18px}
+.luxBodySpot{position:absolute;width:34px;height:34px;border-radius:50%;background:#ffe599cc;color:#171106;display:grid;place-items:center;font-weight:900;box-shadow:0 0 0 6px #d4af3744,0 0 26px #ffe599;cursor:pointer;animation:luxBodyPulse 2.4s infinite}
+@keyframes luxBodyPulse{50%{box-shadow:0 0 0 11px #d4af3722,0 0 34px #ffe599}}
+.luxBodyGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:1100px;margin:16px auto}
+.luxBodyCard{background:#ffffff14;border:1px solid #d4af3755;border-radius:16px;padding:14px}
+.luxBodyCard img{width:100%;height:280px;object-fit:cover;object-position:top;border-radius:12px;transition:transform .5s,filter .35s}
+.luxBodyCard:hover img{transform:scale(1.08)}
+.luxBodyBar{height:10px;background:#ffffff22;border-radius:99px;overflow:hidden}.luxBodyBar i{display:block;height:100%;background:linear-gradient(90deg,#00f0ff,#d4af37,#ff7ab6)}
+#luxBodyCanvas{width:100%;max-width:980px;height:430px;display:block;margin:12px auto;background:linear-gradient(#241746,#07151c);border-radius:20px;box-shadow:0 20px 60px #000a}
+.luxBodyCtl{max-width:980px;margin:10px auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.luxBodyCtl label{background:#ffffff12;border-radius:14px;padding:10px}
+.luxBodyCtl input{width:100%}
+.luxSw{display:inline-block;width:34px;height:34px;border-radius:10px;margin:3px;border:2px solid #ffffff55;vertical-align:middle}
+</style>
+<section id="luxBodyPanel" aria-label="Тіло й графіка">
+<button id="luxBodyClose" class="ghost">← У світ</button>
+<h2>💪 Тіло й графіка — реалістичність персонажів</h2>
+<p>Видимий результат першим: тіло за референсом Творця великим кадром, анатомічні зони, жива лабораторія м’язів, шкіри, волосся й руху. Дизайн Кодексу: мармур, золото, глибоке кінематографічне світло без надмірної яскравості.</p>
+<div class="luxBodyHero"><img id="luxBodyHeroImg" src="assets/characters/kael.jpg" alt="Тіло персонажа рівня референса">
+<div id="luxBodySpots"></div><div class="cap" id="luxBodyCap">Каел: широкі плечі й груди, вузька талія, рельєф м’язів, жива шкіра, Soul Core.</div></div>
+<div style="text-align:center" id="luxBodyModes"></div>
+<canvas id="luxBodyCanvas" width="980" height="430"></canvas>
+<p style="text-align:center">Лабораторія тіла: грудні м’язи, прес, дельти, біцепси, квадрицепси, вени, волога шкіра, щетина, волосся й тканина від вітру; дихання, кліпання, пульс Soul Core.</p>
+<div class="luxBodyCtl" id="luxBodyCtl"></div>
+<div style="text-align:center" id="luxBodyPresets"></div>
+<div class="luxBodyGrid" id="luxBodyGrid"></div>
+<div class="luxBodyCard" style="max-width:980px;margin:16px auto"><h3>Дизайн-система тіла й світу</h3>
+<p><span class="luxSw" style="background:#f5f3ee"></span>мармур <span class="luxSw" style="background:#d4af37"></span>золото <span class="luxSw" style="background:#c98d64"></span>шкіра <span class="luxSw" style="background:#00f0ff"></span>біолюмінесценція <span class="luxSw" style="background:#1c1433"></span>туманності <span class="luxSw" style="background:#10b981"></span>світний ліс</p>
+<p>Стандарт: сильна щелепа й вилиці, живі очі з віями, темні хвилі волосся, легка рівномірна щетина, пори й волога шкіра, широкі плечі й груди, вузька талія, прес і косі м’язи, сильні руки з венами, рельєфна спина, сильні ноги; кожен мешканець різний. На фото-кадрах мала мокра прозора пов’язка без явних геніталій.</p></div>
+<div style="max-width:980px;margin:18px auto" id="luxBodyProg"></div>
+<p style="max-width:980px;margin:auto;opacity:.85">Чесно: фото-кадри фотореалістичні; живі браузерні 3D-фігури ще стилізовані. Наступні етапи — MakeHuman/Blender скульптура тіл, фотоскан шкіри/волосся/очей, риг, міміка й фізика тканини, Unreal+MetaHuman.</p>
+<div style="max-width:980px;margin:16px auto" id="luxBodyVideos"></div>
+</section>
+<script>
+(function(){
+var panel=document.getElementById('luxBodyPanel');
+var heroes=[['Каел','assets/characters/kael.jpg','охоронець мосту світанку','#ffb84d'],['Аріон','assets/characters/arion.jpg','хранитель водоспаду','#00f0ff'],['Доріан','assets/characters/dorian.jpg','скульптор храму','#b78cff'],['Сілан','assets/characters/silan.jpg','садівник світного лісу','#10b981'],['Теон','assets/characters/teon.jpg','човняр світла','#d4af37'],['Равен','assets/characters/raven.jpg','астроном вежі','#6ab8ff'],['Лір','assets/characters/lir.jpg','поет площі','#ff7ab6'],['Ейтан','assets/characters/eitan.jpg','майстер золотих дронів','#ffffff'],['Елад','assets/models/elad.jpg','головний архітектор','#00e5cc'],['Сорен','assets/models/soren.jpg','мандрівник між островами','#ffe599']];
+var spots=[['Обличчя',50,12,'scale(2.2)','50% 10%','Сильна щелепа, вилиці, живі очі, легка щетина.'],['Плечі й груди',50,34,'scale(1.9)','50% 32%','Широкі плечі, дельти й грудні м’язи, Soul Core у центрі.'],['Прес і талія',50,52,'scale(1.9)','50% 50%','Вузька талія, прес, косі м’язи, природний рельєф.'],['Руки й вени',30,46,'scale(2)','30% 44%','Біцепси, передпліччя, сухожилля й вени під вологою шкірою.'],['Ноги',50,78,'scale(1.8)','50% 76%','Квадрицепси, литки, сильна хода й баланс тіла.'],['Шкіра',68,40,'scale(2.4)','68% 38%','Пори, волога, блиск води й сонця, теплі тіні.']];
+var heroImg=document.getElementById('luxBodyHeroImg');
+document.getElementById('luxBodySpots').innerHTML=spots.map(function(s,i){return '<span class="luxBodySpot" data-body-spot="'+i+'" style="left:calc('+s[1]+'% - 17px);top:calc('+s[2]+'% - 17px)">'+(i+1)+'</span>';}).join('');
+document.querySelectorAll('[data-body-spot]').forEach(function(el){el.onclick=function(){var s=spots[+el.getAttribute('data-body-spot')];heroImg.style.transform=s[3];heroImg.style.transformOrigin=s[4];document.getElementById('luxBodyCap').textContent=s[0]+': '+s[5];};});
+var state={muscle:.8,moisture:.75,veins:.65,hair:.7,speed:1,mode:0};
+try{Object.assign(state,JSON.parse(localStorage.getItem('lux-body-v5')||'{}'));}catch(e){}
+function save(){try{localStorage.setItem('lux-body-v5',JSON.stringify(state));}catch(e){}}
+var modes=['🚶 Хода','🙏 Вітання','💃 Танець','🧘 Дихання'];
+document.getElementById('luxBodyModes').innerHTML=modes.map(function(m,i){return '<button data-body-mode="'+i+'">'+m+'</button>';}).join('');
+document.querySelectorAll('[data-body-mode]').forEach(function(b){b.onclick=function(){state.mode=+b.getAttribute('data-body-mode');save();};});
+var ctls=[['muscle','Рельєф м’язів',0,1,.01],['moisture','Волога й блиск шкіри',0,1,.01],['veins','Вени й сухожилля',0,1,.01],['hair','Рух волосся від вітру',0,1,.01],['speed','Швидкість анімації',.4,1.8,.05]];
+document.getElementById('luxBodyCtl').innerHTML=ctls.map(function(c){return '<label>'+c[1]+'<br><input type="range" min="'+c[2]+'" max="'+c[3]+'" step="'+c[4]+'" value="'+state[c[0]]+'" data-body-ctl="'+c[0]+'"></label>';}).join('');
+document.querySelectorAll('[data-body-ctl]').forEach(function(inp){inp.oninput=function(){state[inp.getAttribute('data-body-ctl')]=+inp.value;save();applyFilter();};});
+function applyFilter(){var f='contrast('+(1.02+state.muscle*.18)+') saturate('+(1+state.moisture*.12)+') brightness('+(.94+state.moisture*.08)+')';document.querySelectorAll('#luxBodyPanel img').forEach(function(im){im.style.filter=f;});}
+var presets=[['⭐ Референс Творця',.9,.8,.7,.75],['Водоспад',.8,1,.65,.9],['Храм',1,.55,.8,.45],['Ніч лісу',.75,.65,.5,.6]];
+document.getElementById('luxBodyPresets').innerHTML=presets.map(function(p,i){return '<button class="ghost" data-body-preset="'+i+'">'+p[0]+'</button>';}).join('');
+document.querySelectorAll('[data-body-preset]').forEach(function(b){b.onclick=function(){var p=presets[+b.getAttribute('data-body-preset')];state.muscle=p[1];state.moisture=p[2];state.veins=p[3];state.hair=p[4];save();applyFilter();document.querySelectorAll('[data-body-ctl]').forEach(function(inp){inp.value=state[inp.getAttribute('data-body-ctl')];});};});
+document.getElementById('luxBodyGrid').innerHTML=heroes.map(function(h){return '<div class="luxBodyCard"><img src="'+h[1]+'" alt="'+h[0]+'"><h3 style="color:'+h[3]+'">'+h[0]+'</h3><p>'+h[2]+'</p><button data-body-hero="'+h[0]+'">Великим кадром</button></div>';}).join('');
+document.querySelectorAll('[data-body-hero]').forEach(function(b){b.onclick=function(){var h=heroes.filter(function(x){return x[0]===b.getAttribute('data-body-hero');})[0];heroImg.src=h[1];heroImg.style.transform='scale(1)';document.getElementById('luxBodyCap').textContent=h[0]+' — '+h[2]+'. Тіло за стандартом референса, душа неповторна.';panel.scrollTo({top:0,behavior:'smooth'});};});
+var prog=[['Фото-кадри тіл',96],['Графіка світу 4K',84],['Обличчя крупним планом',58],['Шкіра / волосся / очі',57],['3D-фігури',66],['Анімація й міміка',60],['Відео-сцени',82],['Unreal+MetaHuman',12]];
+document.getElementById('luxBodyProg').innerHTML='<h3>Чесний прогрес реалізму тіла</h3>'+prog.map(function(p){return '<p>'+p[0]+' — '+p[1]+'%</p><div class="luxBodyBar"><i style="width:'+p[1]+'%;"></i></div>';}).join('');
+var cv=document.getElementById('luxBodyCanvas'),ctx=cv.getContext('2d'),t0=performance.now();
+function limb(x1,y1,x2,y2,x3,y3,w,col){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.lineTo(x3,y3);ctx.stroke();}
+function draw(now){if(!panel.classList.contains('open'))return;var t=(now-t0)/1000*state.speed;
+ var g=ctx.createLinearGradient(0,0,0,430);g.addColorStop(0,'#2a1c4d');g.addColorStop(.65,'#0a2a33');g.addColorStop(1,'#07151c');ctx.fillStyle=g;ctx.fillRect(0,0,980,430);
+ for(var i=0;i<90;i++){ctx.fillStyle='rgba(255,229,153,'+(.18+.55*Math.abs(Math.sin(t+i)))+')';ctx.fillRect((i*149+t*26)%980,(i*61)%330,2,2);}
+ ctx.fillStyle='rgba(245,243,238,.13)';ctx.beginPath();ctx.ellipse(490,392,350,30,0,0,7);ctx.fill();
+ var walk=state.mode===0?Math.sin(t*4.6):0,dance=state.mode===2?Math.sin(t*3.2):0;
+ var x=490+(state.mode===0?Math.sin(t*.5)*150:dance*45),bob=state.mode===0?Math.abs(Math.sin(t*4.6))*8:Math.abs(dance)*10;
+ var breathe=1+Math.sin(t*1.7)*.018,y=382-bob,hipY=y-118,shY=y-218+Math.sin(t*1.7)*2;
+ ctx.fillStyle='rgba(0,0,0,.5)';ctx.beginPath();ctx.ellipse(x,394,86,15,0,0,7);ctx.fill();
+ var skin='#c98d64',skin2='#a96f47',hi='rgba(255,225,190,'+(.25+state.moisture*.45)+')';
+ limb(x-16,hipY,x-24+walk*38,hipY+62,x-20+walk*62,y,25,skin2);
+ limb(x+16,hipY,x+24-walk*38,hipY+62,x+20-walk*62,y,25,skin);
+ limb(x-20+walk*62,y,x-8+walk*62,y+2,x+10+walk*62,y+2,11,skin2);
+ limb(x+20-walk*62,y,x+32-walk*62,y+2,x+50-walk*62,y+2,11,skin);
+ var armSwing=state.mode===0?walk:0,raise=state.mode===1?1:0;
+ limb(x-48*breathe,shY+8,x-78,shY+62-raise*58,x-64-armSwing*28,shY+122-raise*118,20,skin2);
+ limb(x+48*breathe,shY+8,x+78,shY+62-raise*58,x+64+armSwing*28,shY+122-raise*118,20,skin);
+ ctx.strokeStyle='rgba(90,45,35,'+(state.veins*.75)+')';ctx.lineWidth=2;
+ for(var v=0;v<7;v++){ctx.beginPath();ctx.moveTo(x-72+v*3,shY+58+v*8);ctx.quadraticCurveTo(x-82,shY+82+v*6,x-66-armSwing*20,shY+116);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x+72-v*3,shY+58+v*8);ctx.quadraticCurveTo(x+82,shY+82+v*6,x+66+armSwing*20,shY+116);ctx.stroke();}
+ var tg=ctx.createLinearGradient(x-58,shY,x+58,hipY);tg.addColorStop(0,'#e2ac7f');tg.addColorStop(.55,skin);tg.addColorStop(1,skin2);ctx.fillStyle=tg;
+ ctx.beginPath();ctx.moveTo(x-54*breathe,shY);ctx.quadraticCurveTo(x,shY-18,x+54*breathe,shY);ctx.quadraticCurveTo(x+38,hipY-34,x+27,hipY);ctx.lineTo(x-27,hipY);ctx.quadraticCurveTo(x-38,hipY-34,x-54*breathe,shY);ctx.fill();
+ ctx.fillStyle='rgba(120,65,40,'+(.18+state.muscle*.35)+')';
+ ctx.beginPath();ctx.ellipse(x-25,shY+34,25,17,-.25,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x+25,shY+34,25,17,.25,0,7);ctx.fill();
+ for(var r=0;r<3;r++)for(var c=0;c<2;c++){ctx.beginPath();ctx.ellipse(x+(c?13:-13),shY+68+r*22,12,9,0,0,7);ctx.fill();}
+ ctx.strokeStyle=hi;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-42,shY+12);ctx.quadraticCurveTo(x-18,shY+42,x-8,hipY-18);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,.62)';ctx.beginPath();ctx.ellipse(x,hipY+8,34,15,0,0,7);ctx.fill();
+ ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,hipY+10);ctx.quadraticCurveTo(x+10+Math.sin(t*3)*8*state.hair,hipY+34,x+4,hipY+52);ctx.stroke();
+ ctx.fillStyle='#d9a276';ctx.beginPath();ctx.ellipse(x,shY-42,29,34,0,0,7);ctx.fill();
+ ctx.fillStyle='rgba(36,22,16,.58)';ctx.beginPath();ctx.ellipse(x,shY-24,21,13,0,0,Math.PI);ctx.fill();
+ for(var s=0;s<90;s++){ctx.fillStyle='rgba(36,22,16,.5)';ctx.fillRect(x-19+(s*37)%38,shY-31+(s*17)%15,1.4,1.4);}
+ var blink=(t%3.6)>3.45?1:4;ctx.fillStyle='#20130c';
+ ctx.beginPath();ctx.ellipse(x-11,shY-48,3.6,blink,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(x+11,shY-48,3.6,blink,0,0,7);ctx.fill();
+ ctx.strokeStyle='#241610';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-17,shY-58);ctx.lineTo(x-5,shY-60);ctx.stroke();ctx.beginPath();ctx.moveTo(x+5,shY-60);ctx.lineTo(x+17,shY-58);ctx.stroke();
+ ctx.strokeStyle='#8a4b38';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,shY-31,9,.15*Math.PI,.85*Math.PI);ctx.stroke();
+ ctx.lineWidth=5;for(var h=0;h<24;h++){ctx.strokeStyle=h%3?'#241610':'#3a2418';ctx.beginPath();ctx.moveTo(x-27+h*2.4,shY-68);ctx.quadraticCurveTo(x-34+h*3+Math.sin(t*2.6+h)*7*state.hair,shY-42,x-28+h*2.5+Math.sin(t*2+h)*10*state.hair,shY-18);ctx.stroke();}
+ var pulse=11+Math.sin(t*3.1)*3,rg=ctx.createRadialGradient(x,shY+38,1,x,shY+38,48);rg.addColorStop(0,'rgba(255,229,153,.95)');rg.addColorStop(1,'rgba(255,183,77,0)');ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,shY+38,48,0,7);ctx.fill();
+ ctx.fillStyle='#ffe599';ctx.beginPath();ctx.arc(x,shY+38,pulse,0,7);ctx.fill();
+ ctx.fillStyle='#ffe599';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillText(modes[state.mode]+' · тіло живе, дихає, рухається',490,34);
+ requestAnimationFrame(draw);}
+var videos=[
+{id:'body-ref',name:'💪 Тіло за референсом',poster:'assets/characters/kael.jpg',dur:26,desc:'Анатомія, шкіра, м’язи й Soul Core великим кадром.',shots:[[0.8,26,0,'Тіло — храм душі.'],[2.2,21,-1,'Груди, прес, плечі.'],[3.8,25,2,'Шкіра волога від джерел.'],[5.4,38,5,'Краса без сорому.']]},
+{id:'body-anim',name:'🎬 Анімація тіла',poster:'assets/characters/arion.jpg',dur:24,desc:'Хода, вітання, танець, дихання.',shots:[[0.6,28,0,'Крок живий і впевнений.'],[2.4,22,0,'Руки вітають світ.'],[4.0,27,2,'Танець під музику тіла.'],[5.5,42,6,'Рух — це життя.']]},
+{id:'body-design',name:'🎨 Дизайн Кодексу',poster:'assets/world.jpg',dur:24,desc:'Мармур, золото, світло й тіні світу.',shots:[[1.0,34,2,'Білий мармур і золото.'],[2.6,26,0,'Глибокі тіні, не яскравість.'],[4.2,30,3,'Матеріали дихають світлом.'],[5.6,44,7,'Дизайн Творця.']]},
+{id:'body-night',name:'🌙 Тіла ночі лісу',poster:'assets/characters/silan.jpg',dur:26,desc:'Світний ліс на шкірі персонажів.',shots:[[1.4,26,-2,'Ніч торкається шкіри.'],[2.8,21,0,'Очі й Soul Core світяться.'],[4.4,29,2,'Волосся від нічного вітру.'],[5.8,44,7,'Світ не спить.']]}];
+try{if(window.LUXVID&&LUXVID.presentations){videos.forEach(function(v){if(!LUXVID.presentations.some(function(p){return p.id===v.id;}))LUXVID.presentations.push(v);});}}catch(e){}
+document.getElementById('luxBodyVideos').innerHTML='<h3>Відео тіла й графіки</h3>'+videos.map(function(v){return '<p><b>'+v.name+'</b><br><small>'+v.desc+'</small><br><button data-body-video="'+v.id+'">▶ Дивитися</button></p>';}).join('');
+document.querySelectorAll('[data-body-video]').forEach(function(b){b.onclick=function(){var v=videos.filter(function(x){return x.id===b.getAttribute('data-body-video');})[0];panel.classList.remove('open');try{if(window.LUXVID&&LUXVID.play)LUXVID.play(v,false);}catch(e){}};});
+applyFilter();
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('luxBodyBtn')){var btn=document.createElement('button');btn.id='luxBodyBtn';btn.textContent='💪 Тіло й графіка';bar.insertBefore(btn,bar.firstChild);btn.onclick=function(){panel.classList.add('open');requestAnimationFrame(draw);};}
+document.getElementById('luxBodyClose').onclick=function(){panel.classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')panel.classList.remove('open');});
+window.LUXBODY={open:function(){panel.classList.add('open');requestAnimationFrame(draw);},heroes:heroes,spots:spots,progress:prog,videos:videos,state:state};
+})();
+</script>
+
 </body>
 </html>
