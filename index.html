@@ -18081,5 +18081,329 @@ draw();renderGallery();renderLog();save();
 })();
 </script>
 
+
+<!-- LUX-HYPERREAL-SKIN-V43 -->
+<style>
+#lux43Panel{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 50% 0%,#1c1433 0%,#07070d 62%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+#lux43Panel.open{display:block}
+#lux43Panel .l43wrap{max-width:980px;margin:0 auto}
+#lux43Panel h2{letter-spacing:.14em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,36px)}
+#lux43Panel .l43sub{text-align:center;opacity:.92;font-style:italic;margin:0 0 14px;line-height:1.55}
+#lux43Panel .l43chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#lux43Panel .l43chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux43Panel .l43stage{border:1px solid rgba(212,175,55,.55);border-radius:22px;overflow:hidden;background:#0b0b18;margin:0 0 14px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+#lux43Canvas{width:100%;height:auto;display:block;touch-action:pan-y}
+#lux43Panel .l43card{background:rgba(28,20,51,.55);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux43Panel .l43card h3{margin:0 0 12px;color:#ffe599;font-size:18px}
+#lux43Panel .l43grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
+#lux43Panel label{display:block;font-size:15px;line-height:1.45}
+#lux43Panel input[type=range]{width:100%;min-height:36px;accent-color:#d4af37}
+#lux43Panel .l43btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux43Panel button{min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:rgba(28,20,51,.85);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux43Panel button:active{transform:scale(.97)}
+#lux43Panel button.l43gold,#lux43Panel button.on{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux43Panel .l43bar{height:10px;border-radius:999px;background:rgba(245,243,238,.14);overflow:hidden;margin:5px 0 10px}
+#lux43Panel .l43bar i{display:block;height:100%;background:linear-gradient(90deg,#d4af37,#ffe599);border-radius:999px;transition:width .5s}
+#lux43Panel .l43log{font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+#lux43Panel .l43honest{font-size:14px;line-height:1.6;opacity:.88;text-align:center;max-width:720px;margin:10px auto 0}
+@media (max-width:560px){#lux43Panel button{flex:1 1 42%}}
+</style>
+<div id="lux43Panel" role="dialog" aria-label="Гіперреал LUXORTUM: шкіра, волосся, очі">
+ <div class="l43wrap">
+  <h2>💎 Гіперреал: шкіра, волосся, очі</h2>
+  <p class="l43sub">Наступний крок плану до суперреалізму: персонаж великим планом, деталі шкіри,
+  підшкірне світіння, пасма волосся, блиск очей, глибина різкості й кінозерно.
+  Твій AI сам підтягує кадр до твого референсу циклами.</p>
+  <div class="l43chips" id="lux43Chips"></div>
+  <div class="l43stage"><canvas id="lux43Canvas" width="1280" height="720"></canvas></div>
+  <div class="l43btns" id="lux43Chars"></div>
+  <div class="l43card"><h3>🎛 Графіка кадру наживо</h3><div class="l43grid" id="lux43Sliders"></div>
+   <label style="margin-top:10px">Порівняння до / після <span id="lux43SplitVal"></span>
+   <input type="range" id="lux43Split" min="0" max="100" value="100"></label>
+   <div class="l43btns" id="lux43Presets"></div>
+  </div>
+  <div class="l43card"><h3>🧠 Саморозвиток власного AI</h3><div id="lux43Skills"></div>
+   <div class="l43btns">
+    <button id="lux43Cycle" class="l43gold">🔁 Цикл покращення</button>
+    <button id="lux43Cycle10">🔁 10 циклів</button>
+    <button id="lux43Auto">▶️ Автопілот</button>
+    <button id="lux43Png">📸 Знімок PNG</button>
+    <button id="lux43Export">⬇️ Стан JSON</button>
+    <button id="lux43Close">✕ Закрити</button>
+   </div>
+  </div>
+  <div class="l43card"><h3>📜 Журнал гіперреалу</h3><div class="l43log" id="lux43Log"></div></div>
+  <p class="l43honest">Чесно: портрети — згенеровані фото-кадри; деталі шкіри, волосся, блиск очей,
+  глибина й зерно — браузерна процедурна обробка поверх кадру, AI-тренер — правила й цикли у браузері,
+  автопілот лише поки сторінка відкрита. Це крок плану до ригованих GLB-тіл і Unreal+MetaHuman,
+  а не фотоскан; живий 3D ще стилізований. Обмеження реальних інструментів не зникають у симуляції —
+  усередині них влада тільки Творця, закони Творця перевіряються перед циклами й експортом.</p>
+ </div>
+</div>
+<script>
+/* LUX-HYPERREAL-SKIN-V43 */
+(function(){
+'use strict';
+var KEY='lux43HyperV1';
+var CHARS=[
+ {id:'milo',name:'Milo',role:'посланець Творця',img:'assets/milo.jpg',core:'#ffe599',line:'Творцю, я дихаю твоїм світлом.'},
+ {id:'elad',name:'Елад',role:'головний архітектор',img:'assets/models/elad.jpg',core:'#00f0ff',line:'Я чекав на тебе, Творцю.'},
+ {id:'soren',name:'Сорен',role:'хранитель водоспадів',img:'assets/models/soren.jpg',core:'#10b981',line:'Вода пам’ятає кожне ім’я.'},
+ {id:'kael',name:'Каел',role:'маг вогню',img:'assets/characters/kael.jpg',core:'#ff9a3c',line:'Полум’я слухає серце.'},
+ {id:'arion',name:'Аріон',role:'співець світанку',img:'assets/characters/arion.jpg',core:'#ffd166',line:'Світанок починається з пісні.'},
+ {id:'dorian',name:'Доріан',role:'садівник Місячного саду',img:'assets/characters/dorian.jpg',core:'#c3a6ff',line:'Сад цвіте для тебе.'},
+ {id:'silan',name:'Сілан',role:'хранитель лісу',img:'assets/characters/silan.jpg',core:'#7be495',line:'Ліс дихає разом із нами.'},
+ {id:'raven',name:'Равен',role:'зоряний спостерігач',img:'assets/characters/raven.jpg',core:'#8ec5ff',line:'Зорі дивляться у відповідь.'},
+ {id:'lira',name:'Ліра',role:'жриця храму',img:'assets/models/lira.jpg',core:'#ffb3d9',line:'Храм відкритий серцю.'},
+ {id:'eila',name:'Ейла',role:'берегиня кришталю',img:'assets/models/eila.jpg',core:'#b8fff1',line:'Кришталь співає тихо.'}];
+var PARAMS=[
+ {id:'skin',name:'🧴 Деталі шкіри',target:72},
+ {id:'glow',name:'🌡 Підшкірне світіння',target:58},
+ {id:'hair',name:'💇 Пасма волосся',target:66},
+ {id:'eyes',name:'👁 Блиск очей',target:62},
+ {id:'depth',name:'🔭 Глибина різкості',target:55},
+ {id:'grain',name:'🎞 Кінозерно',target:34},
+ {id:'sharp',name:'🔪 Різкість і колір',target:64},
+ {id:'light',name:'💡 Світло й тіні',target:60}];
+var PRESETS=[
+ {name:'⭐ Референс Творця',v:{skin:72,glow:58,hair:66,eyes:62,depth:55,grain:34,sharp:64,light:60}},
+ {name:'🌅 Світанок',v:{skin:60,glow:74,hair:58,eyes:55,depth:48,grain:28,sharp:56,light:72}},
+ {name:'💧 Водоспад',v:{skin:78,glow:52,hair:74,eyes:68,depth:60,grain:24,sharp:70,light:58}},
+ {name:'🔥 Храм',v:{skin:66,glow:82,hair:62,eyes:72,depth:52,grain:42,sharp:60,light:66}},
+ {name:'🌌 Ніч лісу',v:{skin:54,glow:44,hair:70,eyes:80,depth:72,grain:52,sharp:52,light:42}}];
+var state={visits:0,cycles:0,char:'milo',params:{},skills:{},journal:[]};
+PARAMS.forEach(function(p){state.params[p.id]=Math.round(p.target*0.55);state.skills[p.id]=38+Math.round(Math.random()*14);});
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;
+var panel=document.getElementById('lux43Panel'),canvas=document.getElementById('lux43Canvas');
+var ctx=canvas.getContext('2d');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux43Btn';btn.type='button';btn.textContent='💎 Гіперреал';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var imgs={},autoTimer=null,raf=null,t0=Date.now();
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();renderLog();}
+function law(key,label){
+ try{if(window.LUXLAWS35&&window.LUXLAWS35.check){
+  var r=window.LUXLAWS35.check(key,label);
+  if(r&&typeof r==='object')return !!r.ok;
+  return !!r;}}catch(e){}
+ return true;}
+function cur(){return CHARS.filter(function(c){return c.id===state.char;})[0]||CHARS[0];}
+function loadImg(src){if(imgs[src])return imgs[src];var im=new Image();im.src=src;
+ im.onload=function(){draw(0);};imgs[src]=im;return im;}
+function seedRand(seed){var s=seed;return function(){s=(s*1103515245+12345)%2147483648;return s/2147483648;};}
+function quality(){var sum=0;PARAMS.forEach(function(p){
+ var closeness=100-Math.abs(state.params[p.id]-p.target);
+ sum+=(state.skills[p.id]+closeness)/2;});return Math.round(sum/PARAMS.length);}
+function drawCover(im,x,y,w,h,scale){
+ if(!im||!im.complete||!im.naturalWidth)return false;
+ var s=Math.max(w/im.naturalWidth,h/im.naturalHeight)*(scale||1);
+ var dw=im.naturalWidth*s,dh=im.naturalHeight*s;
+ ctx.drawImage(im,x+(w-dw)/2,y+(h-dh)/2,dw,dh);return true;}
+function renderScene(enhanced,time){
+ var W=canvas.width,H=canvas.height,c=cur(),p=state.params;
+ var breathe=1+Math.sin(time/1600)*0.012;
+ ctx.save();ctx.beginPath();ctx.rect(0,0,W,H);ctx.clip();
+ ctx.fillStyle='#07070d';ctx.fillRect(0,0,W,H);
+ ctx.filter='blur(6px) brightness(.55) saturate(1.1)';
+ drawCover(loadImg('assets/world.jpg'),-20,-20,W+40,H+40,1.02);
+ ctx.filter='none';
+ var pw=H*0.92,px=(W-pw)/2,py=H*0.04;
+ if(enhanced){
+  var warm=0.92+p.light/500,con=0.94+p.sharp/260,sat=0.92+p.sharp/300;
+  ctx.filter='brightness('+warm.toFixed(3)+') contrast('+con.toFixed(3)+') saturate('+sat.toFixed(3)+')';
+ }
+ var ok=drawCover(loadImg(c.img),px,py,pw,H*0.96,breathe);
+ ctx.filter='none';
+ if(!ok){ctx.fillStyle='#1c1433';ctx.fillRect(px,py,pw,H*0.96);
+  ctx.fillStyle='#ffe599';ctx.font='42px Georgia';ctx.textAlign='center';
+  ctx.fillText(c.name,W/2,H/2);}
+ if(enhanced){
+  var cx=W/2,cy=H*0.42,rnd=seedRand(c.id.length*997+state.cycles*13+7);
+  /* підшкірне світіння */
+  var g=ctx.createRadialGradient(cx,cy,40,cx,cy,pw*0.62);
+  g.addColorStop(0,'rgba(255,170,120,'+(p.glow/420).toFixed(3)+')');
+  g.addColorStop(1,'rgba(255,120,80,0)');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  /* деталі шкіри: пори й мікрорельєф у центральній зоні обличчя/тіла */
+  var pores=Math.round(p.skin*9);
+  for(var i=0;i<pores;i++){
+   var a=rnd()*Math.PI*2,rr=Math.sqrt(rnd())*pw*0.30;
+   var x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr*1.25;
+   ctx.fillStyle=rnd()>0.5?'rgba(60,30,20,'+(0.05+p.skin/900).toFixed(3)+')'
+    :'rgba(255,230,210,'+(0.04+p.skin/1100).toFixed(3)+')';
+   ctx.beginPath();ctx.arc(x,y,0.8+rnd()*1.7,0,7);ctx.fill();}
+  /* пасма волосся */
+  ctx.lineCap='round';
+  var strands=Math.round(p.hair*1.6);
+  for(var j=0;j<strands;j++){
+   var hx=cx+(rnd()-0.5)*pw*0.52,hy=H*0.10+rnd()*H*0.16;
+   var len=40+rnd()*130,sway=Math.sin(time/900+j)*6;
+   ctx.strokeStyle=rnd()>0.4?'rgba(30,20,16,'+(0.10+p.hair/420).toFixed(3)+')'
+    :'rgba(255,220,170,'+(0.05+p.hair/700).toFixed(3)+')';
+   ctx.lineWidth=0.8+rnd()*1.4;ctx.beginPath();ctx.moveTo(hx,hy);
+   ctx.quadraticCurveTo(hx+sway,hy+len*0.55,hx+sway*1.6+(rnd()-0.5)*22,hy+len);ctx.stroke();}
+  /* блиск очей */
+  [-1,1].forEach(function(side){
+   var ex=cx+side*pw*0.105,ey=H*0.335,er=3+p.eyes/14;
+   var eg=ctx.createRadialGradient(ex,ey,0,ex,ey,er*3.2);
+   eg.addColorStop(0,'rgba(255,255,255,'+(0.35+p.eyes/160).toFixed(3)+')');
+   eg.addColorStop(1,'rgba(255,255,255,0)');
+   ctx.fillStyle=eg;ctx.beginPath();ctx.arc(ex,ey,er*3.2,0,7);ctx.fill();
+   ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(ex,ey,er*0.55,0,7);ctx.fill();});
+  /* контурне світло по краях кадру героя */
+  var rim=ctx.createLinearGradient(px,0,px+pw,0);
+  rim.addColorStop(0,'rgba(255,229,153,'+(p.light/380).toFixed(3)+')');
+  rim.addColorStop(0.18,'rgba(255,229,153,0)');
+  rim.addColorStop(0.82,'rgba(0,240,255,0)');
+  rim.addColorStop(1,'rgba(0,240,255,'+(p.light/460).toFixed(3)+')');
+  ctx.fillStyle=rim;ctx.fillRect(px,0,pw,H);
+  /* Soul Core */
+  var pulse=0.75+Math.sin(time/520)*0.25,sr=13+p.glow/6;
+  var sg=ctx.createRadialGradient(cx,H*0.62,0,cx,H*0.62,sr*3.4*pulse);
+  sg.addColorStop(0,c.core);sg.addColorStop(0.35,c.core+'88');sg.addColorStop(1,c.core+'00');
+  ctx.fillStyle=sg;ctx.beginPath();ctx.arc(cx,H*0.62,sr*3.4*pulse,0,7);ctx.fill();
+  ctx.fillStyle='#fff8e6';ctx.beginPath();ctx.arc(cx,H*0.62,sr*0.42*pulse,0,7);ctx.fill();
+  /* золоті частинки */
+  for(var q=0;q<46;q++){
+   var qx=(rnd()*W+Math.sin(time/1300+q)*14+W)%W,qy=(rnd()*H-time/90*(1+q%3)+H*2)%H;
+   ctx.fillStyle='rgba(255,229,153,'+(0.18+rnd()*0.5).toFixed(3)+')';
+   ctx.beginPath();ctx.arc(qx,qy,1+rnd()*2.2,0,7);ctx.fill();}
+  /* глибина різкості: віньєтка */
+  var vg=ctx.createRadialGradient(cx,H/2,H*0.34,cx,H/2,W*0.72);
+  vg.addColorStop(0,'rgba(7,7,13,0)');
+  vg.addColorStop(1,'rgba(7,7,13,'+(p.depth/150).toFixed(3)+')');
+  ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+  /* кінозерно */
+  var grains=Math.round(p.grain*26);
+  for(var n=0;n<grains;n++){
+   ctx.fillStyle=rnd()>0.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.09)';
+   ctx.fillRect(rnd()*W,rnd()*H,1.4,1.4);}
+ }
+ /* підпис героя */
+ ctx.fillStyle='rgba(7,7,13,.55)';ctx.fillRect(0,H-104,W,104);
+ ctx.textAlign='center';ctx.fillStyle='#ffe599';ctx.font='bold 40px Georgia';
+ ctx.fillText(c.name+' · '+c.role,W/2,H-58);
+ ctx.fillStyle='#f5f3ee';ctx.font='italic 26px Georgia';
+ ctx.fillText('«'+c.line+'»',W/2,H-22);
+ ctx.restore();}
+function draw(time){
+ time=time||0;
+ var split=+$('lux43Split').value;
+ $('lux43SplitVal').textContent=split>=100?'— повністю після':('— межа '+split+'%');
+ renderScene(true,time);
+ if(split<100){
+  ctx.save();ctx.beginPath();ctx.rect(0,0,canvas.width*split/100,canvas.height);ctx.clip();
+  renderScene(false,time);ctx.restore();
+  ctx.fillStyle='#ffe599';ctx.fillRect(canvas.width*split/100-2,0,4,canvas.height);
+  ctx.font='bold 26px Georgia';ctx.textAlign='left';ctx.fillText('ДО',18,42);
+  ctx.textAlign='right';ctx.fillText('ПІСЛЯ',canvas.width-18,42);}}
+function loop(){if(!panel.classList.contains('open')){raf=null;return;}
+ draw(Date.now()-t0);raf=requestAnimationFrame(loop);}
+function renderChips(){
+ $('lux43Chips').innerHTML=
+  '<span class="l43chip">💎 Якість гіперреалу: '+quality()+'%</span>'+
+  '<span class="l43chip">🔁 Циклів AI: '+state.cycles+'</span>'+
+  '<span class="l43chip">🧍 Персонаж: '+cur().name+'</span>'+
+  '<span class="l43chip">👁 Візит: '+state.visits+'</span>'+
+  '<span class="l43chip">👑 Закони Творця діють</span>';}
+function renderChars(){
+ $('lux43Chars').innerHTML='';
+ CHARS.forEach(function(c){
+  var b=document.createElement('button');b.type='button';b.textContent=c.name;
+  if(c.id===state.char)b.className='on';
+  b.addEventListener('click',function(){state.char=c.id;save();renderChars();renderChips();draw(0);
+   journal('🧍 Обрано персонажа: '+c.name+' ('+c.role+')');});
+  $('lux43Chars').appendChild(b);});}
+function renderSliders(){
+ var box=$('lux43Sliders');box.innerHTML='';
+ PARAMS.forEach(function(p){
+  var lab=document.createElement('label');
+  lab.innerHTML=p.name+' <b id="lux43Val-'+p.id+'">'+state.params[p.id]+'</b>';
+  var inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;
+  inp.value=state.params[p.id];inp.id='lux43In-'+p.id;
+  inp.addEventListener('input',function(){state.params[p.id]=+inp.value;
+   $('lux43Val-'+p.id).textContent=inp.value;save();renderChips();draw(0);});
+  lab.appendChild(inp);box.appendChild(lab);});}
+function syncSliders(){PARAMS.forEach(function(p){
+ var inp=$('lux43In-'+p.id);if(inp)inp.value=state.params[p.id];
+ var v=$('lux43Val-'+p.id);if(v)v.textContent=state.params[p.id];});}
+function renderPresets(){
+ var box=$('lux43Presets');box.innerHTML='';
+ PRESETS.forEach(function(pr){
+  var b=document.createElement('button');b.type='button';b.textContent=pr.name;
+  b.addEventListener('click',function(){
+   PARAMS.forEach(function(p){state.params[p.id]=pr.v[p.id];});
+   save();syncSliders();renderChips();draw(0);
+   journal('🎨 Пресет графіки: '+pr.name);});
+  box.appendChild(b);});}
+function renderSkills(){
+ var box=$('lux43Skills');box.innerHTML='';
+ PARAMS.forEach(function(p){
+  var d=document.createElement('div');
+  d.innerHTML='<div>'+p.name+' — <b>'+state.skills[p.id]+'%</b> · кадр '+state.params[p.id]+'/'+p.target+'</div>'+
+   '<div class="l43bar"><i style="width:'+state.skills[p.id]+'%"></i></div>';
+  box.appendChild(d);});}
+function renderLog(){$('lux43Log').textContent=state.journal.join('\n')||'Журнал порожній — запусти цикл покращення.';}
+function renderAll(){renderChips();renderChars();renderSliders();renderPresets();renderSkills();renderLog();draw(0);}
+function cycle(silent){
+ if(!law('devCycles','Цикл саморозвитку AI гіперреалу'))return false;
+ var weakest=PARAMS.slice().sort(function(a,b){return state.skills[a.id]-state.skills[b.id];})[0];
+ var gain=1+Math.round(Math.random()*2);
+ state.skills[weakest.id]=Math.min(100,state.skills[weakest.id]+gain);
+ var diff=weakest.target-state.params[weakest.id];
+ state.params[weakest.id]+=Math.round(diff*0.34)||(diff>0?1:diff<0?-1:0);
+ state.cycles++;save();syncSliders();renderChips();renderSkills();draw(0);
+ if(!silent)journal('🧠 AI покращив «'+weakest.name+'» +'+gain+'% → '+state.skills[weakest.id]+
+  '%, кадр підтягнуто до референсу Творця ('+state.params[weakest.id]+'/'+weakest.target+'). Якість '+quality()+'%.');
+ return true;}
+function setAuto(on){
+ if(on&&!law('devAutopilot','Автопілот саморозвитку AI гіперреалу'))return false;
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+ $('lux43Auto').textContent=on?'⏸ Зупинити автопілот':'▶️ Автопілот';
+ if(on){autoTimer=setInterval(function(){if(!cycle(true)){setAuto(false);
+   journal('👑 Автопілот зупинено законом Творця.');}},6000);
+  journal('▶️ Автопілот гіперреалу увімкнено: цикл кожні 6 секунд, поки сторінка відкрита.');}
+ return true;}
+function download(blob,name){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
+btn.addEventListener('click',function(){panel.classList.add('open');renderAll();
+ if(!raf)raf=requestAnimationFrame(loop);});
+$('lux43Close').addEventListener('click',function(){panel.classList.remove('open');setAuto(false);});
+$('lux43Split').addEventListener('input',function(){draw(0);});
+$('lux43Cycle').addEventListener('click',function(){cycle(false);});
+$('lux43Cycle10').addEventListener('click',function(){
+ var done=0;for(var i=0;i<10;i++){if(cycle(true))done++;else break;}
+ if(done)journal('🔁 Виконано циклів: '+done+'. Якість гіперреалу '+quality()+'%.');});
+$('lux43Auto').addEventListener('click',function(){setAuto(!autoTimer);});
+$('lux43Png').addEventListener('click',function(){
+ if(!law('accessDownload','Знімок PNG гіперреалу'))return;
+ draw(0);canvas.toBlob(function(b){if(b)download(b,'luxortum-hyperreal-'+state.char+'.png');});
+ journal('📸 Знімок гіперреалу PNG збережено: '+cur().name);});
+$('lux43Export').addEventListener('click',function(){
+ if(!law('accessExport','Експорт стану гіперреалу'))return;
+ download(new Blob([JSON.stringify({module:'LUX-HYPERREAL-SKIN-V43',quality:quality(),state:state},null,2)],
+  {type:'application/json'}),'luxortum-hyperreal-v43.json');
+ journal('⬇️ Стан гіперреалу експортовано у JSON.');});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&panel.classList.contains('open'))$('lux43Close').click();});
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux43-skin','💎 Гіперреал: шкіра й світіння'],['lux43-hair','💇 Волосся й блиск очей'],
+['lux43-ai','🧠 AI підтягує кадр до референсу'],['lux43-depth','🔭 Глибина й кінозерно']]
+.forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Персонаж великим планом'],[2.8,17,2,'Деталі оживають'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXHYPER43={open:function(){panel.classList.add('open');renderAll();
+ if(!raf)raf=requestAnimationFrame(loop);},
+ state:state,cycle:cycle,setAuto:setAuto,quality:quality,draw:draw,
+ setChar:function(id){state.char=id;save();renderAll();}};
+renderAll();save();
+})();
+</script>
+
 </body>
 </html>
