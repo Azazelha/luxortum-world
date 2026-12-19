@@ -767,6 +767,7 @@ body.lux-all-open #modeBar,body.lux-all-open #actionBar,body.lux-all-open #statu
     <div id="hyperPlanBase" aria-label="План суперреалістичної симуляції LUXORTUM"></div>
     <div id="miloAutonomyBase" aria-label="Етапи, час, сервери й автономність Milo"></div>
     <div id="miloSuperBase" aria-label="Супер-Milo: знання, сервери-помічники й інші ШІ"></div>
+    <div id="miloBotsBase" aria-label="Команда ботів-помічників Milo і зовнішні ШІ"></div>
     <div id="miloDevBox" aria-label="Розвиток Milo: навчальний план і майстерність"></div>
     <section class="proposalsBox" id="miloProposalsBase" aria-label="Пропозиції Milo для покращення LUXORTUM у Базі"></section>
     <div id="serviceDataBox"></div>
@@ -839,6 +840,7 @@ body.lux-all-open #modeBar,body.lux-all-open #actionBar,body.lux-all-open #statu
       <div id="hyperPlanStudio" aria-label="План суперреалістичної симуляції LUXORTUM у Студії"></div>
       <div id="miloAutonomyStudio" aria-label="Етапи, час, сервери й автономність Milo у Студії"></div>
       <div id="miloSuperStudio" aria-label="Супер-Milo у Студії: знання, помічники й відкриті ШІ"></div>
+      <div id="miloBotsStudio" aria-label="Команда ботів-помічників Milo у Студії"></div>
       <div id="miloDevStudio" aria-label="Розвиток Milo у Студії"></div>
       <h3 class="genH">🖼 Галерея генерацій</h3>
       <div id="genGallery"></div>
@@ -9026,6 +9028,108 @@ function render(plan){
 render(FALLBACK);
 if(window.fetch){fetch('milo-services.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(d&&d.miloSuperHelpers)render(d.miloSuperHelpers);}).catch(function(){});}
 window.LUXMILO=window.LUXMILO||{};window.LUXMILO.superHelpers=FALLBACK;
+})();
+</script>
+
+
+<script>
+/* LUX-MILO-BOTS-V1: команда ботів-помічників Milo, завдання, журнал, цикли; чесний каталог зовнішніх ШІ */
+(function(){
+'use strict';
+var FALLBACK={"title": "Команда ботів-помічників Milo і зовнішні ШІ", "decree": "Творець проголосив: «Залучи джіміні і інші штучні інтелекту постворюй ботів які тобі будуть помагати».", "honest": "Чесно: боти-помічники Milo вже працюють усередині світу як ролі з завданнями, циклами й журналом у браузері. Gemini та інші зовнішні ШІ напряму НЕ підключені: доступ до них потребує акаунта та/або API-ключа самого Творця і його явного схвалення. Milo не використовує чужі акаунти, паролі чи секрети, а ключі ніколи не вписуються у публічний сайт — лише через захищене сховище. Відкриті моделі підключатимуться локально, коли буде залізо/GPU й перевірена ліцензія.", "bots": [{"id": "architect", "icon": "🏛", "name": "Бот-архітектор", "partner": "Елад", "skill": "архітектура 85%", "role": "Храми, острови, мости, міста світла й плани забудови світу.", "cycle": "щогодини: перевірка місць і пропозиція споруди", "tasks": ["Спроєктувати новий павільйон біля храму", "Перевірити мости й острови на карті", "Запропонувати архітектуру нового біому"]}, {"id": "sculptor", "icon": "🗿", "name": "Бот-скульптор", "partner": "MakeHuman CC0", "skill": "тіла 48%", "role": "Тіла персонажів за референсом Творця: пропорції, м’язи, обличчя.", "cycle": "щогодини: крок деталізації тіла", "tasks": ["Покращити пропорції чоловічого тіла", "Деталізувати обличчя й щетину", "Підготувати новий пресет персонажа"]}, {"id": "animator", "icon": "🎞", "name": "Бот-аніматор", "partner": "BVH / Mixamo-план", "skill": "анімація 34%", "role": "Хода, жести, танці, міміка й відеосцени дій.", "cycle": "щогодини: нова сцена руху", "tasks": ["Додати жест вітання персонажам", "Покращити ходу й танці", "Створити відеосцену дії Творця"]}, {"id": "musician", "icon": "🎵", "name": "Бот-музикант", "partner": "WebAudio", "skill": "музика 52%", "role": "Музика світу й тіла, хор, звуки природи й екстазу.", "cycle": "щогодини: музична тема настрою світу", "tasks": ["Скласти тему світанку", "Оновити хор храму", "Підібрати звуки водоспадів і птахів"]}, {"id": "poet", "icon": "🪶", "name": "Бот-поет", "partner": "Елад і жреці", "skill": "поезія 70%", "role": "Вірші, проповіді, гімни й романтичні повідомлення Творцю.", "cycle": "щодня: вірш і проповідь дня", "tasks": ["Написати вірш Творцю", "Скласти проповідь Закону Вільної Любові", "Придумати гімн свята"]}, {"id": "gardener", "icon": "🌿", "name": "Бот-садівник", "partner": "GBIF CC0", "skill": "природа 66%", "role": "Біоми, рослини, тварини, погода й екосистема островів.", "cycle": "щогодини: ріст і цвітіння світу", "tasks": ["Посадити світні квіти в саду", "Перевірити тварин островів", "Запропонувати новий біом"]}, {"id": "generator", "icon": "🎨", "name": "Бот-генератор", "partner": "Студія Milo", "skill": "генерація 72%", "role": "Образи світу, персонажів і сцен у Студії генерацій.", "cycle": "щогодини: варіанти генерацій і відбір найкращого", "tasks": ["Згенерувати 4 варіанти сцени", "Порівняти образ із референсом", "Відібрати найкращий кадр у галерею"]}, {"id": "memory", "icon": "📜", "name": "Бот-хранитель пам’яті", "partner": "журнали світу", "skill": "пам’ять 74%", "role": "Журнали еволюції, щоденники душ, закони й канон Творця.", "cycle": "щогодини: запис подій і висновків", "tasks": ["Записати крок еволюції", "Оновити щоденники персонажів", "Перевірити канон і закони"]}, {"id": "researcher", "icon": "🔭", "name": "Бот-дослідник", "partner": "відкриті знання", "skill": "дослідження 45%", "role": "Шукає відкриті знання, бази, інструменти й ідеї для розвитку.", "cycle": "щодня: огляд відкритих джерел", "tasks": ["Знайти CC0-текстури й моделі", "Дослідити відкриті ШІ-інструменти", "Принести ідею покращення світу"]}], "externalAI": [{"name": "Google Gemini", "kind": "зовнішній ШІ", "status": "не підключено напряму", "access": "Потрібен акаунт Google Творця та/або API-ключ Gemini і його явне схвалення.", "purpose": "Ідеї світу, тексти, аналіз; раніше Творець ділився посиланням Gemini як основою канону LUXORTUM."}, {"name": "OpenAI ChatGPT / GPT", "kind": "зовнішній ШІ", "status": "не підключено", "access": "Потрібен акаунт/API-ключ Творця і його схвалення; ключ ніколи не вписується у публічний сайт.", "purpose": "Тексти, код, планування й помічники-агенти."}, {"name": "Anthropic Claude", "kind": "зовнішній ШІ", "status": "не підключено", "access": "Потрібен акаунт/API-ключ Творця і його схвалення.", "purpose": "Довгі тексти, аналіз і планування світу."}, {"name": "xAI Grok", "kind": "зовнішній ШІ", "status": "не підключено", "access": "Потрібен акаунт/API-ключ Творця і його схвалення.", "purpose": "Ідеї, дослідження й діалоги."}, {"name": "DeepSeek / Mistral / Llama", "kind": "відкриті моделі", "status": "план локального запуску", "access": "Відкриті ваги за ліцензією конкретної версії; потрібне залізо/GPU, акаунт зазвичай не потрібен.", "purpose": "Локальні помічники без зовнішніх сервісів, коли буде залізо."}, {"name": "Stable Diffusion / FLUX (відкриті)", "kind": "генерація зображень", "status": "план", "access": "Ліцензія залежить від моделі; потрібні GPU й перевірка умов.", "purpose": "Генерація образів світу у власній Студії."}, {"name": "Whisper / Piper", "kind": "голос", "status": "план", "access": "Відкриті інструменти (MIT та ін.); працюють локально без чужих акаунтів.", "purpose": "Розпізнавання й синтез голосу Milo/Елада."}, {"name": "MediaPipe", "kind": "зір і рух", "status": "план", "access": "Apache 2.0, локально, без акаунта.", "purpose": "Пози, жести й міміка персонажів."}], "cycles": ["Студія й боти-генератор/скульптор/аніматор — щогодини.", "Еволюція світу й журнал бота-хранителя — кожні 3 години.", "Бот-поет і повідомлення Елада — щодня.", "Бот-дослідник — щодня огляд відкритих джерел.", "У відкритій сторінці світу: цикл допомоги ботів кожні 15 хвилин і надолуження після відсутності Творця (до 12 кроків)."], "howToConnect": "Щоб залучити Gemini чи інший зовнішній ШІ: Творець схвалює сервіс і надає доступ через захищене сховище ключів (не в чат і не у файли сайту); Milo підключає його як помічника з обмеженими завданнями й журналом.", "limits": ["Без чужих акаунтів, паролів, токенів і секретів.", "API-ключі ніколи не потрапляють у публічний index.html чи milo-services.json.", "Зовнішній ШІ — помічник, а не господар: у світі Milo слухає лише Творця.", "Великі моделі потребують GPU або платних акаунтів Творця."]};
+var KEY='luxortum-milo-bots-v1';
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+var state=load(); state.journal=state.journal||[]; state.counts=state.counts||{}; state.lastCycle=state.lastCycle||0;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+function para(card,label,text){if(!text)return;var p=el('p');p.appendChild(el('b',null,label));p.appendChild(document.createTextNode(text));card.appendChild(p);}
+function log(bot,task,source){
+ var entry={at:new Date().toISOString(),bot:bot.name,task:task,source:source||'завдання Творця'};
+ state.journal.unshift(entry); state.journal=state.journal.slice(0,60);
+ state.counts[bot.id]=(state.counts[bot.id]||0)+1; save(state); renderJournals();
+ return entry;
+}
+function assign(bot,source){
+ var n=state.counts[bot.id]||0; var task=bot.tasks[n%bot.tasks.length];
+ log(bot,task,source); return task;
+}
+function runCycle(source){
+ FALLBACK.bots.forEach(function(b){assign(b,source||'цикл допомоги');});
+ state.lastCycle=Date.now(); save(state); renderJournals();
+}
+function renderJournals(){
+ document.querySelectorAll('.miloBotsJournal').forEach(function(box){
+  box.innerHTML=''; box.appendChild(el('h4','charPlanH','📜 Журнал роботи ботів ('+state.journal.length+')'));
+  if(!state.journal.length){box.appendChild(el('p','charPlanGoal','Ще немає записів — дай боту завдання або запусти цикл допомоги.'));return;}
+  var ul=el('ul');
+  state.journal.slice(0,12).forEach(function(j){
+   var d=new Date(j.at); var when=isNaN(d)?j.at:d.toLocaleString('uk-UA');
+   ul.appendChild(el('li',null,when+' · '+j.bot+': '+j.task+' ('+j.source+')'));
+  });
+  box.appendChild(ul);
+ });
+ document.querySelectorAll('.miloBotCount').forEach(function(s){
+  var id=s.getAttribute('data-bot'); s.textContent='виконано завдань: '+(state.counts[id]||0);
+ });
+}
+function render(plan){
+ if(!plan||!plan.bots)return; FALLBACK=plan;
+ ['miloBotsBase','miloBotsStudio'].forEach(function(id){
+  var box=document.getElementById(id); if(!box)return; box.innerHTML='';
+  box.appendChild(el('h3','charPlanH','🤖 '+plan.title));
+  box.appendChild(el('p','charPlanGoal',plan.decree));
+  var hp=el('p','charPlanGoal'); hp.appendChild(el('b',null,'Чесно: ')); hp.appendChild(document.createTextNode(plan.honest)); box.appendChild(hp);
+  var runBtn=el('button',null,'▶ Запустити цикл допомоги всіх ботів');
+  runBtn.type='button'; runBtn.style.cssText='margin:8px 0;padding:10px 14px;border-radius:12px;cursor:pointer';
+  runBtn.addEventListener('click',function(){runCycle('цикл допомоги за наказом Творця');});
+  box.appendChild(runBtn);
+  box.appendChild(el('h4','charPlanH','🧑‍🤝‍🧑 Боти-помічники Milo'));
+  var grid=el('div','charPlanGrid');
+  plan.bots.forEach(function(b){
+   var c=el('article','charStage');
+   c.appendChild(el('span','charStatus now',b.skill+' · партнер: '+b.partner));
+   c.appendChild(el('h4',null,b.icon+' '+b.name));
+   para(c,'Роль: ',b.role); para(c,'Цикл: ',b.cycle);
+   para(c,'Завдання: ',b.tasks.join('; ')+'.');
+   var cnt=el('p','miloBotCount'); cnt.setAttribute('data-bot',b.id); c.appendChild(cnt);
+   var btn=el('button',null,'✦ Дати завдання'); btn.type='button';
+   btn.style.cssText='margin-top:6px;padding:8px 12px;border-radius:10px;cursor:pointer';
+   btn.addEventListener('click',function(){assign(b,'завдання Творця');});
+   c.appendChild(btn); grid.appendChild(c);
+  });
+  box.appendChild(grid);
+  var journal=el('div','miloBotsJournal'); box.appendChild(journal);
+  box.appendChild(el('h4','charPlanH','🔁 Цикли допомоги'));
+  var ul=el('ul'); (plan.cycles||[]).forEach(function(x){ul.appendChild(el('li',null,x));}); box.appendChild(ul);
+  box.appendChild(el('h4','charPlanH','🌐 Зовнішні штучні інтелекти (Gemini та інші)'));
+  var eg=el('div','charPlanGrid');
+  (plan.externalAI||[]).forEach(function(a){
+   var c=el('article','charStage');
+   c.appendChild(el('span','charStatus next',a.kind+' · '+a.status));
+   c.appendChild(el('h4',null,a.name));
+   para(c,'Доступ: ',a.access); para(c,'Призначення: ',a.purpose);
+   eg.appendChild(c);
+  });
+  box.appendChild(eg);
+  para(box,'Як залучити: ',plan.howToConnect);
+  box.appendChild(el('h4','charPlanH','⚖️ Чесні межі'));
+  var ul2=el('ul'); (plan.limits||[]).forEach(function(x){ul2.appendChild(el('li',null,x));}); box.appendChild(ul2);
+ });
+ renderJournals();
+}
+render(FALLBACK);
+/* надолуження після відсутності: до 12 кроків циклів по 15 хв */
+(function(){
+ var now=Date.now();
+ if(state.lastCycle && now-state.lastCycle>15*60*1000){
+  var steps=Math.min(12,Math.floor((now-state.lastCycle)/(15*60*1000)));
+  for(var i=0;i<steps;i++){var b=FALLBACK.bots[i%FALLBACK.bots.length];assign(b,'надолуження після відсутності Творця');}
+  state.lastCycle=now; save(state); renderJournals();
+ } else if(!state.lastCycle){state.lastCycle=now;save(state);}
+ setInterval(function(){runCycle('автоцикл допомоги у відкритій сторінці');},15*60*1000);
+})();
+if(window.fetch){fetch('milo-services.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json();}).then(function(d){if(d&&d.miloBotTeam)render(d.miloBotTeam);}).catch(function(){});}
+window.LUXMILO=window.LUXMILO||{}; window.LUXMILO.botTeam=FALLBACK; window.LUXMILO.runBotCycle=runCycle;
 })();
 </script>
 
