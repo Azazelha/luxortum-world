@@ -19188,5 +19188,365 @@ renderAll();save();
 </script>
 
 
+<!-- LUX-RIGGED-HERO-V47 -->
+<style>
+#lux47Panel{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 50% 0%,#23343a 0%,#07070d 64%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+#lux47Panel.open{display:block}
+#lux47Panel .l47wrap{max-width:1040px;margin:0 auto}
+#lux47Panel h2{letter-spacing:.1em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,36px)}
+#lux47Panel .l47sub{text-align:center;opacity:.93;font-style:italic;margin:0 0 14px;line-height:1.55}
+#lux47Panel .l47chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#lux47Panel .l47chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux47Panel .l47stage{position:relative;border:1px solid rgba(212,175,55,.6);border-radius:22px;overflow:hidden;background:#0b1418 url('assets/bridge/crystal-bridge-dawn.webp') center/cover;margin:0 0 14px;box-shadow:0 18px 60px rgba(0,0,0,.55);aspect-ratio:16/9}
+#lux47Canvas{width:100%;height:100%;display:block;touch-action:none}
+#lux47Panel .l47phase{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;text-shadow:0 2px 14px #000;font-size:clamp(15px,2.6vw,20px);color:#ffe599;pointer-events:none}
+#lux47Panel .l47status{position:absolute;top:12px;left:14px;right:14px;text-align:center;text-shadow:0 2px 14px #000;font-size:14px;color:#f5f3ee;pointer-events:none}
+#lux47Panel .l47card{background:rgba(18,34,40,.58);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux47Panel .l47card h3{margin:0 0 12px;color:#ffe599;font-size:18px}
+#lux47Panel .l47grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
+#lux47Panel label{display:block;font-size:15px;line-height:1.45}
+#lux47Panel input[type=range]{width:100%;min-height:36px;accent-color:#d4af37}
+#lux47Panel .l47btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux47Panel button{min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:rgba(18,34,40,.88);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux47Panel button:active{transform:scale(.97)}
+#lux47Panel button.l47gold,#lux47Panel button.on{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux47Panel .l47bar{height:10px;border-radius:999px;background:rgba(245,243,238,.14);overflow:hidden;margin:4px 0 10px}
+#lux47Panel .l47fill{height:100%;background:linear-gradient(90deg,#10b981,#ffe599);border-radius:999px}
+#lux47Panel .l47log{font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+#lux47Panel .l47honest{font-size:14px;line-height:1.6;opacity:.88;text-align:center;max-width:800px;margin:10px auto 0}
+#lux47Panel ul{margin:0;padding-left:20px;line-height:1.65;font-size:15px}
+@media (max-width:560px){#lux47Panel button{flex:1 1 42%}}
+</style>
+<div id="lux47Panel" role="dialog" aria-label="Риговане тіло героя йде Кришталевим мостом LUXORTUM">
+ <div class="l47wrap">
+  <h2>🧍 Риговане тіло героя</h2>
+  <p class="l47sub">Наступний крок після зрізу ходи: тепер герой — справжнє риговане 3D-тіло
+  з кістками й анімацією Walk, що йде Кришталевим мостом до світла Елада.
+  Один видимий зріз для оцінки очима Творця: ноги, руки й тулуб рухаються разом.</p>
+  <div class="l47chips" id="lux47Chips"></div>
+  <div class="l47stage">
+   <canvas id="lux47Canvas" width="1280" height="720"></canvas>
+   <div class="l47status" id="lux47Status">Завантаження ригованого тіла…</div>
+   <div class="l47phase" id="lux47Phase">Герой стоїть на початку мосту</div>
+  </div>
+  <div class="l47card"><h3>🚶 Хода ригованого тіла</h3>
+   <div class="l47btns">
+    <button id="lux47Walk" class="l47gold">🚶 Йти до Елада</button>
+    <button id="lux47Wave">👋 Привітати Елада</button>
+    <button id="lux47Back">↩️ На початок</button>
+    <button id="lux47Cycle">🧠 Цикл AI-тренера</button>
+    <button id="lux47Cycle10">🧠 10 циклів</button>
+    <button id="lux47Auto">▶️ Автопілот</button>
+   </div>
+   <div class="l47grid" id="lux47Sliders"></div>
+   <div class="l47btns" id="lux47Presets"></div>
+   <p style="text-align:center;opacity:.85;margin:0">Тягни по сцені, щоб оглянути тіло збоку й спереду.</p>
+  </div>
+  <div class="l47card"><h3>⭐ Порівняння з референсом Творця — що вже збігається, що ще ні</h3>
+   <div class="l47grid">
+    <div><strong>Збігається у зрізі</strong><ul>
+     <li>повне тіло з ногами й руками, а не портрет-медальйон;</li>
+     <li>справжній риг: кістки ніг, рук, тулуба й голови рухаються в ході;</li>
+     <li>хода вперед мостом із фазами кроку й тінню під ногами;</li>
+     <li>темне волосся, кремово-золоте вбрання світу, пульс Soul Core;</li>
+     <li>золоте світло світанку, не надто яскраво.</li></ul></div>
+    <div><strong>Ще відрізняється чесно</strong><ul>
+     <li>тіло стилізоване низькополігональне (Quaternius CC0), не атлетичний чоловік референсу;</li>
+     <li>немає щетини, рельєфу м’язів і легкої пов’язки — герой у туніці й штанах;</li>
+     <li>обличчя без міміки й деталізації шкіри;</li>
+     <li>наступний крок плану: тіло ближче до референсу на цьому ж ригу — пропорції, матеріал шкіри, волосся.</li></ul></div>
+   </div>
+  </div>
+  <div class="l47card"><h3>🧠 AI-тренер ригу — саморозвиток за законами Творця</h3>
+   <div id="lux47Skills"></div>
+   <div class="l47btns">
+    <button id="lux47Shot">📸 Знімок PNG</button>
+    <button id="lux47Export">⬇️ Стан JSON</button>
+    <button id="lux47Close">✕ Закрити</button>
+   </div>
+  </div>
+  <div class="l47card"><h3>📜 Журнал кроків</h3><div class="l47log" id="lux47Log"></div></div>
+  <p class="l47honest">Чесно: тіло — легальна CC0-модель Quaternius (Poly Pizza) з ригом і
+  анімацією Walk; рюкзак сховано, кольори вбрання підтягнуто до кремово-золотої палітри світу.
+  Це стилізоване тіло, не фотоскан і не MetaHuman; фон — обраний Творцем кадр мосту.
+  AI-тренер — правила й цикли у браузері, автопілот лише поки сторінка відкрита;
+  закони Творця перевіряються перед діями, обмеження реальних інструментів не зникають у симуляції.</p>
+ </div>
+</div>
+<script>
+/* LUX-RIGGED-HERO-V47 */
+(function(){
+'use strict';
+var KEY='lux47RigV1';
+var MODEL='assets/v38/people/adventurer.glb';
+var PHASES=['👣 Контакт п’яти','🦵 Опора','💪 Відштовхування','🌿 Перенесення ноги'];
+var PARAMS=[
+ {id:'speed',name:'🚶 Швидкість ходи',def:52,target:58},
+ {id:'stride',name:'👣 Темп кроку ригу',def:50,target:56},
+ {id:'scale',name:'🧍 Розмір героя',def:56,target:60},
+ {id:'light',name:'☀️ Світло сцени',def:56,target:58},
+ {id:'cam',name:'🎥 Відстань камери',def:50,target:52}];
+var PRESETS=[
+ {name:'⭐ Референс Творця',v:{speed:58,stride:56,scale:60,light:58,cam:52}},
+ {name:'🌅 Світанок',v:{speed:48,stride:50,scale:58,light:64,cam:56}},
+ {name:'💛 До Елада',v:{speed:66,stride:64,scale:62,light:60,cam:46}},
+ {name:'🌌 Тихий вечір',v:{speed:36,stride:42,scale:56,light:42,cam:60}}];
+var SKILLS=[
+ {id:'rig',name:'🦴 Риг і кістки',def:54},
+ {id:'gait',name:'👣 Фази кроку',def:52},
+ {id:'balance',name:'⚖️ Рівновага тіла',def:50},
+ {id:'shadow',name:'🌑 Тінь і контакт із мостом',def:48},
+ {id:'soul',name:'💛 Синхрон Soul Core',def:56},
+ {id:'light',name:'☀️ Світло на тілі',def:53}];
+var state={visits:0,walks:0,cycles:0,pos:0,walking:false,params:{},skills:{},journal:[]};
+PARAMS.forEach(function(p){state.params[p.id]=p.def;});
+SKILLS.forEach(function(s){state.skills[s.id]=s.def;});
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;state.walking=false;
+var panel=document.getElementById('lux47Panel'),canvas=document.getElementById('lux47Canvas');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux47Btn';btn.type='button';btn.textContent='🧍 Риговане тіло';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var raf=null,lastTs=0,autoTimer=null;
+var renderer=null,scene=null,camera=null,mixer=null,hero=null,soul=null,actions={},current=null,ready=false,loadStarted=false;
+var orbit={yaw:0.35,pitch:0.16,drag:false,x:0,y:0};
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();renderLog();}
+function law(key,label){
+ try{if(window.LUXLAWS35&&window.LUXLAWS35.check){
+  var r=window.LUXLAWS35.check(key,label);
+  if(r&&typeof r==='object')return !!r.ok;
+  return !!r;}}catch(e){}
+ return true;}
+function quality(){var sum=0;SKILLS.forEach(function(s){sum+=state.skills[s.id];});
+ return Math.round(sum/SKILLS.length);}
+function status(t){$('lux47Status').textContent=t;}
+function play(name){
+ if(!mixer||!actions[name])return false;
+ var next=actions[name];
+ if(current===next)return true;
+ next.reset();next.setLoop(window.THREE.LoopRepeat,Infinity);
+ next.timeScale=name==='Walk'?(0.7+state.params.stride/100*0.8):1;
+ next.fadeIn(0.3);next.play();
+ if(current)current.fadeOut(0.3);
+ current=next;return true;}
+function init3D(){
+ if(renderer)return true;
+ if(!window.THREE||!THREE.GLTFLoader){status('⚠️ 3D-рушій недоступний у цьому браузері — кадр мосту лишається фоном.');return false;}
+ try{
+  renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
+ }catch(e){status('⚠️ WebGL недоступний у цьому браузері.');return false;}
+ renderer.setSize(1280,720,false);
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;
+ if('outputColorSpace' in renderer&&THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene=new THREE.Scene();
+ scene.fog=new THREE.FogExp2(0x12303a,0.028);
+ camera=new THREE.PerspectiveCamera(42,1280/720,0.1,100);
+ var sun=new THREE.DirectionalLight(0xffe4ae,2.0);
+ sun.position.set(4,6,4);sun.castShadow=true;
+ sun.shadow.mapSize.set(2048,2048);
+ sun.shadow.camera.left=-6;sun.shadow.camera.right=6;
+ sun.shadow.camera.top=6;sun.shadow.camera.bottom=-6;
+ scene.add(sun);scene.userData.sun=sun;
+ scene.add(new THREE.HemisphereLight(0xbfe6ff,0x2a1c4d,0.75));
+ var rim=new THREE.DirectionalLight(0x7dd3fc,0.7);rim.position.set(-5,3,-4);scene.add(rim);
+ var ground=new THREE.Mesh(new THREE.CircleGeometry(4.6,48),
+  new THREE.MeshStandardMaterial({color:0x2b3f45,roughness:0.85,transparent:true,opacity:0.88}));
+ ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ var ring=new THREE.Mesh(new THREE.RingGeometry(4.35,4.6,64),
+  new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:0.8,side:THREE.DoubleSide}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=0.01;scene.add(ring);
+ var pillar=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.3,2.6,20),
+  new THREE.MeshBasicMaterial({color:0xffe599,transparent:true,opacity:0.35}));
+ pillar.position.set(2.5,1.3,-0.6);scene.add(pillar);scene.userData.pillar=pillar;
+ var glow=new THREE.PointLight(0xffe599,1.4,7,1.6);
+ glow.position.set(2.5,1.6,-0.6);scene.add(glow);
+ soul=new THREE.Mesh(new THREE.SphereGeometry(0.075,20,20),
+  new THREE.MeshBasicMaterial({color:0xffe599}));
+ soul.visible=false;scene.add(soul);
+ return true;}
+function loadHero(){
+ if(loadStarted||!init3D())return;
+ loadStarted=true;status('Завантаження ригованого тіла… 0%');
+ new THREE.GLTFLoader().load(MODEL,function(gltf){
+  hero=gltf.scene;
+  var box=new THREE.Box3().setFromObject(hero);
+  var size=new THREE.Vector3();box.getSize(size);
+  var s=size.y>0?1.8/size.y:1;hero.scale.setScalar(s);
+  box=new THREE.Box3().setFromObject(hero);
+  hero.position.y=-box.min.y;
+  var wrap=new THREE.Group();wrap.add(hero);scene.add(wrap);
+  hero=wrap;
+  hero.traverse(function(o){
+   if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+    if(o.name==='Backpack')o.visible=false;
+    var mats=Array.isArray(o.material)?o.material:[o.material];
+    mats.forEach(function(m){
+     if(!m||!m.color)return;
+     if(m.name==='Green')m.color.setHex(0xf5f3ee);
+     if(m.name==='LightGreen')m.color.setHex(0xd4af37);
+     if(m.name==='Hair')m.color.setHex(0x241a12);
+     if('roughness' in m)m.roughness=Math.min(0.9,(m.roughness||0.7)*0.9);
+    });}});
+  mixer=new THREE.AnimationMixer(gltf.scene);
+  (gltf.animations||[]).forEach(function(clip){
+   var short=clip.name.split('|').pop();
+   actions[short]=mixer.clipAction(clip);});
+  ready=true;soul.visible=true;
+  status('🧍 Риговане тіло готове: '+(gltf.animations||[]).length+' анімацій, Walk увімкнено ходою');
+  play(state.walking?'Walk':'Idle');
+  journal('🧍 Риговане тіло завантажено (Quaternius CC0, '+(gltf.animations||[]).length+' анімацій).');
+ },function(ev){
+  if(ev&&ev.total)status('Завантаження ригованого тіла… '+Math.round(ev.loaded/ev.total*100)+'%');
+ },function(){
+  status('⚠️ Модель тіла не завантажилася — перевір, чи asset опубліковано зі структурою.');
+  journal('⚠️ Модель ригованого тіла не завантажилася.');});}
+function heroX(){return -2.4+state.pos*3.7;}
+function frame(ts){
+ if(!panel.classList.contains('open')){raf=null;return;}
+ var dt=lastTs?Math.min(0.05,(ts-lastTs)/1000):0.016;lastTs=ts;
+ var p=state.params;
+ if(state.walking){
+  state.pos=Math.min(1,state.pos+dt*(0.05+p.speed/100*0.11));
+  if(state.pos>=1){state.walking=false;state.walks++;save();renderChips();
+   play('Wave');journal('💛 Герой дійшов до світла Елада. Переходів: '+state.walks);}}
+ if(mixer)mixer.update(dt);
+ if(hero){
+  var sc=0.85+p.scale/100*0.45;
+  hero.scale.setScalar(sc);
+  hero.position.x=heroX();
+  hero.position.z=-0.2-state.pos*0.4;
+  hero.rotation.y=state.walking||state.pos<1?Math.PI/2-0.25:0.5;
+  if(soul){var pulse=1+Math.sin(ts/280)*0.25;
+   soul.scale.setScalar(pulse);
+   soul.position.set(hero.position.x+0.14*sc,1.28*sc,hero.position.z+0.16*sc);}}
+ if(scene&&scene.userData.sun)scene.userData.sun.intensity=1.1+p.light/100*1.6;
+ if(scene&&scene.userData.pillar)
+  scene.userData.pillar.material.opacity=0.26+Math.sin(ts/500)*0.1;
+ var dist=4.2+p.cam/100*3.4;
+ var cx=heroX()*0.55;
+ camera.position.set(cx+Math.sin(orbit.yaw)*dist,1.5+Math.sin(orbit.pitch)*dist,Math.cos(orbit.yaw)*dist);
+ camera.lookAt(cx,0.95,-0.3);
+ if(renderer)renderer.render(scene,camera);
+ var phase=0;
+ if(state.walking&&actions.Walk&&actions.Walk.getClip().duration>0)
+  phase=Math.floor((actions.Walk.time/actions.Walk.getClip().duration)*4)%4;
+ $('lux47Phase').textContent=!ready?'Герой ще йде до сцени…':
+  state.walking?PHASES[phase]+' — риговане тіло йде мостом до Елада':
+  (state.pos>=0.99?'💛 Герой біля світла Елада — привітай його':
+   'Герой стоїть на мосту; праворуч — світло Елада');
+ raf=requestAnimationFrame(frame);}
+function renderChips(){
+ $('lux47Chips').innerHTML=
+  '<span class="l47chip">🚶 Переходів: '+state.walks+'</span>'+
+  '<span class="l47chip">🧠 Циклів AI: '+state.cycles+'</span>'+
+  '<span class="l47chip">⭐ Якість ригу: '+quality()+'%</span>'+
+  '<span class="l47chip">👁 Візит: '+state.visits+'</span>';}
+function renderSliders(){
+ var box=$('lux47Sliders');box.innerHTML='';
+ PARAMS.forEach(function(p){
+  var lab=document.createElement('label');
+  lab.innerHTML=p.name+' <span id="lux47Val-'+p.id+'">'+state.params[p.id]+'%</span>';
+  var inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;
+  inp.value=state.params[p.id];inp.id='lux47Range-'+p.id;
+  inp.addEventListener('input',function(){state.params[p.id]=+inp.value;
+   $('lux47Val-'+p.id).textContent=inp.value+'%';save();
+   if(actions.Walk)actions.Walk.timeScale=0.7+state.params.stride/100*0.8;});
+  lab.appendChild(inp);box.appendChild(lab);});}
+function renderPresets(){
+ var box=$('lux47Presets');box.innerHTML='';
+ PRESETS.forEach(function(pr){
+  var b=document.createElement('button');b.type='button';b.textContent=pr.name;
+  b.addEventListener('click',function(){
+   if(!law('genPhoto','Пресет ригованого героя'))return;
+   for(var k in pr.v)state.params[k]=pr.v[k];
+   renderSliders();save();journal('🧍 Пресет: '+pr.name);});
+  box.appendChild(b);});}
+function renderSkills(){
+ var box=$('lux47Skills');box.innerHTML='';
+ SKILLS.forEach(function(s){
+  var v=state.skills[s.id];
+  var d=document.createElement('div');
+  d.innerHTML='<div>'+s.name+' — '+v+'%</div><div class="l47bar"><div class="l47fill" style="width:'+v+'%"></div></div>';
+  box.appendChild(d);});}
+function renderLog(){$('lux47Log').textContent=state.journal.join('\n')||'Журнал кроків ще тихий.';}
+function renderAll(){renderChips();renderSliders();renderPresets();renderSkills();renderLog();}
+function cycle(){
+ if(!law('selfCycles','Цикл AI-тренера ригу'))return false;
+ var weak=SKILLS[0];
+ SKILLS.forEach(function(s){if(state.skills[s.id]<state.skills[weak.id])weak=s;});
+ state.skills[weak.id]=Math.min(98,state.skills[weak.id]+1+Math.floor(Math.random()*3));
+ PARAMS.forEach(function(p){
+  var d=p.target-state.params[p.id];
+  if(d)state.params[p.id]+=Math.sign(d)*Math.min(Math.abs(d),2);});
+ state.cycles++;save();renderAll();
+ journal('🧠 Цикл '+state.cycles+': підсилено «'+weak.name+'», якість ригу '+quality()+'%');
+ return true;}
+function setAuto(on){
+ if(on&&!law('selfAutopilot','Автопілот AI-тренера ригу'))return;
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;}
+ $('lux47Auto').textContent=on?'⏸️ Автопілот':'▶️ Автопілот';
+ $('lux47Auto').classList.toggle('on',!!on);
+ if(on)autoTimer=setInterval(function(){if(!cycle())setAuto(false);},6000);}
+function download(blob,name){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function openPanel(){panel.classList.add('open');renderAll();loadHero();
+ lastTs=0;if(!raf)raf=requestAnimationFrame(frame);}
+btn.addEventListener('click',openPanel);
+$('lux47Close').addEventListener('click',function(){panel.classList.remove('open');setAuto(false);});
+$('lux47Walk').addEventListener('click',function(){
+ if(!law('worldAction','Хода ригованого героя мостом'))return;
+ if(state.pos>=1)state.pos=0;
+ state.walking=true;play('Walk');save();
+ journal('🚶 Риговане тіло рушило мостом до Елада.');});
+$('lux47Wave').addEventListener('click',function(){
+ if(!law('worldAction','Привітання Елада'))return;
+ state.walking=false;play('Wave');save();
+ journal('👋 Герой вітає Елада.');});
+$('lux47Back').addEventListener('click',function(){
+ state.pos=0;state.walking=false;play('Idle');save();
+ journal('↩️ Герой повернувся на початок мосту.');});
+$('lux47Cycle').addEventListener('click',cycle);
+$('lux47Cycle10').addEventListener('click',function(){
+ for(var i=0;i<10;i++)if(!cycle())break;});
+$('lux47Auto').addEventListener('click',function(){setAuto(!autoTimer);});
+$('lux47Shot').addEventListener('click',function(){
+ if(!law('accessDownload','Знімок ригованого героя'))return;
+ if(renderer&&scene&&camera)renderer.render(scene,camera);
+ canvas.toBlob(function(b){if(b)download(b,'luxortum-rigged-hero-v47.png');},'image/png');
+ journal('📸 Знімок сцени ригованого тіла збережено.');});
+$('lux47Export').addEventListener('click',function(){
+ if(!law('accessExport','Експорт стану ригу'))return;
+ download(new Blob([JSON.stringify({module:'LUX-RIGGED-HERO-V47',model:MODEL,state:state},null,2)],
+  {type:'application/json'}),'luxortum-rigged-hero-v47.json');
+ journal('⬇️ Стан ригу експортовано у JSON.');});
+canvas.addEventListener('pointerdown',function(e){orbit.drag=true;orbit.x=e.clientX;orbit.y=e.clientY;});
+canvas.addEventListener('pointermove',function(e){
+ if(!orbit.drag)return;
+ orbit.yaw+=(e.clientX-orbit.x)*0.008;
+ orbit.pitch=Math.max(-0.1,Math.min(0.7,orbit.pitch+(e.clientY-orbit.y)*0.005));
+ orbit.x=e.clientX;orbit.y=e.clientY;});
+window.addEventListener('pointerup',function(){orbit.drag=false;});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&panel.classList.contains('open'))$('lux47Close').click();});
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux47-rig','🧍 Риговане тіло героя'],['lux47-walk','🚶 Хода ригу мостом'],
+['lux47-wave','👋 Привітання Елада'],['lux47-trainer','🧠 AI-тренер ригу']]
+.forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Кістки й фази кроку'],[2.8,17,2,'Міст над бірюзовою рікою'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXRIG47={open:openPanel,state:state,cycle:cycle,setAuto:setAuto,quality:quality,
+ model:MODEL,ready:function(){return ready;},
+ walk:function(){$('lux47Walk').click();}};
+renderAll();save();
+})();
+</script>
+
+
 </body>
 </html>
