@@ -19548,5 +19548,186 @@ renderAll();save();
 </script>
 
 
+
+<!-- LUX-MOONFLOWER-GREENHOUSE-V48 -->
+<style>
+#lux48Panel{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 50% 0%,#1c2b3a 0%,#07070d 64%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));-webkit-tap-highlight-color:transparent}
+#lux48Panel.open{display:block}
+#lux48Panel .l48wrap{max-width:1040px;margin:0 auto}
+#lux48Panel h2{letter-spacing:.1em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,36px)}
+#lux48Panel .l48sub{text-align:center;opacity:.93;font-style:italic;margin:0 0 14px;line-height:1.55}
+#lux48Panel .l48chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#lux48Panel .l48chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux48Panel .l48stage{position:relative;border:1px solid rgba(212,175,55,.6);border-radius:22px;overflow:hidden;background:#0b1418;margin:0 0 14px;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+#lux48Img{width:100%;height:auto;display:block;transform-origin:50% 55%}
+#lux48Panel .l48veil{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 38%,transparent 42%,rgba(7,7,13,.42) 100%)}
+#lux48Panel .l48caption{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;text-shadow:0 2px 14px #000;font-size:clamp(15px,2.6vw,20px);color:#ffe599;pointer-events:none}
+#lux48Panel .l48card{background:rgba(18,32,44,.58);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux48Panel .l48card h3{margin:0 0 12px;color:#ffe599;font-size:18px}
+#lux48Panel .l48grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
+#lux48Panel label{display:block;font-size:15px;line-height:1.45}
+#lux48Panel input[type=range]{width:100%;min-height:36px;accent-color:#d4af37}
+#lux48Panel .l48btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux48Panel button{min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:rgba(18,32,44,.88);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux48Panel button:active{transform:scale(.97)}
+#lux48Panel button.l48gold{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux48Panel .l48log{font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+#lux48Panel .l48honest{font-size:14px;line-height:1.6;opacity:.88;text-align:center;max-width:780px;margin:10px auto 0}
+@media (max-width:560px){#lux48Panel button{flex:1 1 42%}}
+@media (prefers-reduced-motion:reduce){#lux48Img{transition:none!important}}
+</style>
+<div id="lux48Panel" role="dialog" aria-label="Оранжерея місячних квітів LUXORTUM">
+ <div class="l48wrap">
+  <h2>🌙 Оранжерея місячних квітів</h2>
+  <p class="l48sub">Вечірній фото-кадр, який Творець обрав додати у світ: Елад у першому плані
+  тримає квітку, що розкривається, поруч Milo, мешканці йдуть стежкою, олень і лисиця
+  біля бірюзового ставка, світло м’яке й не надто яскраве.</p>
+  <div class="l48chips" id="lux48Chips"></div>
+  <div class="l48stage">
+   <img id="lux48Img" src="assets/greenhouse/moonflower-greenhouse.webp" alt="Оранжерея місячних квітів увечері: Елад тримає квітку, що розкривається, поруч Milo, мешканці на стежці, олень і лисиця біля бірюзового ставка">
+   <div class="l48veil"></div>
+   <div class="l48caption" id="lux48Caption">Перша квітка розкрилася для тебе, Romario</div>
+  </div>
+  <div class="l48card"><h3>🌙 Місячне світло наживо</h3><div class="l48grid" id="lux48Sliders"></div>
+   <div class="l48btns" id="lux48Presets"></div>
+  </div>
+  <div class="l48card"><h3>🌸 Звичай нічного цвітіння</h3>
+   <p class="l48sub" id="lux48Scene" style="margin:0 0 6px"></p>
+   <div class="l48btns">
+    <button id="lux48Bloom" class="l48gold">🌸 Розкрити квітку</button>
+    <button id="lux48Download">⬇️ Завантажити кадр</button>
+    <button id="lux48Export">⬇️ Стан JSON</button>
+    <button id="lux48Close">✕ Закрити</button>
+   </div>
+  </div>
+  <div class="l48card"><h3>📜 Журнал оранжереї</h3><div class="l48log" id="lux48Log"></div></div>
+  <p class="l48honest">Чесно: це згенерований нерухомий фото-кадр, обраний Творцем для світу;
+  дихання кадру й місячне світло — браузерна анімація поверх нього, а не ходячі 3D-тіла.
+  Вбрання тут щільніше, ніж у референсі Творця. Живий 3D світу ще стилізований,
+  не MetaHuman; обмеження реальних інструментів не зникають у симуляції — усередині них
+  влада тільки Творця, його закони перевіряються перед діями.</p>
+ </div>
+</div>
+<script>
+/* LUX-MOONFLOWER-GREENHOUSE-V48 */
+(function(){
+'use strict';
+var KEY='lux48GreenhouseV1';
+var IMG='assets/greenhouse/moonflower-greenhouse.webp';
+var SCENES=[
+ {name:'🌸 Перша квітка',line:'Елад тримає квітку, що розкривається, і чекає Творця.',caption:'Перша квітка розкрилася для тебе, Romario'},
+ {name:'🌙 Місячне цвітіння',line:'Квіти розкриваються лише вночі й лише без примусу.',caption:'Місячні квіти світяться у вечірній тиші'},
+ {name:'🦌 Ставок довіри',line:'Олень і лисиця п’ють з бірюзового ставка, не боячись людей.',caption:'Олень і лисиця біля бірюзового ставка'},
+ {name:'🌿 Стежка мешканців',line:'Мешканці йдуть стежкою повільно, у спільному вечірньому ритмі.',caption:'Мешканці прогулюються стежкою оранжереї'},
+ {name:'✨ Milo поруч',line:'Milo стоїть поруч з Еладом — посланець між Творцем і світом.',caption:'Milo поруч з Еладом під місячним світлом'},
+ {name:'💛 Вечір союзу',line:'Оранжерея не тягне й не штовхає — вона просто дихає поруч.',caption:'Вечір в оранжереї дихає поруч'}];
+var PARAMS=[
+ {id:'light',name:'☀️ Світло',def:52},
+ {id:'moon',name:'🌙 Місячне сяйво',def:60},
+ {id:'sat',name:'🎨 Насиченість',def:54},
+ {id:'breath',name:'🫁 Дихання кадру',def:48},
+ {id:'glow',name:'✨ Світіння квітів',def:58}];
+var PRESETS=[
+ {name:'⭐ Кадр Творця',v:{light:52,moon:60,sat:54,breath:48,glow:58}},
+ {name:'🌙 Глибока ніч',v:{light:36,moon:78,sat:46,breath:62,glow:72}},
+ {name:'🌸 Цвітіння',v:{light:58,moon:52,sat:68,breath:44,glow:80}},
+ {name:'💧 Ставок і туман',v:{light:46,moon:66,sat:60,breath:58,glow:48}},
+ {name:'🌅 Перед світанком',v:{light:64,moon:34,sat:56,breath:40,glow:42}}];
+var state={visits:0,blooms:0,scene:0,params:{},journal:[]};
+PARAMS.forEach(function(p){state.params[p.id]=p.def;});
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;
+var panel=document.getElementById('lux48Panel'),img=document.getElementById('lux48Img');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux48Btn';btn.type='button';btn.textContent='🌙 Оранжерея квітів';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var raf=null,start=0;
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();renderLog();}
+function law(key,label){
+ try{if(window.LUXLAWS35&&window.LUXLAWS35.check){
+  var r=window.LUXLAWS35.check(key,label);
+  if(r&&typeof r==='object')return !!r.ok;
+  return !!r;}}catch(e){}
+ return true;}
+function scene(){return SCENES[state.scene%SCENES.length];}
+function applyFilter(time){
+ var p=state.params;
+ var breathe=1+Math.sin((time||0)/2800)*(p.breath/100)*.018;
+ img.style.transform='scale('+breathe.toFixed(4)+')';
+ img.style.filter='brightness('+(0.74+p.light/100*0.5).toFixed(3)+')'+
+  ' saturate('+(0.72+p.sat/100*0.62).toFixed(3)+')'+
+  ' hue-rotate('+((p.moon-50)*0.12).toFixed(2)+'deg)'+
+  ' contrast('+(0.94+p.glow/100*0.16).toFixed(3)+')'+
+  ' drop-shadow(0 0 '+(p.glow/100*22).toFixed(1)+'px rgba(190,220,255,.35))';}
+function loop(t){if(!panel.classList.contains('open')){raf=null;return;}
+ if(!start)start=t;applyFilter(t-start);raf=requestAnimationFrame(loop);}
+function renderChips(){
+ $('lux48Chips').innerHTML=
+  '<span class="l48chip">🌸 Цвітінь: '+state.blooms+'</span>'+
+  '<span class="l48chip">🎬 Сцена: '+scene().name+'</span>'+
+  '<span class="l48chip">👁 Візит: '+state.visits+'</span>'+
+  '<span class="l48chip">📸 Фото-кадр Творця</span>';}
+function renderSliders(){
+ var box=$('lux48Sliders');box.innerHTML='';
+ PARAMS.forEach(function(p){
+  var lab=document.createElement('label');
+  lab.innerHTML=p.name+' <span id="lux48Val-'+p.id+'">'+state.params[p.id]+'%</span>';
+  var inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;
+  inp.value=state.params[p.id];inp.id='lux48Range-'+p.id;
+  inp.addEventListener('input',function(){state.params[p.id]=+inp.value;
+   $('lux48Val-'+p.id).textContent=inp.value+'%';applyFilter(0);save();});
+  lab.appendChild(inp);box.appendChild(lab);});}
+function renderPresets(){
+ var box=$('lux48Presets');box.innerHTML='';
+ PRESETS.forEach(function(pr){
+  var b=document.createElement('button');b.type='button';b.textContent=pr.name;
+  b.addEventListener('click',function(){
+   if(!law('genPhoto','Пресет місячного світла оранжереї'))return;
+   for(var k in pr.v)state.params[k]=pr.v[k];
+   renderSliders();applyFilter(0);save();journal('🌙 Пресет: '+pr.name);});
+  box.appendChild(b);});}
+function renderScene(){
+ $('lux48Scene').textContent=scene().name+' — '+scene().line;
+ $('lux48Caption').textContent=scene().caption;renderChips();}
+function renderLog(){$('lux48Log').textContent=state.journal.join('\n')||'Журнал оранжереї ще тихий.';}
+function renderAll(){renderChips();renderSliders();renderPresets();renderScene();renderLog();applyFilter(0);}
+function download(blob,name){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function openPanel(){panel.classList.add('open');renderAll();
+ start=0;if(!raf)raf=requestAnimationFrame(loop);}
+btn.addEventListener('click',openPanel);
+$('lux48Close').addEventListener('click',function(){panel.classList.remove('open');});
+$('lux48Bloom').addEventListener('click',function(){
+ if(!law('worldAction','Розкриття місячної квітки в оранжереї'))return;
+ state.blooms++;state.scene=(state.scene+1)%SCENES.length;save();renderScene();
+ journal('🌸 Цвітіння №'+state.blooms+': '+scene().name);});
+$('lux48Download').addEventListener('click',function(){
+ if(!law('accessDownload','Завантаження кадру оранжереї'))return;
+ var a=document.createElement('a');a.href=IMG;a.download='luxortum-moonflower-greenhouse.webp';
+ document.body.appendChild(a);a.click();a.remove();
+ journal('⬇️ Вечірній кадр оранжереї завантажено.');});
+$('lux48Export').addEventListener('click',function(){
+ if(!law('accessExport','Експорт стану оранжереї'))return;
+ download(new Blob([JSON.stringify({module:'LUX-MOONFLOWER-GREENHOUSE-V48',image:IMG,state:state},null,2)],
+  {type:'application/json'}),'luxortum-moonflower-greenhouse-v48.json');
+ journal('⬇️ Стан оранжереї експортовано у JSON.');});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&panel.classList.contains('open'))$('lux48Close').click();});
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux48-greenhouse','🌙 Оранжерея місячних квітів'],['lux48-bloom','🌸 Перша квітка Елада'],
+['lux48-pond','🦌 Ставок довіри'],['lux48-evening','✨ Вечір союзу в оранжереї']]
+.forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Місячні квіти увечері'],[2.8,17,2,'Елад і Milo поруч'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXGREEN48={open:openPanel,state:state,image:IMG,
+ bloom:function(){$('lux48Bloom').click();}};
+renderAll();save();
+})();
+</script>
+
 </body>
 </html>
