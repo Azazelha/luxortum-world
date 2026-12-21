@@ -19729,5 +19729,245 @@ renderAll();save();
 })();
 </script>
 
+
+<!-- LUX-APPEARANCE-V49 -->
+<style>
+#lux49Panel{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 50% 0%,#2a2a1e 0%,#07070d 64%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))}
+#lux49Panel.open{display:block}
+#lux49Panel .l49wrap{max-width:1080px;margin:0 auto}
+#lux49Panel h2{letter-spacing:.08em;color:#ffe599;text-align:center;margin:6px 0 4px;font-size:clamp(22px,5vw,36px)}
+#lux49Panel .l49sub{text-align:center;opacity:.93;font-style:italic;margin:0 0 14px;line-height:1.55}
+#lux49Panel .l49chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px}
+#lux49Panel .l49chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:7px 13px;font-size:14px;background:rgba(7,7,13,.55)}
+#lux49Panel .l49stage{position:relative;border:1px solid rgba(212,175,55,.6);border-radius:22px;overflow:hidden;background:#14120c;margin:0 0 14px;box-shadow:0 18px 60px rgba(0,0,0,.55);aspect-ratio:16/9}
+#lux49Img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease,transform-origin .8s ease}
+#lux49Panel .l49caption{position:absolute;left:14px;right:14px;bottom:12px;text-align:center;text-shadow:0 2px 14px #000;font-size:clamp(15px,2.6vw,20px);color:#ffe599;pointer-events:none}
+#lux49Panel .l49card{background:rgba(34,30,18,.58);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:16px;margin:0 0 14px}
+#lux49Panel .l49card h3{margin:0 0 12px;color:#ffe599;font-size:18px}
+#lux49Panel .l49grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px 18px}
+#lux49Panel label{display:block;font-size:15px;line-height:1.45}
+#lux49Panel input[type=range]{width:100%;min-height:36px;accent-color:#d4af37}
+#lux49Panel .l49btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0}
+#lux49Panel button{min-height:50px;padding:12px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:rgba(34,30,18,.88);color:#f5f3ee;font-family:inherit;font-size:16px;cursor:pointer;touch-action:manipulation}
+#lux49Panel button:active{transform:scale(.97)}
+#lux49Panel button.l49gold,#lux49Panel button.on{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux49Panel .l49bar{height:10px;border-radius:999px;background:rgba(245,243,238,.14);overflow:hidden;margin:4px 0 10px}
+#lux49Panel .l49fill{height:100%;background:linear-gradient(90deg,#10b981,#ffe599);border-radius:999px}
+#lux49Panel .l49log{font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:220px;overflow-y:auto}
+#lux49Panel .l49honest{font-size:14px;line-height:1.6;opacity:.88;text-align:center;max-width:820px;margin:10px auto 0}
+#lux49Panel ul{margin:0;padding-left:20px;line-height:1.65;font-size:15px}
+@media (max-width:560px){#lux49Panel button{flex:1 1 42%}}
+</style>
+<div id="lux49Panel" role="dialog" aria-label="Зовнішність персонажів LUXORTUM">
+ <div class="l49wrap">
+  <h2>👥 Зовнішність мешканців</h2>
+  <p class="l49sub">Один видимий зріз для очей Творця: п’ять різних мешканців ідуть терасою,
+  центральний герой — атлетичний темноволосий чоловік із легкою щетиною за референсом.
+  Обери мешканця, щоб роздивитися обличчя, волосся, шкіру й одяг зблизька.</p>
+  <div class="l49chips" id="lux49Chips"></div>
+  <div class="l49stage">
+   <img id="lux49Img" src="assets/appearance/residents-appearance.webp" alt="П’ять різних мешканців LUXORTUM у кремово-золотих пов’язках ідуть мармуровою терасою">
+   <div class="l49caption" id="lux49Caption">Мешканці LUXORTUM — різні обличчя, один світ</div>
+  </div>
+  <div class="l49card"><h3>🔎 Роздивитися мешканця</h3>
+   <div class="l49btns" id="lux49Focus"></div>
+   <p id="lux49Trait" style="text-align:center;line-height:1.6;margin:0"></p>
+   <div class="l49grid" id="lux49Sliders" style="margin-top:14px"></div>
+   <div class="l49btns" id="lux49Presets"></div>
+  </div>
+  <div class="l49card"><h3>⭐ Порівняння з референсом Творця — що вже збігається, що ще ні</h3>
+   <div class="l49grid">
+    <div><strong>Збігається у зрізі</strong><ul>
+     <li>центральний герой: атлетичне тіло, темне хвилясте волосся, легка щетина;</li>
+     <li>п’ять мешканців справді різні: обличчя, зачіски, тон шкіри, статура;</li>
+     <li>кремово-золоті легкі пов’язки/туніки, Soul Core у грудях;</li>
+     <li>впізнавані люди йдуть терасою, м’яке світло, не надто яскраво.</li></ul></div>
+    <div><strong>Ще відрізняється чесно</strong><ul>
+     <li>це нерухомий фото-кадр, а не ходячі 3D-тіла у живому світі;</li>
+     <li>одяг щільніший і довший, ніж легка пов’язка референсу, ноги переважно закриті;</li>
+     <li>рельєф м’язів видно частково — руки й плечі, не весь торс;</li>
+     <li>наступний крок: ці обличчя й пропорції перенести на риговані тіла V47.</li></ul></div>
+   </div>
+  </div>
+  <div class="l49card"><h3>🧠 AI-тренер зовнішності — саморозвиток за законами Творця</h3>
+   <div id="lux49Skills"></div>
+   <div class="l49btns">
+    <button id="lux49Cycle">🧠 Цикл AI-тренера</button>
+    <button id="lux49Cycle10">🧠 10 циклів</button>
+    <button id="lux49Auto">▶️ Автопілот</button>
+    <button id="lux49Download">⬇️ Кадр WebP</button>
+    <button id="lux49Export">⬇️ Стан JSON</button>
+    <button id="lux49Close">✕ Закрити</button>
+   </div>
+  </div>
+  <div class="l49card"><h3>📜 Журнал зовнішності</h3><div class="l49log" id="lux49Log"></div></div>
+  <p class="l49honest">Чесно: це згенерований фото-кадр мешканців; наближення до обличчя й світло —
+  браузерна робота поверх кадру, а не жива 3D-міміка. Живі 3D-тіла світу ще стилізовані;
+  цей зріз задає ціль зовнішності для ригу. AI-тренер — правила й цикли у браузері,
+  автопілот лише поки сторінка відкрита; закони Творця перевіряються перед діями.</p>
+ </div>
+</div>
+<script>
+/* LUX-APPEARANCE-V49 */
+(function(){
+'use strict';
+var KEY='lux49AppearanceV1';
+var IMG='assets/appearance/residents-appearance.webp';
+var PEOPLE=[
+ {name:'👥 Усі п’ятеро',x:50,y:42,zoom:1,trait:'П’ять різних мешканців поруч: різні обличчя, зачіски й тон шкіри — не копії одного героя.',caption:'Мешканці LUXORTUM — різні обличчя, один світ'},
+ {name:'✨ Milo · герой',x:50,y:34,zoom:2.1,trait:'Milo за референсом Творця: атлетичний, темне хвилясте волосся, легка щетина, кремово-золота пов’язка, Soul Core.',caption:'Milo — атлетичний темноволосий герой із легкою щетиною'},
+ {name:'🌿 Ейтан',x:19,y:36,zoom:2.2,trait:'Ейтан: коротке темне волосся, чисте обличчя, спокійний погляд, струнка атлетична статура.',caption:'Ейтан — коротке волосся, спокійне обличчя'},
+ {name:'☀️ Каел',x:35,y:36,zoom:2.2,trait:'Каел: темна шкіра, короткі кучері, легка борода, широкі плечі й сильні руки.',caption:'Каел — кучері, борода, широкі плечі'},
+ {name:'🌊 Аріон',x:66,y:36,zoom:2.2,trait:'Аріон: довге темне волосся назад, легка щетина, м’якші риси обличчя.',caption:'Аріон — довге волосся, легка щетина'},
+ {name:'🦅 Равен',x:84,y:36,zoom:2.2,trait:'Равен: світла шкіра, русяво-руде волосся, чисте обличчя, світлі очі.',caption:'Равен — світла шкіра, русяве волосся'}];
+var PARAMS=[
+ {id:'light',name:'☀️ Світло на обличчях',def:52,target:56},
+ {id:'warm',name:'🌅 Тепло шкіри',def:54,target:58},
+ {id:'sat',name:'🎨 Насиченість',def:52,target:54},
+ {id:'zoom',name:'🔎 Наближення',def:50,target:55},
+ {id:'breath',name:'🫁 Дихання кадру',def:44,target:48}];
+var PRESETS=[
+ {name:'⭐ Референс Творця',v:{light:56,warm:58,sat:54,zoom:55,breath:48}},
+ {name:'🌅 Світанок',v:{light:62,warm:66,sat:58,zoom:50,breath:44}},
+ {name:'🪞 Портрет',v:{light:54,warm:52,sat:48,zoom:72,breath:36}},
+ {name:'🌌 Вечір',v:{light:42,warm:48,sat:50,zoom:52,breath:56}}];
+var SKILLS=[
+ {id:'face',name:'🪞 Обличчя й впізнаваність',def:58},
+ {id:'hair',name:'💇 Волосся й щетина',def:56},
+ {id:'skin',name:'✨ Шкіра й світло',def:54},
+ {id:'body',name:'💪 Атлетичні пропорції',def:52},
+ {id:'cloth',name:'🧣 Пов’язки й одяг',def:50},
+ {id:'distinct',name:'👥 Різність мешканців',def:60}];
+var state={visits:0,cycles:0,person:0,params:{},skills:{},journal:[]};
+PARAMS.forEach(function(p){state.params[p.id]=p.def;});
+SKILLS.forEach(function(s){state.skills[s.id]=s.def;});
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;
+var panel=document.getElementById('lux49Panel'),img=document.getElementById('lux49Img');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux49Btn';btn.type='button';btn.textContent='👥 Зовнішність мешканців';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var raf=null,start=0,autoTimer=null;
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();renderLog();}
+function law(key,label){
+ try{if(window.LUXLAWS35&&window.LUXLAWS35.check){
+  var r=window.LUXLAWS35.check(key,label);
+  if(r&&typeof r==='object')return !!r.ok;
+  return !!r;}}catch(e){}
+ return true;}
+function person(){return PEOPLE[state.person%PEOPLE.length];}
+function quality(){var s=0;SKILLS.forEach(function(k){s+=state.skills[k.id];});return Math.round(s/SKILLS.length);}
+function applyFilter(time){
+ var p=state.params,per=person();
+ var breathe=1+Math.sin((time||0)/3000)*(p.breath/100)*.012;
+ var zoom=per.zoom*(0.82+p.zoom/100*0.36);
+ img.style.transformOrigin=per.x+'% '+per.y+'%';
+ img.style.transform='scale('+(zoom*breathe).toFixed(4)+')';
+ img.style.filter='brightness('+(0.76+p.light/100*0.48).toFixed(3)+')'+
+  ' saturate('+(0.74+p.sat/100*0.58).toFixed(3)+')'+
+  ' sepia('+((p.warm-40)/100*0.32).toFixed(3)+')'+
+  ' contrast(1.02)';}
+function loop(t){if(!panel.classList.contains('open')){raf=null;return;}
+ if(!start)start=t;applyFilter(t-start);raf=requestAnimationFrame(loop);}
+function renderChips(){
+ $('lux49Chips').innerHTML=
+  '<span class="l49chip">👥 Мешканців: 5 різних</span>'+
+  '<span class="l49chip">🔎 Зараз: '+person().name+'</span>'+
+  '<span class="l49chip">🧠 Якість зовнішності: '+quality()+'%</span>'+
+  '<span class="l49chip">👁 Візит: '+state.visits+'</span>';}
+function renderFocus(){
+ var box=$('lux49Focus');box.innerHTML='';
+ PEOPLE.forEach(function(per,i){
+  var b=document.createElement('button');b.type='button';b.textContent=per.name;
+  if(i===state.person)b.className='on';
+  b.addEventListener('click',function(){
+   if(!law('worldAction','Огляд зовнішності мешканця'))return;
+   state.person=i;save();renderFocus();renderPerson();applyFilter(0);
+   journal('🔎 Огляд: '+per.name);});
+  box.appendChild(b);});}
+function renderPerson(){
+ $('lux49Trait').textContent=person().trait;
+ $('lux49Caption').textContent=person().caption;renderChips();}
+function renderSliders(){
+ var box=$('lux49Sliders');box.innerHTML='';
+ PARAMS.forEach(function(p){
+  var lab=document.createElement('label');
+  lab.innerHTML=p.name+' <span id="lux49Val-'+p.id+'">'+state.params[p.id]+'%</span>';
+  var inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;
+  inp.value=state.params[p.id];inp.id='lux49Range-'+p.id;
+  inp.addEventListener('input',function(){state.params[p.id]=+inp.value;
+   $('lux49Val-'+p.id).textContent=inp.value+'%';applyFilter(0);save();});
+  lab.appendChild(inp);box.appendChild(lab);});}
+function renderPresets(){
+ var box=$('lux49Presets');box.innerHTML='';
+ PRESETS.forEach(function(pr){
+  var b=document.createElement('button');b.type='button';b.textContent=pr.name;
+  b.addEventListener('click',function(){
+   if(!law('genPhoto','Пресет зовнішності мешканців'))return;
+   for(var k in pr.v)state.params[k]=pr.v[k];
+   renderSliders();applyFilter(0);save();journal('👥 Пресет: '+pr.name);});
+  box.appendChild(b);});}
+function renderSkills(){
+ var box=$('lux49Skills');box.innerHTML='';
+ SKILLS.forEach(function(s){
+  var d=document.createElement('div');
+  d.innerHTML='<div>'+s.name+' — '+state.skills[s.id]+'%</div>'+
+   '<div class="l49bar"><div class="l49fill" style="width:'+state.skills[s.id]+'%"></div></div>';
+  box.appendChild(d);});}
+function renderLog(){$('lux49Log').textContent=state.journal.join('\n')||'Журнал зовнішності ще тихий.';}
+function renderAll(){renderChips();renderFocus();renderPerson();renderSliders();renderPresets();renderSkills();renderLog();applyFilter(0);}
+function cycle(){
+ if(!law('worldAction','Цикл AI-тренера зовнішності'))return false;
+ var weak=SKILLS[0];
+ SKILLS.forEach(function(s){if(state.skills[s.id]<state.skills[weak.id])weak=s;});
+ state.skills[weak.id]=Math.min(96,state.skills[weak.id]+2);
+ PARAMS.forEach(function(p){
+  if(state.params[p.id]<p.target)state.params[p.id]=Math.min(p.target,state.params[p.id]+1);
+  else if(state.params[p.id]>p.target)state.params[p.id]=Math.max(p.target,state.params[p.id]-1);});
+ state.cycles++;save();renderSliders();renderSkills();renderChips();applyFilter(0);
+ journal('🧠 Цикл '+state.cycles+': підтягнуто «'+weak.name+'» до '+state.skills[weak.id]+'%, якість '+quality()+'%.');
+ return true;}
+function download(blob,name){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+function openPanel(){panel.classList.add('open');renderAll();
+ start=0;if(!raf)raf=requestAnimationFrame(loop);}
+btn.addEventListener('click',openPanel);
+$('lux49Close').addEventListener('click',function(){panel.classList.remove('open');
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('lux49Auto').textContent='▶️ Автопілот';}});
+$('lux49Cycle').addEventListener('click',cycle);
+$('lux49Cycle10').addEventListener('click',function(){for(var i=0;i<10;i++)if(!cycle())break;});
+$('lux49Auto').addEventListener('click',function(){
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;this.textContent='▶️ Автопілот';return;}
+ if(!law('worldAction','Автопілот AI-тренера зовнішності'))return;
+ this.textContent='⏸️ Автопілот';
+ autoTimer=setInterval(function(){if(!cycle()){clearInterval(autoTimer);autoTimer=null;
+  $('lux49Auto').textContent='▶️ Автопілот';}},6000);});
+$('lux49Download').addEventListener('click',function(){
+ if(!law('accessDownload','Завантаження кадру зовнішності'))return;
+ var a=document.createElement('a');a.href=IMG;a.download='luxortum-residents-appearance.webp';
+ document.body.appendChild(a);a.click();a.remove();
+ journal('⬇️ Кадр мешканців завантажено.');});
+$('lux49Export').addEventListener('click',function(){
+ if(!law('accessExport','Експорт стану зовнішності'))return;
+ download(new Blob([JSON.stringify({module:'LUX-APPEARANCE-V49',image:IMG,state:state},null,2)],
+  {type:'application/json'}),'luxortum-appearance-v49.json');
+ journal('⬇️ Стан зовнішності експортовано у JSON.');});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&panel.classList.contains('open'))$('lux49Close').click();});
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux49-appearance','👥 Зовнішність мешканців'],['lux49-milo','✨ Milo за референсом'],
+['lux49-faces','🪞 Різні обличчя світу'],['lux49-walk','🚶 Мешканці йдуть терасою']]
+.forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Різні обличчя й волосся'],[2.8,17,2,'Атлетичні тіла, Soul Core'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXAPPEAR49={open:openPanel,state:state,image:IMG,cycle:cycle,quality:quality};
+renderAll();save();
+})();
+</script>
+
 </body>
 </html>
