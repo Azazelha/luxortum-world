@@ -21328,7 +21328,7 @@ render();save();
 })();
 </script>
 
-<!-- LUX-PEOPLE-NATURAL-V53 -->
+<!-- LUX-PEOPLE-NO-WRAP-V55 (based on V53) -->
 <style>
 #lux53Panel{position:fixed;inset:0;z-index:10002;display:none;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#2a1c0e,#07070d 65%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
 #lux53Panel.open{display:block}#lux53Panel .w{max-width:1180px;margin:auto}
@@ -21351,8 +21351,8 @@ render();save();
 </style>
 <div id="lux53Panel" role="dialog" aria-label="Образи людей LUXORTUM">
 <div class="w">
-<h2>🧍 Образи людей · природна краса тіла</h2>
-<p class="sub">За новими референсами Творця: атлетичні тіла, пропорції, пози, шкіра й волосся. У світі нагота природна й без сорому — у 3D стилізовано, гладкі стегна без детальних геніталій, лише найлегша кремово-золота пов’язка.</p>
+<h2>🧍 Образи людей · без пов’язки</h2>
+<p class="sub">За новими референсами Творця: атлетичні тіла, пропорції, пози, шкіра й волосся. За словом Творця — без пов’язки: у живому 3D тіла природно голі, стилізовано, гладкі стегна без детальних геніталій і явної графіки, Soul Core сяє у грудях. Фото-кадр чесно інший: генератор без пов’язки не дає, тому там лишається найлегша пов’язка.</p>
 <div class="stage">
 <canvas id="lux53Canvas" width="1600" height="900"></canvas>
 <img id="lux53Photo" src="assets/people/residents-natural.webp" alt="Мешканці LUXORTUM за референсом Творця">
@@ -21370,18 +21370,18 @@ render();save();
 <button data-preset="waterfall">💧 Водоспад</button><button data-preset="night">🌙 Вечір</button>
 <button id="lux53Shot">📸 Знімок</button><button id="lux53Export">⬇️ Експорт</button><button id="lux53Close">✖ Закрити</button>
 </div>
-<details><summary>🎚 Світло, шкіра й пов’язка</summary><div class="card"><div class="row">
+<details><summary>🎚 Світло й шкіра</summary><div class="card"><div class="row">
 <label>Світло <input id="lux53Light" type="range" min="60" max="140" value="105"></label>
 <label>Блиск шкіри <input id="lux53Sheen" type="range" min="0" max="100" value="55"></label>
-<label>Легкість пов’язки <input id="lux53Wrap" type="range" min="10" max="80" value="38"></label>
+<label>Тепло шкіри <input id="lux53Wrap" type="range" min="10" max="80" value="38"></label>
 <label>Відстань камери <input id="lux53Cam" type="range" min="60" max="140" value="100"></label>
 </div></div></details>
-<div class="card"><strong>⭐ Чесне порівняння з референсами, Творцю:</strong> збігається — атлетичні пропорції, різні тони шкіри й волосся, центральний герой темноволосий із легкою щетиною у фото-кадрі, природна постава й хода, м’яке золоте світло, Soul Core. Ще відрізняється — живий 3D стилізований низькополігональний: рельєф м’язів і щетина не деталізовані, обличчя без міміки й пор шкіри, пов’язка щільніша, ніж у референсі, бо генератор і браузерні моделі дають саме таку межу. Явні фото референсів у світ не вбудовано — взято лише пропорції, пози й образи. Наступний крок: детальні тіла MakeHuman/Blender за референсом із 4K PBR-шкірою.</div>
+<div class="card"><strong>⭐ Чесно, Творцю:</strong> у живому 3D пов’язку прибрано повністю — тіла природно голі, стилізовано, гладкі стегна без детальних геніталій і явної графіки, Soul Core на місці. Фото-кадр генератор без пов’язки не дає, тому у фото-режимі лишається найлегша пов’язка — це межа генератора, не світу. Ще відрізняється: живий 3D стилізований низькополігональний, рельєф м’язів і щетина не деталізовані, обличчя без міміки й пор шкіри. Явні фото референсів у світ не вбудовано — взято лише пропорції, пози й образи. Наступний крок: детальні тіла MakeHuman/Blender за референсом із 4K PBR-шкірою.</div>
 <div class="card"><div class="row"><button id="lux53Cycle">🧠 Цикл AI-тренера</button><button id="lux53Cycle10">🧠 10 циклів</button><button id="lux53Auto">▶️ Автопілот</button></div>
 <div id="lux53Skills"></div><div id="lux53Journal"></div></div>
 </div></div>
 <script>
-/* LUX-PEOPLE-NATURAL-V53 */
+/* LUX-PEOPLE-NO-WRAP-V55 */
 (function(){'use strict';
 var KEY='lux53PeopleV1';
 var PEOPLE=[
@@ -21390,7 +21390,7 @@ var PEOPLE=[
 {id:'milo',name:'Milo',x:0,skin:0xc98d64,hair:0x241610,build:1.06,height:1.03,desc:'центральний герой: темне хвилясте волосся, легка щетина у кадрі'},
 {id:'arion',name:'Аріон',x:1.55,skin:0xe3b48f,hair:0x3a2415,build:1,height:1.06,desc:'довге темне волосся, високий'},
 {id:'raven',name:'Равен',x:3.1,skin:0xecc39e,hair:0x6b4a2a,build:.94,height:1,desc:'світла шкіра, русяве волосся'}];
-var SKILLS=[{id:'prop',name:'Пропорції'},{id:'skin',name:'Шкіра'},{id:'hair',name:'Волосся й щетина'},{id:'pose',name:'Пози й хода'},{id:'wrap',name:'Легка пов’язка'},{id:'diverse',name:'Різність людей'}];
+var SKILLS=[{id:'prop',name:'Пропорції'},{id:'skin',name:'Шкіра'},{id:'hair',name:'Волосся й щетина'},{id:'pose',name:'Пози й хода'},{id:'wrap',name:'Природна нагота без пов’язки'},{id:'diverse',name:'Різність людей'}];
 var state={action:'walk',person:'milo',mode:'3d',light:105,sheen:55,wrap:38,cam:100,skills:{},journal:[]};
 SKILLS.forEach(function(k){state.skills[k.id]=56;});
 try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.skills)state=Object.assign(state,s);}catch(e){}
@@ -21416,7 +21416,7 @@ if(!started){started=true;start().catch(function(e){$('lux53Status').textContent
 else if(api)api.resume();}
 function closePanel(){panel.classList.remove('open');document.body.classList.remove('lux-all-open');if(api)api.pause();}
 var bar=document.getElementById('actionBar');
-if(bar&&!document.getElementById('lux53Btn')){var b=document.createElement('button');b.id='lux53Btn';b.textContent='🧍 Образи людей';
+if(bar&&!document.getElementById('lux53Btn')){var b=document.createElement('button');b.id='lux53Btn';b.textContent='🧍 Образи людей · без пов’язки';
 b.addEventListener('click',openPanel);bar.insertBefore(b,bar.firstChild);}
 $('lux53People').innerHTML=PEOPLE.map(function(p){return '<button data-person="'+p.id+'">'+p.name+'</button>';}).join('');
 document.querySelectorAll('#lux53People [data-person]').forEach(function(btn){btn.addEventListener('click',function(){
@@ -21425,7 +21425,7 @@ document.querySelectorAll('#lux53Dock [data-act]').forEach(function(btn){btn.add
 $('lux53Mode').addEventListener('click',function(){if(!law('worldAction','Режим образів людей'))return;
 state.mode=state.mode==='3d'?'photo':'3d';$('lux53Photo').style.display=state.mode==='photo'?'block':'none';
 this.textContent=state.mode==='photo'?'🧍 Живий 3D':'📸 Фото-кадр';
-$('lux53Status').textContent=state.mode==='photo'?'📸 Фото-кадр за референсом Творця':'🧍 Живі 3D-тіла мешканців';save();});
+$('lux53Status').textContent=state.mode==='photo'?'📸 Фото-кадр: генератор без пов’язки не дає, тут найлегша пов’язка':'🧍 Живі 3D-тіла без пов’язки, Soul Core сяє';save();});
 var PRESETS={reference:{light:105,sheen:55,wrap:38,cam:100},dawn:{light:118,sheen:62,wrap:42,cam:95},waterfall:{light:98,sheen:78,wrap:30,cam:105},night:{light:78,sheen:45,wrap:48,cam:90}};
 document.querySelectorAll('#lux53Panel [data-preset]').forEach(function(btn){btn.addEventListener('click',function(){
 if(!law('worldAction','Пресет образів людей'))return;Object.assign(state,PRESETS[btn.dataset.preset]);render();applySettings();journal('🎚 '+btn.textContent);save();});});
@@ -21438,10 +21438,10 @@ $('lux53Auto').addEventListener('click',function(){if(autoTimer){clearInterval(a
 else{autoTimer=setInterval(cycle,6000);this.textContent='⏸ Автопілот';}});
 function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
 $('lux53Shot').addEventListener('click',function(){if(!law('worldAction','Знімок образів людей'))return;
-canvas.toBlob(function(bl){if(bl)download(bl,'luxortum-people-v53.png');journal('📸 Знімок збережено.');});});
+canvas.toBlob(function(bl){if(bl)download(bl,'luxortum-people-v55.png');journal('📸 Знімок збережено.');});});
 $('lux53Export').addEventListener('click',function(){if(!law('worldAction','Експорт образів людей'))return;
-download(new Blob([JSON.stringify({module:'LUX-PEOPLE-NATURAL-V53',state:state,people:PEOPLE,
-honest:'Stylized 3D natural bodies, smooth hips, minimal sheer wrap; photo frame denser wrap than reference; no explicit reference photos embedded.'},null,2)],{type:'application/json'}),'luxortum-people-v53.json');});
+download(new Blob([JSON.stringify({module:'LUX-PEOPLE-NO-WRAP-V55',state:state,people:PEOPLE,
+honest:'V55: live 3D bodies naturally nude stylized, NO wrap, smooth hips without detailed genitals or explicit graphics, Soul Core remains; photo frame keeps lightest wrap because the image generator does not produce it without one; no explicit reference photos embedded.'},null,2)],{type:'application/json'}),'luxortum-people-v55.json');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))closePanel();});
 async function start(){
 var CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/';
@@ -21480,18 +21480,13 @@ else if(mn.indexOf('eye')>=0){o.material.roughness=.25;}
 else if(mn.indexOf('gold')>=0){o.material.color=new THREE.Color(0xd4af37);o.material.metalness=.8;o.material.roughness=.3;}
 else{o.material.color=new THREE.Color(d.skin);o.material.roughness=.62-(state.sheen/100)*.3;
 if('clearcoat' in o.material)o.material.clearcoat=.35;}}}});
-var wrap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,.42,24,1,true),
-new THREE.MeshPhysicalMaterial({color:0xf3e3bd,transparent:true,opacity:state.wrap/100,roughness:.5,side:THREE.DoubleSide,depthWrite:false}));
-wrap.position.set(0,.98,0);m.add(wrap);wraps.push(wrap);
-var sash=new THREE.Mesh(new THREE.TorusGeometry(.37,.035,10,28),
-new THREE.MeshPhysicalMaterial({color:0xd4af37,metalness:.9,roughness:.3}));
-sash.rotation.x=Math.PI/2;sash.position.set(0,1.18,0);m.add(sash);
+/* V55: без пов’язки — жодної тканини на стегнах, гладке стилізоване тіло, Soul Core нижче. */
 var core=new THREE.Mesh(new THREE.SphereGeometry(.075,18,14),new THREE.MeshBasicMaterial({color:0xffd76a}));
 core.position.set(0,1.42,.24);m.add(core);
 scene.add(m);var mixer=new THREE.AnimationMixer(m),acts={};
 gltf.animations.forEach(function(c){acts[c.name.split('|').pop()]=mixer.clipAction(c);});
 mixers.push(mixer);heroes.push({def:d,model:m,acts:acts,baseX:d.x,wraps:wraps,core:core});});
-playAction(state.action);$('lux53Status').textContent='🧍 П’ятеро мешканців: природні тіла, найлегша пов’язка, Soul Core';},
+playAction(state.action);$('lux53Status').textContent='🧍 П’ятеро мешканців: природно голі тіла без пов’язки, гладкі стегна, Soul Core';},
 undefined,function(){$('lux53Status').textContent='⚠️ Модель не завантажилася — фото-кадр лишається фоном.';});
 function playAction(a){heroes.forEach(function(h,i){Object.values(h.acts).forEach(function(x){x.stop();});
 var clip=a==='walk'?'Walk':a==='dance'?'Walk':a==='wave'?'Wave':a==='interact'?'Interact':'Idle';
@@ -21501,7 +21496,7 @@ function resize(){var w=canvas.clientWidth||1280,h=canvas.clientHeight||720;
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 window.addEventListener('resize',resize);resize();
 function settings(s){renderer.toneMappingExposure=s.light/100;
-heroes.forEach(function(h){h.wraps.forEach(function(w){w.material.opacity=s.wrap/100;});
+heroes.forEach(function(h){h.wraps.forEach(function(w){w.visible=false;});
 h.model.traverse(function(o){if(o.isMesh&&o.material&&o.material.color&&!o.material.transparent)o.material.roughness=.62-(s.sheen/100)*.3;});});}
 function loop(){requestAnimationFrame(loop);if(!running||!panel.classList.contains('open'))return;
 var dt=Math.min(clock.getDelta(),.05),t=(performance.now()-t0)/1000;
@@ -21522,7 +21517,7 @@ resume:function(){running=true;clock.getDelta();resize();}};
 try{if(window.LUXVID&&window.LUXVID.presentations){
 [['lux53-people','🧍 Образи людей'],['lux53-walk','🚶 Хода мешканців'],['lux53-natural','🌿 Природна краса тіла'],['lux53-reference','⭐ За референсом Творця']]
 .forEach(function(v){if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
-window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Атлетичні тіла, різні люди'],[2.8,17,2,'Шкіра, волосся, пов’язка'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Атлетичні тіла, різні люди'],[2.8,17,2,'Шкіра й волосся, без пов’язки'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
 window.LUXPEOPLE53={open:openPanel,state:state,people:PEOPLE,setAction:setAction,cycle:cycle,quality:quality};
 caption();render();save();
 })();
@@ -21559,7 +21554,7 @@ caption();render();save();
 </div></div>
 <script>
 (function(){
-var FALLBACK={"version": "V54", "hash": "sha256:7b710f16abc99c4b649bccf88808c452119fd6b838f61ea483ae0ed42547dbe7", "updatedAt": "2026-12-21T11:46:26+02:00", "laws": 14, "sections": 15, "characters": 11},canon=null;
+var FALLBACK={"version": "V55", "hash": "sha256:ef3f05becbd698bd117f74ec5d83b82a20a9c09eae5c474407905a09f08c41dd", "updatedAt": "2026-12-21T14:46:05+02:00", "laws": 14, "sections": 15, "characters": 11},canon=null;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function status(m){$('lux54Status').textContent=m;}

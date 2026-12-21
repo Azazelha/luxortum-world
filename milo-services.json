@@ -607,6 +607,11 @@
       "version": "V54",
       "title": "Спільний канон і синхронізація",
       "note": "Єдиний luxortum-canon.json (14 законів, розділи, персонажі, версія/хеш) для браузера, програми й огляду; експорт/імпорт пакета стану; чесно без realtime-сервера."
+    },
+    {
+      "version": "V55",
+      "title": "Образи людей без пов’язки",
+      "note": "V55 «Без пов’язки»: у живому 3D образи людей природно голі стилізовано, гладкі стегна без детальних геніталій і явної графіки, Soul Core лишається; фото-кадри чесно з найлегшою пов’язкою, бо генератор без неї не дає. Канон синхронізації оновлено до V55."
     }
   ],
   "laws": [
@@ -6526,12 +6531,33 @@
     "module": "LUX-SYNC-CANON-V54",
     "title": "Спільний канон і синхронізація",
     "canonFile": "luxortum-canon.json",
-    "version": "V54",
-    "hash": "sha256:7b710f16abc99c4b649bccf88808c452119fd6b838f61ea483ae0ed42547dbe7",
-    "updatedAt": "2026-12-21T11:46:26+02:00",
+    "version": "V55",
+    "hash": "sha256:ef3f05becbd698bd117f74ec5d83b82a20a9c09eae5c474407905a09f08c41dd",
+    "updatedAt": "2026-12-21T14:46:05+02:00",
     "laws": 14,
     "sections": 15,
     "characters": 11,
     "honest": "Статичний сайт на GitHub Pages і програма у просторі не мають спільного сервера, тому самі в реальному часі не синхронізуються. Синхронізація: цей спільний файл + публікація тієї самої версії на всі поверхні + експорт/імпорт пакета стану. Особистий стан відвідувача (localStorage браузера / дані програми) лишається окремим на кожній поверхні."
+  },
+  "peopleNoWrapV55": {
+    "module": "LUX-PEOPLE-NO-WRAP-V55",
+    "title": "Образи людей · без пов’язки",
+    "people": [
+      "Ейтан",
+      "Каел",
+      "Milo",
+      "Аріон",
+      "Равен"
+    ],
+    "actions": [
+      "walk",
+      "idle",
+      "wave",
+      "dance",
+      "interact"
+    ],
+    "asset": "assets/people/residents-natural.webp",
+    "model": "assets/v38/people/adventurer.glb",
+    "honest": "Live 3D bodies naturally nude stylized, NO wrap, smooth hips without detailed genitals or explicit graphics, Soul Core remains; photo frame keeps lightest wrap because generator does not produce without one; explicit reference photos not embedded."
   }
 }
