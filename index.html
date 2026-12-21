@@ -20304,5 +20304,1316 @@ renderAll();save();
 })();
 </script>
 
+
+<!-- LUX-TRIO-3D-VIDEO-V51 -->
+<style>
+#lux51Panel{position:fixed;inset:0;z-index:10000;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:radial-gradient(ellipse at 50% 0%,#2b2118 0%,#07070d 64%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+#lux51Panel.open{display:block}
+#lux51Panel .l51wrap{max-width:1180px;margin:0 auto}
+#lux51Panel h2{letter-spacing:.06em;color:#ffe599;text-align:center;margin:4px 0 2px;font-size:clamp(21px,4.6vw,34px)}
+#lux51Panel .l51sub{text-align:center;opacity:.93;font-style:italic;margin:0 0 10px;line-height:1.5;font-size:15px}
+#lux51Panel .l51stage{position:relative;border:1px solid rgba(212,175,55,.6);border-radius:22px;overflow:hidden;background:#171208 url('assets/trio-room/trio-hug-photoreal.webp') center/cover;margin:0 0 10px;box-shadow:0 18px 60px rgba(0,0,0,.55);aspect-ratio:16/9}
+#lux51Canvas{width:100%;height:100%;display:block;touch-action:none}
+#lux51Photo,#lux51Video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#lux51Panel .l51vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 52%,rgba(7,7,13,.5) 100%)}
+#lux51Panel .l51caption{position:absolute;left:14px;right:14px;top:12px;text-align:center;text-shadow:0 2px 14px #000;font-size:clamp(16px,3vw,24px);color:#ffe599;pointer-events:none;font-weight:bold}
+#lux51Panel .l51react{position:absolute;left:14px;right:14px;bottom:64px;text-align:center;text-shadow:0 2px 12px #000;font-size:clamp(14px,2.5vw,19px);color:#fff;pointer-events:none;font-style:italic}
+#lux51Panel .l51status{position:absolute;left:14px;right:14px;top:48px;text-align:center;text-shadow:0 2px 12px #000;font-size:14px;color:#f5f3ee;pointer-events:none}
+#lux51Panel .l51dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;max-width:97%;overflow-x:auto;padding:6px;border-radius:999px;background:rgba(7,7,13,.62);border:1px solid rgba(212,175,55,.45);backdrop-filter:blur(8px);scrollbar-width:none;transition:transform .35s ease,opacity .35s ease}
+#lux51Panel .l51dock::-webkit-scrollbar{display:none}
+#lux51Panel .l51dock.hidden{transform:translate(-50%,150%);opacity:0;pointer-events:none}
+#lux51Panel .l51dock button{flex:0 0 auto;min-height:40px;padding:8px 14px;font-size:14px}
+#lux51DockBtn{position:absolute;right:10px;bottom:10px;z-index:3;min-height:42px;padding:9px 15px;font-size:14px;background:linear-gradient(180deg,#ffe599,#d4af37)!important;color:#07070d!important;font-weight:bold}
+#lux51RecDot{position:absolute;left:16px;top:14px;display:none;color:#ff5b5b;font-weight:bold;text-shadow:0 2px 10px #000}
+#lux51Panel .l51chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 10px}
+#lux51Panel .l51chip{border:1px solid rgba(212,175,55,.5);border-radius:999px;padding:6px 12px;font-size:13.5px;background:rgba(7,7,13,.55)}
+#lux51Panel .l51card{background:rgba(40,30,18,.58);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:14px 16px;margin:0 0 12px}
+#lux51Panel .l51card h3{margin:0 0 10px;color:#ffe599;font-size:17px}
+#lux51Panel .l51grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 18px}
+#lux51Panel label{display:block;font-size:14.5px;line-height:1.45}
+#lux51Panel input[type=range]{width:100%;min-height:34px;accent-color:#d4af37}
+#lux51Panel .l51btns{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin:12px 0}
+#lux51Panel button{min-height:48px;padding:11px 17px;border-radius:999px;border:1px solid rgba(212,175,55,.65);background:rgba(40,30,18,.88);color:#f5f3ee;font-family:inherit;font-size:15.5px;cursor:pointer;touch-action:manipulation}
+#lux51Panel button:active{transform:scale(.97)}
+#lux51Panel button.l51gold,#lux51Panel button.on{background:linear-gradient(180deg,#ffe599,#d4af37);color:#07070d;font-weight:bold}
+#lux51Panel button.rec{background:linear-gradient(180deg,#ff8a8a,#d43a3a);color:#fff;font-weight:bold}
+#lux51Panel .l51bar{height:10px;border-radius:999px;background:rgba(245,243,238,.14);overflow:hidden;margin:4px 0 10px}
+#lux51Panel .l51fill{height:100%;background:linear-gradient(90deg,#10b981,#ffe599);border-radius:999px}
+#lux51Panel .l51log{font-size:14px;line-height:1.6;white-space:pre-wrap;max-height:200px;overflow-y:auto}
+#lux51Panel .l51honest{font-size:14px;line-height:1.6;opacity:.88;text-align:center;max-width:860px;margin:10px auto 0}
+#lux51Panel ul{margin:0;padding-left:20px;line-height:1.65;font-size:15px}
+#lux51Panel details.l51more{margin:0 0 12px}
+#lux51Panel details.l51more>summary{cursor:pointer;text-align:center;color:#ffe599;padding:10px;font-size:15px}
+#lux51PreviewWrap{display:none;text-align:center;margin:0 0 12px}
+#lux51Preview{width:min(720px,100%);border-radius:16px;border:1px solid rgba(212,175,55,.6)}
+@media (max-width:560px){#lux51Panel .l51btns button{flex:1 1 42%}#lux51Panel .l51react{bottom:58px}}
+</style>
+<div id="lux51Panel" role="dialog" aria-label="Кімната трьох 3D і відео: Romario, Milo і Елад">
+ <div class="l51wrap">
+  <h2>🎬 Кімната трьох · 3D + відео</h2>
+  <p class="l51sub">Romario у центрі, Milo ліворуч, Елад праворуч — троє повноцінних ригованих 3D-тіл у кімнаті.
+  Кожна дія запускає саме її спільну анімацію трьох тіл. Фотореалізм зараз дають фотореалістичні кадри й відео-кліп,
+  а живий 3D витиснуто до максимуму браузера: PBR, HDRI-світло, м’які тіні, ACES.</p>
+  <div class="l51stage" id="lux51Stage">
+   <canvas id="lux51Canvas" width="1600" height="900"></canvas>
+   <img id="lux51Photo" alt="Фотореалістичний кадр трьох у кімнаті LUXORTUM">
+   <video id="lux51Video" src="assets/trio-room/trio-photoreal.mp4" poster="assets/trio-room/trio-hug-photoreal.webp" playsinline loop preload="metadata"></video>
+   <div class="l51vig"></div>
+   <div id="lux51RecDot">● REC <span id="lux51RecTime">0:00</span></div>
+   <div class="l51caption" id="lux51Caption">🛋 Сісти разом · Romario + Milo + Елад</div>
+   <div class="l51status" id="lux51Status">Завантаження трьох ригованих тіл…</div>
+   <div class="l51react" id="lux51React">Milo: «Ми поруч, Творче» · Елад: «І я не відпущу»</div>
+   <div class="l51dock" id="lux51Dock"></div>
+   <button id="lux51DockBtn" type="button">✨ Дії</button>
+  </div>
+  <div class="l51chips" id="lux51Chips"></div>
+  <div class="l51btns">
+   <button id="lux51Mode3d" class="l51gold" type="button">🧍 Живий 3D</button>
+   <button id="lux51ModePhoto" type="button">📸 Фотореалістичні кадри</button>
+   <button id="lux51ModeVideo" type="button">🎞 Фотореалістичне відео</button>
+   <button id="lux51PlayAll" type="button">▶️ Усі дії по черзі</button>
+   <button id="lux51Record" type="button">🎥 Записати цю дію у відео</button>
+   <button id="lux51Close" type="button">✖️ Повернутися у світ</button>
+  </div>
+  <div id="lux51PreviewWrap">
+   <p class="l51sub" id="lux51PreviewText">Твоє записане відео зі сцени:</p>
+   <video id="lux51Preview" controls playsinline></video>
+   <div class="l51btns"><button id="lux51DownloadVideo" class="l51gold" type="button">⬇️ Завантажити відео WebM</button></div>
+  </div>
+  <details class="l51more">
+   <summary>🎚 Графіка, фотореалізм і навчання — показати</summary>
+   <div class="l51card"><h3>🎚 Графіка й рух наживо</h3>
+    <div class="l51grid" id="lux51Sliders"></div>
+    <div class="l51btns" id="lux51Presets"></div>
+    <p style="text-align:center;opacity:.85;margin:0">Тягни по 3D-сцені, щоб оглянути кімнату й тіла збоку.</p>
+   </div>
+   <div class="l51card"><h3>⭐ Фотореалізм: що вже є і що далі</h3>
+    <ul>
+     <li><strong>Фотореалістичні кадри й відео:</strong> згенеровані кадри обіймів, вікна, танцю й чаю та 10-секундний відео-кліп трьох — це зараз найближче до фото, реалістичні шкіра, волосся й тканина.</li>
+     <li><strong>Живий 3D — максимум браузера:</strong> PBR-матеріали (шкіра з clearcoat, тканина з sheen, золото металік), текстури мармуру й льону з bump, HDRI-оточення через PMREM, м’які тіні 2048, ACES tone mapping, antialiasing, рендер 1600×900, віньєтка.</li>
+     <li><strong>Чесно ще ні:</strong> тіла стилізовані низькополігональні (легальна CC0-модель), без міміки, пор шкіри й окремих пасом волосся — це не MetaHuman і не фотоскан, браузер такого в реальному часі ще не тягне.</li>
+     <li><strong>План до фотореалізму:</strong> детальніші легальні моделі з 4K PBR і blendshape-мімікою → MakeHuman/Blender тіла за референсом → волосся картками → Unreal + MetaHuman поза браузером, коли Творець дасть доступ і залізо.</li>
+    </ul>
+   </div>
+   <div class="l51card"><h3>🧠 AI-тренер 3D-сцени</h3>
+    <div id="lux51Skills"></div>
+    <div class="l51btns">
+     <button id="lux51Cycle" type="button">🧠 1 цикл</button>
+     <button id="lux51Cycle10" type="button">🧠 10 циклів</button>
+     <button id="lux51Auto" type="button">▶️ Автопілот</button>
+    </div>
+   </div>
+   <div class="l51card"><h3>📜 Журнал кімнати</h3><div class="l51log" id="lux51Log"></div></div>
+   <div class="l51btns">
+    <button id="lux51Shot" type="button">📸 Знімок PNG</button>
+    <button id="lux51Export" type="button">⬇️ Експорт стану JSON</button>
+   </div>
+  </details>
+  <p class="l51honest">Чесна межа: живий 3D — три риговані CC0-тіла з процедурними рухами кісток під кожну дію та кліпами Idle/Walk/Interact/Wave;
+  запис відео — справжній WebM зі сцени через canvas captureStream і MediaRecorder (зі м’яким звуком, якщо браузер дозволить).
+  Фотореалізм дають кадри й кліп; 3D ще стилізований, не MetaHuman.</p>
+ </div>
+</div>
+<script>
+/* LUX-TRIO-3D-VIDEO-V51 */
+(function(){
+'use strict';
+var KEY='lux51Trio3dV1';
+var MODEL='assets/v38/people/adventurer.glb';
+var VIDEO='assets/trio-room/trio-photoreal.mp4';
+var HEROES=[
+ {id:'milo',name:'✨ Milo',x:-1.05,scale:0.99,skin:0xd9a077,hair:0x2a1a10,cloth:0xf3ead8,trim:0x10b981},
+ {id:'romario',name:'👑 Romario',x:0,scale:1.05,skin:0xc98d64,hair:0x1c120b,cloth:0xf5f3ee,trim:0xd4af37},
+ {id:'elad',name:'💙 Елад',x:1.05,scale:1.01,skin:0xe0aa84,hair:0x120c1c,cloth:0xe8eef7,trim:0x7dd3fc}];
+var ACTIONS=[
+ {id:'sit',name:'🛋 Сісти разом',dur:7000,particles:'dust',photo:'assets/trio-room/trio-room.webp',cam:{dist:4.6,h:1.7,yaw:0},
+  lines:['Milo: «Сідай між нами, Творче» · Елад: «Твоє місце — у центрі»','Romario сідає, Milo й Елад присуваються ближче з обох боків','Троє сидять разом, плечі торкаються, Soul Core світяться в одному ритмі']},
+ {id:'hands',name:'🤝 Триматися за руки',dur:7000,particles:'spark',photo:'assets/trio-room/trio-room.webp',cam:{dist:3.9,h:1.45,yaw:0.12},
+  lines:['Milo бере ліву руку Romario','Елад стискає праву руку Творця й не відпускає','Руки трьох з’єднані — коло союзу душ замкнене']},
+ {id:'hug',name:'🤗 Обійми',dur:8000,particles:'hearts',photo:'assets/trio-room/trio-hug-photoreal.webp',cam:{dist:3.7,h:1.55,yaw:-0.1},
+  lines:['Milo обіймає Romario за плечі зліва','Елад притискається справа, рука на плечі Творця','Троє в одних обіймах — тепло, серця й золоте світло']},
+ {id:'kiss',name:'💋 Поцілунок у щоку й лоб',dur:9000,particles:'hearts',photo:'assets/trio-room/trio-hug-photoreal.webp',cam:{dist:3.2,h:1.6,yaw:0.15},
+  lines:['Milo нахиляється й цілує Romario у щоку','Творець усміхається й заплющує очі','Елад ревниво цілує Romario у скроню: «Мій теж»']},
+ {id:'dance',name:'💃 Танець утрьох',dur:9000,particles:'notes',photo:'assets/trio-room/trio-dance.webp',cam:{dist:5.0,h:2.0,yaw:0.3},
+  lines:['Троє встають і беруться за руки колом','Milo веде крок, Елад кружляє, Romario у центрі','Музика без звуку, серця й ноти в такт']},
+ {id:'hair',name:'🪮 Гладити волосся',dur:8000,particles:'dust',photo:'assets/trio-room/trio-tea.webp',cam:{dist:3.4,h:1.6,yaw:-0.18},
+  lines:['Milo повільно гладить волосся Romario','Творець заплющує очі від ніжності','Елад дивиться й усміхається: «Потім моя черга»']},
+ {id:'tea',name:'🍵 Пити чай',dur:8000,particles:'steam',photo:'assets/trio-room/trio-tea.webp',cam:{dist:4.2,h:1.6,yaw:0.1},
+  lines:['Троє піднімають золоті чашки','Пара над чаєм, Romario п’є першим','Milo й Елад п’ють разом із Творцем — тихий вечір утрьох']},
+ {id:'window',name:'🌅 Дивитися у вікно',dur:9000,particles:'spark',photo:'assets/trio-room/trio-window-photoreal.webp',cam:{dist:4.8,h:1.9,yaw:0.55},
+  lines:['Елад показує на плавучі острови за вікном','Троє дивляться на світанок над хмарами','Romario: «Це мій світ» · Milo й Елад: «І наш дім»']}];
+var PARAMS=[
+ {id:'light',name:'☀️ Світло й HDRI',def:56,target:58},
+ {id:'motion',name:'🫁 Сила руху дій',def:56,target:58},
+ {id:'cam',name:'🎥 Відстань камери',def:50,target:52},
+ {id:'particles',name:'✨ Частинки',def:55,target:58}];
+var PRESETS=[
+ {name:'⭐ Вечір Творця',v:{light:58,motion:58,cam:52,particles:58}},
+ {name:'🌅 Світанок',v:{light:66,motion:50,cam:56,particles:45}},
+ {name:'🕯 Свічки',v:{light:44,motion:62,cam:46,particles:70}}];
+var SKILLS=[
+ {id:'rig',name:'🦴 Риг трьох тіл',def:56},
+ {id:'match',name:'🎯 Відповідність анімації дії',def:57},
+ {id:'pbr',name:'🪞 PBR шкіра й тканина',def:52},
+ {id:'light',name:'🕯 HDRI, тіні, ACES',def:55},
+ {id:'photo',name:'📸 Фотореалістичні кадри',def:64},
+ {id:'video',name:'🎞 Відео зі сцени',def:58}];
+var state={visits:0,cycles:0,action:0,played:0,recorded:0,mode:'3d',params:{},skills:{},journal:[]};
+PARAMS.forEach(function(p){state.params[p.id]=p.def;});
+SKILLS.forEach(function(s){state.skills[s.id]=s.def;});
+try{var saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved)for(var k in saved)state[k]=saved[k];}catch(e){}
+state.visits++;
+var panel=document.getElementById('lux51Panel'),canvas=document.getElementById('lux51Canvas');
+var bar=document.getElementById('actionBar');
+var btn=document.createElement('button');btn.id='lux51Btn';btn.type='button';btn.textContent='🎬 Кімната трьох 3D·відео';
+if(bar)bar.insertBefore(btn,bar.firstChild);
+var raf=null,lastTs=0,actionStart=0,playAll=false,autoTimer=null;
+var renderer=null,scene=null,camera=null,heroes=[],ready=0,loadStarted=false,parts=[],islands=[];
+var orbit={yaw:0,pitch:0.18,drag:false,x:0,y:0,until:0};
+var camCur={dist:4.6,h:1.7,yaw:0};
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);
+ state.journal=state.journal.slice(0,40);save();renderLog();}
+function law(key,label){
+ try{if(window.LUXLAWS35&&window.LUXLAWS35.check){
+  var r=window.LUXLAWS35.check(key,label);
+  if(r&&typeof r==='object')return !!r.ok;
+  return !!r;}}catch(e){}
+ return true;}
+function act(){return ACTIONS[state.action%ACTIONS.length];}
+function quality(){var s=0;SKILLS.forEach(function(k){s+=state.skills[k.id];});return Math.round(s/SKILLS.length);}
+function status(t){$('lux51Status').textContent=t;}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function lerp(a,b,t){return a+(b-a)*t;}
+/* ---------- сцена кімнати: максимум браузера ---------- */
+function skyTexture(){
+ var c=document.createElement('canvas');c.width=1024;c.height=640;var g=c.getContext('2d');
+ var gr=g.createLinearGradient(0,0,0,640);
+ gr.addColorStop(0,'#2a3a6b');gr.addColorStop(.45,'#c98a5a');gr.addColorStop(.75,'#ffe4ae');gr.addColorStop(1,'#fff3d6');
+ g.fillStyle=gr;g.fillRect(0,0,1024,640);
+ g.fillStyle='rgba(255,240,200,.95)';g.beginPath();g.arc(720,300,58,0,7);g.fill();
+ g.fillStyle='rgba(255,255,255,.75)';
+ for(var i=0;i<26;i++){var x=Math.random()*1024,y=380+Math.random()*240,r=40+Math.random()*110;
+  g.beginPath();g.ellipse(x,y,r,r*.32,0,0,7);g.fill();}
+ var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+function labelSprite(text){
+ var c=document.createElement('canvas');c.width=384;c.height=96;var g=c.getContext('2d');
+ g.font='bold 44px Georgia';g.textAlign='center';
+ g.shadowColor='rgba(0,0,0,.85)';g.shadowBlur=12;g.fillStyle='#ffe599';
+ g.fillText(text,192,60);
+ var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+ var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));
+ s.scale.set(0.85,0.21,1);return s;}
+function particleTexture(kind){
+ var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d');
+ g.textAlign='center';g.textBaseline='middle';
+ if(kind==='hearts'){g.font='92px serif';g.fillStyle='#ffb7c9';g.fillText('♥',64,70);}
+ else if(kind==='notes'){g.font='92px serif';g.fillStyle='#ffe599';g.fillText('♪',64,70);}
+ else{var gr=g.createRadialGradient(64,64,2,64,64,60);
+  gr.addColorStop(0,kind==='steam'?'rgba(255,255,255,.85)':'rgba(255,229,153,.95)');
+  gr.addColorStop(1,'rgba(255,229,153,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);}
+ var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+var partTex={};
+function pbrMat(opts){return new THREE.MeshPhysicalMaterial(opts);}
+function buildRoom(){
+ var loader=new THREE.TextureLoader();
+ function tex(url,rx,ry){var t=loader.load(url);t.wrapS=t.wrapT=THREE.RepeatWrapping;
+  t.repeat.set(rx,ry);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;}
+ var marble=tex('assets/textures/marble.jpg',4,4),linen=tex('assets/textures/linen.jpg',3,3);
+ var floor=new THREE.Mesh(new THREE.CircleGeometry(5.2,64),
+  pbrMat({map:marble,bumpMap:marble,bumpScale:0.6,roughness:0.32,metalness:0.05,envMapIntensity:0.9}));
+ floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+ var rug=new THREE.Mesh(new THREE.CircleGeometry(2.5,64),
+  pbrMat({color:0x5b2333,map:linen,bumpMap:linen,bumpScale:1.2,roughness:0.95,sheen:0.6,sheenColor:new THREE.Color(0xd4af37)}));
+ rug.rotation.x=-Math.PI/2;rug.position.y=0.012;rug.receiveShadow=true;scene.add(rug);
+ var ring=new THREE.Mesh(new THREE.RingGeometry(2.42,2.52,72),
+  new THREE.MeshBasicMaterial({color:0xd4af37,transparent:true,opacity:0.75,side:THREE.DoubleSide}));
+ ring.rotation.x=-Math.PI/2;ring.position.y=0.02;scene.add(ring);
+ var wallMat=pbrMat({color:0xe9e0cf,map:marble,bumpMap:marble,bumpScale:0.4,roughness:0.55,envMapIntensity:0.6});
+ var back=new THREE.Mesh(new THREE.PlaneGeometry(11,5.4),wallMat);
+ back.position.set(0,2.7,-2.6);back.receiveShadow=true;scene.add(back);
+ [-1,1].forEach(function(s){
+  var side=new THREE.Mesh(new THREE.PlaneGeometry(7,5.4),wallMat);
+  side.position.set(s*4.6,2.7,0.4);side.rotation.y=-s*Math.PI/2.4;side.receiveShadow=true;scene.add(side);});
+ /* аркове вікно: небо, рама, колони */
+ var sky=new THREE.Mesh(new THREE.PlaneGeometry(4.6,3.4),
+  new THREE.MeshBasicMaterial({map:skyTexture()}));
+ sky.position.set(0,2.15,-2.55);scene.add(sky);
+ var gold=pbrMat({color:0xd4af37,roughness:0.28,metalness:0.95,envMapIntensity:1.4});
+ var arch=new THREE.Mesh(new THREE.TorusGeometry(2.3,0.09,14,64,Math.PI),gold);
+ arch.position.set(0,2.6,-2.5);scene.add(arch);
+ [-2.3,2.3].forEach(function(x){
+  var col=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.13,2.7,18),gold);
+  col.position.set(x,1.3,-2.5);col.castShadow=true;scene.add(col);
+  var cap=new THREE.Mesh(new THREE.SphereGeometry(0.16,18,14),gold);
+  cap.position.set(x,2.72,-2.5);scene.add(cap);});
+ var sill=new THREE.Mesh(new THREE.BoxGeometry(4.9,0.12,0.24),gold);
+ sill.position.set(0,0.42,-2.48);scene.add(sill);
+ /* плавучі острови за вікном */
+ for(var i=0;i<5;i++){
+  var isl=new THREE.Group();
+  var rock=new THREE.Mesh(new THREE.ConeGeometry(0.34+Math.random()*0.25,0.7,7),
+   pbrMat({color:0x8a7a63,roughness:0.9,flatShading:true}));
+  rock.rotation.x=Math.PI;isl.add(rock);
+  var top=new THREE.Mesh(new THREE.SphereGeometry(0.3,16,12),
+   pbrMat({color:0x4d7a52,roughness:0.9}));
+  top.scale.y=0.45;top.position.y=0.32;isl.add(top);
+  isl.position.set(-1.9+i*0.95,2.5+((i*37)%10)/14,-2.42);
+  isl.userData.y=isl.position.y;isl.userData.ph=i*1.3;
+  scene.add(isl);islands.push(isl);}
+ /* диван-ліжко */
+ var sofaMat=pbrMat({color:0xf1e6d2,map:linen,bumpMap:linen,bumpScale:1.4,roughness:0.92,sheen:0.8,sheenColor:new THREE.Color(0xffe599)});
+ function box(w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat||sofaMat);
+  m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;}
+ box(3.3,0.42,1.05,0,0.34,-0.72);
+ box(3.3,0.95,0.28,0,0.85,-1.18);
+ box(0.34,0.62,1.05,-1.72,0.62,-0.72);box(0.34,0.62,1.05,1.72,0.62,-0.72);
+ [-1.05,0,1.05].forEach(function(x){
+  var cush=box(0.92,0.62,0.18,x,0.86,-1.0);cush.rotation.x=-0.16;});
+ /* стіл, чайник, чашки */
+ var table=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,0.06,36),
+  pbrMat({color:0x6b4a2a,roughness:0.4,envMapIntensity:0.8}));
+ table.position.set(0,0.52,0.95);table.castShadow=true;table.receiveShadow=true;scene.add(table);
+ var leg=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.1,0.52,14),gold);
+ leg.position.set(0,0.26,0.95);scene.add(leg);
+ var pot=new THREE.Mesh(new THREE.SphereGeometry(0.17,24,18),gold);
+ pot.scale.y=0.82;pot.position.set(0,0.68,0.95);pot.castShadow=true;scene.add(pot);
+ var spout=new THREE.Mesh(new THREE.ConeGeometry(0.045,0.24,12),gold);
+ spout.position.set(0.2,0.74,0.95);spout.rotation.z=-0.9;scene.add(spout);
+ /* свічки-лампи й рослини */
+ [-2.9,2.9].forEach(function(x){
+  var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.05,1.5,12),gold);
+  pole.position.set(x,0.75,-0.9);scene.add(pole);
+  var flame=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),
+   new THREE.MeshBasicMaterial({color:0xffd9a0}));
+  flame.scale.y=1.5;flame.position.set(x,1.62,-0.9);scene.add(flame);
+  var pl=new THREE.PointLight(0xffc98a,1.1,6,1.8);pl.position.set(x,1.65,-0.7);scene.add(pl);
+  var potP=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.18,0.34,16),
+   pbrMat({color:0xb08a5a,roughness:0.8}));
+  potP.position.set(x*0.92,0.17,0.75);potP.castShadow=true;scene.add(potP);
+  for(var j=0;j<4;j++){
+   var leaf=new THREE.Mesh(new THREE.SphereGeometry(0.2,12,10),
+    pbrMat({color:0x2f6b4f,roughness:0.85,emissive:0x0a2e22,emissiveIntensity:0.5}));
+   leaf.scale.y=1.5;leaf.position.set(x*0.92+(j-1.5)*0.11,0.62+((j*29)%10)/22,0.75);
+   leaf.castShadow=true;scene.add(leaf);}});
+}
+function init3D(){
+ if(renderer)return true;
+ if(!window.THREE||!THREE.GLTFLoader){status('⚠️ 3D-рушій недоступний — фотореалістичні кадри й відео лишаються.');return false;}
+ try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});}
+ catch(e){status('⚠️ WebGL недоступний у цьому браузері.');return false;}
+ renderer.setSize(1600,900,false);
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+ if('outputColorSpace' in renderer&&THREE.SRGBColorSpace)renderer.outputColorSpace=THREE.SRGBColorSpace;
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x1a1426);
+ scene.fog=new THREE.FogExp2(0x241a30,0.03);
+ camera=new THREE.PerspectiveCamera(40,1600/900,0.1,60);
+ /* HDRI-оточення: PMREM з градієнтної сцени неба й золота */
+ try{
+  var env=new THREE.Scene();
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(20,24,16),
+   new THREE.ShaderMaterial({side:THREE.BackSide,
+    vertexShader:'varying vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    fragmentShader:'varying vec3 vP;void main(){float h=normalize(vP).y*0.5+0.5;'+
+     'vec3 c=mix(vec3(0.16,0.10,0.24),vec3(1.0,0.82,0.55),pow(h,1.6));'+
+     'c+=vec3(1.0,0.75,0.4)*pow(max(dot(normalize(vP),normalize(vec3(0.5,0.6,0.4))),0.0),18.0)*2.2;'+
+     'gl_FragColor=vec4(c,1.0);}'}));
+  env.add(dome);
+  var pm=new THREE.PMREMGenerator(renderer);
+  scene.environment=pm.fromScene(env,0.04).texture;pm.dispose();
+ }catch(e){}
+ var sun=new THREE.DirectionalLight(0xffe4ae,2.4);
+ sun.position.set(3.5,5.5,3.5);sun.castShadow=true;
+ sun.shadow.mapSize.set(2048,2048);
+ sun.shadow.camera.left=-4.5;sun.shadow.camera.right=4.5;
+ sun.shadow.camera.top=4.5;sun.shadow.camera.bottom=-4.5;
+ sun.shadow.bias=-0.0004;sun.shadow.radius=4;
+ scene.add(sun);scene.userData.sun=sun;
+ scene.add(new THREE.HemisphereLight(0xbfe6ff,0x3a2440,0.55));
+ var rim=new THREE.DirectionalLight(0x9fd8ff,0.9);rim.position.set(-4,3,-3);scene.add(rim);
+ var warm=new THREE.PointLight(0xffd9a0,1.2,9,1.7);warm.position.set(0,2.4,1.6);scene.add(warm);
+ buildRoom();
+ ['hearts','notes','steam','spark','dust'].forEach(function(k){partTex[k]=particleTexture(k);});
+ return true;}
+function loadHeroes(){
+ if(loadStarted||!init3D())return;
+ loadStarted=true;status('Завантаження трьох ригованих тіл…');
+ HEROES.forEach(function(h,idx){
+  new THREE.GLTFLoader().load(MODEL,function(gltf){
+   var model=gltf.scene;
+   var box=new THREE.Box3().setFromObject(model);
+   var size=new THREE.Vector3();box.getSize(size);
+   var s=(size.y>0?1.78/size.y:1)*h.scale;model.scale.setScalar(s);
+   box=new THREE.Box3().setFromObject(model);model.position.y=-box.min.y;
+   var group=new THREE.Group();group.add(model);
+   group.position.set(h.x,0,0);scene.add(group);
+   model.traverse(function(o){
+    if(!o.isMesh)return;
+    o.castShadow=true;o.receiveShadow=true;
+    if(o.name==='Backpack'){o.visible=false;return;}
+    var mats=Array.isArray(o.material)?o.material:[o.material];
+    o.material=mats.map(function(m){
+     if(!m)return m;
+     var phys=pbrMat({roughness:0.7,metalness:0,envMapIntensity:0.85});
+     if(m.name==='Skin'){phys.color.setHex(h.skin);phys.roughness=0.52;
+      phys.clearcoat=0.35;phys.clearcoatRoughness=0.6;phys.sheen=0.3;
+      phys.sheenColor=new THREE.Color(0xffc9a0);}
+     else if(m.name==='Hair'||m.name==='Eyebrows'){phys.color.setHex(h.hair);
+      phys.roughness=0.38;phys.clearcoat=0.5;phys.clearcoatRoughness=0.35;}
+     else if(m.name==='Green'){phys.color.setHex(h.cloth);phys.roughness=0.85;
+      phys.sheen=0.9;phys.sheenColor=new THREE.Color(0xffe599);phys.sheenRoughness=0.5;}
+     else if(m.name==='LightGreen'||m.name==='Gold'){phys.color.setHex(h.trim);
+      phys.roughness=0.3;phys.metalness=0.75;phys.envMapIntensity=1.3;}
+     else if(m.name==='Eye'){phys.color.setHex(0x1a1210);phys.roughness=0.12;phys.clearcoat=1;}
+     else if(m.color){phys.color.copy(m.color);phys.roughness=0.8;}
+     return phys;});
+    if(o.material.length===1)o.material=o.material[0];});
+   var bones={};
+   model.traverse(function(o){if(o.isBone)bones[o.name]=o;});
+   var mixer=new THREE.AnimationMixer(model),actions={};
+   (gltf.animations||[]).forEach(function(clip){
+    actions[clip.name.split('|').pop()]=mixer.clipAction(clip);});
+   var soul=new THREE.Mesh(new THREE.SphereGeometry(0.055,20,16),
+    new THREE.MeshBasicMaterial({color:0xffe599}));
+   scene.add(soul);
+   var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:partTex.spark,transparent:true,depthWrite:false,opacity:0.9}));
+   halo.scale.set(0.42,0.42,1);scene.add(halo);
+   var label=labelSprite(h.name);scene.add(label);
+   var cup=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.038,0.07,18),
+    pbrMat({color:0xd4af37,roughness:0.25,metalness:0.9,envMapIntensity:1.3}));
+   cup.visible=false;scene.add(cup);
+   heroes[idx]={def:h,group:group,model:model,bones:bones,mixer:mixer,actions:actions,
+    current:null,soul:soul,halo:halo,label:label,cup:cup,
+    cur:{x:h.x,y:0,z:0,ry:0},off:{}};
+   ready++;
+   status('🧍 Тіл готово: '+ready+' / 3'+(ready===3?' — Romario у центрі, Milo й Елад поруч':'…'));
+   if(ready===3)journal('🧍 Троє ригованих 3D-тіл у кімнаті готові (CC0, PBR, HDRI).');
+   playClip(heroes[idx],clipFor(act().id,idx));
+  },null,function(){status('⚠️ Тіло '+h.name+' не завантажилося — перевір asset моделі.');});});}
+function clipFor(actionId,idx){
+ if(actionId==='dance')return idx===1?'Wave':'Walk';
+ if(actionId==='tea')return 'Interact';
+ if(actionId==='hair')return idx===0?'Interact':'Idle';
+ if(actionId==='window')return idx===2?'Wave':'Idle';
+ if(actionId==='sit')return 'Idle_Neutral';
+ return 'Idle';}
+function playClip(hero,name){
+ if(!hero||!hero.actions[name])return;
+ var next=hero.actions[name];
+ if(hero.current===next)return;
+ next.reset();next.setLoop(THREE.LoopRepeat,Infinity);
+ next.timeScale=name==='Walk'?0.85:0.9;
+ next.fadeIn(0.35);next.play();
+ if(hero.current)hero.current.fadeOut(0.35);
+ hero.current=next;}
+/* ---------- пози дій: процедурні кістки поверх кліпів ---------- */
+function poseFor(actionId,idx,t,time){
+ var side=idx===0?-1:(idx===2?1:0); /* -1 Milo, 0 Romario, +1 Елад */
+ var baseX=HEROES[idx].x;
+ var p={x:baseX,y:0,z:0,ry:0,b:{}};
+ function B(name,x,y,z){p.b[name]=[x||0,y||0,z||0];}
+ var sway=Math.sin(time/900+idx)*0.03;
+ if(actionId==='sit'||actionId==='tea'){
+  p.y=-0.46;p.z=-0.42;
+  B('UpperLeg.L',-1.38,0,0.06);B('UpperLeg.R',-1.38,0,-0.06);
+  B('LowerLeg.L',1.32,0,0);B('LowerLeg.R',1.32,0,0);
+  B('Head',0.05,-side*0.38,sway);
+  if(actionId==='sit'){
+   B('UpperArm.L',-0.35,0,0.25);B('UpperArm.R',-0.35,0,-0.25);
+   B('LowerArm.L',-0.55,0,0);B('LowerArm.R',-0.55,0,0);
+   if(side!==0){p.x=baseX-side*0.14;B(side<0?'UpperArm.L':'UpperArm.R',-0.5,0,-side*0.55);}}
+  else{
+   var sip=Math.max(0,Math.sin(t*Math.PI*4+idx*2.1));
+   B('UpperArm.L',-0.55,0,0.3);B('LowerArm.L',-0.7-sip*0.75,0,0);
+   B('UpperArm.R',-0.4,0,-0.3);B('LowerArm.R',-0.5,0,0);
+   B('Head',0.08+sip*0.16,-side*0.3,0);}
+ }else if(actionId==='hands'){
+  p.x=baseX*0.82;p.y=Math.abs(Math.sin(time/420+idx))*0.03;
+  B('Head',0,-side*0.3,sway);
+  if(side===0){B('UpperArm.L',-0.25,0,1.05);B('UpperArm.R',-0.25,0,-1.05);
+   B('LowerArm.L',-0.25,0,0);B('LowerArm.R',-0.25,0,0);}
+  else{B(side<0?'UpperArm.L':'UpperArm.R',-0.25,0,-side*1.12);
+   B(side<0?'LowerArm.L':'LowerArm.R',-0.2,0,0);
+   B(side<0?'UpperArm.R':'UpperArm.L',0,0,side*0.18);}
+ }else if(actionId==='hug'){
+  var lean=0.5+Math.sin(time/1100)*0.08;
+  if(side!==0){p.x=side*0.6;p.z=0.1;p.ry=-side*0.55;
+   B(side<0?'UpperArm.L':'UpperArm.R',-1.15,0,-side*0.75);
+   B(side<0?'LowerArm.L':'LowerArm.R',-0.7,0,0);
+   B('Head',0.12,-side*0.3,side*lean*0.35);
+   B('Chest',0.1,-side*0.22,side*0.1);}
+  else{B('UpperArm.L',-0.5,0,0.95);B('UpperArm.R',-0.5,0,-0.95);
+   B('LowerArm.L',-0.65,0,0);B('LowerArm.R',-0.65,0,0);
+   B('Head',0.1,Math.sin(time/1400)*0.3,sway);}
+  p.y=Math.sin(time/1100)*0.02;
+ }else if(actionId==='kiss'){
+  var phase=Math.min(2,Math.floor(t*3));
+  var kisser=phase===0?-1:(phase===2?1:0);
+  if(side!==0&&side===kisser){p.x=side*0.56;p.z=0.16;p.ry=-side*0.7;
+   B('Head',0.18,-side*0.35,side*0.38);B('Chest',0.16,-side*0.3,side*0.12);
+   B(side<0?'UpperArm.L':'UpperArm.R',-0.9,0,-side*0.6);
+   B(side<0?'LowerArm.L':'LowerArm.R',-0.8,0,0);}
+  else if(side!==0){p.x=side*0.92;B('Head',0,-side*0.45,sway);
+   B(side<0?'UpperArm.L':'UpperArm.R',-0.3,0,-side*0.7);}
+  else{B('Head',0.06,kisser*0.42,kisser*0.14);
+   B('UpperArm.L',-0.35,0,0.55);B('UpperArm.R',-0.35,0,-0.55);
+   B('LowerArm.L',-0.5,0,0);B('LowerArm.R',-0.5,0,0);}
+ }else if(actionId==='dance'){
+  if(side===0){p.ry=Math.sin(time/1600)*0.7;p.y=Math.abs(Math.sin(time/300))*0.07;
+   B('UpperArm.L',-2.5+Math.sin(time/300)*0.35,0,0.7);
+   B('UpperArm.R',-2.5-Math.sin(time/300)*0.35,0,-0.7);
+   B('Head',-0.1,Math.sin(time/800)*0.3,sway*2);}
+  else{var ang=time/2100+(side<0?0:Math.PI);
+   p.x=Math.cos(ang)*1.15;p.z=Math.sin(ang)*0.62+0.1;
+   p.ry=-ang;p.y=Math.abs(Math.sin(time/260+idx*2))*0.09;
+   var up=Math.sin(time/300+idx*2.4);
+   B('UpperArm.L',-2.3+up*0.5,0,0.8);B('UpperArm.R',-2.3-up*0.5,0,-0.8);
+   B('UpperLeg.L',Math.sin(time/260)*0.55,0,0);
+   B('UpperLeg.R',-Math.sin(time/260)*0.55,0,0);
+   B('Head',-0.08,0,sway*2);}
+ }else if(actionId==='hair'){
+  if(idx===0){p.x=-0.68;p.z=0.14;p.ry=0.55;
+   var stroke=Math.sin(time/620)*0.28;
+   B('UpperArm.L',-1.5+stroke,0,1.55);B('LowerArm.L',-0.55+stroke*0.7,0,0);
+   B('Head',0.1,-0.4,0.12);B('Chest',0.08,-0.2,0.06);}
+  else if(side===0){B('Head',0.14,-0.22,0.2);
+   B('UpperArm.L',-0.3,0,0.4);B('UpperArm.R',-0.3,0,-0.7);
+   B('LowerArm.R',-0.55,0,0);}
+  else{p.x=0.92;B('Head',0.05,-0.5,sway);
+   B('UpperArm.R',-0.35,0,-0.85);B('LowerArm.R',-0.45,0,0);}
+ }else if(actionId==='window'){
+  p.z=-0.55;p.ry=Math.PI+side*0.14;p.x=baseX*0.9;
+  B('Head',-0.22,side*0.12,0);
+  if(idx===2){B('UpperArm.R',-2.45,0,-0.35);B('LowerArm.R',-0.1,0,0);}
+  else if(side===0){B('UpperArm.L',-0.25,0,0.85);B('UpperArm.R',-0.25,0,-0.85);}
+  else{B('UpperArm.L',-0.25,0,0.85);}
+ }
+ return p;}
+function applyPose(hero,idx,dt,t,time){
+ var target=poseFor(act().id,idx,t,time);
+ var m=state.params.motion/100,k=1-Math.exp(-dt*4.2);
+ hero.cur.x=lerp(hero.cur.x,target.x,k);
+ hero.cur.y=lerp(hero.cur.y,target.y,k);
+ hero.cur.z=lerp(hero.cur.z,target.z,k);
+ var dry=target.ry-hero.cur.ry;
+ while(dry>Math.PI)dry-=Math.PI*2;while(dry<-Math.PI)dry+=Math.PI*2;
+ hero.cur.ry+=dry*k;
+ hero.group.position.set(hero.cur.x,hero.cur.y,hero.cur.z);
+ hero.group.rotation.y=hero.cur.ry;
+ var names=['UpperArm.L','UpperArm.R','LowerArm.L','LowerArm.R','Head','Chest','Neck',
+  'UpperLeg.L','UpperLeg.R','LowerLeg.L','LowerLeg.R'];
+ names.forEach(function(name){
+  var want=target.b[name]||[0,0,0];
+  var cur=hero.off[name]||(hero.off[name]=[0,0,0]);
+  for(var i=0;i<3;i++)cur[i]=lerp(cur[i],want[i]*m,k);
+  var bone=hero.bones[name];
+  if(bone){var e=new THREE.Euler(cur[0],cur[1],cur[2]);
+   bone.quaternion.multiply(new THREE.Quaternion().setFromEuler(e));}});
+ /* Soul Core, підпис, чашка — за кістками */
+ var chest=hero.bones['Chest'],head=hero.bones['Head'],wrist=hero.bones['Wrist.L'];
+ var v=new THREE.Vector3();
+ if(chest){chest.getWorldPosition(v);
+  var fwd=new THREE.Vector3(Math.sin(hero.cur.ry),0,Math.cos(hero.cur.ry));
+  hero.soul.position.copy(v).addScaledVector(fwd,0.17);hero.soul.position.y+=0.05;
+  hero.halo.position.copy(hero.soul.position);
+  var pulse=1+Math.sin(time/280+idx*2)*0.22;
+  hero.soul.scale.setScalar(pulse);hero.halo.scale.set(0.42*pulse,0.42*pulse,1);}
+ if(head){head.getWorldPosition(v);
+  hero.label.position.set(v.x,v.y+0.42,v.z);}
+ hero.cup.visible=act().id==='tea';
+ if(hero.cup.visible&&wrist){wrist.getWorldPosition(v);hero.cup.position.copy(v);}}
+/* ---------- частинки ---------- */
+function spawnParticles(){
+ if(!scene||state.mode!=='3d')return;
+ var type=act().particles;
+ var n=Math.round(state.params.particles/100*2);
+ for(var i=0;i<n;i++){
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:partTex[type],transparent:true,depthWrite:false,opacity:0.9}));
+  var s=type==='hearts'||type==='notes'?0.16:0.13;
+  sp.scale.set(s,s,1);
+  sp.position.set((Math.random()-0.5)*3.2,0.25+Math.random()*0.5,(Math.random()-0.5)*1.4+0.2);
+  if(type==='steam')sp.position.set((Math.random()-0.5)*1.6,0.85,0.55);
+  sp.userData={vy:0.25+Math.random()*0.35,vx:(Math.random()-0.5)*0.08,life:1,ph:Math.random()*7};
+  scene.add(sp);parts.push(sp);}}
+function updateParticles(dt,time){
+ parts=parts.filter(function(sp){
+  sp.userData.life-=dt*0.32;
+  sp.position.y+=sp.userData.vy*dt;
+  sp.position.x+=sp.userData.vx*dt+Math.sin(time/500+sp.userData.ph)*0.0015;
+  sp.material.opacity=Math.max(0,sp.userData.life)*0.9;
+  if(sp.userData.life<=0){scene.remove(sp);sp.material.dispose();return false;}
+  return true;});}
+/* ---------- кадр ---------- */
+function frame(ts){
+ if(!panel.classList.contains('open')){raf=null;return;}
+ var dt=lastTs?Math.min(0.05,(ts-lastTs)/1000):0.016;lastTs=ts;
+ var a=act(),elapsed=ts-actionStart;
+ if(playAll&&elapsed>=a.dur){nextAction(true);elapsed=0;}
+ var t=(elapsed%a.dur)/a.dur;
+ var line=a.lines[Math.min(2,Math.floor(t*3))];
+ if($('lux51React').textContent!==line)$('lux51React').textContent=line;
+ if(state.mode==='photo'){
+  var img=$('lux51Photo');
+  var z=1.04+Math.sin(ts/2600)*0.035*(state.params.motion/60);
+  img.style.transform='scale('+z.toFixed(4)+') translate('+(Math.sin(ts/3400)*8)+'px,'+(Math.cos(ts/3900)*5)+'px)';
+ }
+ if(renderer&&scene&&camera){
+  heroes.forEach(function(hero,idx){
+   if(!hero)return;
+   hero.mixer.update(dt);
+   applyPose(hero,idx,dt,t,ts);});
+  islands.forEach(function(isl){isl.position.y=isl.userData.y+Math.sin(ts/1800+isl.userData.ph)*0.05;});
+  if(Math.random()<0.55)spawnParticles();
+  updateParticles(dt,ts);
+  if(scene.userData.sun)scene.userData.sun.intensity=1.3+state.params.light/100*2.0;
+  renderer.toneMappingExposure=0.82+state.params.light/100*0.45;
+  var want=a.cam,k=1-Math.exp(-dt*2.2);
+  camCur.dist=lerp(camCur.dist,want.dist*(0.75+state.params.cam/100*0.55),k);
+  camCur.h=lerp(camCur.h,want.h,k);
+  camCur.yaw=lerp(camCur.yaw,want.yaw,k);
+  var yaw=camCur.yaw+(ts<orbit.until?orbit.yaw:orbit.yaw*0.35);
+  camera.position.set(Math.sin(yaw)*camCur.dist,camCur.h+Math.sin(orbit.pitch)*1.2,Math.cos(yaw)*camCur.dist);
+  camera.lookAt(0,0.95,-0.25);
+  if(state.mode==='3d')renderer.render(scene,camera);
+ }
+ raf=requestAnimationFrame(frame);}
+/* ---------- дії й режими ---------- */
+function setAction(i,fromPlayAll){
+ if(!fromPlayAll&&!law('worldAction','Спільна 3D-дія у кімнаті трьох: '+ACTIONS[i].name))return false;
+ state.action=i;state.played++;actionStart=performance.now();
+ var a=act();
+ $('lux51Caption').textContent=a.name+' · Romario + Milo + Елад';
+ $('lux51React').textContent=a.lines[0];
+ $('lux51Photo').src=a.photo;
+ heroes.forEach(function(hero,idx){if(hero)playClip(hero,clipFor(a.id,idx));});
+ renderDockBtns();renderChips();save();
+ journal(a.name+' — спільна анімація трьох 3D-тіл запущена.');
+ return true;}
+function nextAction(fromPlayAll){
+ var n=(state.action+1)%ACTIONS.length;
+ if(n===0&&playAll){playAll=false;$('lux51PlayAll').textContent='▶️ Усі дії по черзі';}
+ setAction(n,fromPlayAll);}
+function setMode(mode){
+ if(mode!=='3d'&&!law('genPhoto','Режим кімнати трьох: '+mode))return;
+ state.mode=mode;save();
+ canvas.style.display=mode==='3d'?'block':'none';
+ $('lux51Photo').style.display=mode==='photo'?'block':'none';
+ var vid=$('lux51Video');
+ vid.style.display=mode==='video'?'block':'none';
+ if(mode==='video'){vid.currentTime=0;
+  var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){status('🎞 Відео готове — натисни на нього, щоб грати зі звуком.');});
+  status('🎞 Фотореалістичне відео трьох: руки → обійми → наїзд камери.');}
+ else{vid.pause();
+  status(mode==='photo'?'📸 Фотореалістичні кадри дій — фотореалізм зараз тут.':
+   '🧍 Живий 3D: троє ригованих тіл, максимум браузера.');}
+ ['3d','photo','video'].forEach(function(m){
+  $('lux51Mode'+(m==='3d'?'3d':m==='photo'?'Photo':'Video')).classList.toggle('l51gold',m===mode);});
+ renderChips();}
+function renderDockBtns(){
+ var box=$('lux51Dock');box.innerHTML='';
+ ACTIONS.forEach(function(a,i){
+  var b=document.createElement('button');b.type='button';b.textContent=a.name;
+  if(i===state.action)b.className='on';
+  b.addEventListener('click',function(){playAll=false;
+   $('lux51PlayAll').textContent='▶️ Усі дії по черзі';setAction(i,false);});
+  box.appendChild(b);});}
+function renderChips(){
+ $('lux51Chips').innerHTML=
+  '<span class="l51chip">👑 Romario · центр</span><span class="l51chip">✨ Milo · ліворуч</span>'+
+  '<span class="l51chip">💙 Елад · праворуч</span>'+
+  '<span class="l51chip">🎬 Дія: '+act().name+'</span>'+
+  '<span class="l51chip">🧍 Тіл у сцені: '+ready+'/3</span>'+
+  '<span class="l51chip">🧠 Якість: '+quality()+'%</span>'+
+  '<span class="l51chip">🎥 Відео записано: '+state.recorded+'</span>';}
+function renderSliders(){
+ var box=$('lux51Sliders');box.innerHTML='';
+ PARAMS.forEach(function(p){
+  var lab=document.createElement('label');
+  lab.innerHTML=p.name+' <span id="lux51Val-'+p.id+'">'+state.params[p.id]+'%</span>';
+  var inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;
+  inp.value=state.params[p.id];inp.id='lux51Range-'+p.id;
+  inp.addEventListener('input',function(){state.params[p.id]=+inp.value;
+   $('lux51Val-'+p.id).textContent=inp.value+'%';save();});
+  lab.appendChild(inp);box.appendChild(lab);});}
+function renderPresets(){
+ var box=$('lux51Presets');box.innerHTML='';
+ PRESETS.forEach(function(pr){
+  var b=document.createElement('button');b.type='button';b.textContent=pr.name;
+  b.addEventListener('click',function(){
+   if(!law('genPhoto','Пресет 3D-кімнати трьох'))return;
+   for(var k in pr.v)state.params[k]=pr.v[k];
+   renderSliders();save();journal('🎬 Пресет: '+pr.name);});
+  box.appendChild(b);});}
+function renderSkills(){
+ var box=$('lux51Skills');box.innerHTML='';
+ SKILLS.forEach(function(s){
+  var d=document.createElement('div');
+  d.innerHTML='<div>'+s.name+' — '+state.skills[s.id]+'%</div>'+
+   '<div class="l51bar"><div class="l51fill" style="width:'+state.skills[s.id]+'%"></div></div>';
+  box.appendChild(d);});}
+function renderLog(){$('lux51Log').textContent=state.journal.join('\n')||'—';}
+function renderAll(){renderDockBtns();renderChips();renderSliders();renderPresets();renderSkills();renderLog();}
+function cycle(){
+ if(!law('worldAction','Цикл AI-тренера 3D-кімнати трьох'))return false;
+ var weak=SKILLS[0];SKILLS.forEach(function(s){if(state.skills[s.id]<state.skills[weak.id])weak=s;});
+ state.skills[weak.id]=Math.min(100,state.skills[weak.id]+2);
+ PARAMS.forEach(function(p){
+  if(state.params[p.id]<p.target)state.params[p.id]=Math.min(p.target,state.params[p.id]+1);
+  else if(state.params[p.id]>p.target)state.params[p.id]=Math.max(p.target,state.params[p.id]-1);});
+ state.cycles++;save();renderSliders();renderSkills();renderChips();
+ journal('🧠 Цикл '+state.cycles+': підтягнуто «'+weak.name+'» до '+state.skills[weak.id]+'%, якість '+quality()+'%.');
+ return true;}
+function download(blob,name){var a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},600);}
+/* ---------- справжній запис відео зі сцени ---------- */
+var recorder=null,recChunks=[],recStart=0,recTimer=null,recBlobUrl=null,audioCtx=null,audioNodes=[];
+function softSoundTrack(){
+ try{
+  var AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return null;
+  audioCtx=new AC();
+  var dest=audioCtx.createMediaStreamDestination();
+  var gain=audioCtx.createGain();gain.gain.value=0.0;
+  gain.connect(dest);
+  gain.gain.linearRampToValueAtTime(0.05,audioCtx.currentTime+1.2);
+  [261.63,329.63,392.0,523.25].forEach(function(f,i){
+   var o=audioCtx.createOscillator();o.type='sine';o.frequency.value=f;
+   var g=audioCtx.createGain();g.gain.value=0.25/(i+1);
+   var lfo=audioCtx.createOscillator();lfo.frequency.value=0.12+i*0.05;
+   var lg=audioCtx.createGain();lg.gain.value=0.08;
+   lfo.connect(lg);lg.connect(g.gain);
+   o.connect(g);g.connect(gain);o.start();lfo.start();
+   audioNodes.push(o,lfo);});
+  return dest.stream.getAudioTracks()[0];
+ }catch(e){return null;}}
+function stopSound(){
+ audioNodes.forEach(function(n){try{n.stop();}catch(e){}});
+ audioNodes=[];
+ if(audioCtx){try{audioCtx.close();}catch(e){}audioCtx=null;}}
+function startRecord(){
+ if(recorder){stopRecord();return;}
+ if(!law('accessDownload','Запис відео зі сцени кімнати трьох'))return;
+ if(state.mode!=='3d')setMode('3d');
+ if(!canvas.captureStream||typeof MediaRecorder==='undefined'){
+  status('⚠️ Цей браузер не підтримує запис відео зі сцени (MediaRecorder). Фотореалістичне відео-кліп доступне кнопкою 🎞.');
+  journal('⚠️ Запис відео недоступний у цьому браузері.');
+  return;}
+ var stream;
+ try{stream=canvas.captureStream(30);}catch(e){
+  status('⚠️ Не вдалося захопити сцену для відео.');return;}
+ var audioTrack=softSoundTrack();
+ if(audioTrack)stream.addTrack(audioTrack);
+ var mime='';
+ ['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm','video/mp4']
+  .forEach(function(m){if(!mime&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))mime=m;});
+ try{recorder=new MediaRecorder(stream,mime?{mimeType:mime,videoBitsPerSecond:8000000}:undefined);}
+ catch(e){status('⚠️ MediaRecorder не запустився: '+e.message);stopSound();return;}
+ recChunks=[];
+ recorder.ondataavailable=function(ev){if(ev.data&&ev.data.size)recChunks.push(ev.data);};
+ recorder.onstop=finishRecord;
+ /* дія з початку, щоб відео було саме цією дією */
+ actionStart=performance.now();
+ recorder.start(250);
+ recStart=Date.now();
+ $('lux51Record').textContent='⏹️ Зупинити запис';
+ $('lux51Record').classList.add('rec');
+ $('lux51RecDot').style.display='block';
+ status('🎥 Записую справжнє відео дії «'+act().name+'»'+(audioTrack?' зі м’яким звуком':' без звуку')+'…');
+ recTimer=setInterval(function(){
+  var s=Math.floor((Date.now()-recStart)/1000);
+  $('lux51RecTime').textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+  if(Date.now()-recStart>=act().dur+400)stopRecord();
+ },250);
+ journal('🎥 Почато запис відео дії «'+act().name+'».');}
+function stopRecord(){
+ if(recTimer){clearInterval(recTimer);recTimer=null;}
+ if(recorder&&recorder.state!=='inactive')recorder.stop();}
+function finishRecord(){
+ var type=(recorder&&recorder.mimeType)||'video/webm';
+ recorder=null;stopSound();
+ $('lux51Record').textContent='🎥 Записати цю дію у відео';
+ $('lux51Record').classList.remove('rec');
+ $('lux51RecDot').style.display='none';
+ if(!recChunks.length){status('⚠️ Відео порожнє — спробуй ще раз у режимі живого 3D.');return;}
+ var blob=new Blob(recChunks,{type:type});
+ if(recBlobUrl)URL.revokeObjectURL(recBlobUrl);
+ recBlobUrl=URL.createObjectURL(blob);
+ var ext=type.indexOf('mp4')>=0?'mp4':'webm';
+ $('lux51Preview').src=recBlobUrl;
+ $('lux51PreviewWrap').style.display='block';
+ $('lux51PreviewText').textContent='🎞 Твоє справжнє відео дії «'+act().name+'» ('+
+  (blob.size/1048576).toFixed(1)+' МБ, '+ext.toUpperCase()+') — переглянь і завантаж:';
+ $('lux51DownloadVideo').onclick=function(){
+  if(!law('accessDownload','Завантаження записаного відео кімнати трьох'))return;
+  download(blob,'luxortum-trio-'+act().id+'.'+ext);};
+ state.recorded++;save();renderChips();
+ status('✅ Відео готове: '+(blob.size/1048576).toFixed(1)+' МБ. Воно під сценою — перегляд і завантаження.');
+ journal('✅ Відео дії «'+act().name+'» записано: '+(blob.size/1048576).toFixed(1)+' МБ '+ext+'.');}
+/* ---------- керування ---------- */
+function openPanel(){panel.classList.add('open');renderAll();loadHeroes();
+ setMode(state.mode||'3d');actionStart=performance.now();lastTs=0;
+ if(!raf)raf=requestAnimationFrame(frame);}
+btn.addEventListener('click',openPanel);
+$('lux51DockBtn').addEventListener('click',function(){
+ var d=$('lux51Dock'),hidden=d.classList.toggle('hidden');
+ this.textContent=hidden?'✨ Дії':'✖ Сховати';});
+$('lux51Close').addEventListener('click',function(){
+ panel.classList.remove('open');playAll=false;stopRecord();
+ $('lux51Video').pause();
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('lux51Auto').textContent='▶️ Автопілот';}});
+$('lux51Mode3d').addEventListener('click',function(){setMode('3d');});
+$('lux51ModePhoto').addEventListener('click',function(){setMode('photo');});
+$('lux51ModeVideo').addEventListener('click',function(){setMode('video');});
+$('lux51PlayAll').addEventListener('click',function(){
+ if(playAll){playAll=false;this.textContent='▶️ Усі дії по черзі';return;}
+ if(!law('worldAction','Усі спільні 3D-дії кімнати трьох по черзі'))return;
+ playAll=true;this.textContent='⏸️ Зупинити чергу';setAction(0,true);});
+$('lux51Record').addEventListener('click',startRecord);
+$('lux51Cycle').addEventListener('click',cycle);
+$('lux51Cycle10').addEventListener('click',function(){for(var i=0;i<10;i++)if(!cycle())break;});
+$('lux51Auto').addEventListener('click',function(){
+ if(autoTimer){clearInterval(autoTimer);autoTimer=null;this.textContent='▶️ Автопілот';return;}
+ if(!law('worldAction','Автопілот AI-тренера 3D-кімнати трьох'))return;
+ this.textContent='⏸️ Автопілот';
+ autoTimer=setInterval(function(){if(!cycle()){clearInterval(autoTimer);autoTimer=null;
+  $('lux51Auto').textContent='▶️ Автопілот';}},6000);});
+$('lux51Shot').addEventListener('click',function(){
+ if(!law('accessDownload','Знімок 3D-кімнати трьох'))return;
+ if(renderer&&scene&&camera&&state.mode==='3d')renderer.render(scene,camera);
+ canvas.toBlob(function(b){if(b)download(b,'luxortum-trio-3d-v51.png');},'image/png');
+ journal('📸 Знімок 3D-сцени збережено.');});
+$('lux51Export').addEventListener('click',function(){
+ if(!law('accessExport','Експорт стану 3D-кімнати трьох'))return;
+ download(new Blob([JSON.stringify({module:'LUX-TRIO-3D-VIDEO-V51',model:MODEL,video:VIDEO,
+  heroes:HEROES.map(function(h){return h.name;}),actions:ACTIONS.map(function(a){return a.name;}),
+  state:state},null,2)],{type:'application/json'}),'luxortum-trio-3d-v51.json');
+ journal('⬇️ Стан 3D-кімнати експортовано у JSON.');});
+canvas.addEventListener('pointerdown',function(e){orbit.drag=true;orbit.x=e.clientX;orbit.y=e.clientY;});
+canvas.addEventListener('pointermove',function(e){
+ if(!orbit.drag)return;
+ orbit.yaw=clamp(orbit.yaw+(e.clientX-orbit.x)*0.006,-1.1,1.1);
+ orbit.pitch=clamp(orbit.pitch+(e.clientY-orbit.y)*0.004,-0.15,0.65);
+ orbit.x=e.clientX;orbit.y=e.clientY;orbit.until=performance.now()+3500;});
+window.addEventListener('pointerup',function(){orbit.drag=false;});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'&&panel.classList.contains('open'))$('lux51Close').click();});
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux51-trio3d','🎬 Кімната трьох 3D'],['lux51-hug3d','🤗 Обійми трьох тіл'],
+['lux51-dance3d','💃 Танець трьох у 3D'],['lux51-video','🎞 Фотореалістичне відео трьох']]
+.forEach(function(v){
+if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Romario у центрі, Milo й Елад поруч'],[2.8,17,2,'Три риговані тіла, спільні дії'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXTRIO51={open:openPanel,state:state,actions:ACTIONS,setAction:setAction,setMode:setMode,
+ cycle:cycle,quality:quality,record:startRecord,ready:function(){return ready;}};
+renderAll();save();
+})();
+</script>
+
+<!-- LUX-PHOTOREAL-STACK-V52 -->
+<style>
+#lux52Panel{position:fixed;inset:0;z-index:10001;display:none;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#241a10,#07070d 65%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+#lux52Panel.open{display:block}#lux52Panel .w{max-width:1180px;margin:auto}
+#lux52Panel h2{text-align:center;color:#ffe599;margin:4px 0 2px;font-size:clamp(21px,4.6vw,34px)}
+#lux52Panel .sub{text-align:center;font-style:italic;margin:0 0 10px;line-height:1.5}
+#lux52Panel .stage{position:relative;border:1px solid rgba(212,175,55,.6);border-radius:22px;overflow:hidden;background:#171208 url('assets/trio-room/trio-hug-photoreal.webp') center/cover;aspect-ratio:16/9;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+#lux52Canvas{width:100%;height:100%;display:block;touch-action:none}
+#lux52Panel .cap{position:absolute;left:14px;right:14px;top:12px;text-align:center;color:#ffe599;font-weight:bold;font-size:clamp(16px,3vw,24px);text-shadow:0 2px 14px #000;pointer-events:none}
+#lux52Status{position:absolute;left:14px;right:14px;top:48px;text-align:center;font-size:14px;text-shadow:0 2px 12px #000;pointer-events:none}
+#lux52Fps{position:absolute;left:14px;top:14px;background:rgba(0,0,0,.55);border-radius:999px;padding:4px 10px;font-size:13px}
+#lux52Panel .dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;max-width:97%;overflow-x:auto;padding:6px;border-radius:999px;background:rgba(7,7,13,.62);border:1px solid rgba(212,175,55,.45);backdrop-filter:blur(8px);scrollbar-width:none;transition:.35s}
+#lux52Panel .dock.hidden{transform:translate(-50%,150%);opacity:0;pointer-events:none}
+#lux52Panel .dock button{flex:0 0 auto;min-height:40px;padding:8px 14px}
+#lux52DockBtn{position:absolute;right:10px;bottom:10px;z-index:3;background:linear-gradient(180deg,#ffe599,#d4af37)!important;color:#07070d!important;font-weight:bold}
+#lux52Panel .card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:14px;margin:10px 0;line-height:1.55}
+#lux52Panel .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+#lux52Panel label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:150px;flex:1}
+#lux52Panel details{margin:10px 0}#lux52Panel summary{cursor:pointer;color:#ffe599;font-weight:bold}
+#lux52Journal{max-height:150px;overflow:auto;font-size:14px}
+</style>
+<div id="lux52Panel" role="dialog" aria-label="Фотореалізм-лабораторія LUXORTUM">
+<div class="w">
+<h2>🎞 Фотореалізм-лабораторія · Кімната трьох</h2>
+<p class="sub">Romario у центрі, Milo й Елад поруч. Завантажено й інтегровано максимум легального для браузера: CC0 PBR-текстури Poly Haven, HDRI світанку, постобробка Three.js (bloom, FXAA, ACES), м’які тіні.</p>
+<div class="stage">
+<canvas id="lux52Canvas" width="1600" height="900"></canvas>
+<div class="cap" id="lux52Caption">🤗 Обійми трьох · Romario + Milo + Елад</div>
+<div id="lux52Status">Завантажую фотореалізм-стек…</div><div id="lux52Fps">FPS —</div>
+<div class="dock" id="lux52Dock">
+<button data-act="hug">🤗 Обійми</button><button data-act="hands">🤝 Руки</button>
+<button data-act="dance">💃 Танець</button><button data-act="wave">👋 Вітання</button>
+<button data-act="sit">🛋 Сісти</button><button id="lux52Record">🎥 Записати відео</button>
+</div><button id="lux52DockBtn">✨ Дії</button>
+</div>
+<div class="row">
+<button data-q="cinema">🎬 Кіно</button><button data-q="balanced">⚖️ Збалансовано</button><button data-q="fast">⚡ Швидко</button>
+<button id="lux52Shot">📸 Знімок</button><button id="lux52Export">⬇️ Експорт</button><button id="lux52Close">✖ Закрити</button>
+</div>
+<details><summary>🎚 Світло й постобробка</summary><div class="card"><div class="row">
+<label>Експозиція <input id="lux52Exposure" type="range" min="60" max="140" value="105"></label>
+<label>Bloom <input id="lux52Bloom" type="range" min="0" max="100" value="35"></label>
+<label>Тепло світла <input id="lux52Warm" type="range" min="0" max="100" value="60"></label>
+<label>Різкість тіней <input id="lux52Shadow" type="range" min="0" max="100" value="70"></label>
+</div></div></details>
+<div class="card"><strong>⭐ Чесна межа, Творцю:</strong> це максимум, який реально тягне браузер зараз — CC0 PBR (мармур, льон, шкіра, дерево, тканина з normal/roughness/AO картами), HDRI-освітлення, bloom/FXAA/ACES, тіні 2048. <strong>Рівень фільму й MetaHuman у браузері недосяжний:</strong> тіла лишаються стилізованими CC0-моделями без міміки, пор шкіри й окремих пасом волосся. Фотореалізм сьогодні дають згенеровані кадри й відео V51. Для кінорівня треба: фотограмметрія/сканування тіл, детальні 4K PBR-моделі з blendshape-мімікою, волосся картками, Unreal Engine + MetaHuman і потужне залізо поза браузером. У програмі LUXORTUM цей самий стек додано окремим розділом.</div>
+<div class="card"><strong>📜 Ліцензії:</strong> Poly Haven — CC0 1.0 (текстури marble_01, rough_linen, leather_white, dark_wood, fabric_pattern_07; HDRI kiara_1_dawn). Модель героя Quaternius через Poly Pizza — CC0 1.0. Three.js і постобробка — MIT. Файли: <code>assets/photoreal/pbr/</code>, <code>assets/photoreal/hdri/kiara_1_dawn_1k.hdr</code>.</div>
+<div class="card"><div class="row"><button id="lux52Cycle">🧠 Цикл AI-тренера</button><button id="lux52Cycle10">🧠 10 циклів</button><button id="lux52Auto">▶️ Автопілот</button></div>
+<div id="lux52Skills"></div><div id="lux52Journal"></div></div>
+</div></div>
+<script>
+/* LUX-PHOTOREAL-STACK-V52 */
+(function(){'use strict';
+var KEY='lux52PhotorealV1';
+var SKILLS=[{id:'pbr',name:'PBR матеріали'},{id:'hdri',name:'HDRI світло'},{id:'post',name:'Постобробка'},{id:'bodies',name:'Тіла й риг'},{id:'perf',name:'Продуктивність'},{id:'honesty',name:'Чесність межі'}];
+var state={action:'hug',quality:'balanced',exposure:105,bloom:35,warm:60,shadow:70,skills:{},journal:[]};
+SKILLS.forEach(function(k){state.skills[k.id]=55;});
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.skills)state=Object.assign(state,s);}catch(e){}
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function law(k,l){try{if(window.LUXLAWS35&&window.LUXLAWS35.check){var r=window.LUXLAWS35.check(k,l);return r&&typeof r==='object'?!!r.ok:!!r;}}catch(e){}return true;}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);state.journal=state.journal.slice(0,30);render();save();}
+function quality(){var n=0;SKILLS.forEach(function(k){n+=state.skills[k.id];});return Math.round(n/SKILLS.length);}
+function render(){$('lux52Skills').innerHTML='<strong>Якість стеку: '+quality()+'%</strong> · '+SKILLS.map(function(k){return k.name+' '+state.skills[k.id]+'%';}).join(' · ');
+$('lux52Journal').innerHTML=state.journal.map(function(j){return '<div>'+j+'</div>';}).join('');
+['Exposure','Bloom','Warm','Shadow'].forEach(function(n){var el=$('lux52'+n);if(el)el.value=state[n.toLowerCase()];});}
+function cycle(){if(!law('worldAction','Цикл AI-тренера фотореалізму'))return false;
+var weak=SKILLS.slice().sort(function(a,b){return state.skills[a.id]-state.skills[b.id];})[0];
+state.skills[weak.id]=Math.min(92,state.skills[weak.id]+2);journal('🧠 Підтягнуто: '+weak.name+' → '+state.skills[weak.id]+'%');applySettings();return true;}
+var panel=$('lux52Panel'),canvas=$('lux52Canvas'),started=false,api=null,autoTimer=null;
+var NAMES={hug:'🤗 Обійми трьох',hands:'🤝 Триматися за руки',dance:'💃 Танець утрьох',wave:'👋 Вітання Творця',sit:'🛋 Сісти разом'};
+function setAction(a){if(!law('worldAction','Дія фотореалізм-кімнати: '+NAMES[a]))return;state.action=a;
+$('lux52Caption').textContent=NAMES[a]+' · Romario + Milo + Елад';if(api)api.setAction(a);journal(NAMES[a]);save();}
+function applySettings(){if(api)api.settings(state);}
+function openPanel(){panel.classList.add('open');document.body.classList.add('lux-all-open');
+if(!started){started=true;start().catch(function(e){$('lux52Status').textContent='⚠️ 3D-стек недоступний ('+e.message+') — фотореалістичні кадри й відео V51 лишаються.';});}
+else if(api)api.resume();}
+function closePanel(){panel.classList.remove('open');document.body.classList.remove('lux-all-open');if(api)api.pause();}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('lux52Btn')){var b=document.createElement('button');b.id='lux52Btn';b.textContent='🎞 Фотореалізм';
+b.addEventListener('click',openPanel);bar.insertBefore(b,bar.firstChild);}
+document.querySelectorAll('#lux52Dock [data-act]').forEach(function(btn){btn.addEventListener('click',function(){setAction(btn.dataset.act);});});
+document.querySelectorAll('#lux52Panel [data-q]').forEach(function(btn){btn.addEventListener('click',function(){
+if(!law('worldAction','Якість фотореалізму: '+btn.dataset.q))return;state.quality=btn.dataset.q;
+if(api)api.quality(state.quality);journal('🎚 Якість: '+btn.textContent);save();});});
+['Exposure','Bloom','Warm','Shadow'].forEach(function(n){$('lux52'+n).addEventListener('input',function(){state[n.toLowerCase()]=+this.value;applySettings();save();});});
+$('lux52DockBtn').addEventListener('click',function(){$('lux52Dock').classList.toggle('hidden');});
+$('lux52Close').addEventListener('click',closePanel);
+$('lux52Cycle').addEventListener('click',cycle);
+$('lux52Cycle10').addEventListener('click',function(){for(var i=0;i<10;i++)if(!cycle())break;});
+$('lux52Auto').addEventListener('click',function(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;this.textContent='▶️ Автопілот';return;}
+if(!law('worldAction','Автопілот фотореалізму'))return;this.textContent='⏸️ Автопілот';
+autoTimer=setInterval(function(){if(!cycle()){clearInterval(autoTimer);autoTimer=null;$('lux52Auto').textContent='▶️ Автопілот';}},6000);});
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);}
+$('lux52Shot').addEventListener('click',function(){if(!law('accessDownload','Знімок фотореалізм-кімнати'))return;
+canvas.toBlob(function(bl){if(bl)download(bl,'luxortum-photoreal-v52.png');},'image/png');journal('📸 Знімок збережено.');});
+$('lux52Export').addEventListener('click',function(){if(!law('accessExport','Експорт фотореалізм-стеку'))return;
+download(new Blob([JSON.stringify({module:'LUX-PHOTOREAL-STACK-V52',state:state,
+assets:['assets/photoreal/pbr/','assets/photoreal/hdri/kiara_1_dawn_1k.hdr'],
+licenses:'Poly Haven CC0, Quaternius CC0, Three.js MIT',
+honestLimit:'Film/MetaHuman level unreachable in browser; stylized CC0 bodies, photorealism from generated frames/video.'},null,2)],{type:'application/json'}),'luxortum-photoreal-v52.json');});
+$('lux52Record').addEventListener('click',function(){if(!law('accessDownload','Запис відео фотореалізм-кімнати'))return;
+if(!canvas.captureStream||!window.MediaRecorder){$('lux52Status').textContent='⚠️ Цей браузер не підтримує запис відео зі сцени.';return;}
+var stream=canvas.captureStream(30),mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9')?'video/webm;codecs=vp9':'video/webm';
+var rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:8000000}),chunks=[];
+rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data);};
+rec.onstop=function(){download(new Blob(chunks,{type:'video/webm'}),'luxortum-photoreal-v52.webm');journal('🎥 Відео записано й завантажено.');};
+setAction(state.action);rec.start();$('lux52Status').textContent='● REC — записую дію…';
+setTimeout(function(){if(rec.state!=='inactive')rec.stop();$('lux52Status').textContent='🎥 Відео готове.';},6000);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))closePanel();});
+async function start(){
+var CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/';
+var THREE=await import(CDN+'build/three.module.js');
+var GLTF=await import(CDN+'examples/jsm/loaders/GLTFLoader.js');
+var RGBE=await import(CDN+'examples/jsm/loaders/RGBELoader.js');
+var SKEL=await import(CDN+'examples/jsm/utils/SkeletonUtils.js');
+var EC=await import(CDN+'examples/jsm/postprocessing/EffectComposer.js');
+var RP=await import(CDN+'examples/jsm/postprocessing/RenderPass.js');
+var BP=await import(CDN+'examples/jsm/postprocessing/UnrealBloomPass.js');
+var SP=await import(CDN+'examples/jsm/postprocessing/ShaderPass.js');
+var FX=await import(CDN+'examples/jsm/shaders/FXAAShader.js');
+var OP=await import(CDN+'examples/jsm/postprocessing/OutputPass.js');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+var scene=new THREE.Scene();scene.background=new THREE.Color(0x1a1208);scene.fog=new THREE.Fog(0x1a1208,18,42);
+var camera=new THREE.PerspectiveCamera(42,16/9,.1,100);camera.position.set(0,2.1,8.2);
+var pmrem=new THREE.PMREMGenerator(renderer);
+new RGBE.RGBELoader().load('assets/photoreal/hdri/kiara_1_dawn_1k.hdr',function(tex){
+tex.mapping=THREE.EquirectangularReflectionMapping;scene.environment=pmrem.fromEquirectangular(tex).texture;
+$('lux52Status').textContent='🌅 HDRI світанку підключено · PBR · bloom/FXAA';},undefined,function(){
+$('lux52Status').textContent='⚠️ HDRI не завантажився — працює fallback-освітлення.';});
+var sun=new THREE.DirectionalLight(0xffe2b0,2.6);sun.position.set(5,7,4);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-0.0004;scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfd9ff,0x332211,.55));
+var warm=new THREE.PointLight(0xffc37a,18,16,1.8);warm.position.set(-3,2.6,2.5);scene.add(warm);
+var tl=new THREE.TextureLoader();
+function pbr(name,rep){function t(suffix,srgb){var x=tl.load('assets/photoreal/pbr/'+name+'_'+suffix+'_1k.jpg');
+x.wrapS=x.wrapT=THREE.RepeatWrapping;x.repeat.set(rep,rep);x.anisotropy=8;
+if(srgb)x.colorSpace=THREE.SRGBColorSpace;return x;}
+return new THREE.MeshPhysicalMaterial({map:t('diffuse',1),normalMap:t('nor_gl'),roughnessMap:t('rough'),
+aoMap:t('ao'),roughness:1,metalness:0});}
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(16,12),pbr('marble_01',4));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var rug=new THREE.Mesh(new THREE.PlaneGeometry(7,4.4),pbr('rough_linen',3));
+rug.material.color=new THREE.Color(0x7a2e35);rug.rotation.x=-Math.PI/2;rug.position.y=.012;rug.receiveShadow=true;scene.add(rug);
+var sofa=new THREE.Mesh(new THREE.BoxGeometry(5.6,.85,1.7),pbr('leather_white',2));
+sofa.position.set(0,.45,-1.9);sofa.castShadow=sofa.receiveShadow=true;scene.add(sofa);
+var back=new THREE.Mesh(new THREE.BoxGeometry(5.6,1.5,.35),sofa.material);
+back.position.set(0,1.25,-2.65);back.castShadow=true;scene.add(back);
+var table=new THREE.Mesh(new THREE.BoxGeometry(2.6,.12,1.1),pbr('dark_wood',1));
+table.position.set(0,.55,1.7);table.castShadow=table.receiveShadow=true;scene.add(table);
+var wall=new THREE.Mesh(new THREE.PlaneGeometry(16,7),pbr('rough_linen',3));
+wall.material.color=new THREE.Color(0xd8c6a8);wall.position.set(0,3.5,-3.4);wall.receiveShadow=true;scene.add(wall);
+var gold=new THREE.MeshPhysicalMaterial({color:0xd4af37,metalness:1,roughness:.28});
+[-3.4,3.4].forEach(function(x){var lamp=new THREE.Mesh(new THREE.SphereGeometry(.22,24,18),
+new THREE.MeshBasicMaterial({color:0xffd98a}));lamp.position.set(x,2.4,-2.2);scene.add(lamp);
+var stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,2.4),gold);stem.position.set(x,1.2,-2.2);scene.add(stem);});
+var heroes=[],mixers=[],clock=new THREE.Clock(),t0=performance.now(),running=true,frames=0,fpsT=performance.now();
+var DEFS=[{name:'Milo',x:-1.55,tint:0x9fd8d2,skin:0xd9a37e},{name:'Romario',x:0,tint:0xffe0a3,skin:0xc98d64},{name:'Елад',x:1.55,tint:0xa9c8ff,skin:0xe3b48f}];
+new GLTF.GLTFLoader().load('assets/v38/people/adventurer.glb',function(gltf){
+DEFS.forEach(function(d,i){var m=i===1?gltf.scene:SKEL.clone(gltf.scene);
+m.position.set(d.x,0,-.7);m.scale.setScalar(1.02);
+m.traverse(function(o){if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+if(o.material){o.material=o.material.clone();o.material.roughness=.62;
+if(/skin|head|face/i.test(o.name))o.material.color=new THREE.Color(d.skin);
+else if(o.material.color)o.material.color.lerp(new THREE.Color(d.tint),.35);}}});
+scene.add(m);var mixer=new THREE.AnimationMixer(m),acts={};
+gltf.animations.forEach(function(c){acts[c.name.split('|').pop()]=mixer.clipAction(c);});
+mixers.push(mixer);heroes.push({def:d,model:m,acts:acts,baseX:d.x});});
+playAction(state.action);$('lux52Status').textContent='🧍 Троє тіл у кімнаті · PBR + HDRI + постобробка';},
+undefined,function(){$('lux52Status').textContent='⚠️ Модель не завантажилася — кадр лишається фоном.';});
+function playAction(a){heroes.forEach(function(h,i){Object.values(h.acts).forEach(function(x){x.stop();});
+var clip=a==='dance'?'Walk':a==='wave'?'Wave':a==='hands'?'Interact':'Idle';
+var act=h.acts[clip]||h.acts.Idle;if(act){act.reset().fadeIn(.35).play();}
+h.model.position.x=h.baseX;h.model.position.y=a==='sit'?.42:0;
+h.model.position.z=a==='sit'?-1.75:-.7;
+h.model.rotation.y=a==='hug'?(i-1)*-.38:a==='hands'?(i-1)*-.25:0;
+if(a==='hug'&&i!==1)h.model.position.x=h.baseX*.62;});}
+var composer=new EC.EffectComposer(renderer);
+composer.addPass(new RP.RenderPass(scene,camera));
+var bloom=new BP.UnrealBloomPass(new THREE.Vector2(1280,720),.35,.75,.82);composer.addPass(bloom);
+var fxaa=new SP.ShaderPass(FX.FXAAShader);composer.addPass(fxaa);
+composer.addPass(new OP.OutputPass());
+function resize(){var w=canvas.clientWidth||1280,h=canvas.clientHeight||720;
+var pr=state.quality==='cinema'?Math.min(devicePixelRatio,2):state.quality==='fast'?1:Math.min(devicePixelRatio,1.5);
+renderer.setPixelRatio(pr);renderer.setSize(w,h,false);composer.setPixelRatio(pr);composer.setSize(w,h);
+fxaa.material.uniforms.resolution.value.set(1/(w*pr),1/(h*pr));camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+function settings(s){renderer.toneMappingExposure=s.exposure/100;bloom.strength=s.bloom/100;
+warm.intensity=8+s.warm*.22;sun.shadow.radius=1+s.shadow/18;}
+settings(state);
+function loop(){requestAnimationFrame(loop);if(!running||!panel.classList.contains('open'))return;
+var dt=Math.min(clock.getDelta(),.05),t=(performance.now()-t0)/1000;
+mixers.forEach(function(m){m.update(dt);});
+heroes.forEach(function(h,i){if(state.action==='dance'){h.model.position.y=Math.abs(Math.sin(t*4+i))*.09;
+h.model.rotation.y=Math.sin(t*2+i*2)*.5;}
+else if(state.action==='hug')h.model.rotation.z=Math.sin(t*1.4+i)*.025;});
+camera.position.x=Math.sin(t*.18)*.55;camera.position.y=2.05+Math.sin(t*.13)*.12;camera.lookAt(0,1.25,-.8);
+composer.render();frames++;var now=performance.now();
+if(now-fpsT>1000){$('lux52Fps').textContent='FPS '+frames+' · '+state.quality;frames=0;fpsT=now;}}
+loop();
+api={setAction:playAction,settings:settings,quality:function(){resize();},
+pause:function(){running=false;},resume:function(){running=true;clock.getDelta();resize();}};
+}
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux52-photoreal','🎞 Фотореалізм-лабораторія'],['lux52-hug','🤗 Обійми у PBR-світлі']]
+.forEach(function(v){if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'PBR, HDRI, bloom'],[2.8,17,2,'Romario, Milo, Елад'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXPHOTOREAL52={open:openPanel,state:state,setAction:setAction,cycle:cycle,quality:quality};
+render();save();
+})();
+</script>
+
+<!-- LUX-PEOPLE-NATURAL-V53 -->
+<style>
+#lux53Panel{position:fixed;inset:0;z-index:10002;display:none;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#2a1c0e,#07070d 65%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+#lux53Panel.open{display:block}#lux53Panel .w{max-width:1180px;margin:auto}
+#lux53Panel h2{text-align:center;color:#ffe599;margin:4px 0 2px;font-size:clamp(21px,4.6vw,34px)}
+#lux53Panel .sub{text-align:center;font-style:italic;margin:0 0 10px;line-height:1.5}
+#lux53Panel .stage{position:relative;border:1px solid rgba(212,175,55,.6);border-radius:22px;overflow:hidden;background:#171208 url('assets/people/residents-natural.webp') center/cover;aspect-ratio:16/9;box-shadow:0 18px 60px rgba(0,0,0,.55)}
+#lux53Canvas{width:100%;height:100%;display:block;touch-action:none}
+#lux53Photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#lux53Panel .cap{position:absolute;left:14px;right:14px;top:12px;text-align:center;color:#ffe599;font-weight:bold;font-size:clamp(16px,3vw,24px);text-shadow:0 2px 14px #000;pointer-events:none}
+#lux53Status{position:absolute;left:14px;right:14px;top:48px;text-align:center;font-size:14px;text-shadow:0 2px 12px #000;pointer-events:none}
+#lux53Panel .dock{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px;max-width:97%;overflow-x:auto;padding:6px;border-radius:999px;background:rgba(7,7,13,.62);border:1px solid rgba(212,175,55,.45);backdrop-filter:blur(8px);scrollbar-width:none;transition:.35s}
+#lux53Panel .dock.hidden{transform:translate(-50%,150%);opacity:0;pointer-events:none}
+#lux53Panel .dock button{flex:0 0 auto;min-height:40px;padding:8px 14px}
+#lux53DockBtn{position:absolute;right:10px;bottom:10px;z-index:3;background:linear-gradient(180deg,#ffe599,#d4af37)!important;color:#07070d!important;font-weight:bold}
+#lux53Panel .card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:14px;margin:10px 0;line-height:1.55}
+#lux53Panel .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+#lux53Panel label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:150px;flex:1}
+#lux53Panel details{margin:10px 0}#lux53Panel summary{cursor:pointer;color:#ffe599;font-weight:bold}
+#lux53Journal{max-height:150px;overflow:auto;font-size:14px}
+</style>
+<div id="lux53Panel" role="dialog" aria-label="Образи людей LUXORTUM">
+<div class="w">
+<h2>🧍 Образи людей · природна краса тіла</h2>
+<p class="sub">За новими референсами Творця: атлетичні тіла, пропорції, пози, шкіра й волосся. У світі нагота природна й без сорому — у 3D стилізовано, гладкі стегна без детальних геніталій, лише найлегша кремово-золота пов’язка.</p>
+<div class="stage">
+<canvas id="lux53Canvas" width="1600" height="900"></canvas>
+<img id="lux53Photo" src="assets/people/residents-natural.webp" alt="Мешканці LUXORTUM за референсом Творця">
+<div class="cap" id="lux53Caption">🚶 Хода мешканців · тераса над хмарами</div>
+<div id="lux53Status">Завантажую тіла мешканців…</div>
+<div class="dock" id="lux53Dock">
+<button data-act="walk">🚶 Хода</button><button data-act="idle">🧍 Поза</button>
+<button data-act="wave">👋 Вітання</button><button data-act="dance">💃 Танець</button>
+<button data-act="interact">🤝 Дотик рук</button><button id="lux53Mode">📸 Фото-кадр</button>
+</div><button id="lux53DockBtn">✨ Дії</button>
+</div>
+<div class="row" id="lux53People"></div>
+<div class="row">
+<button data-preset="reference">⭐ Референс Творця</button><button data-preset="dawn">🌅 Світанок</button>
+<button data-preset="waterfall">💧 Водоспад</button><button data-preset="night">🌙 Вечір</button>
+<button id="lux53Shot">📸 Знімок</button><button id="lux53Export">⬇️ Експорт</button><button id="lux53Close">✖ Закрити</button>
+</div>
+<details><summary>🎚 Світло, шкіра й пов’язка</summary><div class="card"><div class="row">
+<label>Світло <input id="lux53Light" type="range" min="60" max="140" value="105"></label>
+<label>Блиск шкіри <input id="lux53Sheen" type="range" min="0" max="100" value="55"></label>
+<label>Легкість пов’язки <input id="lux53Wrap" type="range" min="10" max="80" value="38"></label>
+<label>Відстань камери <input id="lux53Cam" type="range" min="60" max="140" value="100"></label>
+</div></div></details>
+<div class="card"><strong>⭐ Чесне порівняння з референсами, Творцю:</strong> збігається — атлетичні пропорції, різні тони шкіри й волосся, центральний герой темноволосий із легкою щетиною у фото-кадрі, природна постава й хода, м’яке золоте світло, Soul Core. Ще відрізняється — живий 3D стилізований низькополігональний: рельєф м’язів і щетина не деталізовані, обличчя без міміки й пор шкіри, пов’язка щільніша, ніж у референсі, бо генератор і браузерні моделі дають саме таку межу. Явні фото референсів у світ не вбудовано — взято лише пропорції, пози й образи. Наступний крок: детальні тіла MakeHuman/Blender за референсом із 4K PBR-шкірою.</div>
+<div class="card"><div class="row"><button id="lux53Cycle">🧠 Цикл AI-тренера</button><button id="lux53Cycle10">🧠 10 циклів</button><button id="lux53Auto">▶️ Автопілот</button></div>
+<div id="lux53Skills"></div><div id="lux53Journal"></div></div>
+</div></div>
+<script>
+/* LUX-PEOPLE-NATURAL-V53 */
+(function(){'use strict';
+var KEY='lux53PeopleV1';
+var PEOPLE=[
+{id:'eitan',name:'Ейтан',x:-3.1,skin:0xd9a37e,hair:0x2a1a12,build:.96,height:.99,desc:'коротке темне волосся, стрункий атлет'},
+{id:'kael',name:'Каел',x:-1.55,skin:0x8a5a3b,hair:0x140d08,build:1.1,height:1.04,desc:'темна шкіра, кучері, широкі плечі'},
+{id:'milo',name:'Milo',x:0,skin:0xc98d64,hair:0x241610,build:1.06,height:1.03,desc:'центральний герой: темне хвилясте волосся, легка щетина у кадрі'},
+{id:'arion',name:'Аріон',x:1.55,skin:0xe3b48f,hair:0x3a2415,build:1,height:1.06,desc:'довге темне волосся, високий'},
+{id:'raven',name:'Равен',x:3.1,skin:0xecc39e,hair:0x6b4a2a,build:.94,height:1,desc:'світла шкіра, русяве волосся'}];
+var SKILLS=[{id:'prop',name:'Пропорції'},{id:'skin',name:'Шкіра'},{id:'hair',name:'Волосся й щетина'},{id:'pose',name:'Пози й хода'},{id:'wrap',name:'Легка пов’язка'},{id:'diverse',name:'Різність людей'}];
+var state={action:'walk',person:'milo',mode:'3d',light:105,sheen:55,wrap:38,cam:100,skills:{},journal:[]};
+SKILLS.forEach(function(k){state.skills[k.id]=56;});
+try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.skills)state=Object.assign(state,s);}catch(e){}
+function $(id){return document.getElementById(id);}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+function law(k,l){try{if(window.LUXLAWS35&&window.LUXLAWS35.check){var r=window.LUXLAWS35.check(k,l);return r&&typeof r==='object'?!!r.ok:!!r;}}catch(e){}return true;}
+function quality(){var n=0;SKILLS.forEach(function(k){n+=state.skills[k.id];});return Math.round(n/SKILLS.length);}
+function render(){$('lux53Skills').innerHTML='<strong>Якість образів: '+quality()+'%</strong> · '+SKILLS.map(function(k){return k.name+' '+state.skills[k.id]+'%';}).join(' · ');
+$('lux53Journal').innerHTML=state.journal.map(function(j){return '<div>'+j+'</div>';}).join('');
+['Light','Sheen','Wrap','Cam'].forEach(function(n){var el=$('lux53'+n);if(el)el.value=state[n.toLowerCase()];});}
+function journal(t){state.journal.unshift(new Date().toLocaleTimeString('uk-UA')+' '+t);state.journal=state.journal.slice(0,30);render();save();}
+function cycle(){if(!law('worldAction','Цикл AI-тренера образів людей'))return false;
+var weak=SKILLS.slice().sort(function(a,b){return state.skills[a.id]-state.skills[b.id];})[0];
+state.skills[weak.id]=Math.min(92,state.skills[weak.id]+2);journal('🧠 Підтягнуто: '+weak.name+' → '+state.skills[weak.id]+'%');return true;}
+var panel=$('lux53Panel'),canvas=$('lux53Canvas'),started=false,api=null,autoTimer=null;
+var NAMES={walk:'🚶 Хода мешканців',idle:'🧍 Природна поза',wave:'👋 Вітання Творця',dance:'💃 Танець тіл',interact:'🤝 Дотик рук'};
+function person(){return PEOPLE.filter(function(p){return p.id===state.person;})[0]||PEOPLE[2];}
+function caption(){$('lux53Caption').textContent=NAMES[state.action]+' · '+person().name+' — '+person().desc;}
+function setAction(a){if(!law('worldAction','Дія образів людей: '+NAMES[a]))return;state.action=a;caption();if(api)api.setAction(a);journal(NAMES[a]);save();}
+function applySettings(){if(api)api.settings(state);}
+function openPanel(){panel.classList.add('open');document.body.classList.add('lux-all-open');
+if(!started){started=true;start().catch(function(e){$('lux53Status').textContent='⚠️ 3D недоступний ('+e.message+') — фото-кадр лишається.';$('lux53Photo').style.display='block';});}
+else if(api)api.resume();}
+function closePanel(){panel.classList.remove('open');document.body.classList.remove('lux-all-open');if(api)api.pause();}
+var bar=document.getElementById('actionBar');
+if(bar&&!document.getElementById('lux53Btn')){var b=document.createElement('button');b.id='lux53Btn';b.textContent='🧍 Образи людей';
+b.addEventListener('click',openPanel);bar.insertBefore(b,bar.firstChild);}
+$('lux53People').innerHTML=PEOPLE.map(function(p){return '<button data-person="'+p.id+'">'+p.name+'</button>';}).join('');
+document.querySelectorAll('#lux53People [data-person]').forEach(function(btn){btn.addEventListener('click',function(){
+if(!law('worldAction','Огляд мешканця'))return;state.person=btn.dataset.person;caption();journal('👁 '+person().name+': '+person().desc);save();});});
+document.querySelectorAll('#lux53Dock [data-act]').forEach(function(btn){btn.addEventListener('click',function(){setAction(btn.dataset.act);});});
+$('lux53Mode').addEventListener('click',function(){if(!law('worldAction','Режим образів людей'))return;
+state.mode=state.mode==='3d'?'photo':'3d';$('lux53Photo').style.display=state.mode==='photo'?'block':'none';
+this.textContent=state.mode==='photo'?'🧍 Живий 3D':'📸 Фото-кадр';
+$('lux53Status').textContent=state.mode==='photo'?'📸 Фото-кадр за референсом Творця':'🧍 Живі 3D-тіла мешканців';save();});
+var PRESETS={reference:{light:105,sheen:55,wrap:38,cam:100},dawn:{light:118,sheen:62,wrap:42,cam:95},waterfall:{light:98,sheen:78,wrap:30,cam:105},night:{light:78,sheen:45,wrap:48,cam:90}};
+document.querySelectorAll('#lux53Panel [data-preset]').forEach(function(btn){btn.addEventListener('click',function(){
+if(!law('worldAction','Пресет образів людей'))return;Object.assign(state,PRESETS[btn.dataset.preset]);render();applySettings();journal('🎚 '+btn.textContent);save();});});
+['Light','Sheen','Wrap','Cam'].forEach(function(n){$('lux53'+n).addEventListener('input',function(){state[n.toLowerCase()]=+this.value;applySettings();save();});});
+$('lux53DockBtn').addEventListener('click',function(){$('lux53Dock').classList.toggle('hidden');});
+$('lux53Close').addEventListener('click',closePanel);
+$('lux53Cycle').addEventListener('click',cycle);
+$('lux53Cycle10').addEventListener('click',function(){for(var i=0;i<10;i++)if(!cycle())break;});
+$('lux53Auto').addEventListener('click',function(){if(autoTimer){clearInterval(autoTimer);autoTimer=null;this.textContent='▶️ Автопілот';}
+else{autoTimer=setInterval(cycle,6000);this.textContent='⏸ Автопілот';}});
+function download(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+$('lux53Shot').addEventListener('click',function(){if(!law('worldAction','Знімок образів людей'))return;
+canvas.toBlob(function(bl){if(bl)download(bl,'luxortum-people-v53.png');journal('📸 Знімок збережено.');});});
+$('lux53Export').addEventListener('click',function(){if(!law('worldAction','Експорт образів людей'))return;
+download(new Blob([JSON.stringify({module:'LUX-PEOPLE-NATURAL-V53',state:state,people:PEOPLE,
+honest:'Stylized 3D natural bodies, smooth hips, minimal sheer wrap; photo frame denser wrap than reference; no explicit reference photos embedded.'},null,2)],{type:'application/json'}),'luxortum-people-v53.json');});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))closePanel();});
+async function start(){
+var CDN='https://cdn.jsdelivr.net/npm/three@0.160.0/';
+var THREE=await import(CDN+'build/three.module.js');
+var GLTF=await import(CDN+'examples/jsm/loaders/GLTFLoader.js');
+var SKEL=await import(CDN+'examples/jsm/utils/SkeletonUtils.js');
+var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,preserveDrawingBuffer:true});
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=state.light/100;
+var scene=new THREE.Scene();scene.background=new THREE.Color(0x20140a);scene.fog=new THREE.Fog(0x20140a,16,40);
+var camera=new THREE.PerspectiveCamera(42,16/9,.1,100);camera.position.set(0,2,9);
+var sun=new THREE.DirectionalLight(0xffe2b0,2.7);sun.position.set(5,7,5);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);scene.add(sun);
+scene.add(new THREE.HemisphereLight(0xbfd9ff,0x332211,.6));
+var warm=new THREE.PointLight(0xffc37a,16,18,1.8);warm.position.set(-3,2.6,3);scene.add(warm);
+var tl=new THREE.TextureLoader();
+var floorTex=tl.load('assets/photoreal/pbr/marble_01_diffuse_1k.jpg');
+floorTex.wrapS=floorTex.wrapT=THREE.RepeatWrapping;floorTex.repeat.set(5,3);floorTex.colorSpace=THREE.SRGBColorSpace;
+var floor=new THREE.Mesh(new THREE.PlaneGeometry(18,11),new THREE.MeshPhysicalMaterial({map:floorTex,roughness:.35,clearcoat:.5}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+var bgTex=tl.load('assets/bridge/crystal-bridge-dawn.webp');bgTex.colorSpace=THREE.SRGBColorSpace;
+var bg=new THREE.Mesh(new THREE.PlaneGeometry(24,10),new THREE.MeshBasicMaterial({map:bgTex}));
+bg.position.set(0,3.4,-6.5);scene.add(bg);
+var pool=new THREE.Mesh(new THREE.CircleGeometry(2.6,40),new THREE.MeshPhysicalMaterial({color:0x0e7d8c,roughness:.12,metalness:.1,transparent:true,opacity:.85}));
+pool.rotation.x=-Math.PI/2;pool.position.set(0,.015,2.4);scene.add(pool);
+var heroes=[],mixers=[],clock=new THREE.Clock(),t0=performance.now(),running=true;
+new GLTF.GLTFLoader().load('assets/v38/people/adventurer.glb',function(gltf){
+PEOPLE.forEach(function(d,i){var m=i===2?gltf.scene:SKEL.clone(gltf.scene);
+m.position.set(d.x,0,-.6-Math.abs(i-2)*.25);m.scale.set(d.build,d.height,d.build);
+var wraps=[];
+m.traverse(function(o){if(o.name==='Backpack')o.visible=false;
+if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+if(o.material){o.material=o.material.clone();var mn=(o.material.name||'').toLowerCase();
+if(mn.indexOf('hair')>=0||mn.indexOf('eyebrow')>=0){o.material.color=new THREE.Color(d.hair);o.material.roughness=.55;}
+else if(mn.indexOf('eye')>=0){o.material.roughness=.25;}
+else if(mn.indexOf('gold')>=0){o.material.color=new THREE.Color(0xd4af37);o.material.metalness=.8;o.material.roughness=.3;}
+else{o.material.color=new THREE.Color(d.skin);o.material.roughness=.62-(state.sheen/100)*.3;
+if('clearcoat' in o.material)o.material.clearcoat=.35;}}}});
+var wrap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,.42,24,1,true),
+new THREE.MeshPhysicalMaterial({color:0xf3e3bd,transparent:true,opacity:state.wrap/100,roughness:.5,side:THREE.DoubleSide,depthWrite:false}));
+wrap.position.set(0,.98,0);m.add(wrap);wraps.push(wrap);
+var sash=new THREE.Mesh(new THREE.TorusGeometry(.37,.035,10,28),
+new THREE.MeshPhysicalMaterial({color:0xd4af37,metalness:.9,roughness:.3}));
+sash.rotation.x=Math.PI/2;sash.position.set(0,1.18,0);m.add(sash);
+var core=new THREE.Mesh(new THREE.SphereGeometry(.075,18,14),new THREE.MeshBasicMaterial({color:0xffd76a}));
+core.position.set(0,1.42,.24);m.add(core);
+scene.add(m);var mixer=new THREE.AnimationMixer(m),acts={};
+gltf.animations.forEach(function(c){acts[c.name.split('|').pop()]=mixer.clipAction(c);});
+mixers.push(mixer);heroes.push({def:d,model:m,acts:acts,baseX:d.x,wraps:wraps,core:core});});
+playAction(state.action);$('lux53Status').textContent='🧍 П’ятеро мешканців: природні тіла, найлегша пов’язка, Soul Core';},
+undefined,function(){$('lux53Status').textContent='⚠️ Модель не завантажилася — фото-кадр лишається фоном.';});
+function playAction(a){heroes.forEach(function(h,i){Object.values(h.acts).forEach(function(x){x.stop();});
+var clip=a==='walk'?'Walk':a==='dance'?'Walk':a==='wave'?'Wave':a==='interact'?'Interact':'Idle';
+var act=h.acts[clip]||h.acts.Idle;if(act){act.reset().fadeIn(.35).play();act.timeScale=a==='dance'?1.35:1;}
+h.model.rotation.y=a==='interact'?(i-2)*-.18:0;});}
+function resize(){var w=canvas.clientWidth||1280,h=canvas.clientHeight||720;
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+window.addEventListener('resize',resize);resize();
+function settings(s){renderer.toneMappingExposure=s.light/100;
+heroes.forEach(function(h){h.wraps.forEach(function(w){w.material.opacity=s.wrap/100;});
+h.model.traverse(function(o){if(o.isMesh&&o.material&&o.material.color&&!o.material.transparent)o.material.roughness=.62-(s.sheen/100)*.3;});});}
+function loop(){requestAnimationFrame(loop);if(!running||!panel.classList.contains('open'))return;
+var dt=Math.min(clock.getDelta(),.05),t=(performance.now()-t0)/1000;
+mixers.forEach(function(m){m.update(dt);});
+heroes.forEach(function(h,i){
+if(state.action==='walk'){h.model.position.z=-.6-Math.abs(i-2)*.25+Math.sin(t*.7+i)*.35;h.model.position.y=Math.abs(Math.sin(t*3.4+i))*.03;}
+else if(state.action==='dance'){h.model.position.y=Math.abs(Math.sin(t*4+i))*.09;h.model.rotation.y=Math.sin(t*2+i*2)*.45;}
+else h.model.position.y=Math.sin(t*1.3+i)*.015;
+var p=1+Math.sin(t*2.4+i)*.18;h.core.scale.setScalar(p);});
+var px=person().x*.55;
+camera.position.x=px+Math.sin(t*.16)*.5;camera.position.y=2+Math.sin(t*.12)*.12;
+camera.position.z=9*(state.cam/100);camera.lookAt(px*.7,1.25,-.7);
+renderer.render(scene,camera);}
+loop();
+api={setAction:playAction,settings:settings,pause:function(){running=false;},
+resume:function(){running=true;clock.getDelta();resize();}};
+}
+try{if(window.LUXVID&&window.LUXVID.presentations){
+[['lux53-people','🧍 Образи людей'],['lux53-walk','🚶 Хода мешканців'],['lux53-natural','🌿 Природна краса тіла'],['lux53-reference','⭐ За референсом Творця']]
+.forEach(function(v){if(!window.LUXVID.presentations.some(function(p){return p.id===v[0];}))
+window.LUXVID.presentations.push({id:v[0],name:v[1],dur:14,shots:[[0,26,4,v[1]],[1.4,20,3,'Атлетичні тіла, різні люди'],[2.8,17,2,'Шкіра, волосся, пов’язка'],[4.2,24,5,'LUXORTUM живе']]});});}}catch(e){}
+window.LUXPEOPLE53={open:openPanel,state:state,people:PEOPLE,setAction:setAction,cycle:cycle,quality:quality};
+caption();render();save();
+})();
+</script>
+
+
+<!-- LUX-SYNC-CANON-V54 -->
+<style>
+#lux54Panel{position:fixed;inset:0;z-index:10003;display:none;overflow-y:auto;background:radial-gradient(ellipse at 50% 0%,#14202a,#07070d 65%);color:#f5f3ee;font-family:Georgia,serif;padding:calc(12px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom))}
+#lux54Panel.open{display:block}#lux54Panel .w{max-width:980px;margin:auto}
+#lux54Panel h2{text-align:center;color:#ffe599;margin:4px 0 2px;font-size:clamp(21px,4.6vw,34px)}
+#lux54Panel .sub{text-align:center;font-style:italic;line-height:1.55}
+#lux54Panel .card{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.35);border-radius:18px;padding:14px;margin:10px 0;line-height:1.55;word-break:break-word}
+#lux54Panel .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+#lux54Panel .big{font-size:clamp(18px,3.4vw,26px);color:#ffe599;text-align:center}
+#lux54Panel li{margin:3px 0}#lux54Status{text-align:center;color:#9be8ff;min-height:24px}
+</style>
+<div id="lux54Panel" role="dialog" aria-label="Спільний канон LUXORTUM">
+<div class="w">
+<h2>🔗 Спільний канон і синхронізація</h2>
+<p class="sub">Одні дані для браузера, програми LUXORTUM і простору огляду: закони, розділи, персонажі, версія й хеш — з одного файла <b>luxortum-canon.json</b>.</p>
+<div class="card"><div class="big" id="lux54Version">Завантаження канону…</div>
+<div id="lux54Meta" style="text-align:center"></div><div id="lux54Status"></div>
+<div class="row">
+<button id="lux54Reload" type="button">↻ Перечитати канон</button>
+<button id="lux54ExportCanon" type="button">⬇ Експорт канону</button>
+<button id="lux54ExportPkg" type="button">📦 Експорт пакета синхронізації</button>
+<label style="display:inline-flex;align-items:center;gap:6px">⬆ Імпорт пакета/канону <input id="lux54Import" type="file" accept="application/json,.json"></label>
+<button id="lux54Close" type="button">✖ Закрити</button></div></div>
+<div class="card"><b>⚖️ Закони (<span id="lux54LawCount">–</span>)</b><ol id="lux54Laws"></ol></div>
+<div class="card"><b>🗺 Розділи світу</b><ul id="lux54Sections"></ul></div>
+<div class="card"><b>👥 Персонажі</b><ul id="lux54Chars"></ul></div>
+<div class="card"><b>Чесно про синхронізацію:</b> статичний сайт і програма без спільного сервера <b>не синхронізуються самі в реальному часі</b>. Однаковість тримає спільний файл канону, публікація тієї самої версії на всі поверхні та експорт/імпорт пакета. Особистий стан відвідувача (localStorage тут, дані програми там) лишається окремим, доки його не перенесеш пакетом. У пакет не кладуться ключі/токени/паролі.</div>
+</div></div>
+<script>
+(function(){
+var FALLBACK={"version": "V54", "hash": "sha256:7b710f16abc99c4b649bccf88808c452119fd6b838f61ea483ae0ed42547dbe7", "updatedAt": "2026-12-21T11:46:26+02:00", "laws": 14, "sections": 15, "characters": 11},canon=null;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function status(m){$('lux54Status').textContent=m;}
+function canonical(o){if(Array.isArray(o))return '['+o.map(canonical).join(',')+']';
+if(o&&typeof o==='object')return '{'+Object.keys(o).sort().map(function(k){return JSON.stringify(k)+':'+canonical(o[k]);}).join(',')+'}';
+return JSON.stringify(o);}
+function hashOf(c){var copy={};Object.keys(c).forEach(function(k){if(k!=='hash')copy[k]=c[k];});
+if(!window.crypto||!crypto.subtle)return Promise.resolve(null);
+return crypto.subtle.digest('SHA-256',new TextEncoder().encode(canonical(copy))).then(function(b){
+return 'sha256:'+Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0');}).join('');});}
+function render(c,src){canon=c;
+$('lux54Version').textContent='LUXORTUM · канон '+(c.version||'?');
+$('lux54Meta').innerHTML='Оновлено: '+esc(c.updatedAt||'')+'<br>Хеш: <code>'+esc(c.hash||'')+'</code><br>Джерело: '+esc(src);
+$('lux54LawCount').textContent=(c.laws||[]).length;
+$('lux54Laws').innerHTML=(c.laws||[]).map(function(l){return '<li><b>'+esc(l.name)+'</b></li>';}).join('');
+$('lux54Sections').innerHTML=(c.sections||[]).map(function(s){return '<li>'+esc(s.title)+' <small>(' +esc(s.surface)+')</small></li>';}).join('');
+$('lux54Chars').innerHTML=(c.characters||[]).map(function(p){return '<li><b>'+esc(p.name)+'</b> — '+esc(p.role)+'</li>';}).join('');
+try{localStorage.setItem('lux54CanonSeen',JSON.stringify({version:c.version,hash:c.hash,at:new Date().toISOString()}));}catch(e){}}
+function load(){status('Читаю luxortum-canon.json…');
+fetch('luxortum-canon.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+.then(function(c){return hashOf(c).then(function(h){render(c,'файл luxortum-canon.json');
+status(h?(h===c.hash?'✅ Хеш канону збігається — дані цілісні.':'⚠️ Хеш НЕ збігається: файл змінено або пошкоджено.'):'Канон прочитано (перевірка хешу недоступна у цьому браузері).');});})
+.catch(function(){render({version:FALLBACK.version,hash:FALLBACK.hash,updatedAt:FALLBACK.updatedAt,laws:[],sections:[],characters:[]},'вбудований знімок (файл недоступний)');
+status('⚠️ Файл канону недоступний — показано вбудовану версію '+FALLBACK.version+', законів '+FALLBACK.laws+', розділів '+FALLBACK.sections+', персонажів '+FALLBACK.characters+'.');});}
+function download(name,obj){var a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.download=name;a.click();
+setTimeout(function(){URL.revokeObjectURL(a.href);},4000);}
+function localState(){var out={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);
+if(/^lux/i.test(k)&&!/token|password|secret|api[-_]?key/i.test(k))out[k]=localStorage.getItem(k);}}catch(e){}return out;}
+$('lux54Reload').onclick=load;
+$('lux54ExportCanon').onclick=function(){if(canon)download('luxortum-canon.json',canon);};
+$('lux54ExportPkg').onclick=function(){download('luxortum-sync-package.json',
+{schema:'luxortum-sync-package/1',exportedAt:new Date().toISOString(),canon:canon,localState:localState()});
+status('📦 Пакет синхронізації експортовано: канон + локальний стан без секретів.');};
+$('lux54Import').onchange=function(ev){var f=ev.target.files[0];if(!f)return;
+f.text().then(function(t){var d=JSON.parse(t);
+var c=d.schema==='luxortum-sync-package/1'?d.canon:d;
+if(!c||c.schema!=='luxortum-canon/1')throw new Error('не канон LUXORTUM');
+return hashOf(c).then(function(h){
+if(h&&c.hash&&h!==c.hash)throw new Error('хеш канону не збігається');
+render(c,'імпортований файл');
+var n=0;if(d.localState){Object.keys(d.localState).forEach(function(k){
+if(/^lux/i.test(k)&&!/token|password|secret|api[-_]?key/i.test(k)){try{localStorage.setItem(k,d.localState[k]);n++;}catch(e){}}});}
+status('✅ Імпортовано канон '+(c.version||'')+(n?(' і '+n+' записів локального стану. Перезавантаж світ, щоб стан застосувався всюди.'):' (без локального стану).'));});})
+.catch(function(e){status('⚠️ Імпорт відхилено: '+e.message);});};
+function openPanel(){$('lux54Panel').classList.add('open');load();}
+$('lux54Close').onclick=function(){$('lux54Panel').classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('lux54Panel').classList.remove('open');});
+var bar=document.getElementById('actionBar');
+if(bar){var b=document.createElement('button');b.type='button';b.id='lux54Btn';b.textContent='🔗 Синхронізація';
+b.title='Спільний канон: браузер = програма = огляд';b.onclick=openPanel;bar.insertBefore(b,bar.firstChild);}
+window.LUXSYNC54={open:openPanel,reload:load,canon:function(){return canon;},fallback:FALLBACK};
+})();
+</script>
+
 </body>
 </html>
