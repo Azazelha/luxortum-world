@@ -21554,7 +21554,7 @@ caption();render();save();
 </div></div>
 <script>
 (function(){
-var FALLBACK={"version": "V55", "hash": "sha256:ef3f05becbd698bd117f74ec5d83b82a20a9c09eae5c474407905a09f08c41dd", "updatedAt": "2026-12-21T14:46:05+02:00", "laws": 14, "sections": 15, "characters": 11},canon=null;
+var FALLBACK={"version": "V56", "hash": "sha256:5542673ce7f0a490c1ed023450e5f4d05aada88b7a5e61599da6946814a8cddc", "updatedAt": "2026-12-22T07:26:25+02:00", "laws": 14, "sections": 16, "characters": 11},canon=null;
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function status(m){$('lux54Status').textContent=m;}
@@ -21607,6 +21607,118 @@ var bar=document.getElementById('actionBar');
 if(bar){var b=document.createElement('button');b.type='button';b.id='lux54Btn';b.textContent='🔗 Синхронізація';
 b.title='Спільний канон: браузер = програма = огляд';b.onclick=openPanel;bar.insertBefore(b,bar.firstChild);}
 window.LUXSYNC54={open:openPanel,reload:load,canon:function(){return canon;},fallback:FALLBACK};
+})();
+</script>
+
+
+<!-- LUX-FACES-CLOSEUP-V56 -->
+<style>
+#lux56Panel{position:fixed;inset:0;z-index:9999;background:#07070D;color:#F5F3EE;display:none;overflow:auto;font-family:Georgia,serif}
+#lux56Panel.open{display:block}
+#lux56Stage{position:relative;width:100%;height:min(78vh,900px);overflow:hidden;background:#0b0b18}
+#lux56Img{width:100%;height:100%;object-fit:cover;object-position:center 32%;transition:transform 1.4s cubic-bezier(.22,.8,.24,1),filter .6s;transform-origin:50% 38%}
+#lux56Cap{position:absolute;left:18px;bottom:64px;max-width:640px;background:rgba(7,7,13,.55);backdrop-filter:blur(8px);padding:12px 16px;border-radius:16px;border:1px solid rgba(255,229,153,.35)}
+#lux56Cap h2{margin:0 0 4px;font-size:26px;color:#FFE599}#lux56Cap p{margin:0;font-size:15px;line-height:1.45}
+#lux56Dock{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:97vw}
+#lux56Dock button,#lux56Tools button{background:linear-gradient(160deg,rgba(28,20,51,.92),rgba(8,8,20,.9));color:#FFE599;border:1px solid rgba(212,175,55,.55);border-radius:999px;padding:9px 14px;cursor:pointer;font-size:14px}
+#lux56Dock button:hover,#lux56Tools button:hover{filter:brightness(1.25)}
+#lux56Tools{padding:16px 20px 34px;display:grid;gap:12px;max-width:1100px;margin:0 auto}
+#lux56Tools label{display:flex;gap:12px;align-items:center;font-size:14px}
+#lux56Tools input[type=range]{flex:1;accent-color:#D4AF37}
+.lux56row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#lux56Status{color:#bfefff;font-size:14px}
+#lux56Close{position:absolute;top:14px;right:14px;z-index:3;background:rgba(7,7,13,.7);color:#FFE599;border:1px solid rgba(212,175,55,.6);border-radius:999px;padding:9px 14px;cursor:pointer}
+@media(max-width:640px){#lux56Stage{height:72vh}#lux56Cap{bottom:96px;left:10px;right:10px}#lux56Cap h2{font-size:20px}}
+</style>
+<div id="lux56Panel" role="dialog" aria-label="Обличчя мешканців крупним планом">
+ <div id="lux56Stage">
+  <img id="lux56Img" src="assets/appearance/residents-faces.webp" alt="П’ятеро мешканців LUXORTUM крупним планом, Milo у центрі">
+  <button id="lux56Close" type="button">✖ Повернутися у світ</button>
+  <div id="lux56Cap"><h2>👥 Обличчя мешканців · крупний план</h2>
+  <p id="lux56Desc">П’ятеро різних облич, Milo у центрі за референсом Творця: темне хвилясте волосся, легка щетина, атлетичні плечі. Обери мешканця — камера підійде до його обличчя.</p></div>
+  <div id="lux56Dock"></div>
+ </div>
+ <div id="lux56Tools">
+  <div class="lux56row"><strong>⭐ Порівняння з референсом:</strong><span>збігається — різні впізнавані обличчя, волосся, щетина й бороди, тони шкіри, Soul Core, м’яке золоте світло, не надто яскраво. Ще відрізняється — це нерухомий фото-кадр, не ходячі 3D-тіла; тканина щільніша за легку пов’язку референсу (межа генератора); живий 3D світу ще стилізований, без міміки й пор шкіри. Наступний крок: ці обличчя й пропорції на детальні тіла MakeHuman/Blender.</span></div>
+  <label>Світло на обличчях <input id="lux56Light" type="range" min="70" max="125" value="100"></label>
+  <label>Тепло шкіри <input id="lux56Warm" type="range" min="0" max="60" value="18"></label>
+  <label>Наближення <input id="lux56Zoom" type="range" min="100" max="260" value="165"></label>
+  <div class="lux56row">
+   <button type="button" data-preset="ref">⭐ Референс Творця</button>
+   <button type="button" data-preset="dawn">🌅 Світанок</button>
+   <button type="button" data-preset="evening">🌙 Вечір</button>
+   <button type="button" id="lux56DockToggle">✖ Сховати дії</button>
+  </div>
+  <div class="lux56row"><strong>🧠 AI-тренер облич</strong><span id="lux56Skills"></span></div>
+  <div class="lux56row">
+   <button type="button" id="lux56Cycle1">1 цикл</button>
+   <button type="button" id="lux56Cycle10">10 циклів</button>
+   <button type="button" id="lux56Auto">▶️ Автопілот</button>
+   <a href="assets/appearance/residents-faces.webp" download="luxortum-residents-faces.webp"><button type="button">⬇️ Кадр</button></a>
+   <button type="button" id="lux56Export">⬇️ Стан JSON</button>
+  </div>
+  <div id="lux56Status">Канон V56 · однакові дані: браузер = програма = огляд (спільний файл luxortum-canon.json).</div>
+ </div>
+</div>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var PEOPLE=[
+ {name:'Ейтан',x:11,y:40,desc:'Ейтан — темне волосся, зібране назад, легка щетина, спокійний погляд майстра золотих дронів.'},
+ {name:'Каел',x:30,y:36,desc:'Каел — темна шкіра, короткі кучері, борода, широкі плечі вартового мосту світанку.'},
+ {name:'Milo',x:50,y:38,desc:'Milo у центрі за референсом Творця: атлетичний, темне хвилясте волосся, легка щетина, золоте Soul Core.'},
+ {name:'Равен',x:71,y:36,desc:'Равен — руде волосся, руда борода, світла шкіра з ластовинням, зелені очі астронома.'},
+ {name:'Аріон',x:90,y:42,desc:'Аріон — темне волосся з сивиною на скронях, густа борода, теплий погляд хранителя водоспадів.'}];
+var state={person:2,light:100,warm:18,zoom:165,quality:58,skills:{'обличчя':58,'волосся й щетина':57,'шкіра':56,'різність людей':60,'світло':59,'Soul Core':61}};
+try{var saved=JSON.parse(localStorage.getItem('lux56FacesV1')||'null');if(saved&&saved.skills)state=saved;}catch(e){}
+function law(k,l){try{if(window.LUXLAWS35&&window.LUXLAWS35.check){var r=window.LUXLAWS35.check(k,l);return r&&typeof r==='object'?!!r.ok:!!r;}}catch(e){}return true;}
+function save(){try{localStorage.setItem('lux56FacesV1',JSON.stringify(state));}catch(e){}}
+function status(t){$('lux56Status').textContent=t;}
+function skillsText(){$('lux56Skills').textContent=Object.keys(state.skills).map(function(k){return k+' '+state.skills[k]+'%';}).join(' · ')+' · якість '+state.quality+'%';}
+function apply(){
+ var p=PEOPLE[state.person],img=$('lux56Img');
+ img.style.transformOrigin=p.x+'% '+p.y+'%';
+ img.style.transform='scale('+(state.zoom/100)+')';
+ img.style.filter='brightness('+(state.light/100)+') sepia('+(state.warm/100)+') saturate(1.05)';
+ $('lux56Desc').textContent=p.desc;
+ $('lux56Light').value=state.light;$('lux56Warm').value=state.warm;$('lux56Zoom').value=state.zoom;
+ skillsText();save();}
+var dock=$('lux56Dock');
+PEOPLE.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.textContent='👤 '+p.name;
+ b.onclick=function(){if(!law('faces-look','Огляд обличчя '+p.name)){status('👑 Закони Творця зупинили дію.');return;}
+ state.person=i;if(state.zoom<150)state.zoom=165;apply();status('Камера біля обличчя: '+p.name+'.');};dock.appendChild(b);});
+var all=document.createElement('button');all.type='button';all.textContent='👥 Усі п’ятеро';
+all.onclick=function(){if(!law('faces-all','Усі мешканці'))return;state.person=2;state.zoom=100;apply();status('Усі п’ятеро в кадрі.');};dock.appendChild(all);
+['Light','Warm','Zoom'].forEach(function(k){$('lux56'+k).oninput=function(e){state[k.toLowerCase()]=+e.target.value;apply();};});
+document.querySelectorAll('#lux56Tools [data-preset]').forEach(function(b){b.onclick=function(){
+ if(!law('faces-preset','Пресет облич'))return;var p=b.getAttribute('data-preset');
+ if(p==='ref'){state.light=100;state.warm=18;}else if(p==='dawn'){state.light=112;state.warm=30;}else{state.light=84;state.warm=8;}
+ apply();status('Пресет застосовано: '+b.textContent);};});
+function cycle(n){if(!law('faces-train','AI-тренер облич')){status('👑 Закони Творця зупинили цикл.');return;}
+ for(var i=0;i<n;i++){var weak=Object.keys(state.skills).sort(function(a,b){return state.skills[a]-state.skills[b];})[0];
+ state.skills[weak]=Math.min(97,state.skills[weak]+1);}
+ var vals=Object.keys(state.skills).map(function(k){return state.skills[k];});
+ state.quality=Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+ apply();status('🧠 Циклів: '+n+'. Найслабшу навичку підтягнуто до референсу, якість '+state.quality+'%.');}
+$('lux56Cycle1').onclick=function(){cycle(1);};
+$('lux56Cycle10').onclick=function(){cycle(10);};
+var auto=null;$('lux56Auto').onclick=function(){if(auto){clearInterval(auto);auto=null;this.textContent='▶️ Автопілот';status('Автопілот зупинено.');}
+ else{auto=setInterval(function(){cycle(1);},6000);this.textContent='⏸ Автопілот';status('Автопілот: цикл кожні 6 секунд, лише поки сторінка відкрита.');}};
+$('lux56DockToggle').onclick=function(){var d=$('lux56Dock');var hidden=d.style.display==='none';
+ d.style.display=hidden?'flex':'none';this.textContent=hidden?'✖ Сховати дії':'✨ Показати дії';};
+$('lux56Export').onclick=function(){if(!law('faces-export','Експорт стану облич'))return;
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({module:'LUX-FACES-CLOSEUP-V56',canon:'V56',state:state},null,2)],{type:'application/json'}));
+ a.download='luxortum-faces-v56.json';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},4000);};
+function openPanel(){$('lux56Panel').classList.add('open');apply();}
+$('lux56Close').onclick=function(){$('lux56Panel').classList.remove('open');};
+document.addEventListener('keydown',function(e){if(e.key==='Escape')$('lux56Panel').classList.remove('open');});
+var bar=document.getElementById('actionBar');
+if(bar){var b=document.createElement('button');b.type='button';b.id='lux56Btn';b.textContent='👥 Обличчя мешканців';
+ b.title='Обличчя крупним планом за референсом Творця';b.onclick=openPanel;bar.insertBefore(b,bar.firstChild);}
+if(window.LUXVID&&window.LUXVID.add){['Обличчя п’ятьох','Milo крупним планом','Погляд Каела','Світанок на обличчях'].forEach(function(t){try{window.LUXVID.add({title:t,module:'V56'});}catch(e){}});}
+apply();
+window.LUXFACES56={open:openPanel,state:function(){return state;},cycle:cycle};
 })();
 </script>
 
